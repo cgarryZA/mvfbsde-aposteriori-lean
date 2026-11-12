@@ -1,0 +1,68 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.BrownianSetting.motion",
+  "kind": "def",
+  "name": "MVFBSDE.BrownianSetting.motion",
+  "lean": [
+   "MVFBSDE.BrownianSetting.motion"
+  ],
+  "claims": [
+   "RSZ:sec4:brownian-setting",
+   "RSZ:sec4:continuous-mvfbsde"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "aa5863d0d2564569a6a66a8a8dde7689",
+  "fingerprint": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the Brownian motion field\n\nRead with the structure (l. 2373, 2379; intro l. 368 \"d-dimensional standard Brownian motion\").\nThe field is the Brownian motion itself: an R^d-valued process on [0,T] with W_0 = 0, continuous\npaths, independent stationary Gaussian increments with covariance (t-s) I_d. With respect to which\nfiltration it is Brownian: the paper's text makes it a BM in its own right; being an F-BM is a\nconsequence of the independence of F_0. A field asserting \"BM with respect to F\" before F is\ndefined would be circular; a field asserting BM w.r.t. its natural filtration is the printed\nreading. Check: dimension d, horizon T (or all t >= 0, harmless if restricted), standardness\n(variance t, no drift), continuity of paths (a.s. or sure).\n",
+  "locked_at": "2026-11-12T16:58:15Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: BrownianSetting.motion\n\nThe projection returns the `MultidimBrownianMotion P d`. I read its LevyStochCalc definition and\nthat of `BrownianMotion`: W_0 = 0 a.s.; for 0 <= s < t the law of W_t - W_s is N(0, t - s);\nsigma(W_u, u <= s) independent of W_t - W_s; continuous paths a.s.; W_s = 0 a.s. for s < 0;\nW_t measurable and (t, omega) |-> W_t jointly measurable; the d components independent as\npath-valued variables, with joint continuous paths a.s. This is a standard d-dimensional BM with\nrespect to its own filtration (my reading), not stated relative to F (no circularity). The\nchoices (index set R, version conditions) are in the detail file.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:29Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. The Brownian motion is indexed by all of R (LevyStochCalc's `BrownianMotion`), with W_s = 0\n   a.s. for s < 0, and no horizon T in the setting (T is passed separately). Harmless: every use\n   in the paper is on [0,T], and a BM on [0,T] extends to one on [0,inf) (on a product space if\n   need be; for a statement quantified over settings this is the generality the paper has in\n   mind, since \"Brownian motion\" carries no horizon of its own).\n2. The version of W must be jointly measurable in (t, omega) and each W_t measurable; paths are\n   continuous a.s. These are conditions on the version, satisfiable by every BM after modification\n   on a null set; the paper does not specify a version.\n3. A d-dimensional BM is a Fin d-tuple of 1D BMs that are mutually independent as path-valued\n   random variables, with a.s. continuous joint paths: the standard definition, equivalent to an\n   R^d-valued standard BM.\n4. Completeness of (Omega, F, P) is not assumed, as in the printed text.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:38Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:28Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.BrownianSetting.motion: faithful with representation choices (RSZ:sec4:brownian-setting, RSZ:sec4:continuous-mvfbsde)",
+  "body": "Review unit `def:MVFBSDE.BrownianSetting.motion`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. The Brownian motion is indexed by all of R (LevyStochCalc's `BrownianMotion`), with W_s = 0\n   a.s. for s < 0, and no horizon T in the setting (T is passed separately). Harmless: every use\n   in the paper is on [0,T], and a BM on [0,T] extends to one on [0,inf) (on a product space if\n   need be; for a statement quantified over settings this is the generality the paper has in\n   mind, since \"Brownian motion\" carries no horizon of its own).\n2. The version of W must be jointly measurable in (t, omega) and each W_t measurable; paths are\n   continuous a.s. These are conditions on the version, satisfiable by every BM after modification\n   on a null set; the paper does not specify a version.\n3. A d-dimensional BM is a Fin d-tuple of 1D BMs that are mutually independent as path-valued\n   random variables, with a.s. continuous joint paths: the standard definition, equivalent to an\n   R^d-valued standard BM.\n4. Completeness of (Omega, F, P) is not assumed, as in the printed text."
+ }
+}

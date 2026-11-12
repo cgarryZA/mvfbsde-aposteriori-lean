@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.BrownianSetting.W",
+  "kind": "def",
+  "name": "MVFBSDE.BrownianSetting.W",
+  "lean": [
+   "MVFBSDE.BrownianSetting.W"
+  ],
+  "claims": [
+   "RSZ:sec4:brownian-setting"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "079a5003376c5418719c77a2f3490782",
+  "fingerprint": "pl-fp-v1:3cd69360018f21287015a39bad1758217429b4fa52c348ab9bf22fd4c3cebb84",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec4:brownian-setting": "e9d0e8f191060f1f3396584ebc326e7b244b0fb029d682cd543c27eba40b85ce"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the process W\n\nRead with the structure (l. 2373). W = (W_t)_{t in [0,T]}, R^d-valued, the standard Brownian\nmotion of the setting, as a function of (t, omega). Edge cases: for t outside [0,T] the paper\nsays nothing; any values there are a representation choice provided no statement reads them.\nThe paper's W_t is a column vector in R^d; Delta W_i = W_{t_{i+1}} - W_{t_i}. Check: the\ncoordinates/type (R^d as Euclidean, i.e. the 2-norm, matters for |W| only in norms), and that it\nis the field of the motion, not a different process.\n",
+  "locked_at": "2026-11-12T16:58:15Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: BrownianSetting.W\n\n`S.W t omega = toLp 2 (fun k => (S.motion.W k).W t omega)`, an element of `Vec d =\nEuclideanSpace R (Fin d)`: the R^d-valued BM at time t with the Euclidean norm, as in my reading.\nDefined for all real t; values outside [0,T] are not read by the units I reviewed. Faithful.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:30Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:36Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:27Z",
+ "issue_draft": null
+}

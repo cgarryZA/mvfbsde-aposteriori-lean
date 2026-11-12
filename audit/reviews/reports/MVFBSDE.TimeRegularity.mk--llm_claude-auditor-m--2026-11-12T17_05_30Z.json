@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.TimeRegularity.mk",
+  "kind": "def",
+  "name": "MVFBSDE.TimeRegularity.mk",
+  "lean": [
+   "MVFBSDE.TimeRegularity.mk"
+  ],
+  "claims": [
+   "RSZ:assum:time_reg"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "e48598128f38d6f10000000000000000",
+  "fingerprint": "pl-fp-v1:ad0cef0ec0282a3527abb7e5c4c46094310e8af1ba4e73f5a552745335cccc66",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): constructor of (H.2)\n\nRead with TimeRegularity (l. 2418). The constructor takes a modulus omega_bar with: increasing,\nomega_bar(0) = 0, continuity at 0, and the a.s. uniform bound for b, sigma and f. Judged on\nwhether these are exactly the fields (no extra fields, none missing).\n",
+  "locked_at": "2026-11-12T16:58:17Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: TimeRegularity.mk\n\nLean: `TimeRegularity P T gen rho` with rho : [0, inf] -> [0, inf] (ENNReal -> ENNReal) and\nfields: Monotone rho; rho 0 = 0; ContinuousAt rho 0; and for P-a.e. omega (one null set,\noutside), for all t, s in [0,T], all triples theta, all mu in P2(Triple n m d), the extended norms\nof b(omega,t,theta,mu) - b(omega,s,theta,mu), and likewise for sigma and f, are <= rho(|t - s|).\nMatches my reading item by item: the modulus is deterministic and common to b, sigma, f; the a.s.\nquantifier is outside all others; domain and codomain are [0, inf] exactly as printed; mu ranges\nover all of P_2 of the triple space; theta over the whole space with the Euclidean norm of\n`Triple` (|x|^2 + |y|^2 + |z|_F^2) and the differences in the Euclidean/Frobenius norms of `Vec`,\n`Mat`; g is not involved. ContinuousAt in the order topology of [0, inf] with rho 0 = 0 is\n\"vanishing and continuous at 0\". (`P2` is its own unit; I took it as the set of laws with finite\nsecond moment, by its name.)\nRepresentation choices: (1) the modulus is a parameter of the predicate; the paper's (H.2) is\n\"there exists rho with TimeRegularity\", and its later statements name omega_bar, so a parameter\nis the natural form (the existential sits in the statements that use it; not checked here).\n(2) \"increasing\" read as monotone (nondecreasing); as an existence statement equivalent to\nstrictly increasing (add r |-> r).\n\nThe constructor takes exactly these four conditions.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:28Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. The modulus rho is a parameter: (H.2) is \"exists rho, TimeRegularity P T gen rho\". Later\n   statements refer to omega_bar by name, so a parameter is how they can be stated.\n2. \"Increasing\" read as Monotone (nondecreasing): equivalent as an existence condition, since\n   rho + id is strictly increasing, vanishes and is continuous at 0, and dominates rho.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:41Z",
+  "disagreements": "# Disagreements\n\nNone with READINGS row 52. (\"Increasing\" as non-decreasing is the weaker hypothesis; as an\nexistence condition it is equivalent to strictly increasing.)"
+ },
+ "submitted_at": "2026-11-12T17:05:30Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.TimeRegularity.mk: faithful with representation choices (RSZ:assum:time_reg)",
+  "body": "Review unit `def:MVFBSDE.TimeRegularity.mk`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. The modulus rho is a parameter: (H.2) is \"exists rho, TimeRegularity P T gen rho\". Later\n   statements refer to omega_bar by name, so a parameter is how they can be stated.\n2. \"Increasing\" read as Monotone (nondecreasing): equivalent as an existence condition, since\n   rho + id is strictly increasing, vanishes and is continuous at 0, and dominates rho."
+ }
+}

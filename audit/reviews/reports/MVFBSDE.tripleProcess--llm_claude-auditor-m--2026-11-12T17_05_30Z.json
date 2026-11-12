@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.tripleProcess",
+  "kind": "def",
+  "name": "MVFBSDE.tripleProcess",
+  "lean": [
+   "MVFBSDE.tripleProcess"
+  ],
+  "claims": [
+   "RSZ:sec4:continuous-mvfbsde"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "cb79cf010031c84b718464286cc61472",
+  "fingerprint": "pl-fp-v1:32dae9c392dbd7b36acab3a9072c5a552a973d2c4a9815b10e1516d8246eedd7",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec4:continuous-mvfbsde": "3c22b3d02b4fe22c9cc0715d8055c7a56bd1faf9a6d9b45172b75f4fdaec3ad4"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the triple process Theta = (X, Y, Z)\n\nPassage: continuous-MV-FBSDE claim (l. 2379), (1.1) and the notation (l. 784-795). The paper\nwrites Theta_t = (X_t, Y_t, Z_t) in R^n x R^m x R^{m x d} and its law P_{(X_t,Y_t,Z_t)} in\nP_2(R^{n+m+md}), with the inner product <theta_1, theta_2> = <x1,x2> + <y1,y2> + tr(z1^* z2), so\n|theta|^2 = |x|^2 + |y|^2 + |z|_F^2: the product is identified with Euclidean R^{n+m+md}. W_2 on\nP_2(R^{n+m+md}) is taken with this norm. The unit should be t |-> (X_t, Y_t, Z_t), pointwise in\nomega. Representation choices to check: if Lean's product carries the sup norm (or the matrix an\noperator norm), W_2 and |theta| change by bounded factors: the Lipschitz constant L in H.1 and\nmoduli change by constants, and the monotonicity condition in H.1 is stated via inner products\n(unaffected only if Lean uses the paper's inner product there). Harmless for statements whose\nconstants are existential; to be named.\n",
+  "locked_at": "2026-11-12T16:58:17Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: tripleProcess\n\nLean: tripleProcess X Y Z s omega = Triple.mk (X s omega) (Y s omega) (Z s omega), with\nTriple n m d = EuclideanSpace R (Fin n + Fin m + Fin m x Fin d) and Triple.mk concatenating the\ncoordinates. The norm is |x|^2 + |y|^2 + |z|_F^2, the paper's inner product (l. 784-795), so the\nidentification of R^n x R^m x R^{m x d} with R^{n+m+md} is the paper's and W_2 on P_2 is taken\nfor the paper's norm. Pointwise in (s, omega). Faithful (no norm change, so my concern about a\nsup norm does not arise).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:28Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:41Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:30Z",
+ "issue_draft": null
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.InM2.mk",
+  "kind": "def",
+  "name": "MVFBSDE.InM2.mk",
+  "lean": [
+   "MVFBSDE.InM2.mk"
+  ],
+  "claims": [
+   "RSZ:sec4:continuous-mvfbsde"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "7b3a804e3e30413c0000000000000000",
+  "fingerprint": "pl-fp-v1:ff5630fe33a10e86ede2bcd98123472bf7d177a58f4e85500445e170ce3a91a5",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): constructor of M^2 membership\n\nRead with InM2 (l. 2379, l. 806). The constructor bundles: F-adaptedness (or progressive\nmeasurability) and square integrability in the chosen sense. Judged on whether its fields are\nexactly those.\n",
+  "locked_at": "2026-11-12T16:58:16Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: InM2.mk\n\nLean fields (I read the source of this one declaration, `MVFBSDEContinuous/Equation.lean`\nl. 39-45, since `show` prints `StronglyMeasurable (U t)` without its sigma-algebra):\n- `adapted`: for each t in [0,T], `StronglyMeasurable[F t] (U t)`: U_t is F_t-measurable;\n- `measurable`: (omega, s) |-> extendByZero T U s omega measurable for m0 (x) Borel;\n- `sq_integrable`: E int_0^T |U_s|^2 ds < infinity (lower integrals).\nMy reading flagged \"square integrable process\" as ambiguous and found reading (a),\nE int_0^T |U|^2 dt < infinity with joint measurability, supported by the paper's citations and\nuses (Remark 4.1, Z bar_i, the ds integrals). Lean takes (a), with adaptedness as printed\n(\"F-adapted\", not progressive). The filtration is a parameter (the augmented F in uses).\nRepresentation choices: the resolution of the ambiguity in favour of (a); joint measurability,\nimplicit in the paper, made explicit. Not narrower than (a) (no continuity, no sup-moment).\nNote for users: (a) does not by itself give E|U_t|^2 < infinity at each t, which ERR, ERR_pi and\nR_pi read for X and Y; for solutions of (1.1) it follows from the equations, but a statement that\nneeds it for a general M^2 process would need it separately. I did not check those statements\n(not my units).\n\nThe constructor takes exactly these three conditions.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:28Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. \"Square integrable process\" read as E int_0^T |U_t|^2 dt < infinity (reading (a)), the\n   M^2/H^2 space of the cited well-posedness theory and the one the paper's uses need for Z; the\n   other readings (each E|U_t|^2 finite, or a sup-moment) are not chosen. Harmless for the\n   continuous solution class, where X and Y have finite moments at every t by the equations.\n2. Joint measurability on Omega x [0,T] (stated for the extension by zero), implicit in the\n   paper, is made explicit; adaptedness is exactly \"U_t is F_t-measurable for t in [0,T]\".\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:39Z",
+  "disagreements": "# Disagreements\n\nNone with READINGS row 47. I note, as in my comparison, that the time-integral reading does not\ngive E|U_t|^2 < infinity at each t, which ERR, ERR_pi and R_pi read for X and Y (row 21 uses the\npointwise reading for grid processes); for solutions of (1.1) it follows from the equations, so\nstatements using those quantities should get it from SolvesMVFBSDE, or assume it, explicitly."
+ },
+ "submitted_at": "2026-11-12T17:05:29Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.InM2.mk: faithful with representation choices (RSZ:sec4:continuous-mvfbsde)",
+  "body": "Review unit `def:MVFBSDE.InM2.mk`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. \"Square integrable process\" read as E int_0^T |U_t|^2 dt < infinity (reading (a)), the\n   M^2/H^2 space of the cited well-posedness theory and the one the paper's uses need for Z; the\n   other readings (each E|U_t|^2 finite, or a sup-moment) are not chosen. Harmless for the\n   continuous solution class, where X and Y have finite moments at every t by the equations.\n2. Joint measurability on Omega x [0,T] (stated for the extension by zero), implicit in the\n   paper, is made explicit; adaptedness is exactly \"U_t is F_t-measurable for t in [0,T]\"."
+ }
+}

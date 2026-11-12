@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.TimeRegularity",
+  "kind": "def",
+  "name": "MVFBSDE.TimeRegularity",
+  "lean": [
+   "MVFBSDE.TimeRegularity"
+  ],
+  "claims": [
+   "RSZ:assum:time_reg"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "3ddac8cb19cde1e80000000000000000",
+  "fingerprint": "pl-fp-v1:01a63cf419427446facc078647fae026531e364bd423b309ab5fddc06d79c727",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:assum:time_reg": "bfee0ae645aea307ee1742f0fd6dc8af58ed5f0ca681caff78901d89134ea849"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): Assumption (H.2), time regularity (arXiv v3 l. 2416-2430)\n\nSetting: the generator (b, sigma, f) of H.1, random: phi: Omega x [0,T] x R^n x R^m x R^{m x d}\nx P_2(R^{n+m+md}) -> R^n, R^{n x d}, R^m. Statement: there EXISTS a function\nomega_bar: [0, inf] -> [0, inf] that is increasing, omega_bar(0) = 0 and continuous at 0, such\nthat for P-a.e. omega (one null set, outside all other quantifiers), for all t, s in [0,T], all\n(x,y,z), all mu in P_2(R^{n+m+md}), and each phi in {b, sigma, f}:\n|phi(omega,t,x,y,z,mu) - phi(omega,s,x,y,z,mu)| <= omega_bar(|t-s|).\nQuantifier order: omega_bar is chosen before omega and is deterministic and common to b, sigma,\nf; the a.s. set does not depend on t, s, x, ..., mu. g is not involved.\nConventions and what the text leaves open (my judgement of equivalence):\n- \"increasing\": nondecreasing or strictly increasing; equivalent as an existence statement\n  (add r |-> r to a nondecreasing one).\n- values in [0, inf]: an extended-valued omega_bar; replacing it by a finite real-valued one is\n  equivalent (by the triangle inequality along a chain of short time steps, |t-s| <= T, the\n  increments are bounded on large |t-s| by a finite multiple of omega_bar at a small argument).\n  Domain [0, inf] vs [0, inf) or [0, T]: only |t-s| in [0,T] is used; equivalent.\n- norms: |.| is Euclidean on vectors and Frobenius on matrices (l. 790); another norm changes\n  omega_bar by a constant factor; existence unaffected.\n- continuity at 0 means omega_bar(r) -> 0 as r -> 0+.\n- mu ranges over all of P_2 (not only laws of solutions); x, y, z over all of the space.\nCheck in Lean: existential over omega_bar outside the a.s.; the a.s. outside the universal\nquantifiers over t, s, x, y, z, mu (a \"for all t, s, ..., a.s.\" order would be a weaker\ncondition, a different definition); all three of b, sigma, f; no Lipschitz or Hoelder form\n(that would be a stronger condition).\n",
+  "locked_at": "2026-11-12T16:58:17Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: TimeRegularity\n\nLean: `TimeRegularity P T gen rho` with rho : [0, inf] -> [0, inf] (ENNReal -> ENNReal) and\nfields: Monotone rho; rho 0 = 0; ContinuousAt rho 0; and for P-a.e. omega (one null set,\noutside), for all t, s in [0,T], all triples theta, all mu in P2(Triple n m d), the extended norms\nof b(omega,t,theta,mu) - b(omega,s,theta,mu), and likewise for sigma and f, are <= rho(|t - s|).\nMatches my reading item by item: the modulus is deterministic and common to b, sigma, f; the a.s.\nquantifier is outside all others; domain and codomain are [0, inf] exactly as printed; mu ranges\nover all of P_2 of the triple space; theta over the whole space with the Euclidean norm of\n`Triple` (|x|^2 + |y|^2 + |z|_F^2) and the differences in the Euclidean/Frobenius norms of `Vec`,\n`Mat`; g is not involved. ContinuousAt in the order topology of [0, inf] with rho 0 = 0 is\n\"vanishing and continuous at 0\". (`P2` is its own unit; I took it as the set of laws with finite\nsecond moment, by its name.)\nRepresentation choices: (1) the modulus is a parameter of the predicate; the paper's (H.2) is\n\"there exists rho with TimeRegularity\", and its later statements name omega_bar, so a parameter\nis the natural form (the existential sits in the statements that use it; not checked here).\n(2) \"increasing\" read as monotone (nondecreasing); as an existence statement equivalent to\nstrictly increasing (add r |-> r).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:28Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. The modulus rho is a parameter: (H.2) is \"exists rho, TimeRegularity P T gen rho\". Later\n   statements refer to omega_bar by name, so a parameter is how they can be stated.\n2. \"Increasing\" read as Monotone (nondecreasing): equivalent as an existence condition, since\n   rho + id is strictly increasing, vanishes and is continuous at 0, and dominates rho.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:41Z",
+  "disagreements": "# Disagreements\n\nNone with READINGS row 52. (\"Increasing\" as non-decreasing is the weaker hypothesis; as an\nexistence condition it is equivalent to strictly increasing.)"
+ },
+ "submitted_at": "2026-11-12T17:05:30Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.TimeRegularity: faithful with representation choices (RSZ:assum:time_reg)",
+  "body": "Review unit `def:MVFBSDE.TimeRegularity`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. The modulus rho is a parameter: (H.2) is \"exists rho, TimeRegularity P T gen rho\". Later\n   statements refer to omega_bar by name, so a parameter is how they can be stated.\n2. \"Increasing\" read as Monotone (nondecreasing): equivalent as an existence condition, since\n   rho + id is strictly increasing, vanishes and is continuous at 0, and dominates rho."
+ }
+}

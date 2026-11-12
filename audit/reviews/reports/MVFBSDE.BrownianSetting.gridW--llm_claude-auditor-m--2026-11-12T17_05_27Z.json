@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.BrownianSetting.gridW",
+  "kind": "def",
+  "name": "MVFBSDE.BrownianSetting.gridW",
+  "lean": [
+   "MVFBSDE.BrownianSetting.gridW"
+  ],
+  "claims": [
+   "RSZ:sec4:brownian-setting"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "c10d0970488ae6f83ef161039f9f0f35",
+  "fingerprint": "pl-fp-v1:2d9c44d13e68b1df2fbcfb2eda6e6de80fa2f3b8d09ccdbc7d9ab361eab2e5c7",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec4:brownian-setting": "e9d0e8f191060f1f3396584ebc326e7b244b0fb029d682cd543c27eba40b85ce"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): W on the grid\n\nRead with the structure (l. 2373) and the grid notation (l. 745-765). For N in N and t_i = i T/N,\nthe paper writes W_i = W_{t_i} for i in {0,...,N} and Delta W_i = W_{t_{i+1}} - W_{t_i} for\ni in {0,...,N-1}. In Section 4 the discrete results of Sections 2-3 are applied with this W as\ndriving martingale and the continuous filtration sampled at the grid, F_{t_i}; it satisfies\nE_i[Delta W_i Delta W_i^*] = tau_N I_d. So the unit should be i |-> W_{t_i} (i = 0..N), possibly\nviewed as the piecewise-constant process equal to W_{t_i} on [t_i, t_{i+1}). Check: the grid is\nuniform with t_i = i T / N, i ranges over 0..N (index N gives W_T), no off-by-one, and values for\ni > N are irrelevant.\n",
+  "locked_at": "2026-11-12T16:58:15Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: BrownianSetting.gridW\n\n`gridW S T N i = S.W (gridTime T N i)` for i : Fin (N+1), with gridTime T N k = k * (T / N)\n(expansions of `gridTime` and `stepSize`). So W_{t_0}, ..., W_{t_N} with t_i = i T/N, indices\n0..N inclusive (index N gives W_T): matches the paper's W_i = W_{t_i}, i in {0, ..., N}, no\noff-by-one. Edge case N = 0: Lean's T/0 = 0 gives the single value W_0; the paper never uses\nN = 0. Faithful.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:27Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:37Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:27Z",
+ "issue_draft": null
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.extendByZero",
+  "kind": "def",
+  "name": "MVFBSDE.extendByZero",
+  "lean": [
+   "MVFBSDE.extendByZero"
+  ],
+  "claims": [
+   "RSZ:sec4:continuous-mvfbsde"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "46e4150db19ea0fa3a32763fe414bd30",
+  "fingerprint": "pl-fp-v1:b7fca09a6623cb14c387f2555732ba53f1d4f5cdbb619e3b431efb703f461451",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec4:continuous-mvfbsde": "3c22b3d02b4fe22c9cc0715d8055c7a56bd1faf9a6d9b45172b75f4fdaec3ad4"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): extension by zero\n\nPassage: continuous-MV-FBSDE claim (l. 2379). The paper prints no \"extension by zero\". In my\nreading the only place such a device could correspond to is technical: integrands or processes\ndefined on [0,T] being extended to the half-line (or to all times) by 0 outside [0,T], or a\ntruncation 1_{[0,t]} H used to write int_0^t H dW as an integral over [0,T]. Judged as a\nrepresentation device: faithful only if it is harmless, i.e. the paper's integrals on [0,T] or\n[0,t] are recovered exactly (both endpoints handled: an indicator of [0,t] vs [0,t) changes\nnothing for dt or dW integrals). Anything it adds to statements (e.g. a different value of a\nprocess inside [0,T]) would be a discrepancy.\n",
+  "locked_at": "2026-11-12T16:58:16Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: extendByZero\n\nLean: extendByZero T H s omega = indicator of Icc 0 T applied to s |-> H s omega: H on [0,T], 0\nelsewhere. The paper prints no such object; in my reading it is a device to integrate processes\ngiven on [0,T] over all of R or over [0,t]. It keeps the values on the closed interval [0,T] (both\nendpoints) and changes nothing inside it, so every integral over a subinterval of [0,T] is\nunchanged. A representation device, harmless.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:27Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. A device not printed in the paper: values on [0,T] are kept (closed interval, both\n   endpoints), values outside are set to 0. Every ds or dW integral over a subinterval of [0,T]\n   is unchanged, and no statement reads the values outside [0,T].\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:41Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:30Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.extendByZero: faithful with representation choices (RSZ:sec4:continuous-mvfbsde)",
+  "body": "Review unit `def:MVFBSDE.extendByZero`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. A device not printed in the paper: values on [0,T] are kept (closed interval, both\n   endpoints), values outside are set to 0. Every ds or dW integral over a subinterval of [0,T]\n   is unchanged, and no statement reads the values outside [0,T]."
+ }
+}

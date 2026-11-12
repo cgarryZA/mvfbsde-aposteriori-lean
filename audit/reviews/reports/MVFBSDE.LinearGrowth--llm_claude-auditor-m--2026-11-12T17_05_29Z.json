@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.LinearGrowth",
+  "kind": "def",
+  "name": "MVFBSDE.LinearGrowth",
+  "lean": [
+   "MVFBSDE.LinearGrowth"
+  ],
+  "claims": [
+   "RSZ:sec4:deep-bsde-loss"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "428e3a52d42f01f422413dd5cad114fd",
+  "fingerprint": "pl-fp-v1:12cf1c75c95567b97628ff21f8800f393701c619844ee43f569b662dd55fd8f9",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec4:deep-bsde-loss": "78afa4738755638ec85f816fc8fb6882d45caa8c34b7c57c4565488d3a404a70"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): linear growth of the Deep BSDE parametrisation\n\nPassage: l. 3057 (Deep BSDE terminal loss; C = Y x prod Z_i with Y a family of measurable maps\nR^n -> R^m and Z_i of measurable maps R^n -> R^{m x d}) and Corollary 4.3's hypothesis (l. 3092)\n\"the functions in C are of linear growth\", used in its proof (l. 3132) only to get the Deep BSDE\niterates square integrable (membership in S^0_N).\nThe paper does not define linear growth. Standard reading: a map phi: R^n -> R^k is of linear\ngrowth if there is K >= 0 with |phi(x)| <= K(1 + |x|) for all x. \"The functions in C are of linear\ngrowth\": each function y_0 and each z_i has its own constant (per function), not a constant\nuniform over C; the proof only needs per-function constants, and the corollary's C does not\ndepend on them. Equivalent forms: |phi(x)| <= a + b|x|; |phi(x)|^2 <= K(1 + |x|^2). Any norm on\nR^k, R^{m x d} gives the same notion. Measurability is part of C's definition, not of linear\ngrowth. Check: per-function constant, for all x (not a.e.), no extra condition (Lipschitz,\ncontinuity, boundedness would be narrower).\n",
+  "locked_at": "2026-11-12T16:58:17Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: LinearGrowth\n\nLean: LinearGrowth phi := exists K : R, forall x, |phi x| <= K (1 + |x|). One constant per\nfunction (per-function, as my reading requires; \"the functions in C are of linear growth\" gives\nno uniformity over C), for all x (not a.e.), no measurability or continuity added. A negative K is\nimpossible unless the domain is empty, so this is the usual K >= 0 form. Norms are whatever the\ntypes carry (Euclidean / Frobenius in uses). Faithful.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:28Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:40Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:29Z",
+ "issue_draft": null
+}

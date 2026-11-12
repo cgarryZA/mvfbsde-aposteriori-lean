@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.BrownianSetting.itoIntegral",
+  "kind": "def",
+  "name": "MVFBSDE.BrownianSetting.itoIntegral",
+  "lean": [
+   "MVFBSDE.BrownianSetting.itoIntegral"
+  ],
+  "claims": [
+   "RSZ:sec4:continuous-mvfbsde"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "11afd93d374b0c2ca58ed5354ec0532e",
+  "fingerprint": "pl-fp-v1:4da8331624908c0724b3442454604f30abea8a3fd223e6225d1f3caf4f75dcfb",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec4:continuous-mvfbsde": "3c22b3d02b4fe22c9cc0715d8055c7a56bd1faf9a6d9b45172b75f4fdaec3ad4"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the Ito integral in the continuous MV-FBSDE\n\nPassage: the continuous-MV-FBSDE claim (l. 2379) and (1.1) (l. 354-364). The stochastic integrals\nare int_0^t sigma(s, ...) dW_s (n x d matrix integrand, R^n-valued) and int_t^T Z_s dW_s\n(m x d integrand, R^m-valued), with respect to the d-dimensional BM W and the filtration F.\nReading: for an F-progressively measurable (or adapted and jointly measurable) matrix-valued H\nwith E int_0^T |H_s|^2 ds < infinity, (int_0^t H dW)^i = sum_j int_0^t H^{ij}_s dW^j_s, the\nL^2-limit of simple integrals, a continuous square-integrable martingale, defined up to\nindistinguishability; int_t^T = int_0^T - int_0^t. The paper does not define it (standard).\nFor integrands outside the class it is undefined; a Lean totalisation (e.g. 0) is harmless only if\nevery use requires the integrand class. Check: componentwise convention, filtration F (not the\nraw one), integrability class, time range [0,T], value at t = 0 is 0.\n",
+  "locked_at": "2026-11-12T16:58:16Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: BrownianSetting.itoIntegral\n\nLean: for H : R -> Omega -> Mat k d with a proof of `IsItoIntegrand P S.filtration T H`, row a of\nthe value at t is `S.motion.stochasticIntegral S.filtration _ (fun s omega j =>\n(extendByZero T H s omega)(a, j)) ... t omega`. I read LevyStochCalc's multidimensional\n`stochasticIntegral` (sum over j of the 1D L^2 Ito integrals int_0^t Z^j dW^j, each the L^2-limit\nof simple integrals, for a filtration for which each component is a Brownian motion and a\nprogressive square-integrable integrand) and `IsBrownianFiltration` (adapted, F_s independent of\nfuture increments).\nMatches: componentwise (int_0^t H dW)^a = sum_j int_0^t H^{aj} dW^j; the filtration is the\naugmented F of the setting; integrand class progressive and L^2 (unit IsItoIntegrand); no\ntotalisation (the integral takes a proof of the class).\nRepresentation choices: (1) H is extended by zero outside [0,T]; for t in [0,T] the integral over\n[0,t] is unchanged. (2) The value is a pointwise representative at each t of an L^2 limit; no\ncontinuous version is selected; every use in SolvesMVFBSDE is \"for each t, a.s.\", so harmless.\n(3) Integrand values in `Mat k d = EuclideanSpace R (Fin k x Fin d)`, Frobenius norm, as printed.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:27Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. Integrand extended by zero beyond [0,T]: the integral over [0,t], t in [0,T], is unchanged.\n2. The integral is an a.s.-defined value at each fixed t (an L^2 representative), not a chosen\n   continuous version; all uses are of the form \"for each t, almost surely\".\n3. Measurability, progressivity and the Brownian-filtration property are proof arguments (no\n   totalisation outside the integrand class).\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:37Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:28Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.BrownianSetting.itoIntegral: faithful with representation choices (RSZ:sec4:continuous-mvfbsde)",
+  "body": "Review unit `def:MVFBSDE.BrownianSetting.itoIntegral`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. Integrand extended by zero beyond [0,T]: the integral over [0,t], t in [0,T], is unchanged.\n2. The integral is an a.s.-defined value at each fixed t (an L^2 representative), not a chosen\n   continuous version; all uses are of the form \"for each t, almost surely\".\n3. Measurability, progressivity and the Brownian-filtration property are proof arguments (no\n   totalisation outside the integrand class)."
+ }
+}

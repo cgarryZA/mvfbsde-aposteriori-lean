@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.IsItoIntegrand.mk",
+  "kind": "def",
+  "name": "MVFBSDE.IsItoIntegrand.mk",
+  "lean": [
+   "MVFBSDE.IsItoIntegrand.mk"
+  ],
+  "claims": [
+   "RSZ:sec4:continuous-mvfbsde"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-86c80f8053ee",
+  "project_commit": "ea1e2e0ef845ee282d5391823a5b1227d1bc15b7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "d557ab3fee8db62b0000000000000000",
+  "fingerprint": "pl-fp-v1:1103325641edef1f1b3c03b817b43f1b1b619593b3d97039a4ead3db3f29932f",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-m",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-m",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): constructor of the integrand class\n\nRead with IsItoIntegrand (l. 2379). The constructor bundles the two conditions: measurability\n(progressive or adapted-and-jointly-measurable w.r.t. F) and E int_0^T |H|^2 dt < infinity.\nJudged on whether these are exactly its fields.\n",
+  "locked_at": "2026-11-12T16:58:16Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: IsItoIntegrand.mk\n\nLean fields (I read the source of this one declaration, `MVFBSDEContinuous/Ito.lean` l. 44-52,\nto see the sigma-algebras, since `show` prints them without it):\n- `measurable`: (omega, s) |-> extendByZero T H s omega is measurable for m0 (x) Borel(R);\n- `progressive`: for each t in [0,T], (omega, s) |-> 1_{[0,t]}(s) H_s(omega) is strongly\n  measurable for `(F t).prod Borel` = F_t (x) B(R);\n- `sq_integrable`: int^- omega int^-_{[0,T]} |H_s(omega)|^2 ds dP < infinity.\nThis is progressive measurability on [0,T] for the filtration passed (in uses, the augmented F)\nand E int_0^T |H|^2 ds < infinity: the standard class of my reading. The `measurable` field is\nimplied by `progressive` at t = T (F_T <= m0) and is redundant, harmless.\nRepresentation choice: progressive measurability rather than \"adapted and jointly measurable\";\nevery adapted measurable process has a progressive modification (equal dt x dP-a.e.), so the\nclass is the same up to modification, which is all the paper's integrals see. Norm: whatever the\ntype carries (Frobenius for `Mat`). Edge: for T < 0 the conditions are vacuous; the paper has\nT > 0.\n\nThe constructor takes exactly these three conditions.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T17:04:28Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices\n\n1. Progressive measurability (F_t (x) B on Omega x [0,t] for each t in [0,T]) instead of\n   \"adapted and jointly measurable\": equal classes up to modification, and the paper's Ito\n   integral is defined through that modification.\n2. Joint measurability is stated for the extension by zero to all of R: equivalent to\n   measurability on Omega x [0,T].\n3. Square integrability as a lower Lebesgue integral of the extended norm: equal to\n   E int_0^T |H|^2 ds < infinity.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T17:04:39Z",
+  "disagreements": "# Disagreements\n\nnone"
+ },
+ "submitted_at": "2026-11-12T17:05:29Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.IsItoIntegrand.mk: faithful with representation choices (RSZ:sec4:continuous-mvfbsde)",
+  "body": "Review unit `def:MVFBSDE.IsItoIntegrand.mk`, verdict **faithful with representation choices**.\n\n# Representation choices\n\n1. Progressive measurability (F_t (x) B on Omega x [0,t] for each t in [0,T]) instead of\n   \"adapted and jointly measurable\": equal classes up to modification, and the paper's Ito\n   integral is defined through that modification.\n2. Joint measurability is stated for the extension by zero to all of R: equivalent to\n   measurability on Omega x [0,T].\n3. Square integrability as a lower Lebesgue integral of the extended norm: equal to\n   E int_0^T |H|^2 ds < infinity."
+ }
+}
