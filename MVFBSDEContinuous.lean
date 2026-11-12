@@ -15,6 +15,7 @@ import MVFBSDEContinuous.PaperSpec.Section4
 import MVFBSDEContinuous.Acceptance.Section4Refutations
 import MVFBSDEContinuous.Acceptance.Section4Witnesses
 import MVFBSDEContinuous.Acceptance.Section4TimeError
+import MVFBSDEContinuous.Acceptance.Section4Estimates
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

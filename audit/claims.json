@@ -4926,6 +4926,7 @@
     {
      "name": "with adapted coefficients, without the bound by ERR",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
@@ -4954,6 +4955,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.efficient_T_adapted",
+     "accept": "MVFBSDE.Acceptance.efficient_T_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
@@ -4994,6 +4996,7 @@
     {
      "name": "with ERR_pi and adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted",
+     "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
@@ -5035,6 +5038,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }

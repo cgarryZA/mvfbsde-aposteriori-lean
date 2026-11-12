@@ -90,8 +90,12 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   regularity: probably a routine justification left implicit, to be settled by its proof.
   Proposition 4.1 is proved with adapted coefficients (FINDINGS item 6: by the route through
   Theorem 3.2, since the printed Lemma A.3 has gaps). Every Section 4 clause has a witness.
-  Next: the corrected estimator bounds of Theorem 4.2 (with `ERR_π`), Corollary 4.3, Remarks 4.1
-  and 4.3; the identification of the filtration (row 59).
+  Theorem 4.2 is proved with adapted coefficients in all its true forms: both bounds with
+  `ERR_π`, the bound of `ERR` by the estimator, and the three under one constant
+  (`Acceptance/Section4Estimates.lean`, `audit/notes/thm42-proof.md`). The printed step that
+  concludes the bound by `ERR` is false (the terminal values are not in `ERR`); the rest of the
+  printed proof holds, with two typos. Next: Corollary 4.3, Remarks 4.1 and 4.3; the
+  identification of the filtration (row 59).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
