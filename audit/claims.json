@@ -6960,7 +6960,14 @@
    "scope": "formal",
    "scope_note": "Cited from the reference with bibliography key holte2009 (conference notes) without proof ('we first recall'); it is elementary and the paper's proofs rely on it, so it is to be proved, not cited. Mathlib has a recursive-form discrete Gronwall (Mathlib/Analysis/ODE/DiscreteGronwall.lean: u(n+1) <= (1+c n) u n + b n), not this summation form; the summation form follows by applying it to S_n = c + sum_{k<n} g_k y_k (S_{n+1} <= (1+g_n) S_n).",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+     {
+       "name": "as printed",
+       "spec": "MVFBSDE.PaperSpec.lemma_gronwall",
+       "accept": "MVFBSDE.Acceptance.lemma_gronwall",
+       "witness": "MVFBSDE.Acceptance.lemma_gronwall_hypotheses"
+     }
+   ]
   },
   {
    "id": "RSZ:lemma:stab_a_priori_exp",
