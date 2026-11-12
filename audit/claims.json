@@ -5704,6 +5704,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted",
+     "accept": "MVFBSDE.Acceptance.deep_bsde_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses"
     }
@@ -5829,6 +5830,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.rmk43_euler_adapted",
+     "accept": "MVFBSDE.Acceptance.rmk43_euler_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses"
     }
@@ -5897,6 +5899,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted",
+     "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses"
     }
