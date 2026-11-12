@@ -91,3 +91,6 @@ One line per feedback item: file, item title → issue created or commented on, 
 - lemA2proof.md, "Distinguish "proved, awaiting review" from "no proof" in the claim status" → created #656 (reframed: 0.1.25 already says review-pending when all clauses are proved; the gap is a claim with some clauses proved)
 - lemA2proof.md, "Link intermediate Lean lemmas to the printed proof steps they carry" → skipped: covered by #125 (map a step to a declaration) and its comment
 - lemA2proof.md, "Flag printed proof steps whose expectations may be undefined" → created #657
+- lem23.md, "Report hypotheses of a statement that its accepted proof never uses" → skipped: duplicate of #654
+- lem23.md, "Map printed proof steps to the Lean lemmas that carry them" → commented on #125 (fixed finding vocabulary; `check` verifies named declarations exist)
+- lem23.md, "A proof that departs from the printed route" → skipped: covered by the #125 comment (followed/bypassed steps, listed separately in the status view)
