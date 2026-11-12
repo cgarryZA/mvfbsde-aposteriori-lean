@@ -1352,7 +1352,14 @@
    "scope": "formal",
    "scope_note": "Used throughout Sections 2-4 to bound law differences, W_2(Law(Theta_1), Law(Theta_2)) <= ||Theta_1 - Theta_2||_L2. No proof given (the joint law of (X_1, X_2) is a coupling).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.w2_coupling_bound",
+     "accept": "MVFBSDE.Acceptance.w2_coupling_bound",
+     "witness": "MVFBSDE.Acceptance.w2_coupling_bound_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "4c45a98e416e37d527cb31dea07278be5beb840832e535e088bb0e02356cb201",
@@ -7272,7 +7279,26 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted",
+     "corrects": "as printed"
+    },
+    {
+     "name": "dependence of the constants",
+     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform"
+    },
+    {
+     "name": "dependence of the constants, with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted_uniform",
+     "corrects": "dependence of the constants"
+    }
+   ]
   },
   {
    "id": "RSZ:appA:lemA2:notation",
