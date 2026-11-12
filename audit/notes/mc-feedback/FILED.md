@@ -164,3 +164,13 @@ One line per feedback item: file, item title → issue created or commented on, 
 - dimfree.md, "Show the structural difference between two clauses' propositions" → skipped: duplicate of #631
 - dimfree.md, "Line citations in a readings ledger are not checked against the source" → created #682
 - dimfree.md, "A witness for a statement uniform over dimensions shows one dimension only" → created #683 (docs; related #611)
+- sec5.md, "Derive display-equation numbers from the source and show them with each claim" → commented on #589 (warn when a title or docstring cites another number for the label)
+- sec5.md, "Flag statements whose value depends on a measurability side condition through `Measure.map`" → commented on #636 (extend the probe to `Measure.map`/law terms)
+- sec5.md, "Let a corrected clause be a conjunction "the true part and the negation of the false part"" → created #684 (docs; related #639, #635)
+- sec5.md, "Record a suspected-false claim that is stated but not refuted" → commented on #650 (`suspect` with a reason, weaker than `expect: refute`)
+- sec5.md, "Hand checks of algebraic (in)equalities in a claim should be a workflow" → commented on #601 (grid evaluation incl. boundary values of free parameters)
+- llm_claude-auditor-r.md, "Review page: let a reviewer list the parameters a constant may depend on and check them against the binder order" → commented on #633 (expected dependence set in the reading, compared at decide)
+- llm_claude-auditor-r.md, "`review show --json` is several MB per unit; give a compact view of the definitions" → skipped: duplicate of #625
+- llm_claude-auditor-r.md, "Flag a unit whose claim is recorded as false while it is being reviewed as "as printed"" → created #685 (related #659, #655)
+- reviewer-s-2026-11-12.md, "Link interpretation-ledger rows to changing declarations" → created #686 (related #682)
+- reviewer-s-2026-11-12.md, "Preserve contextual qualifications in finding summaries" → commented on #653 (qualifier shown wherever refutation status is summarised)
