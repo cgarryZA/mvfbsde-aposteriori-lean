@@ -139,3 +139,12 @@ One line per feedback item: file, item title → issue created or commented on, 
 - llm_claude-auditor-q.md, "Digest shown at `read` differs from the digest shown at `author`" → created #672
 - llm_claude-auditor-q.md, "Let a reviewer record "verdict depends on a reading of the standing assumptions"" → created #673
 - llm_claude-auditor-q.md, "Checks I made by hand that could be workflows" → created #674 (checklist items; vacuity points to witness obligations)
+- sec4wit.md, "Check that a witness discharges exactly the proposition's hypotheses" → skipped: duplicate of #611
+- sec4wit.md, "Name the hypotheses that sit under an existential and a "for all large N"" → skipped: duplicate of #611 and its comment (binders kept vs fixed, `∀ N ≥ 1`)
+- sec4wit.md, "Record a non-degeneracy condition with a witness" → created #675 (related #611, #643)
+- sec4wit.md, "Number check flags journal numbers the docstring labels as such" → skipped: duplicate of #640
+- sec4wit.md, "Group witness-def-review warnings by module" → created #676
+- prop41.md, "Statement-number check misfires on "N of the journal version"" → skipped: duplicate of #640
+- prop41.md, "Record a proof that bypasses a flawed printed proof" → created #677 (related #658, #596)
+- prop41.md, "Check a hand-classified proof step against the paper by the same review flow" → created #678
+- prop41.md, "Long `check` for a one-clause change" → commented on #615 (timing; text and JSON from one run)
