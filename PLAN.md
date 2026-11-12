@@ -249,29 +249,36 @@ new ones as decisions, except where marked.
 - Witness policy for statements of the form "for all large `N` and every driver": the concrete
   setting gives a driver for every `N`; say in each witness which quantified objects it covers.
 
-## Build caches
+## Build caches and a new session
 
-CI restores the nearest saved build before `lake build`, and every push to `main` saves its
-build and publishes it to the `build-cache` release of this repository (`machinechecked cache`;
-the three newest are kept). The archive holds the build of this library and of every dependency
-that Mathlib's own cache does not supply, so a dependency built from source is built once, by
-CI. In a new checkout:
+Two Lean libraries, both default targets: `MVFBSDE` (discrete part, Mathlib only) and
+`MVFBSDEContinuous` (Section 4 and Appendix A.2, on LevyStochCalc, pinned in `lakefile.toml`;
+it brings BrownianMotion and MathFin into the manifest, but only imported modules are built).
+CI restores the nearest saved build before `lake build`, and every push to `main` saves the build
+of both libraries and of every dependency Mathlib's cache does not supply, and publishes it to
+the `build-cache` release (`machinechecked cache`; the three newest are kept). The release is
+written by CI only.
+
+The cloud environment's setup script does, at every fresh container, before the session starts:
+TeX Live, `latexmk` and Poppler (MachineChecked compiles the paper), `zstd`, elan,
+MachineChecked 0.1.25, then in this checkout `lake exe cache get` and `machinechecked cache
+restore cgarryZA/mvfbsde-aposteriori-lean`. A session then needs only `lake build --rehash`
+(seconds). If something is missing (another environment, a failed step), the same by hand:
 
 ```sh
+apt-get update && apt-get install -y zstd latexmk poppler-utils texlive-latex-extra \
+  texlive-fonts-recommended texlive-science texlive-pictures lmodern
+pip install machinechecked==0.1.25
 lake exe cache get
 machinechecked cache restore cgarryZA/mvfbsde-aposteriori-lean
 lake build --rehash
 ```
 
-That took two minutes and twenty seconds in a new cloud session (12 November, toolchain
-download included). The restore needs `zstd`, `elan` and MachineChecked. The cloud environment
-these sessions run in has a setup script that installs the three; where they are missing,
-`apt-get update && apt-get install -y zstd` and `pip install machinechecked==0.1.25` do it.
-
-The release is written by CI only: a session cannot publish to it. So push to `main` before
-the end of a session whose build was long, and let CI publish it. After adding or changing a
-dependency, the first CI run on `main` builds it from source and may take hours; later runs
-and sessions restore it.
+Without a restore the build from source of everything not in Mathlib's cache took under three
+minutes on four cores (12 November). The agents' briefs expect MachineChecked's sources at
+`/home/user/machinechecked` (`git clone https://github.com/cgarryZA/MachineChecked
+/home/user/machinechecked`) and read LevyStochCalc's under `.lake/packages/LevyStochCalc`.
+After adding or changing a dependency, push to `main` so that CI publishes the new build.
 
 ## MachineChecked feedback
 
