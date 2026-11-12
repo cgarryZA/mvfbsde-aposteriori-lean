@@ -200,5 +200,6 @@ to `main`), so that no session or CI run builds that dependency from scratch.
 
 Standing rule (`CLAUDE.md`): every bug, missing feature, and every check made by other means is
 raised as an issue on MachineChecked's repository, generically. Filed from this project so far:
-#567 to #606. Agents write their feedback to a file; the orchestrator files it before the
-session ends.
+#567 to #618, and comments on #124, #568, #577 and #578. Agents write their feedback to a file
+in the repository's `audit/notes/` (pushed with their branch); whoever runs the session files
+it before the session ends, after searching the open issues for one to add to.
