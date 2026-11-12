@@ -107,3 +107,16 @@ One line per feedback item: file, item title → issue created or commented on, 
 - thm32.md, "Show which claims a new proof changes, and why a proved clause is not "established"" → commented on #615 (per-clause blocking reason; `--changed` diff mode)
 - thm32.md, "Record that a constant's dependence was established by a uniform proof" → created #660
 - thm32.md, "A step-by-step proof map between printed proof steps and Lean lemmas" → skipped: covered by #125 and its comments
+- sec4defs.md, "Report the axioms of a library's proof chain behind a definition's helper lemmas" → created #661 (reframed: 0.1.25 checks spec axioms transitively; gap is definition-clause declarations and naming the carrying definition)
+- sec4defs.md, "Flag a definition that needs a hypothesis it does not state, when the hypothesis is passed as a proof argument" → created #662
+- sec4defs.md, "A docstring that cites only "Section N" produces a reference finding per occurrence" → created #663
+- sec4defs.md, "Identifiers with combining accents (X̂, ω̄) are rejected by Lean; the ledger maps names by hand" → created #664
+- llm_claude-auditor-m.md, "`review read` for a setting definition omits the paper's global standing assumptions" → commented on #593 (show declared notation/standing passages in every unit's read)
+- llm_claude-auditor-m.md, "`review show` omits definitions the unit's body uses when they are other units" → commented on #625 (listing must cover every constant of the elaborated body)
+- llm_claude-auditor-m.md, "`show` prints measurability without its sigma-algebra" → skipped: duplicate of #607 and its comment
+- llm_claude-auditor-m.md, "No way to record a self-correction after the verdict" → created #665
+- llm_claude-auditor-m.md, "Batch reviewing of constructor and projection units" → skipped: duplicate of #610
+- llm_claude-auditor-n.md, "Definition units for structures and their constructors/projections duplicate the work" → skipped: duplicate of #610
+- llm_claude-auditor-n.md, "`read` gives no context window around a passage, and no statement numbers for prose claims" → created #666 (numbers of displays/remark claims left to #589, #623)
+- llm_claude-auditor-n.md, "`show --json` is very verbose for a terminal reviewer; no compact text view of bodies and fields" → skipped: covered by #625 (compact listing) and #607 (σ-algebras)
+- llm_claude-auditor-n.md, "Verdict for a definition that drops a condition from the paper's object is under-specified" → created #667 (relation verdict; related to #652, coverage)
