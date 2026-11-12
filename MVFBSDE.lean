@@ -13,6 +13,7 @@ import MVFBSDE.Estimator
 import MVFBSDE.Acceptance.AppendixA
 import MVFBSDE.Examples.Coin
 import MVFBSDE.Examples.LinearGenerator
+import MVFBSDE.Acceptance.Section3
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs
