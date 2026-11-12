@@ -100,3 +100,10 @@ One line per feedback item: file, item title → issue created or commented on, 
 - prop21.md, "Statement-number warning for the second printing" → skipped: duplicate of #640
 - prop24.md, "Record a proof of one claim from another claim (conditional acceptance)" → created #658
 - prop24.md, "Record a hypothesis that a printed proof takes from another statement's proof, not its statement" → commented on #594 (invoked stronger form as a named Lean hypothesis, status listed, blocks "proved")
+- thm25.md, "Flag a proved negation that the inventory does not name" → created #659
+- thm25.md, "Say when a proof iterates a statement whose constant is chosen too late" → commented on #551 (per-clause view: which sibling clause of a cited claim a proof uses)
+- thm25.md, "Docstring numbering check does not know the second printing's numbers" → skipped: duplicate of #640
+- thm32.md, "Journal-number cross-references flagged as wrong numbers" → skipped: duplicate of #640
+- thm32.md, "Show which claims a new proof changes, and why a proved clause is not "established"" → commented on #615 (per-clause blocking reason; `--changed` diff mode)
+- thm32.md, "Record that a constant's dependence was established by a uniform proof" → created #660
+- thm32.md, "A step-by-step proof map between printed proof steps and Lean lemmas" → skipped: covered by #125 and its comments
