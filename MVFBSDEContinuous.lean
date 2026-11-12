@@ -19,6 +19,8 @@ import MVFBSDEContinuous.Acceptance.Section4Estimates
 import MVFBSDEContinuous.Acceptance.Section4DeepBSDE
 import MVFBSDEContinuous.Acceptance.Section4Remark41
 import MVFBSDEContinuous.Acceptance.Section4Dependence
+import MVFBSDEContinuous.PaperSpec.Section5
+import MVFBSDEContinuous.Acceptance.Section5
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

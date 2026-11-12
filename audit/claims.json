@@ -6055,7 +6055,18 @@
    "scope": "definition",
    "scope_note": "Defines the example; the identification with (b, sigma, f, g) is the inventory's.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.lqGenerator",
+      "MVFBSDE.lqInit",
+      "MVFBSDE.oneVec",
+      "MVFBSDE.oneMat"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "6d7f2f672d0bf54fccd755ac9b53c4d392bd3c750c527e907fab54e7c9ddc91e",
@@ -6119,7 +6130,20 @@
    "scope": "formal",
    "scope_note": "Explicit claim 'one can easily check by Young's inequality'. A check of (H.1)(1) with G = 1: the left side equals -(1/c_alpha) E|dY|^2 - c_x E|dX|^2 - (hbar/c_alpha) E[dY] E[dX] (sigma constant contributes 0); Young gives |(hbar/c_alpha) E[dY] E[dX]| <= (1/c_alpha) E|dY|^2 + (hbar^2/(4 c_alpha)) E|dX|^2, so the left side is <= -beta_2 E|dX|^2; terminal part: E[c_g dX dX] = c_g E|dX|^2. Lipschitz holds with L = max(1/c_alpha, c_x, hbar/c_alpha, c_g) or so, using |int y dmu_1 - int y dmu_2| <= W_1 <= W_2.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.lq_H1",
+     "refute": "MVFBSDE.Acceptance.lq_H1"
+    },
+    {
+     "name": "with c_g > 0",
+     "spec": "MVFBSDE.PaperSpec.lq_H1_pos_cg",
+     "accept": "MVFBSDE.Acceptance.lq_H1_pos_cg",
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.lq_H1_pos_cg_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "8c37fcec3eb77767939fcc191eb93d4fa2445511a84ecf5a0ed358d5be3f41ce",
@@ -6151,7 +6175,14 @@
    "scope": "formal",
    "scope_note": "Trivial; omega-bar = 0 is increasing (non-strictly), vanishes and is continuous at 0.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_H2",
+     "accept": "MVFBSDE.Acceptance.lq_H2",
+     "witness": "MVFBSDE.Acceptance.lq_H2_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "603dd6f3fb369a535cc24cfd84694812bc93824876b9a7981c5787fd1395286e",
@@ -6172,7 +6203,12 @@
    "scope": "formal",
    "scope_note": "Derivation cited (carmona2018a, pp. 310-312). Checked: eta solves the Riccati equation eta' = eta^2/c_alpha - c_x, eta_T = c_g (verified numerically at several parameter sets, residual < 1e-9, and by hand: it equals a((a+c_g)e^{2ks} - (a - c_g))/((a+c_g)e^{2ks} + (a - c_g)), s = T-t); xi solves xi' - eta xi / c_alpha = -(hbar/c_alpha) E[Y_t], xi_T = 0 (by differentiation). These are the equations obtained by matching dt and X coefficients after Ito's formula on eta X + xi. Denominator of eta is >= 2a > 0 when c_g >= 0.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_decouple"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "4dee93e04166a13ae926e54c632a1bdf07be1751cd38d1cb55e02915929ee239",
@@ -6204,7 +6240,12 @@
    "scope": "formal",
    "scope_note": "Checked, reading C as c_x: E[Y] = etabar E[X] where etabar solves etabar' = etabar^2/c_alpha - (hbar/c_alpha) etabar - c_x, etabar_T = c_g, and E[X_t] = x_0 exp(-(1/c_alpha) int_0^t etabar); the printed etabar satisfies this ODE (numerical residual < 1e-9 at four parameter sets) and the terminal value. Denominator negative (nonzero) for c_g >= 0.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_mean_Y"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "a374c27f8f55539f0b853e25efb86de6686c579afe767e7fd2e1e2aae684f88f",
@@ -6235,7 +6276,12 @@
    "scope": "formal",
    "scope_note": "From Ito's formula on eta X + xi: the dW coefficient is eta_t sigma. Correct. 'for all t' should be dt x dP-a.e. (Z is a dt-class).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_Z"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "c5a699ee84971a6926fedc023b687e4af462aa9716d7d61d0aaf97b2cb678324",
@@ -6258,7 +6304,18 @@
    "scope": "definition",
    "scope_note": "Defines the numerical solution evaluated by the estimator.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.hybridX",
+      "MVFBSDE.hybridY",
+      "MVFBSDE.hybridZ",
+      "MVFBSDE.weightField"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "27aceba75c9d14af6d004c7ba0609bda7cd4f04c87d88d23b99a8b7a8b42b3c4",
@@ -6322,7 +6379,15 @@
    "scope": "definition",
    "scope_note": "Definition; it is a partition of R into K disjoint intervals, as the text says.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.indicatorBasis"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "afcd77507e5ecf3d3c861cf6b0d552f63ea29ca95a9456a294819e2329cd09d6",
@@ -6349,7 +6414,18 @@
    "scope": "definition",
    "scope_note": "Algorithm description.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.picardPaths",
+      "MVFBSDE.extendedField",
+      "MVFBSDE.IsPicardUpdate",
+      "MVFBSDE.IsPicardIteration"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "58c265ba8aa4b39105bdb72ea09782e7dfdde34bc3b09eb3ffb8e078ea51bd4f",
@@ -6456,7 +6532,12 @@
    "scope": "formal",
    "scope_note": "Formal: a quantitative identity. The left side is the error notion the experiments report.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_true_error"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "57505440070d445dbc45ad05aadc13c1bd725f718bd10dafeb475cded7dd87a8",
@@ -6490,7 +6571,13 @@
    "scope": "formal",
    "scope_note": "True: the Milstein correction involves the derivative of the constant diffusion, which is 0. Implicitly used for the O(N^{-2}) strong error in eq:TrueError.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_euler_milstein",
+     "accept": "MVFBSDE.Acceptance.lq_euler_milstein"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "61ee8c2033be6710a9aa08be3623a816a2c012391492c8caf50406c812de5431",
@@ -6513,7 +6600,14 @@
    "scope": "formal",
    "scope_note": "Checked: the first term is 0 (Xhat_0 = x_0 = xi_0), the terminal term is 0 (Yhat_N = c_g Xhat_N), the forward residual is 0 because eq:X^P is exactly the Euler step with b = -Yhat_j/c_alpha and constant sigma; the backward term is as printed with f(Theta, mu) = c_x x + (hbar/c_alpha) mean of y. True, with exact expectations and exact law.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_error_estimate",
+     "accept": "MVFBSDE.Acceptance.lq_error_estimate",
+     "witness": "MVFBSDE.Acceptance.lq_error_estimate_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "030ac1842b53712467017f101defae6a217a85bf8fbd43e6b649f8dc31168774",
@@ -6551,7 +6645,13 @@
    "scope": "formal",
    "scope_note": "Arithmetic: -2 + 4/(40/3) = -1.7 < 0; then sec5.1:H1-verification applies (c_g = 0.3 > 0). x_0 = 1 is stated twice.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.lq_parameters",
+     "accept": "MVFBSDE.Acceptance.lq_parameters"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "0f494392b40e8dbf2c1b24ec6af28ca2cb0a61a3c2f2ce3c797512304c05828c",
@@ -6607,7 +6707,17 @@
    "scope": "definition",
    "scope_note": "Definition. No ties in [x] occur (the arguments are integers or irrational).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.nkN",
+      "MVFBSDE.nkK",
+      "MVFBSDE.nkΛ"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "19aec259477ffc034c425e301cef888e5479c37e68ab447dcf9de093b4578a8f",
@@ -7065,7 +7175,20 @@
    "scope": "definition",
    "scope_note": "Defines the example.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.csGenerator",
+      "MVFBSDE.csInit",
+      "MVFBSDE.csDiffusion",
+      "MVFBSDE.fstHalf",
+      "MVFBSDE.sndHalf",
+      "MVFBSDE.pairVec"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "e71818cd4033989396efdf461619944d453c3a2dfc431c0aabbd84200d016b7c",
@@ -7125,7 +7248,15 @@
    "scope": "definition",
    "scope_note": "Definition.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.csKernel"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "e72cf8b7dc99dc369acea6801461032f580b2cdb33eb0835e0fa7599ca39aa18",
@@ -7182,7 +7313,20 @@
    "scope": "formal",
    "scope_note": "Explicit claim; no proof. (H.2) holds (time-independent coefficients). (H.1) is the issue.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.cs_linear_H1_H2",
+     "refute": "MVFBSDE.Acceptance.cs_linear_H1_H2"
+    },
+    {
+     "name": "corrected: (H.2) holds and (H.1) fails",
+     "spec": "MVFBSDE.PaperSpec.cs_linear_H2_not_H1",
+     "accept": "MVFBSDE.Acceptance.cs_linear_H2_not_H1",
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.cs_linear_H2_not_H1_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "b63e24f8848e79eed00783403c9eb599913c1e5d8bad0c1cd58834b0d9b9214a",
@@ -7238,7 +7382,16 @@
    "scope": "definition",
    "scope_note": "Definition.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.csSigma",
+      "MVFBSDE.IsUniformUnitCube"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "9b21497d222eab3d541fa973a7549c87f2d40c2e2ea439b0bb50a8eff5949e9b",
@@ -7331,7 +7484,14 @@
    "scope": "formal",
    "scope_note": "Instance of the identity asserted in the proof of Corollary 4.3 (line 3139): initial and residual terms vanish for (4.4). Correct with exact laws. Could be marked part-of the Corollary 4.3 proof step.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.cs_terminal",
+     "accept": "MVFBSDE.Acceptance.cs_terminal",
+     "witness": "MVFBSDE.Acceptance.cs_terminal_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "80c4f5d7e9f5d277b4103a650ed435323976428d711606c38148b663cb9acf8e",
@@ -7419,7 +7579,12 @@
    "scope": "formal",
    "scope_note": "True, with the terminal condition Y^1_T = 0.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.cs_Y1_zero"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "48300e546fb615882148c3bdfe47579ef53793a98b45e541f11b900604e09598",
@@ -7440,7 +7605,12 @@
    "scope": "formal",
    "scope_note": "Derivation: with Y^1 = 0, dV = (E V - V - Y^2/(2gamma)) dt + sigma dW and dY^2 = (Y^2 - E Y^2 - 2(V - E V)) dt + Z^2 dW (d_v kappa = -I, d_{v'} kappa = I). The ansatz with U = V - E V gives E Y^2 = 0, dU = -(1 + a/(2gamma)) U dt + sigma dW, and matching dt terms gives a' - a - a^2/(2gamma) = a - 2, i.e. the printed ODE; Z^2 = sigma a. The backward Riccati has a global solution on [0,T] (a decreases from 2 toward the positive root of a^2/(2gamma) + 2a - 2 = 0, stays bounded).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.cs_3d"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "2a6b964902373a30f95863679c8d891e0990ac1fdd09bd82c3176147799575cf",
@@ -7470,7 +7640,12 @@
    "scope": "formal",
    "scope_note": "The reduction is a mathematical claim (follows from sec5.2:beta0-Y1-zero and the fact that for beta = 0 the V, Y^2 equations do not involve X or Y^1 other than through Y^1 = 0). Network details are empirical.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.cs_reduction"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "eb7d51c85639506f1b32d619314932393a393c80d4b072b2bd9a567dfbada8cf",
@@ -7508,7 +7683,14 @@
    "scope": "formal",
    "scope_note": "Same identity as eq:cs_terminal for the reduced system. Line 4032 refers to (cs_terminal) where (cs_terminal_3d) is meant.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "statement",
+     "spec": "MVFBSDE.PaperSpec.cs_terminal_3d",
+     "accept": "MVFBSDE.Acceptance.cs_terminal_3d",
+     "witness": "MVFBSDE.Acceptance.cs_terminal_3d_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "1de05acca75c42fc31f7047301d64faac86e64594bd7f7573d80b9c499114b90",

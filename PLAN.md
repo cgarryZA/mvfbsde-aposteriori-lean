@@ -108,6 +108,17 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   identification of the filtration (row 59); Lemma A.3 as printed (not settled by the
   alternative route to Proposition 4.1); the printed clauses of Corollary 4.3 and Remark 4.3
   without adaptedness (undecided).
+- **Section 5** (`MVFBSDEContinuous/Examples5/`, `PaperSpec/Section5.lean`,
+  `audit/reviews/accounts/Section5.md`; not reviewed): refuted as printed with corrected
+  statements proved: the first example satisfies (H.1) only if `c_g > 0`, which the paper does
+  not assume; the Cucker–Smale example at `β = 0` satisfies (H.2) but not (H.1)(1), for any
+  constants. Proved: (H.2) for the first example, Euler = Milstein, the estimator formula (5.6),
+  the parameters, the terminal-loss formulas (5.10), (5.12). Stated, not proved (need Itô's
+  formula and uniqueness): the decoupling field, the mean of `Y`, `Z`, the true-error formula,
+  `Y¹ = Z¹ = 0`, the Riccati form, the reduction. Candidate, not established: the true-error
+  formula's `O(N^{-2})` may be only `O(N^{-1})`. The reduced Cucker–Smale system is the author's
+  derivation (the paper does not print it): a reviewer must check it. Equation numbers of
+  Section 5 counted by hand; the inventory titles' (5.4) for the Cucker–Smale system is (5.8).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
