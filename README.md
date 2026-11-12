@@ -12,17 +12,17 @@ inventory (`audit/claims.json`) holds the paper's 22 numbered statements, none o
 Lean. `machinechecked check` prints the current count of every status; that output, not this
 paragraph, is the record.
 
-## Two versions of the paper, two audits
+## The two versions of the paper
 
-The journal version differs from arXiv v3, which is the version whose source can be read here.
+The journal version is arXiv v3 after copy-editing (the journal's revision is dated 19 May 2023,
+arXiv v3 7 June 2023). A comparison of the two, statement by statement and display by display,
+found the same mathematics in both: the same hypotheses, conclusions, constants and proofs. They
+differ in the numbers of twelve statements (`paper/README.md` has the map) and in typesetting,
+which matters in one place: a parenthesis in the stability estimate of Proposition 2.1 (journal:
+Proposition 2.4) is left open in arXiv v3 and closed in the wrong place in the journal.
 
-| Branch | Audits | Text shown |
-|---|---|---|
-| `main` | the statements of the journal version | arXiv v3, with a clause for each version where the journal states a claim differently |
-| `arxiv-v3` | arXiv v3 as printed | arXiv v3 |
-
-The Lean library is the same on both branches. They differ in `machinechecked.toml` and in
-`audit/` (the inventory and the reviews).
+MachineChecked reads arXiv v3, the version whose source can be read, so the audit on `main` is
+an audit of both. The branch `arxiv-v3` holds the same audit and has no other content yet.
 
 ## Build and check
 

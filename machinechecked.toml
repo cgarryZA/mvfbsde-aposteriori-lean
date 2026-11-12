@@ -1,6 +1,8 @@
-# MachineChecked: the audit of this repository against arXiv v3 of the paper as printed
-# (arXiv:2007.07731v3), on the branch `arxiv-v3`. The branch `main` holds the audit of the
-# journal version's statements; the Lean library is the same on both.
+# MachineChecked: the audit of this repository against the paper, arXiv:2007.07731v3.
+#
+# The journal version (IMA J. Numer. Anal. 44 (2024), doi:10.1093/imanum/drad060) is arXiv v3
+# after copy-editing: the same mathematics under other statement numbers (paper/README.md). Its
+# text may not be redistributed, so the paper read and shown is arXiv v3.
 [project]
 name = "mvfbsde-aposteriori-lean"
 author = "cgarryZA"
@@ -25,4 +27,5 @@ title = "A posteriori error estimates for fully coupled McKean–Vlasov forward-
 source = { arxiv = "2007.07731v3" }
 root = "mft_fbsde_revision.tex"
 published = "arXiv:2007.07731v3"
+note = "The journal version (doi:10.1093/imanum/drad060) is this version after copy-editing: the same mathematics under other statement numbers."
 publish = { pdf = false, source_text = false, lean = true, reviews = true }
