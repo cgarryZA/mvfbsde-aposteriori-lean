@@ -44,6 +44,12 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   space suffices because the printed constant comes before the space. The counterexample meets
   what Theorem 3.1 assumes ((H.1)(2) and measurability), not the full (H.1). The earlier
   coin-space refutation (`Examples/FutureCoin.lean`) is kept as a lemma.
+- **Lemma A.2**: proved with adapted coefficients, the constant depending only on `G, β₁, β₂,
+  L` (`Stability.lean`, `AprioriBound.lean`, `AprioriTheorem.lean`; `audit/notes/lemA2-proof.md`).
+  The printed proof has a gap of rigour (integrability of cross terms, never checked; true),
+  an incomplete specification (expectations of the second generator, which has no Lipschitz
+  bound, may be undefined; handled by a case split) and two typos in printed steps. None
+  changes the statement. Next: Proposition 2.1 from it, then Theorem 3.2.
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

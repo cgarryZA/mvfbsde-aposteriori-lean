@@ -6,6 +6,7 @@ Authors: Christian Garry
 import Mathlib.Analysis.ODE.DiscreteGronwall
 import MVFBSDE.PaperSpec.AppendixA
 import MVFBSDE.Examples.Solutions
+import MVFBSDE.AprioriTheorem
 
 /-!
 # Proofs of the statements of Appendix A
@@ -117,5 +118,16 @@ theorem lemma_stab_a_priori_exp_adapted_uniform_hypotheses :
   obtain ⟨hP, hT, h1, h2, h3, h⟩ := lemma_stab_a_priori_exp_uniform_hypotheses
   exact ⟨hP, hT, h1, h2, h3, linearGenerator_isAdapted coinFiltration 1,
     linearGenerator_isAdapted coinFiltration 1, h⟩
+
+/-- Lemma A.2 with both generators adapted: the constant `aprioriConstant G β₁ β₂ L`, which
+depends only on `G, β₁, β₂, L`, satisfies the estimate for every instance of the hypotheses. -/
+theorem lemma_stab_a_priori_exp_adapted_uniform :
+    PaperSpec.lemma_stab_a_priori_exp_adapted_uniform := by
+  intro n m G β₁ β₂ L
+  refine ⟨aprioriConstant G β₁ β₂ L, aprioriConstant_pos G β₁ β₂ L, ?_⟩
+  intro Ω m0 P _ 𝓕 T hT d gen gen' ξ₀ ξ₀' α hH _ _ had had' N hN lam hlam s s' hs hs' hξ hξ'
+    W hW u v hu husol hv hvsol ε₁ ε₂ ε₃ h₁ h₂ h₃
+  exact stabAprioriEstimate_of_adapted hT hH had had' hN hlam hs hs' hξ hξ' hW hu husol hv hvsol
+    h₁ h₂ h₃
 
 end MVFBSDE.Acceptance

@@ -7398,6 +7398,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted_uniform",
+     "accept": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform_hypotheses"
     }
