@@ -12,6 +12,9 @@ inventory (`audit/claims.json`) lists 302 claims of the paper: its 22 numbered s
 definitions and standing settings, the claims made in running text, and 122 steps of its
 proofs. None is stated in Lean, and no scope decision is reviewed. `machinechecked check` prints
 the current count of every status; that output, not this paragraph, is the record.
+[`audit/FINDINGS.md`](audit/FINDINGS.md) lists what reading the paper turned up: statements
+that are false as printed, gaps in printed proofs, and readings the text leaves open. Two
+independent readings agree on each; none is established in Lean yet.
 
 ## The two versions of the paper
 

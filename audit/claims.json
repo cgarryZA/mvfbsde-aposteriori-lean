@@ -42,8 +42,8 @@
    "source_region": {
     "end_line": 288
    },
-   "scope": "formal",
-   "scope_note": "Own entry because the wording claims more than Theorems 3.1-3.2 state: (i) 'arbitrarily generated approximation' whereas the theorems require the approximation to lie in S_N (adapted, square integrable, piecewise constant on the grid, with an orthogonal martingale component M with M_0=0); (ii) no 'sufficiently fine grid' qualifier, whereas Theorem 3.2 (reliability) holds only for N large enough and needs all of (H.1); (iii) the 'global approximation error' of the theorems also contains E|M^_N - M^pi_N|^2.",
+   "scope": "part-of",
+   "scope_note": "RSZ:thm:error_efficient_discrete_exp and RSZ:thm:error_reliable_discrete_exp. A summary of the two theorems: it leaves out that the approximation lies in the solution space of Definition 2.1, that the upper bound holds for sufficiently fine grids under all of (H.1), and that the error includes the orthogonal martingale component.",
    "scope_reviewed": false,
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
@@ -433,8 +433,8 @@
    "source_region": {
     "end_line": 494
    },
-   "scope": "formal",
-   "scope_note": "Own entry because it claims more than the theorems show for (1.1): Theorems 3.1-3.2 allow a general martingale W (approximate increments) but compare with the discrete equation (2.1), not with (1.1); Theorem 4.2, which concerns (1.1), assumes W is a Brownian motion and that F is its augmented filtration, so an approximation built from non-Brownian increments is not covered by any result about (1.1). Also all results need the approximation in S_N / S_N^0 (adapted, square integrable). Doubt: it could be read as expository.",
+   "scope": "part-of",
+   "scope_note": "RSZ:thm:error_efficient_discrete_exp, RSZ:thm:error_reliable_discrete_exp and RSZ:thm:a_posterior_conts. A summary: the discrete theorems allow a general discrete driving martingale; Theorem 4.2, for the continuous equation, takes a Brownian driver.",
    "scope_reviewed": false,
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
@@ -588,8 +588,8 @@
    "source_region": {
     "end_line": 565
    },
-   "scope": "formal",
-   "scope_note": "Own entry because the wording differs from Theorems 3.1-3.2: (i) the theorems use (3.1) (with M^) on the uniform grid pi_N, not (1.2) on a general grid; (ii) the upper bound (Theorem 3.2) holds only for N large enough, which the intro omits; (iii) the theorems need (H.1) in full (monotonicity, Lipschitz, integrability) for the upper bound and only Lipschitz for the lower bound, whereas the intro names only monotonicity; (iv) the 'squared L^2 error' of the theorems is max_i (E|dX_i|^2 + E|dY_i|^2) + sum_i E|dZ_i|^2 tau_N + E|dM_N|^2, which for M^ = 0 includes E|M^pi_N|^2. Matches the theorems on constants (C depends only on the data of (H.1)).",
+   "scope": "part-of",
+   "scope_note": "RSZ:thm:error_efficient_discrete_exp and RSZ:thm:error_reliable_discrete_exp. A summary of the two theorems: it leaves out that the upper bound holds for sufficiently fine grids.",
    "scope_reviewed": false,
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",
@@ -616,8 +616,8 @@
    "source_region": {
     "end_line": 578
    },
-   "scope": "formal",
-   "scope_note": "Own entry because Theorem 4.2 has a third additive term, omega-bar(tau_N)^2 from (H.2), and the hypotheses (H.1)-(H.2), W Brownian, approximation in S_N^0, N large; the intro mentions only the path-regularity term R_pi. Under the intro's wording the bounds would read ERR <= C(R_pi + E_pi) and E_pi <= C(R_pi + ERR), which Theorem 4.2 does not state. Doubt: the intro is informal and may intend 'among other terms'.",
+   "scope": "part-of",
+   "scope_note": "RSZ:thm:a_posterior_conts. A summary of Theorem 4.2: it leaves out the time-modulus term and hypothesis (H.2).",
    "scope_reviewed": false,
    "clauses": [],
    "source_hash_scheme": "tex-region-v1",

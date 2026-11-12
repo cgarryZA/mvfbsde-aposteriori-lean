@@ -1,0 +1,103 @@
+# Findings about the paper as printed
+
+What reading the paper for the inventory turned up: places where a statement, read literally,
+is false, where a proof has a gap, or where the text admits several readings. Line numbers are
+those of the arXiv v3 source; the journal version prints the same mathematics
+(`paper/README.md`).
+
+**Status of every item: found by one reader, then checked by a second who was asked to refute
+it. None is established in Lean yet.** An item becomes part of the audit when its claim has a
+Lean statement: a false printed statement is stated as printed and refuted beside the corrected
+one, and a reading is recorded with the definition it concerns (`audit/READINGS.md`, once the
+definitions exist). Counterexamples below are sketches for that work, not results.
+
+## False as printed, with a counterexample
+
+1. **(H.1) does not say the coefficients are adapted** (lines 919–1011: "measurable functions"
+   of `ω` and the other arguments). The proofs use adaptedness: the proof of Theorem 3.1 cites
+   it (line 1785), the continuation map of Proposition 2.4 needs it to be well defined, and so
+   does the scheme itself. Without it:
+   - Theorem 2.5 fails. With a drift `−y + ε·1{W_T > 0}·x`, (H.1) holds as printed and the
+     scheme has no adapted solution for `N ≥ 2`.
+   - Theorem 3.1 fails. With `b = f = g = 0`, a driver with steps `±√τ` and a diffusion
+     coefficient `L·x·sgn(ΔW_i)` on the `i`-th step, the constant approximation `X̂ = 1` has
+     error 1 and estimator `1 + L²NT`, so no constant depending only on `T` and `L` serves
+     every `N`.
+
+   Affects Theorems 2.5, 3.1, 3.2, Proposition 2.4 and everything in Section 4. Treatment: an
+   adaptedness hypothesis kept apart from (H.1); each affected claim stated as printed and
+   refuted, and stated with the hypothesis.
+2. **Proposition 2.1, the drift term of the stability bound** (line 1268). arXiv v3 leaves a
+   parenthesis open; the journal (its Proposition 2.4) closes it so that the difference of the
+   source terms is multiplied by `λ₀` too. That printing is false at `λ₀ = 0` (two systems that
+   differ only in the source term of the forward equation: positive left side, zero right
+   side). The appendix proves the bound with `λ₀(b − b̄) + φ − φ̄`, which is what the other
+   terms of the same display have.
+3. **Theorem 4.2, the bound of the estimator by the error measured with `ERR`** (lines
+   2725–2771). `ERR` compares the exact solution on `[t_i, t_{i+1}]` with the approximation's
+   value at `t_i`, for `i < N`, so the approximation's terminal values never enter it, while
+   the estimator contains them. Example: `b = 0`, `σ = 1`, `f = x`, `g = x + ½ sin x`, the
+   approximation zero except `X̂_N = K`: the estimator is at least `K² + T` and the right side
+   does not depend on `K`. The proof's last step (lines 2996–2997) bounds the terminal terms
+   by `ERR`. The same bound with the grid error `ERR_π` holds, and so do the theorem's other
+   three inequalities.
+4. **Section 5.2: the example with `β = 0` is said to satisfy (H.1)** (around line 3891). The
+   monotonicity condition (H.1)(1) fails for every full-rank `G`: inputs that differ only in
+   `Z` force `β₁ = 0`, and deterministic inputs that differ only in the state force
+   `β₂ = 0` and `α = 0`. So no theorem of the paper covers the experiments of Section 5.2.
+5. **Section 5.1: the first example satisfies (H.1) only if the terminal-cost constant `c_g`
+   is positive**, which is not among the stated conditions (line 3283). The experiments use
+   `c_g = 0.3`.
+
+## A gap in a printed proof; the statement survives
+
+6. **Lemma A.3 and the proof of Proposition 4.1** (lines 5420–6082). Three steps treat the
+   scheme's orthogonal martingale increment as uncorrelated with stochastic integrals of
+   non-constant integrands over a grid step (the expansion (A.20)/(A.21) drops a product; the
+   steps at lines 5707, 5926 and 5972 split a square into a sum of squares). Definition 2.1
+   gives orthogonality to the driver's increments only, and a Brownian filtration does not
+   give more. Proposition 4.1 is nevertheless true by another route: the grid values of the
+   exact solution, with the step averages of `Z` and the martingale `∫(Z − Z̄) dW`, form a
+   tuple of the solution space whose estimator is bounded by the regularity terms, and
+   Theorem 3.2 applies to it. This route needs only the isometry of the Itô integral and its
+   conditional mean over a grid step.
+7. **Proof of Proposition 2.4** (line 1425): the perturbed source `γ^c` is printed with `z_i`
+   where `x_i` is needed; as printed the term is ill-typed unless `n = m` and `d = 1`. With
+   `x_i` the proof works.
+8. **Section 4, existence and uniqueness of the continuous solution** (lines 2400–2407) is
+   asserted as an extension of a theorem of another paper, without proof. The results of
+   Section 4 use only that a solution is given.
+
+## Readings the text leaves open
+
+9. **"Martingale" in Definition 2.1.** Read in continuous time, with a Brownian driver and its
+   own filtration, the orthogonal component is forced to vanish and Theorem 2.5 fails
+   (terminal function `x + ε sin x`). The text supports the grid reading: the processes are
+   "defined on" the grid, Remark 2.1 speaks of the discrete-time martingale, and the proof of
+   Lemma 2.3 establishes the grid properties only. The grid reading is taken.
+10. **The terminal value of `Z`.** As a process on `[0, T]`, `Z` has a value at `T` that enters
+    no equation and no norm; with it, the uniqueness statements would fail. `Z` is indexed by
+    the steps `0, …, N−1`.
+11. **The driving martingale and `N`.** The conditional covariance condition is stated for
+    one grid, and results quantify over all large `N`. A Brownian driver satisfies it for every
+    `N`; a piecewise-constant one cannot. The statements are read with the driver arbitrary
+    after `N`, and the constants uniform over drivers, which is what the proofs give.
+12. **`M²(0, T)`**: "square-integrable" is not defined (pointwise in time, uniformly in time,
+    or integrated). For grid processes the readings agree; Section 4 needs them told apart.
+13. **What the constants depend on.** Remark 3.1 and the proof of Proposition 2.4 say the
+    constants depend only on those of (H.1); Proposition 2.1 fixes the generator before the
+    constants and records no dependence. The threshold `N₀` of Proposition 2.1 is never fixed:
+    five smallness conditions on the step size are spread through its proof.
+14. **The Introduction and the abstract** summarise the theorems without "for sufficiently
+    fine grids", without the time-modulus term, and speak of arbitrary approximations of
+    Brownian increments for the continuous problem. They are read as summaries, part of the
+    theorems they point to.
+
+## Typographical
+
+`ξ̄₀ ∈ L²(ℱ₀; ℝ^m)` for `ℝ^n` (line 1233, and Lemma A.2); "for ℙ-a.s. ω" in front of an
+inequality between expectations in (H.1)(1); a missing expectation at lines 1741, 2086 and
+2881; `t ∈ [0, 1]` for `[0, T]` in the proofs of Lemma A.2 and Proposition 2.1; in Theorem 4.2
+the display labelled as the efficiency bound is the reliability direction and conversely; the
+remainder `O(N⁻²)` in (5.2) is not justified; in Section 5.2, `γ ∈ {0,2, 0.3, 0.5}` for
+`{0.2, 0.3, 0.5}` and `Y²_T = 0` for `Y¹_T = 0`.
