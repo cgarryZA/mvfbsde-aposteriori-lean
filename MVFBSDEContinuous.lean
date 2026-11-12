@@ -17,6 +17,7 @@ import MVFBSDEContinuous.Acceptance.Section4Witnesses
 import MVFBSDEContinuous.Acceptance.Section4TimeError
 import MVFBSDEContinuous.Acceptance.Section4Estimates
 import MVFBSDEContinuous.Acceptance.Section4DeepBSDE
+import MVFBSDEContinuous.Acceptance.Section4Remark41
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

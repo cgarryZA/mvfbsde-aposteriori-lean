@@ -4769,6 +4769,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmkR_vanishing",
+     "accept": "MVFBSDE.Acceptance.rmkR_vanishing",
      "witness": "MVFBSDE.Acceptance.rmkR_vanishing_hypotheses"
     }
    ],
@@ -4828,6 +4829,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling",
+     "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling",
      "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_hypotheses"
     }
    ],

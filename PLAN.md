@@ -87,7 +87,9 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   Section 4 hypotheses is already shown by the zero solution of the linear generator; a nonzero
   solution is being added as a further test. Remark 4.1's printed justification is too brief
   for a general `M²` process, but the remark is about the solution, whose equations give more
-  regularity: probably a routine justification left implicit, to be settled by its proof.
+  regularity: a routine justification left implicit, settled by its proof (both claims of
+  Remark 4.1 proved as printed, `audit/notes/rmk41-proof.md`; they need neither adaptedness of
+  the coefficients nor monotonicity).
   Proposition 4.1 is proved with adapted coefficients (FINDINGS item 6: by the route through
   Theorem 3.2, since the printed Lemma A.3 has gaps). Every Section 4 clause has a witness.
   Theorem 4.2 is proved with adapted coefficients in all its true forms: both bounds with
@@ -102,8 +104,11 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   only), nor proved: an open obligation of the formalisation, not a finding against the paper
   (the full matrix Itô isometry has no dimension factor). Besides reviews, Section 4 still owes:
   these dependence clauses and their proofs; the identification of the filtration (row 59);
-  Lemma A.3 as printed (not settled by the alternative route to Proposition 4.1). Next:
-  Corollary 4.3, Remarks 4.1 and 4.3 (in progress); the dimension-free constants.
+  Lemma A.3 as printed (not settled by the alternative route to Proposition 4.1); the printed
+  clauses of Corollary 4.3 and Remark 4.3 without adaptedness (undecided). Corollary 4.3 and
+  Remark 4.3 are proved with adapted coefficients, each for fixed dimension (Corollary 4.3's
+  constant inherits Proposition 4.1's factor `d`). Next: the dimension-free constants (in
+  progress).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
