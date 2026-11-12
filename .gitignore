@@ -1,0 +1,19 @@
+/.lake
+
+# The paper's source, fetched from arXiv by tools/fetch_paper.sh; never committed
+/.paper/
+
+# MachineChecked's working files and the reader it writes (both hold the paper)
+/.machinechecked/
+/MachineChecked.html
+
+# Python cache
+__pycache__/
+
+# LaTeX build output
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

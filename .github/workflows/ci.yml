@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # The repository was made public.
+  public:
+  # Daily, so that a change of visibility with no push is still checked.
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  # The paper is third-party copyright (paper/README.md). A copy may be in Git only while this
+  # repository is private: once it is public, or its visibility cannot be read, a tracked copy,
+  # a missing ignore rule or a copy anywhere in the history fails this job.
+  paper-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Read the repository's visibility
+        id: visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility 2>/dev/null || true)"
+          case "$v" in
+            public|private|internal) ;;
+            *) v=unknown ;;
+          esac
+          echo "visibility=$v" >> "$GITHUB_OUTPUT"
+
+      - name: No copy of the paper in a public repository
+        run: bash tools/check_paper_guard.sh "${{ steps.visibility.outputs.visibility }}"
+
+  # Build the library and report, statement by statement of the paper, what Lean establishes.
+  machinechecked:
+    needs: paper-guard
+    if: github.event_name != 'schedule' && github.event_name != 'public'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | \
+            sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # The toolchain of `lean-toolchain`, retried: a dropped download would otherwise fail the
+      # first `lake` command.
+      - name: Install the Lean toolchain
+        run: |
+          for attempt in 1 2 3; do
+            elan toolchain install "$(cat lean-toolchain)" && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Build
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Install TeX Live and Poppler
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-science \
+            texlive-font-utils ghostscript lmodern latexmk poppler-utils
+
+      # The paper's source comes from arXiv and is never committed. The cache holds what
+      # tools/fetch_paper.sh downloaded, so that arXiv is asked once per version.
+      - name: Restore the paper's source
+        uses: actions/cache@v4
+        with:
+          path: .paper
+          key: paper-${{ hashFiles('tools/fetch_paper.sh') }}
+
+      - name: Fetch the paper's source from arXiv
+        run: bash tools/fetch_paper.sh
+
+      - name: MachineChecked
+        run: |
+          pipx install machinechecked==0.1.25
+          status=0
+          machinechecked check --json "$(bash tools/fetch_paper.sh)" \
+            > "$RUNNER_TEMP/check.json" || status=$?
+          python3 tools/check_summary.py "$RUNNER_TEMP/check.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"

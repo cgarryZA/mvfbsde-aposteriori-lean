@@ -1,0 +1,69 @@
+# The paper
+
+C. Reisinger, W. Stockinger and Y. Zhang, *A posteriori error estimates for fully coupled
+McKean–Vlasov forward-backward SDEs*, IMA Journal of Numerical Analysis 44 (2024), 2323–2369,
+[doi:10.1093/imanum/drad060](https://doi.org/10.1093/imanum/drad060);
+[arXiv:2007.07731](https://arxiv.org/abs/2007.07731) (v3, 7 June 2023, the revised version).
+
+## Rights, and what may be in this repository
+
+The paper is not ours and neither version may be redistributed:
+
+- the journal version is "© The Author(s) 2023. Published by Oxford University Press on behalf
+  of the Institute of Mathematics and its Applications. All rights reserved." It is not open
+  access;
+- the arXiv version is under arXiv's non-exclusive licence to distribute, which lets arXiv
+  distribute it and gives nobody else that right.
+
+So:
+
+- **`paper/private/`** holds a copy of the journal PDF for reference **while this repository is
+  private**. It must not be there when the repository is public, and it must not be in the
+  history either: making a repository public publishes every commit. CI's `paper-guard` job
+  (`tools/check_paper_guard.sh`) fails when the repository is public and a copy is tracked, is
+  not ignored, or is reachable from any branch or tag (by path, or by the blob ids listed in
+  `paper/private-blobs.txt`). The job also runs when the repository is made public and once a
+  day. It reports a problem; it cannot undo a publication. Before making the repository public,
+  follow the three steps the script prints.
+- **The source MachineChecked reads** is the arXiv source of v3, downloaded by
+  `tools/fetch_paper.sh` into `.paper/` (ignored by Git) and checked against a pinned SHA-256.
+  Nothing of it is committed.
+- **The reader MachineChecked writes** (`machinechecked build`, `MachineChecked.html`,
+  `.machinechecked/`) contains the paper. Keep it private: do not publish it or upload it as an
+  artifact of a public repository.
+- Lean docstrings and reviews state the mathematics in their own words and cite the paper by
+  statement number. They do not reproduce passages of it.
+
+This is a reading of the two licence statements, not legal advice.
+
+## Statement numbers
+
+MachineChecked reads arXiv v3, so **statement numbers in this repository are those of arXiv
+v3**. The journal numbers every statement of a section in one sequence, so some differ. The
+map below pairs the statements in order of appearance; the texts have not been compared line by
+line.
+
+| arXiv v3 | Journal |
+|---|---|
+| Remark 2.1 | Remark 2.1 |
+| (H.1) | (H.1) |
+| Remark 2.2 | Remark 2.2 |
+| Definition 2.1 | Definition 2.3 |
+| Proposition 2.1 | Proposition 2.4 |
+| Corollary 2.2 | Corollary 2.5 |
+| Lemma 2.3 | Lemma 2.6 |
+| Proposition 2.4 | Proposition 2.7 |
+| Theorem 2.5 | Theorem 2.8 |
+| Theorem 3.1 | Theorem 3.1 |
+| Theorem 3.2 | Theorem 3.2 |
+| Remark 3.1 | Remark 3.3 |
+| (H.2) | (H.2) |
+| Remark 4.1 | Remark 4.1 |
+| Proposition 4.1 | Proposition 4.2 |
+| Theorem 4.2 | Theorem 4.3 |
+| Remark 4.2 | Remark 4.4 |
+| Corollary 4.3 | Corollary 4.5 |
+| Remark 4.3 | Remark 4.6 |
+| Lemmas A.1–A.3 | Lemmas A.1–A.3 |
+
+MachineChecked shows (H.1) and (H.2) as "Assumption 1" and "Assumption 2".

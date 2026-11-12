@@ -1,0 +1,3 @@
+# Git blob ids of copies of the paper that must never be in a public repository
+# (tools/check_paper_guard.sh). One id per line; text after `#` is a comment.
+40ff202edba7537a868b24f889e08fc34c7c1d1c  # the journal PDF, SHA-256 dc4816b9a080a664e8e45eb199674013e693ee5e83fa06d2c6f3a36c855eaf7c

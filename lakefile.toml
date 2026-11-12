@@ -1,0 +1,23 @@
+name = "MVFBSDEAPosteriori"
+version = "0.1.0"
+keywords = ["math", "probability", "FBSDE", "McKean-Vlasov"]
+description = "A posteriori error estimates for fully coupled McKean-Vlasov FBSDEs, in Lean 4."
+homepage = "https://github.com/cgarryZA/mvfbsde-aposteriori-lean"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+readmeFile = "README.md"
+defaultTargets = ["MVFBSDE"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "MVFBSDE"
