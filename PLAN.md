@@ -50,6 +50,11 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   (integrability of the cross terms; integrability of the second generator's terms, handled by
   a case split, with no example of an undefined expectation known) and corrects two typos. None
   changes the statement. Next: Proposition 2.1 from it, then Theorem 3.2.
+- **Lemma 2.3**: proved, accepted (`OrthDecomp.lean`, `RiccatiMatrix.lean`, `LinearScheme.lean`;
+  `audit/notes/lem23-proof.md`). It is a statement about all generators at λ = 0, so needs no
+  adaptedness. The Lean route is shorter than the printed one (no case split on `m` and `n`,
+  no rank condition); the printed proof omits four routine justifications and has no gap.
+  `OrthDecomp.lean` is the decomposition Proposition 2.4 needs.
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

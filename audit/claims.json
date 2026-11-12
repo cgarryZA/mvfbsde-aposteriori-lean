@@ -2420,6 +2420,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.linear_existence",
+     "accept": "MVFBSDE.Acceptance.linear_existence",
      "witness": "MVFBSDE.Acceptance.linear_existence_hypotheses"
     }
    ]

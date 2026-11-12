@@ -16,6 +16,9 @@ import MVFBSDE.Efficiency
 import MVFBSDE.Stability
 import MVFBSDE.AprioriBound
 import MVFBSDE.AprioriTheorem
+import MVFBSDE.OrthDecomp
+import MVFBSDE.RiccatiMatrix
+import MVFBSDE.LinearScheme
 import MVFBSDE.Acceptance.AppendixA
 import MVFBSDE.Examples.Coin
 import MVFBSDE.Examples.LinearGenerator

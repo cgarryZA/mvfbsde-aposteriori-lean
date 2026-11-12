@@ -8,6 +8,7 @@ import MVFBSDE.Examples.Solutions
 import MVFBSDE.Examples.OneCoin
 import MVFBSDE.Examples.DriftSource
 import MVFBSDE.Examples.TwoCoins
+import MVFBSDE.LinearScheme
 
 /-!
 # Proofs of the statements of Section 2
@@ -357,5 +358,13 @@ theorem rmk21_no_prp : PaperSpec.rmk21_no_prp :=
   ⟨1, 2, one_pos, two_pos, 1, one_pos, 1, le_rfl, TwoCoins, _, twoCoins, inferInstance,
     twoCoinsFiltration, twoCoinsWalk, isDrivingMartingale_twoCoinsWalk, twoCoinsProd,
     twoCoinsProd_adaptedL2, isGridMartingale_twoCoinsProd, twoCoins_not_representable⟩
+
+/-- Lemma 2.3 of arXiv v3 (Lemma 2.6 of the journal version): the system (2.3) with `λ = 0`
+has a solution in `𝒮_N`, given by the Riccati ansatz `Y_i = P_i X_i + p_i`
+(`LinearScheme.sol`). -/
+theorem linear_existence : PaperSpec.linear_existence := by
+  intro n m d _ _ _ T hT Ω m0 P _ 𝓕 β₁ β₂ hβ₁ hβ₂ G _ ξ₀ hξ N hN W hW s hs gen
+  exact ⟨LinearScheme.sol P 𝓕 T N G β₁ β₂ ξ₀ s W,
+    LinearScheme.sol_inSN hT hN hW hs hξ, LinearScheme.sol_solvesLambda hT.le hβ₁ hβ₂ gen⟩
 
 end MVFBSDE.Acceptance
