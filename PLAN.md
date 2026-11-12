@@ -1,0 +1,204 @@
+# Plan
+
+The plan of record for formalising the paper (`README.md`) and auditing the formalisation with
+MachineChecked. Read it at the start of a session; update it when a step is done. It holds
+what is being built, the settled decisions, and what the next session must know. The record of
+what is established is `machinechecked check`, never this file.
+
+## Where things stand (12 November 2026)
+
+On `main`:
+
+- **Inventory**: `audit/claims.json`, 302 claims of arXiv v3, each pinned to its lines: 22
+  numbered statements, 56 definitions and settings, claims made in running text, 122 printed
+  proof steps. 47 are to be stated and proved; no scope decision is reviewed.
+- **Findings**: `audit/FINDINGS.md`, what reading the paper turned up, each item checked by a
+  second reader asked to refute it. None is established in Lean.
+- **Definitions** of the discrete setting (Sections 2–3): `MVFBSDE/Basic.lean` to
+  `Estimator.lean`, with `audit/READINGS.md` (31 rows: every departure from the printed text).
+  Not reviewed on `main`.
+- **Lemma A.1** (discrete Grönwall): stated, proved, reviewed, promoted: `formal: accepted`.
+  It is the one claim that has gone through the whole pipeline.
+- **Notes** from the reading pass: `audit/notes/` (per-section digests with modelling notes,
+  dependency order and risks; the comparison of the journal version with arXiv v3; what Lean
+  libraries provide; the second reading of the Section 4 findings).
+
+**Lost on 12 November, never pushed** (the session's container was replaced while five agent
+branches and two integration commits were still local). All of it must be redone; what each
+piece was, and the choices its author made, are recorded under "Redo first" below so that the
+redo is quick:
+
+- a concrete setting for witnesses and counterexamples (`MVFBSDE/Examples/`);
+- the Lean statements of Section 2, Section 3 and Lemma A.2, and the proved coupling bound for
+  the Wasserstein distance;
+- independent reviews of the 75 definition units (70 had been promoted);
+- the readers' full inventory files (restatement, ambiguities, suspect steps and proof outline
+  of every claim); `audit/claims.json` keeps their titles, scopes and notes, and
+  `audit/notes/` their digests.
+
+## How the work is run
+
+Everything goes through MachineChecked's full assessment (`machinechecked.toml`). For one claim:
+
+1. **Statement.** An author agent writes a closed proposition under `MVFBSDE/PaperSpec/`, a
+   witness and (when asked) the proof under `MVFBSDE/Acceptance/`, the claim's `clauses` in
+   `audit/claims.json`, and its account under `audit/reviews/accounts/` (no marker).
+   Brief: `tools/orchestration/briefs/STATEMENTS.md`.
+2. **Review.** A reviewer agent in a separate session runs `machinechecked review`: `read`,
+   `lock` (its reading of the paper), `show` (the Lean, only now), `decide`, `author`, `submit`,
+   `export`. Brief: `briefs/REVIEW.md`. One built checkout can serve several reviewers at once,
+   each under its own `MACHINECHECKED_REVIEWER`.
+3. **Promotion.** The maintainer runs `machinechecked review promote --accept-same-family --yes
+   REPORT.json`. It archives the report under `audit/reviews/reports/` and writes the marker.
+4. `machinechecked check` then gives the claim's status. Commit and push.
+
+Things that bit, and how to avoid them:
+
+- **Push after every integration, and push every agent branch when its agent reports**
+  (`git push origin wip/NAME`). Review exports and feedback files go into the repository or a
+  pushed branch the moment they exist. Nothing of value stays only in a scratch directory.
+- Agents work in their own worktrees (`tools/orchestration/mkwt NAME`), build through
+  `tools/orchestration/lrun` (two build slots), and never touch `main`; the orchestrator
+  squash-merges. Conflicts are confined to import lines of `MVFBSDE.lean`.
+- **Review files.** Promotion writes a definition's first marker into the review file named
+  `definitions.md` and a proposition's into `<paper id>.md` (`RSZ.md`), else into the last file
+  of `reviews`. A marker that is the first after a heading is read as having no review text
+  (MachineChecked 0.1.25), so these files must not have a heading. `main` still has
+  `statements.md`, `definitions.md` (with a title) and `promoted.md`: before promoting more,
+  rename `promoted.md` to `RSZ.md`, strip the title of `definitions.md`, move the author's
+  account in `statements.md` to `accounts/LemmaA1.md`, and list
+  `reviews = ["audit/reviews/RSZ.md", "audit/reviews/definitions.md"]`.
+- **Hidden σ-algebras.** `review show` prints `StronglyMeasurable (U i)` and `Measurable f`
+  without a σ-algebra passed as an argument (`StronglyMeasurable[m]`, `Measurable[m]`). The
+  reviewers of `MemL2At`, `IsGridMartingale` and `Generator.IsAdapted` could not see it; one
+  judged the martingale "broader" on that ground, wrongly. Until MachineChecked shows such
+  arguments, tell reviewers of those units, after they lock their reading, to read the
+  definition's source as well, and say in the report that they did.
+- `decide … "faithful with representation choices"` and `narrower` need `--detail FILE`;
+  `review lock` takes no `--json`; `broader` takes coverage `full` or `partial`.
+- **Reviewers are AI models of the author's family**; promotion needs `--accept-same-family`.
+  The README says what "accepted" therefore means. The owner may reverse this.
+- **Disk and memory.** A Lean build and `machinechecked check` at once, on a nearly full disk,
+  ended the container. Keep the disk well below full and run one of them at a time per
+  checkout.
+- MachineChecked needs TeX Live with `latexmk` and Poppler (the list in
+  `.github/workflows/ci.yml`), `~/.elan/bin` on `PATH`, and `pipx install machinechecked==0.1.25`.
+
+## Settled decisions
+
+- **One audit, of arXiv v3's text.** The journal version is arXiv v3 after copy-editing
+  (`audit/notes/versions.md`): same mathematics, twelve statements renumbered, one parenthesis.
+  Docstrings give both numbers where they differ. The remote branch `arxiv-v3` is obsolete and
+  to be deleted (the session's GitHub access could not delete it).
+- **Readings of the paper** are those of `tools/orchestration/briefs/DESIGN.md` and
+  `audit/READINGS.md`: processes are their grid values; `Z` has no terminal value; martingale
+  means martingale on the grid; the driving martingale is quantified after `N`; squared `L²`
+  quantities are in `[0, ∞]`; each item of (H.1) is its own predicate and adaptedness of the
+  coefficients (`Generator.IsAdapted`) is kept apart from (H.1).
+- **A false printed statement gets two clauses**: "as printed" (to be refuted) and the
+  corrected one with `"corrects": "as printed"`. The known cases are in `audit/FINDINGS.md`:
+  every result that needs adapted coefficients; the journal's drift term in Proposition 2.1;
+  the bound by `ERR` in Theorem 4.2; the claims of Section 5 that an example satisfies (H.1).
+- **Quantifier order**: the printed order (space, filtration and generator first; then the
+  constants; then `N ≥ N₀`, the driver and the rest). A printed claim about what a constant
+  depends on is a further clause in the uniform order. Every statement takes `0 < T`, `1 ≤ N`
+  and a probability measure explicitly.
+- **The introduction's and abstract's summaries** of the theorems are `part-of` those theorems.
+- **Sections 2–3 are Mathlib-only.** Section 4 will need LevyStochCalc's Brownian motion and
+  `L²` Itô integral (`audit/notes/substrate.md`): put it in a separate Lean library so that the
+  discrete part builds without it, take the continuous solution as a hypothesis (the paper
+  cites its existence), and publish that library's build cache from CI (see "Build caches").
+
+## Redo first (the lost wave)
+
+Each of these took one agent between five and twenty minutes. Run them again in parallel, from
+`main`; the choices below were made by the first authors and reviewers and can be given to the
+new ones as decisions, except where marked.
+
+1. **Concrete setting** (`MVFBSDE/Examples/`, no theorem of the paper). `CoinSpace = ℝ → Bool`
+   with `Measure.infinitePi` of a fair coin; `coinFiltration t` generated by the coins of index
+   `< t`; `coinSign s ω = ±1`; `coinWalk T N k = √τ_N · ∑_{j<k} coinSign t_j` in dimension 1.
+   Proved: `isDrivingMartingale_coinWalk` for every `T > 0`, `N ≥ 1` (the squared increment is
+   `τ_N` at every point, so the covariance condition needs no independence), `W_1` is not almost
+   surely constant, a coin of index `t` is independent of `coinFiltration t`, each sign has mean
+   0. `linearGenerator` (`n = m = d = k`, `b = −y`, `σ = −z`, `f = x`, `g = x`) satisfies
+   `AssumptionH1` with all constants 1 on any filtered probability space and is adapted. Coins
+   at times between grid points or after `T` are free for coefficients that look at the future
+   (the counterexamples to the statements without adaptedness).
+2. **Section 3 statements** (`PaperSpec/Section3.lean`). Theorem 3.1: `C` chosen from `T` and
+   `L` before the dimensions, the space, the generator, `N`, the driver and the tuples; bound
+   `estimator / ofReal C ≤ errorSq`; clauses as printed and with adapted coefficients.
+   Theorem 3.2: `∃ C, ∃ N₀`, for every solution; both clauses. Remark 3.1: the constants of
+   (H.1) and the norms of `G` first, then `C`; the threshold `N₀` after the generator, since the
+   remark says nothing about it. The equivalence sentence: as printed for all `N` (expected
+   false) and corrected for large `N` with adapted coefficients. "Any grid": no clause
+   (`part-of` Theorem 3.1). The auxiliary processes lie in the solution space: as printed and
+   with adapted coefficients. The estimator through the auxiliary processes, and its reduction
+   to the Introduction's estimator (a new definition `introEstimator`, with its row for
+   `audit/READINGS.md`): both were proved.
+3. **Lemma A.2 and the coupling bound.** `wasserstein2 μ₁ μ₂ ^ 2 ≤ meanSq P (X₁ − X₂)` in
+   `[0, ∞]`, proved (the joint law is a coupling), with a witness on `Bool`; companion lemmas
+   for later proofs (the bound for laws in real numbers under square integrability; the
+   distance to `δ₀` as a second moment). Lemma A.2: four clauses (as printed; with both
+   generators adapted; and each with the constant's dependence in the uniform order), the whole
+   inequality in `[0, ∞]` since every term is nonnegative, concluding a named definition of the
+   estimate (needs its row in `audit/READINGS.md`); the printed `ℝ^m` of the initial values
+   read as `ℝ^n`; `‖G‖` the spectral norm.
+4. **Section 2 statements** (Propositions 2.1 and 2.4, Corollary 2.2, Lemma 2.3, Theorem 2.5,
+   the sentence that well-posedness at `λ = 1` gives that of the scheme, the checkable claims of
+   Remark 2.1). The first author finished; the report did not survive. Brief in the same form
+   as for Section 3: Proposition 2.1 with the drift term as the proof has it, the journal's
+   printing as its own clause, the second generator asked only item (3) of (H.1).
+5. **Definition reviews**: 75 units (`machinechecked review status`), three reviewers by module.
+   First verdicts: all faithful, faithful with representation choices, or broader, except
+   `Generator.IsAdapted` (narrower than the paper, as it must be: see "Open questions") and the
+   martingale units (the hidden σ-algebra above). Points the reviewers raised for the
+   statements: `IsLipschitzW2` does not itself ask `L ≥ 0`; the definitions allow `λ` outside
+   `[0, 1]` and any `G`, `β₁`, `β₂`; `AssumptionH1` does not ask `T > 0` or a probability
+   measure; row 18 of `audit/READINGS.md` should say that reading `ℳ²` pointwise in time is not
+   comparable with the integrated reading.
+
+## Then
+
+6. **Witnesses** for every stated proposition, on the concrete setting.
+7. **Review the 122 printed proof steps** (`step:` units; the question is whether the printed
+   step holds; no Lean needed). The suspect steps are in `audit/FINDINGS.md` and
+   `audit/notes/`.
+8. **Proofs of the discrete part**, in dependency order (`audit/notes/sec2.md`, `sec3.md`):
+   conditional-expectation lemmas (`𝔼_i|Z ΔW_i|² = τ|Z|²`, the cross term with the orthogonal
+   martingale, the one-step orthogonal decomposition); Theorem 3.1 (elementary); Lemma A.2,
+   then Proposition 2.1 (the long energy estimate; five smallness conditions on the step fix
+   `N₀`); Corollary 2.2; Lemma 2.3 (matrix recursions of Riccati type and the decomposition);
+   Proposition 2.4 (completeness of the solution space, Banach's fixed point); Theorem 2.5;
+   Theorem 3.2 (Proposition 2.1 at `λ₀ = 1`).
+9. **Refutations** of the printed clauses, on the concrete setting: the theorems without
+   adapted coefficients; the journal's drift term at `λ₀ = 0`.
+10. **Section 4**: definitions (Brownian setting, the continuous equation, `ERR`, `ERR_π`,
+    `R_π`), statements, the refutation of the bound by `ERR`, Proposition 4.1 through
+    Theorem 3.2 (`audit/notes/verification-section4.md`), Theorem 4.2, Corollary 4.3.
+11. **Section 5**: the formal claims about the examples (two are false as printed).
+12. Scope reviews, the 46 advisory warnings on passage bounds, Comparator replay, the release
+    gate.
+
+## Open questions
+
+- A definition that the paper does not print (`Generator.IsAdapted`, and any definition made
+  for a corrected clause) has no passage to be reviewed against: its honest verdict against the
+  paper is "narrower", which cannot be promoted. Decide how such a definition is reviewed
+  (against the finding it answers), and raise it with MachineChecked.
+- Witness policy for statements of the form "for all large `N` and every driver": the concrete
+  setting gives a driver for every `N`; say in each witness which quantified objects it covers.
+
+## Build caches
+
+This repository builds in minutes from Mathlib's cache and needs none yet. When Section 4
+brings in LevyStochCalc, add to CI the restore, save and publish steps that the well-posedness
+formalisation's CI uses (`machinechecked cache`, published to a `build-cache` release on pushes
+to `main`), so that no session or CI run builds that dependency from scratch.
+
+## MachineChecked feedback
+
+Standing rule (`CLAUDE.md`): every bug, missing feature, and every check made by other means is
+raised as an issue on MachineChecked's repository, generically. Filed from this project so far:
+#567 to #606. Agents write their feedback to a file; the orchestrator files it before the
+session ends.

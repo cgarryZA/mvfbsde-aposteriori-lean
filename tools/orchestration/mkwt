@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# mkwt NAME [BASE]: a Git worktree of this repository for one agent, on branch wip/NAME from
+# BASE (default main), in ../rsz-wt/NAME, with the Lake packages hard-linked (they take no disk
+# and are not rebuilt), its own build directory, and the paper's source that MachineChecked
+# has already downloaded. Prints the worktree's path.
+set -euo pipefail
+name="$1"; base="${2:-main}"
+repo="$(cd "$(dirname "$0")/../.." && pwd)"
+wt="$(dirname "$repo")/rsz-wt/$name"
+cd "$repo"
+if [[ ! -d "$wt" ]]; then
+  git worktree add -q -b "wip/$name" "$wt" "$base"
+  mkdir -p "$wt/.lake"
+  cp -al "$repo/.lake/packages" "$wt/.lake/packages"
+  if [[ -d "$repo/.lake/build" ]]; then cp -a "$repo/.lake/build" "$wt/.lake/build"; fi
+  if [[ -d "$repo/.machinechecked/sources/.arxiv" ]]; then
+    mkdir -p "$wt/.machinechecked/sources"
+    cp -a "$repo/.machinechecked/sources/.arxiv" "$wt/.machinechecked/sources/.arxiv"
+  fi
+fi
+echo "$wt"

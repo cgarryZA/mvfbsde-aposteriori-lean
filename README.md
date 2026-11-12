@@ -25,7 +25,8 @@ maintainer accepts it explicitly (`review promote --accept-same-family`). "Accep
 repository therefore means: proved in Lean, and judged faithful to the paper by such a
 reviewer. No human has reviewed a statement.
 
-[`audit/FINDINGS.md`](audit/FINDINGS.md) lists what reading the paper turned up: statements
+[`PLAN.md`](PLAN.md) is the plan of record: what is done, what is next, and how the work is
+run. [`audit/FINDINGS.md`](audit/FINDINGS.md) lists what reading the paper turned up: statements
 that are false as printed, gaps in printed proofs, and readings the text leaves open. Two
 independent readings agree on each; none is established in Lean yet.
 

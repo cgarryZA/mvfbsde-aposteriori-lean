@@ -2,8 +2,8 @@
 
 The Lean 4 formalisation of one paper by other authors: Reisinger, Stockinger and Zhang,
 *A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs* (IMA J.
-Numer. Anal. 44 (2024); arXiv:2007.07731). `README.md` is the overview and `paper/README.md`
-says what may be done with the paper.
+Numer. Anal. 44 (2024); arXiv:2007.07731). `README.md` is the overview, `paper/README.md` says
+what may be done with the paper, and **`PLAN.md` is the plan of record: read it first.**
 
 ## Rules that do not bend
 
@@ -26,7 +26,7 @@ says what may be done with the paper.
   is not a review either.
 - No `sorry`, `axiom` or `native_decide` in a commit on `main`.
 
-## The audit, and its two branches
+## The audit
 
 MachineChecked's full assessment (`machinechecked.toml`) is the acceptance test, and the process
 is run from it. Its guides are the reference: `docs/ASSURANCE.md` (inventory, specifications,
@@ -40,9 +40,10 @@ acceptance theorems, review markers), `docs/REVIEWING.md` (the review protocol) 
   is exactly the proposition. A statement module never imports a proof module.
 - `audit/reviews/` holds the reviews. An independent reviewer goes through `machinechecked
   review` (the paper is read and the reading locked before the Lean is shown); the maintainer
-  promotes reports with `machinechecked review promote`, which writes the marker into
-  `promoted.md` and the report into `reports/`. Nobody writes a marker by hand. The author's
-  account of a statement goes into `statements.md` or `definitions.md`, without a marker.
+  promotes reports with `machinechecked review promote`, which writes the marker and archives
+  the report under `reports/`. Nobody writes a marker by hand. The author's account of a
+  statement goes into `accounts/`, without a marker. `PLAN.md` says how the review files must
+  be laid out for promotion.
 - The reviewers are AI models of the author's family. MachineChecked refuses their reports
   unless the maintainer passes `--accept-same-family`. Say so wherever a status is reported:
   "accepted" here is not a human review.

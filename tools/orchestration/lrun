@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# lrun CMD...: run a Lean build command while holding one of two build slots, so that at most
+# two Lean builds run at once on a machine shared by several agents (two suit 4 cores and
+# 15 GB). Use it for every `lake` and `lean` command and for the `machinechecked` commands that
+# run Lean (`check`, `build`).
+set -uo pipefail
+export PATH="$HOME/.elan/bin:$PATH"
+L="${TMPDIR:-/tmp}/rsz-build-slots"
+mkdir -p "$L"
+while true; do
+  for slot in 1 2; do
+    exec {fd}>"$L/slot$slot.lock"
+    if flock -n "$fd"; then "$@"; rc=$?; exit $rc; fi
+    exec {fd}>&-
+  done
+  sleep 2
+done
