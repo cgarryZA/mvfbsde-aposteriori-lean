@@ -5,36 +5,43 @@ MachineChecked. Read it at the start of a session; update it when a step is done
 what is being built, the settled decisions, and what the next session must know. The record of
 what is established is `machinechecked check`, never this file.
 
-## Where things stand (12 November 2026)
+## Where things stand (12 November 2026, second session)
 
-On `main`:
+On `main` (`machinechecked check` is the record; reviewers are AI models of the author's family,
+promoted with `--accept-same-family`, so "accepted" is not a human review):
 
-- **Inventory**: `audit/claims.json`, 302 claims of arXiv v3, each pinned to its lines: 22
-  numbered statements, 56 definitions and settings, claims made in running text, 122 printed
-  proof steps. 47 are to be stated and proved; no scope decision is reviewed.
-- **Findings**: `audit/FINDINGS.md`, what reading the paper turned up, each item checked by a
-  second reader asked to refute it. None is established in Lean.
-- **Definitions** of the discrete setting (Sections 2–3): `MVFBSDE/Basic.lean` to
-  `Estimator.lean`, with `audit/READINGS.md` (31 rows: every departure from the printed text).
-  Not reviewed on `main`.
-- **Lemma A.1** (discrete Grönwall): stated, proved, reviewed, promoted: `formal: accepted`.
-  It is the one claim that has gone through the whole pipeline.
-- **Notes** from the reading pass: `audit/notes/` (per-section digests with modelling notes,
-  dependency order and risks; the comparison of the journal version with arXiv v3; what Lean
-  libraries provide; the second reading of the Section 4 findings).
-
-**Lost on 12 November, never pushed** (the session's container was replaced while five agent
-branches and two integration commits were still local). All of it must be redone; what each
-piece was, and the choices its author made, are recorded under "Redo first" below so that the
-redo is quick:
-
-- a concrete setting for witnesses and counterexamples (`MVFBSDE/Examples/`);
-- the Lean statements of Section 2, Section 3 and Lemma A.2, and the proved coupling bound for
-  the Wasserstein distance;
-- independent reviews of the 75 definition units (70 had been promoted);
-- the readers' full inventory files (restatement, ambiguities, suspect steps and proof outline
-  of every claim); `audit/claims.json` keeps their titles, scopes and notes, and
-  `audit/notes/` their digests.
+- **Inventory**: `audit/claims.json`, 302 claims of arXiv v3; 46 to be stated and proved
+  (`RSZ:sec3:efficiency-any-grid` is now `part-of` Theorem 3.1). No scope decision reviewed.
+- **Definitions** of Sections 2–3 (`MVFBSDE/Basic.lean` to `Estimator.lean`, plus
+  `SpectralNorm`, `IntroEstimator`, `AprioriEstimate`, `Coupling`): 73 of the 75 original units
+  reviewed and promoted, and `errorSq`, `introEstimator`. Not promoted: `Generator.IsAdapted`
+  and its constructor (verdict "narrower": see "Open questions"), `specNorm` and
+  `StabAprioriEstimate` (refused: their reviewers had seen them inside a statement first; give
+  them to a fresh reviewer).
+- **Concrete setting** `MVFBSDE/Examples/`: the coin walk (driving martingale for every
+  `T > 0`, `N ≥ 1`), the linear generator ((H.1) with constants 1, adapted), a one-coin setting,
+  and solutions of the linear scheme (`linSol`, `walkTuple`).
+- **Statements**: Section 2 (`PaperSpec/Section2.lean`, 17 propositions), Section 3
+  (`Section3.lean`, 13), the coupling bound (`Introduction.lean`), Lemma A.2 (four clauses in
+  `AppendixA.lean`). Authors' accounts under `audit/reviews/accounts/`. Witnesses for all but
+  Proposition 2.4 (four clauses) and `lambda_one_implies` (their premise needs the discrete
+  BSDE solved; PLAN item 8).
+- **Accepted**: Lemma A.1, the coupling bound, the estimator through the auxiliary processes,
+  its reduction to the Introduction's estimator.
+- **Reviewed and promoted statements** (no proof yet): Theorems 3.1, 3.2, Remark 3.1, the
+  auxiliary processes in `S_N` (as printed), Proposition 2.4 and its dependence clause, Theorem
+  2.5, Remark 2.1's PRP claims, the uniform clause of Lemma A.2.
+- **Sent back after review** (`audit/reviews/pending/` holds the reports): Proposition 2.1
+  (`stab_exp` probably false: no measurability of the second generator; the journal clause
+  must be a refutation target), the non-uniform clauses of Lemma A.2 (constant after the
+  solutions: nearly vacuous), `estimator_equivalent_to_error` (needs `∃ N₀`), the Bernoulli
+  clauses of Remark 2.1 (too narrow). Reviewer i's report covers Corollary 2.2, Lemma 2.3 and
+  the λ = 1 sentence too (faithful with representation choices) but is not promoted, since it
+  also holds the Proposition 2.1 verdicts: re-review those three with the fixed statements.
+- **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
+  must be, and cannot be promoted (MachineChecked 0.1.25).
+- **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
+  `audit/notes/mc-feedback/` (not yet filed as issues).
 
 ## How the work is run
 
@@ -60,14 +67,11 @@ Things that bit, and how to avoid them:
 - Agents work in their own worktrees (`tools/orchestration/mkwt NAME`), build through
   `tools/orchestration/lrun` (two build slots), and never touch `main`; the orchestrator
   squash-merges. Conflicts are confined to import lines of `MVFBSDE.lean`.
-- **Review files.** Promotion writes a definition's first marker into the review file named
-  `definitions.md` and a proposition's into `<paper id>.md` (`RSZ.md`), else into the last file
-  of `reviews`. A marker that is the first after a heading is read as having no review text
-  (MachineChecked 0.1.25), so these files must not have a heading. `main` still has
-  `statements.md`, `definitions.md` (with a title) and `promoted.md`: before promoting more,
-  rename `promoted.md` to `RSZ.md`, strip the title of `definitions.md`, move the author's
-  account in `statements.md` to `accounts/LemmaA1.md`, and list
-  `reviews = ["audit/reviews/RSZ.md", "audit/reviews/definitions.md"]`.
+- **Review files.** Promotion writes a definition's marker into `definitions.md` and a
+  proposition's into `RSZ.md`; neither may have a heading (MachineChecked 0.1.25). Promote each
+  report once: a second `promote` of the same report writes every marker again.
+- **Blindness on promotion.** A definition used inside a statement is refused if its reviewer
+  saw the statement first: review a new definition in its own pass, before its statements.
 - **Hidden σ-algebras.** `review show` prints `StronglyMeasurable (U i)` and `Measurable f`
   without a σ-algebra passed as an argument (`StronglyMeasurable[m]`, `Measurable[m]`). The
   reviewers of `MemL2At`, `IsGridMartingale` and `Generator.IsAdapted` could not see it; one
