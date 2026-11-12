@@ -24,25 +24,33 @@ checked is not reviewed: the proposition has no current review.
 
 Modules: `MVFBSDE/Stability.lean`, `MVFBSDE/AprioriBound.lean`, `MVFBSDE/AprioriTheorem.lean`.
 
-## Where the printed proof needs more (my reading)
+## What the formal proof makes explicit (my reading)
 
-1. `appA:lemA2:E-Phi-zero`: besides adaptedness (the corrected clause), the step needs the
-   cross terms to be integrable, which the proof does not address: a term such as
-   `⟨G σ ΔW_i, δY_i⟩` is a product of three square-integrable factors. It is integrable because
-   `σ ΔW_i` is square integrable (`𝔼_i|H ΔW_i|² = τ|H|²`); the conditional mean then vanishes by
-   the bilinear pull-out, with no truncation.
-2. Integrability of the second generator's terms. The second generator satisfies only
-   (H.1)(3), with no Lipschitz condition, so `b̄, σ̄, f̄` at `Θ̄_i` and `ḡ(X̄_N)` need not be square
-   integrable, and the expectations in `eq:exp_Psi`, `eq:exp_Sigma` may be undefined. The proof
-   is completed by a case split: if the right-hand side is infinite there is nothing to prove;
-   otherwise every data term `λ₀(ĥ - h̄) + δ(source)` is square integrable.
-3. `appA:lemA2:lambda-monotone` says that `(b^λ, σ^λ, -f^λ)` satisfies (H.1)(1). In the form of
-   (H.1)(1) the third coefficient enters as `f` (the minus sign is inside the inequality), so the
-   triple meant is `(b^λ, σ^λ, f^λ)`; the inequality used afterwards is the right one. The sentence
-   is for `λ ∈ [0, 1)`; the case `λ₀ = 1` is (H.1)(1) itself.
-4. In `appA:lemA2:summed` the terms `𝔼[Ψ_i] + 𝔼[Σ_i]` stand outside the sum over `i` in the first
-   line of the display; a typo.
+Two typographical errors, with the intended expressions clear from the calculations that follow,
+and two routine justifications the paper leaves implicit. None is an error of the lemma.
+
+1. *Routine justification omitted* (`appA:lemA2:E-Phi-zero`): besides adaptedness (the
+   corrected clause), the step needs the cross terms to be integrable. With adaptedness,
+   `𝔼_i|H ΔW_i|² = τ|H|²` gives `H ΔW_i ∈ L²`, and its product with another `L²` variable is in
+   `L¹` by Cauchy–Schwarz; the conditional mean then vanishes by the bilinear pull-out.
+2. *Integrability justified explicitly in the formal proof*: the second generator is asked only
+   (H.1)(3), so the Lean proof does not assume its terms at `Θ̄_i` square integrable; it splits
+   on whether the right-hand side is finite, and when it is, every data term is square
+   integrable. This is a proof technique, not evidence that an expectation of the printed proof
+   is undefined: for solutions in `S_N` with adapted coefficients, the equations themselves
+   force the effective drift and diffusion coefficients to be square integrable (from
+   `𝔼|ΔX_i|² = τ²𝔼|A_i|² + τ𝔼‖B_i‖²`, first where the coefficients are bounded, then by monotone
+   convergence), and likewise for the backward and terminal terms. No example with undefined
+   expectations under the lemma's hypotheses is known.
+3. *Typo* (`appA:lemA2:lambda-monotone`): the sentence says that `(b^λ, σ^λ, -f^λ)` satisfies
+   (H.1)(1); in the form of (H.1)(1) the third coefficient enters as `f` (the minus sign is
+   inside the inequality), so the triple meant is `(b^λ, σ^λ, f^λ)`; the inequality used
+   afterwards is the right one. The sentence is for `λ ∈ [0, 1)`; the case `λ₀ = 1` is (H.1)(1)
+   itself.
+4. *Typo* (`appA:lemA2:summed`): the terms `𝔼[Ψ_i] + 𝔼[Σ_i]` stand outside the sum over `i` in
+   the first line of the display.
 
 None of these changes the statement. Hypotheses of the proposition that the proof does not use:
 the measurability and (H.1)(3) of the second generator (its adaptedness suffices), (H.1)(3) of the
-first, the rank condition and the conditions on `α, β₁, β₂` beyond nonnegativity.
+first, the rank condition (it matters later, to recover bounds on the variables themselves from bounds
+on `G`-weighted quantities) and the conditions on `α, β₁, β₂` beyond nonnegativity.

@@ -46,9 +46,9 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   coin-space refutation (`Examples/FutureCoin.lean`) is kept as a lemma.
 - **Lemma A.2**: proved with adapted coefficients, the constant depending only on `G, β₁, β₂,
   L` (`Stability.lean`, `AprioriBound.lean`, `AprioriTheorem.lean`; `audit/notes/lemA2-proof.md`).
-  The printed proof has a gap of rigour (integrability of cross terms, never checked; true),
-  an incomplete specification (expectations of the second generator, which has no Lipschitz
-  bound, may be undefined; handled by a case split) and two typos in printed steps. None
+  The formal proof makes explicit two routine justifications the paper leaves implicit
+  (integrability of the cross terms; integrability of the second generator's terms, handled by
+  a case split, with no example of an undefined expectation known) and corrects two typos. None
   changes the statement. Next: Proposition 2.1 from it, then Theorem 3.2.
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
