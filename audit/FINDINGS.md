@@ -81,6 +81,14 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    tuple of the solution space whose estimator is bounded by the regularity terms, and
    Theorem 3.2 applies to it. This route needs only the isometry of the Itô integral and its
    conditional mean over a grid step.
+
+   In Lean: Proposition 4.1 is proved with adapted coefficients by that route
+   (`MVFBSDEContinuous/TimeError/`, `audit/notes/prop41-proof.md`), with `M̂ = 0` and the grid
+   values `(X_{t_i}, Y_{t_i}, Z̄_i, 0)`, so no orthogonal martingale is built. The proof's
+   classification of the printed steps: the product dropped in (A.20) is a gap (Proposition 4.1
+   holds; whether Lemma A.3 holds as printed is not settled); the steps at lines 5707 and 5972
+   are false as equalities but repaired by a factor 2; the step at line 5926 is a gap, and its
+   conclusion (A.28) holds with other constants when `M^π` is replaced by `∫(Z − Z̄) dW`.
 7. **Proof of Proposition 2.4** (line 1425): the perturbed source `γ^c` is printed with `z_i`
    where `x_i` is needed; as printed the term is ill-typed unless `n = m` and `d = 1`. With
    `x_i` the proof works.

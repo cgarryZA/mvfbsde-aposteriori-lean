@@ -88,7 +88,10 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   solution is being added as a further test. Remark 4.1's printed justification is too brief
   for a general `M²` process, but the remark is about the solution, whose equations give more
   regularity: probably a routine justification left implicit, to be settled by its proof.
-  Next: Proposition 4.1 (in progress), then the corrected estimator bounds of Theorem 4.2.
+  Proposition 4.1 is proved with adapted coefficients (FINDINGS item 6: by the route through
+  Theorem 3.2, since the printed Lemma A.3 has gaps). Every Section 4 clause has a witness.
+  Next: the corrected estimator bounds of Theorem 4.2 (with `ERR_π`), Corollary 4.3, Remarks 4.1
+  and 4.3; the identification of the filtration (row 59).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

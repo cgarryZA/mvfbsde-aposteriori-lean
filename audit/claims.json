@@ -4899,6 +4899,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.time_error_adapted",
+     "accept": "MVFBSDE.Acceptance.time_error_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.time_error_adapted_hypotheses"
     }
