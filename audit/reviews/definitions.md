@@ -223,3 +223,12 @@ Review by llm:claude-auditor-g: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-g: faithful with representation choices (report `reports/MVFBSDE.introEstimator--llm_claude-auditor-g--2026-11-12T12_29_01Z.md`).
 <!-- def-review: MVFBSDE.introEstimator 18c23bb9bbdd229071b0d7ecea86fadc by=llm:claude-auditor-g -->
+
+Review by llm:claude-auditor-k: faithful (report `reports/MVFBSDE.specNorm--llm_claude-auditor-k--2026-11-12T13_07_32Z.md`).
+<!-- def-review: MVFBSDE.specNorm 7d416d86d52e853358c0794834ef87f6 by=llm:claude-auditor-k -->
+
+Review by llm:claude-auditor-k: faithful with representation choices (report `reports/MVFBSDE.StabAprioriEstimate--llm_claude-auditor-k--2026-11-12T13_07_32Z.md`).
+<!-- def-review: MVFBSDE.StabAprioriEstimate a64c97f6d592bb79bd2114309537ebbd by=llm:claude-auditor-k -->
+
+Review by llm:claude-auditor-k: faithful with representation choices (report `reports/MVFBSDE.Tuple.AEEq--llm_claude-auditor-k--2026-11-12T13_07_32Z.md`).
+<!-- def-review: MVFBSDE.Tuple.AEEq 84cc4283eb9d40c35f282846b214d233 by=llm:claude-auditor-k -->

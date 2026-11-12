@@ -1,0 +1,63 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.specNorm",
+  "kind": "def",
+  "name": "MVFBSDE.specNorm",
+  "lean": [
+   "MVFBSDE.specNorm"
+  ],
+  "claims": [
+   "RSZ:rmk:constant_dependence"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-8bf4f78a5fcb",
+  "project_commit": "53cdd418e75d0279c694d2694f1f8eda2f2e7454",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "7d416d86d52e853358c0794834ef87f6",
+  "fingerprint": "pl-fp-v1:18ee3fb30528e5819c93fea0cff962ddcf41c38c14e42856739d10e400fe538a",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-k",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-k",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the spectral norm, as used in Remark 3.1 (and in the proof of Lemma A.2 / Prop. 2.1)\n\nThe paper never defines \"spectral norm\" beyond naming it; the only defining sentence is in the\nappendix (line 4707: the symbol ||G|| \"denotes the spectral norm of G\"). Lemma A.2's statement\nalso uses ||G||^2 (line 4274). Remark 3.1 (line 2137) names the spectral norms of three real\nmatrices: G in R^{m x n}; (G^*G)^{-1}G^* in R^{n x m} (when m >= n); (GG^*)^{-1}G in R^{m x n}\n(when n >= m). Here ^* is transposition (notation paragraph, line ~795).\n\nObject (my interpretation, the standard meaning): for a real matrix A in R^{p x q} with p,q >= 1,\n||A|| = sup { |Ax| : x in R^q, |x| <= 1 } = sup_{x != 0} |Ax|/|x|, where |.| is the Euclidean\nnorm on R^q and on R^p (the paper's |.|, induced by the usual inner product). Equivalently the\nlargest singular value of A, = sqrt(largest eigenvalue of A^*A).\n\nParameters: the two dimensions p, q (arbitrary, rectangular matrices are needed: G is m x n with\nm != n allowed). Domain: real matrices. Value in [0, infinity).\n\nConventions / edge cases: ||0|| = 0. Not the Frobenius norm (the paper's |.| on matrices,\n|z| = sqrt(tr(z^*z)), is Frobenius; the spectral norm is a different, smaller-or-equal quantity,\nand the paper distinguishes them by notation ||.|| vs |.|). Not the max-entry norm or the l1/linf\noperator norms. Properties a faithful definition must have: |Ax| <= ||A|| |x| for all x, and\n||A|| is the least such constant; ||A^*|| = ||A||.\n\nWhat the text leaves open: nothing material; a Lean definition via the L2 operator norm on\nEuclidean spaces, via sqrt of the maximal eigenvalue of A^*A, or via the max singular value would\nall be the same object. A definition returning the Frobenius norm, or a norm with respect to the\nsup norm on R^q (Mathlib's default norm on functions Fin q -> R), would not be faithful.\nRemark 3.1 itself is a prose remark on what C depends on; this unit is only the norm.\n",
+  "locked_at": "2026-11-12T13:05:45Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: MVFBSDE.specNorm vs \"the spectral norm\" (Remark 3.1; also line 4707)\n\nLean: for A : Matrix (Fin k) (Fin l) R, specNorm A = || toContinuousLinearMap (toEuclideanLin A) ||,\nthe operator norm of x |-> A x as a map EuclideanSpace R (Fin l) -> EuclideanSpace R (Fin k).\n\nMatches my reading line by line: real rectangular matrices of any shape (needed for G in\nR^{m x n}, (G^*G)^{-1}G^* in R^{n x m}, (GG^*)^{-1}G in R^{m x n}); Euclidean (L2) norms on both\ndomain and codomain (toEuclideanLin, not the sup norm Mathlib puts on Fin l -> R); operator norm\n= sup |Ax| over |x| <= 1 = largest singular value. Not the Frobenius norm. Value in [0, oo),\n||0|| = 0.\n\nOnly edge: k = 0 or l = 0 gives 0; the paper's dimensions are >= 1, so this is outside the\npaper's domain and does not affect any use. No hypothesis, no totalisation issue (a finite-\ndimensional linear map is always continuous).\n\nThe unit is the norm only; Remark 3.1's prose claim about what C depends on is not stated here,\nhence coverage partial (the definition is one ingredient of the remark).\n\nVerdict: faithful.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T13:07:12Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "partial",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T13:07:19Z",
+  "disagreements": "none. The author's account (READINGS row 33: operator norm between Euclidean spaces) is mine."
+ },
+ "submitted_at": "2026-11-12T13:07:32Z",
+ "issue_draft": null
+}

@@ -1,0 +1,68 @@
+# Filed on cgarryZA/MachineChecked
+
+One line per feedback item: file, item title → issue created or commented on, or why skipped.
+
+- examples.md, "Guide authors on modules of example objects used by witnesses" → created #648
+- examples.md, "Report which witness-only declarations a planned example module would add" → created #649
+- fixes.md, "Flag an existential constant quantified after the objects it bounds" → created #634
+- fixes.md, "A way to mark a clause "to be refuted" before the refutation exists" → created #650
+- fixes.md, "Warn on lower integrals of functions not known to be measurable" → created #636
+- fixes.md, "Re-review list after a statement change" → skipped: already provided (`check` marks a marker stale when the declaration's fingerprint changes, 0.1.25 `assess.py`)
+- lemA2.md, "Witness obligation is not raised for hypotheses under an existential" → skipped: already covered by #611
+- lemA2.md, "Flag existential constants that can absorb the whole conclusion" → skipped: duplicate of #634
+- lemA2.md, "Show a printed display beside the Lean term it is transcribed into, term by term" → created #651
+- llm_claude-auditor-d.md, "`review show` drops the explicit σ-algebra of measurability in rendered field types" → skipped: already covered by #607
+- llm_claude-auditor-d.md, "`review show` gives no source text for a structure unit" → commented on #610
+- llm_claude-auditor-d.md, "Mark the passage that defines a notion among the passages that use it" → created #626
+- llm_claude-auditor-d.md, "Batch decide / submit from a manifest" → created #624
+- llm_claude-auditor-d.md, "Constructor units duplicate their structure's review" → skipped: already covered by #610
+- llm_claude-auditor-d.md, "Surface the author's written account of a definition in `review author`" → created #627
+- llm_claude-auditor-d.md, "Help check that a discrete representation of a continuous-time object is exact" → created #628
+- llm_claude-auditor-e.md, "Review page drops explicit sigma-algebra arguments of measurability predicates" → commented on #607 (product σ-algebra case, two-structure test)
+- llm_claude-auditor-e.md, "Numerals' types not visible in pretty-printed values" → created #629
+- llm_claude-auditor-e.md, "Constructor and projection units duplicate the whole review" → skipped: already covered by #610
+- llm_claude-auditor-e.md, "No batch mode for read/lock/decide/submit" → skipped: duplicate of #624
+- llm_claude-auditor-e.md, "Help to check that a hand-claimed implication between a definition and the printed text holds" → skipped: already covered by #147
+- llm_claude-auditor-f.md, "`review show` drops the sigma-algebra argument in structure-field types" → skipped: already covered by #607 and #610 (see comments there)
+- llm_claude-auditor-f.md, "Structure constructor and field-projection units duplicate the structure's review" → skipped: already covered by #610
+- llm_claude-auditor-f.md, "No batch mode for the review protocol" → skipped: duplicate of #624 (manifest) and #625 (text rendering)
+- llm_claude-auditor-f.md, "Hand search for unused components (an index that enters no passage)" → created #630
+- llm_claude-auditor-g.md, "Review show hides the sigma-algebra of a bracketed measurability argument" → skipped: already covered by #607 (AEStronglyMeasurable case added in comment)
+- llm_claude-auditor-g.md, "Totalisation finding calls Matrix inverse "unresolved"" → created #621
+- llm_claude-auditor-g.md, "Flag clause pairs whose difference is more than the declared correction" → created #631
+- llm_claude-auditor-g.md, "Show the quantifier skeleton with the dependency of each existential" → created #633
+- llm_claude-auditor-g.md, "Typo-level differences between a display and an "as printed" clause" → created #635
+- llm_claude-auditor-h.md, "Passage text keeps LaTeX `%` comments after joining lines, hiding printed terms" → created #620
+- llm_claude-auditor-h.md, "`show` should print the type of numeric literals in exponents" → skipped: duplicate of #629
+- llm_claude-auditor-h.md, "Detect near-vacuous existentials: a constant chosen after the data it should be uniform over" → skipped: duplicate of #634
+- llm_claude-auditor-h.md, "`show` prints Measurable / StronglyMeasurable without the sigma-algebra argument" → skipped: already covered by #607
+- llm_claude-auditor-h.md, "`decide` refuses several verdicts without --detail, and the brief only knew about one" → skipped: already covered by #614
+- llm_claude-auditor-h.md, "Structure definitions have no `lean_source` in `show --json`" → skipped: duplicate of the #610 comment
+- llm_claude-auditor-i.md, "`review show` elides subterms with `⋯` in the statement text" → created #619
+- llm_claude-auditor-i.md, "Warn when a lower integral or Bochner integral is applied to a function with no measurability hypothesis" → skipped: duplicate of #636
+- llm_claude-auditor-i.md, ""broader" is grouped with the matching verdicts even when the broadening is likely false" → created #637
+- llm_claude-auditor-i.md, "Compare a statement with a second printing (journal PDF) inside the review" → commented on #584
+- llm_claude-auditor-i.md, "Inconsistent `--json` support and silent rename of the export path" → skipped: `--json` part already covered by #614; the export rename is not reproduced in 0.1.25's source (`review export` writes the path given)
+- llm_claude-auditor-j.md, "`review show` drops the sigma-algebra argument of Measurable[m] / StronglyMeasurable[m]" → skipped: already covered by #607
+- llm_claude-auditor-j.md, "Compare sibling clauses of one claim" → skipped: duplicate of #631
+- llm_claude-auditor-j.md, "A compact text rendering of `show` with definitions" → created #625
+- llm_claude-auditor-j.md, "Prose claims inside a numbered remark show an empty number" → created #623
+- llm_claude-auditor-j.md, "Help with vacuity: show whether a statement's hypotheses are known to be satisfiable" → skipped: already covered by #611
+- orchestrator.md, "`review promote` run twice on the same report writes every marker again" → created #622
+- orchestrator.md, "A correcting clause can never be promoted: its honest verdict is "narrower"" → created #639
+- orchestrator.md, "Promotion refuses a definition review as "not blind" without telling the reviewer beforehand" → created #638
+- sec2.md, "Docstring citations of a second printing's statement numbers" → created #640
+- sec2.md, "Show what a correcting clause changes against the clause it corrects" → skipped: duplicate of #631
+- sec2.md, "Check that a "dependence of the constants" clause is the printed clause with quantifiers moved" → created #632
+- sec2.md, "The totalised warning on a square root ignores nonnegativity through a definition" → created #641
+- sec2.md, "Guidance for a statement that refers to another statement's existential constant" → created #642
+- sec2.md, "Existential claims are not checked for degenerate satisfaction" → created #643
+- sec3.md, "Docstring reference check flags a second version's number that the project requires" → skipped: duplicate of #640
+- sec3.md, "Record what a pending witness must satisfy" → created #644
+- sec3.md, "Recognise a junk value guarded by a hypothesis further down the binder list" → skipped: duplicate of #641
+- sec3.md, "Show how a corrected clause differs from the printed one" → skipped: duplicate of #631
+- sec3.md, "Attach a definition made for a claim to the passage that defines it" → created #645
+- witnesses.md, "Check that a witness's type matches the proposition's hypotheses" → skipped: already covered by #611
+- witnesses.md, "Record what a witness's instance covers (quantifier coverage)" → commented on #611
+- witnesses.md, "Partial witnesses for hypotheses behind an expensive premise" → created #646
+- witnesses.md, "Local instance capture inside an existential over a structure" → created #647
