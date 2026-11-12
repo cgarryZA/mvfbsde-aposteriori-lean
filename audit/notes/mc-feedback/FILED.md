@@ -79,3 +79,11 @@ One line per feedback item: file, item title → issue created or commented on, 
 - thm31.md, "Report hypotheses of an acceptance theorem that the proof never uses" → created #654
 - thm31.md, "Proof planning: show which printed proof steps a Lean proof deviates from" → commented on #125 (followed/bypassed steps cited from the acceptance side)
 - orchestrator.md: refutation in the formal class only (omitted standing assumptions: completeness, right-continuity, joint measurability) → commented on #653
+- refute1.md, "Status wording "refuted as printed" when the refuted clause is not the one named "as printed"" → created #655
+- refute1.md, "Record that a counterexample lies in the paper's standing class" → skipped: covered by the #653 comment (standing assumptions, "formal class only")
+- refute1.md, "Flag quantifier order that forces infinite constructions in a refutation" → commented on #633 (objects fixed before ∃ N₀ must serve unboundedly many N)
+- refute2.md, "Check that a counterexample lies in the paper's standing class, by quantifier position" → skipped: covered by the #653 comment and the new #633 comment
+- refute2.md, "Record the class of a refutation in the inventory" → skipped: covered by the #653 comment ("refuted in the formal class only")
+- refute2.md, "Decide on paper whether a statement is false without a hypothesis" → commented on #650 (decision record: refute/accept/undecided with reason)
+- finitecoin.md, "Record the class a refutation's counterexample lies in, against the paper's standing assumptions" → skipped: covered by the #653 comment
+- finitecoin.md, "Show the quantifier order a counterexample may exploit" → skipped: covered by #633 and its comments
