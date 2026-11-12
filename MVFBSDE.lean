@@ -19,6 +19,7 @@ import MVFBSDE.AprioriTheorem
 import MVFBSDE.OrthDecomp
 import MVFBSDE.RiccatiMatrix
 import MVFBSDE.LinearScheme
+import MVFBSDE.Continuation
 import MVFBSDE.Acceptance.AppendixA
 import MVFBSDE.Examples.Coin
 import MVFBSDE.Examples.LinearGenerator
@@ -35,6 +36,7 @@ import MVFBSDE.Acceptance.Section3
 import MVFBSDE.Acceptance.Introduction
 import MVFBSDE.Acceptance.Section2
 import MVFBSDE.Acceptance.Section2Refutations
+import MVFBSDE.Acceptance.Section2Continuation
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs
