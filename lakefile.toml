@@ -6,13 +6,21 @@ homepage = "https://github.com/cgarryZA/mvfbsde-aposteriori-lean"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
 readmeFile = "README.md"
-defaultTargets = ["MVFBSDE"]
+defaultTargets = ["MVFBSDE", "MVFBSDEContinuous"]
 
 [leanOptions]
 pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
+
+# LevyStochCalc (public, Apache-2.0): Brownian motion in ℝ^d, its augmented filtration and the L²
+# Itô integral, for Section 4 only. Same toolchain and Mathlib pin as this repository. Only the
+# modules that `MVFBSDEContinuous` imports are built.
+[[require]]
+name = "LevyStochCalc"
+git = "https://github.com/cgarryZA/LevyStochCalc.git"
+rev = "09e8624ad85bbbc15f8a989a3bbcf819fb6fd0b5"
 
 [[require]]
 name = "mathlib"
@@ -21,3 +29,8 @@ rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
 
 [[lean_lib]]
 name = "MVFBSDE"
+
+# Section 4 and Appendix A.2 (continuous time), kept apart so that the discrete part builds with
+# Mathlib alone.
+[[lean_lib]]
+name = "MVFBSDEContinuous"

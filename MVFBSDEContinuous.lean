@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 Christian Garry. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Garry
+-/
+import LevyStochCalc.Brownian.Multidim
+import LevyStochCalc.Brownian.MultidimIto
+import LevyStochCalc.Brownian.AugmentedFiltration
+
+/-!
+# Continuous time: Section 4 and Appendix A.2
+
+The root of the library for the continuous-time part of the paper: the Brownian setting, the
+continuous McKean–Vlasov FBSDE (1.1), Assumption (H.2), the errors `ERR`, `ERR_π` and the path
+regularity `R_π`, and the results of Section 4. It is kept apart from `MVFBSDE`, the discrete
+part, so that the discrete part builds with Mathlib alone. Brownian motion, its augmented
+filtration and the Itô integral come from LevyStochCalc.
+-/
