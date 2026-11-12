@@ -26,17 +26,43 @@ says what may be done with the paper.
   is not a review either.
 - No `sorry`, `axiom` or `native_decide` in a commit on `main`.
 
+## The audit, and its two branches
+
+MachineChecked's full assessment (`machinechecked.toml`) is the acceptance test, and the process
+is run from it. Its guides are the reference: `docs/ASSURANCE.md` (inventory, specifications,
+acceptance theorems, review markers), `docs/REVIEWING.md` (the review protocol) and
+`docs/AGENTS.md` (commands for agents) of the MachineChecked repository.
+
+- `audit/claims.json` is the inventory: every claim of the paper, with its passage pinned by a
+  digest, its scope, and its clauses. Edit only the scope and clause fields.
+- `MVFBSDE/PaperSpec/` holds the statements: one closed proposition for each clause, written
+  from the paper before any proof. `MVFBSDE/Acceptance/` holds the proofs: a theorem whose type
+  is exactly the proposition. A statement module never imports a proof module.
+- `audit/reviews/` holds the reviews. An independent reviewer goes through `machinechecked
+  review` (the paper is read and the reading locked before the Lean is shown); the maintainer
+  promotes reports with `machinechecked review promote`. Nobody writes a marker by hand.
+- A claim counts as established only when `machinechecked check` says so. Report its words.
+
+The journal version differs from arXiv v3. The branch `main` audits the journal's statements,
+`arxiv-v3` audits arXiv v3 as printed; both show arXiv v3's text, the only version whose source
+may be read. The Lean library is the same on both: develop it on `main` and merge `main` into
+`arxiv-v3`. They differ in `machinechecked.toml` and `audit/`. Where the two versions state a
+claim differently, the library holds a proposition for each, `main` gives the claim a clause
+for each version, and `arxiv-v3` only the one it prints. A printed statement that is false is
+refuted beside the corrected one.
+
 ## Statement numbers
 
 Use the numbers of **arXiv v3**, which is the version MachineChecked reads; `paper/README.md`
 maps them to the journal's. Name the statement in the docstring of the declaration that states
-it ("Theorem 3.2"), so that MachineChecked can suggest the link.
+it ("Theorem 3.2"); where the journal's number differs, give both ("Theorem 4.2 of arXiv v3,
+Theorem 4.3 of the journal version").
 
 ## Build and check
 
 ```sh
 lake exe cache get && lake build
-machinechecked check "$(bash tools/fetch_paper.sh)"
+machinechecked check
 bash tools/check_paper_guard.sh private
 ```
 
@@ -53,9 +79,11 @@ bash tools/check_paper_guard.sh private
 
 ## MachineChecked feedback
 
-While using [MachineChecked](https://github.com/cgarryZA/MachineChecked), raise every bug,
-problem, missed opportunity or feature you would have wanted as an issue on its repository: one
-issue per item, saying what, why, and when it is done, with a label for its kind (`bug`,
-`enhancement`, `cleanup`, `docs`). Search its open issues first. That repository is public:
-write each issue generically, with nothing of a private project; show the problem on a
-synthetic example.
+The whole process is meant to be guided from
+[MachineChecked](https://github.com/cgarryZA/MachineChecked). Raise as an issue on its
+repository every bug, problem, missed opportunity or feature you would have wanted, and every
+check you made of a statement or a proof by other means (a script, a hand comparison, another
+tool): such a check should become a workflow of MachineChecked. One issue per item, saying what,
+why, and when it is done, with a label for its kind (`bug`, `enhancement`, `cleanup`, `docs`).
+Search its open issues first. That repository is public: write each issue generically, with
+nothing of a private project; show the problem on a synthetic example.

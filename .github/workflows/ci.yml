@@ -75,22 +75,23 @@ jobs:
             texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-science \
             texlive-font-utils ghostscript lmodern latexmk poppler-utils
 
-      # The paper's source comes from arXiv and is never committed. The cache holds what
-      # tools/fetch_paper.sh downloaded, so that arXiv is asked once per version.
+      # MachineChecked downloads the paper's source from arXiv (machinechecked.toml names the
+      # version) into .machinechecked/, which Git ignores. The cache holds that download, so
+      # that arXiv is asked once per version. Nothing of the paper is committed or uploaded.
       - name: Restore the paper's source
         uses: actions/cache@v4
         with:
-          path: .paper
-          key: paper-${{ hashFiles('tools/fetch_paper.sh') }}
+          path: .machinechecked/sources/.arxiv
+          key: arxiv-${{ hashFiles('machinechecked.toml') }}
 
-      - name: Fetch the paper's source from arXiv
-        run: bash tools/fetch_paper.sh
-
+      # The full assessment: every claim of the inventory (audit/claims.json), its Lean
+      # statement and proof, and the reviews. It fails on a violation: a claim of the paper
+      # missing from the inventory, a changed passage, a proof that is missing or uses `sorry`
+      # or a further axiom.
       - name: MachineChecked
         run: |
           pipx install machinechecked==0.1.25
           status=0
-          machinechecked check --json "$(bash tools/fetch_paper.sh)" \
-            > "$RUNNER_TEMP/check.json" || status=$?
-          python3 tools/check_summary.py "$RUNNER_TEMP/check.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          machinechecked check > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
+          { echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
           exit "$status"

@@ -7,28 +7,46 @@ A Lean 4 + Mathlib formalisation, in progress, of
 > [doi:10.1093/imanum/drad060](https://doi.org/10.1093/imanum/drad060),
 > [arXiv:2007.07731](https://arxiv.org/abs/2007.07731).
 
-**Status: nothing is formalised yet.** The library `MVFBSDE` declares nothing.
-[MachineChecked](https://github.com/cgarryZA/MachineChecked) finds 23 numbered statements in the
-paper, and none is linked to a Lean declaration.
+**Status: nothing is formalised yet.** The library `MVFBSDE` declares nothing. The claim
+inventory (`audit/claims.json`) holds the paper's 22 numbered statements, none of them stated in
+Lean. `machinechecked check` prints the current count of every status; that output, not this
+paragraph, is the record.
+
+## Two versions of the paper, two audits
+
+The journal version differs from arXiv v3, which is the version whose source can be read here.
+
+| Branch | Audits | Text shown |
+|---|---|---|
+| `main` | the statements of the journal version | arXiv v3, with a clause for each version where the journal states a claim differently |
+| `arxiv-v3` | arXiv v3 as printed | arXiv v3 |
+
+The Lean library is the same on both branches. They differ in `machinechecked.toml` and in
+`audit/` (the inventory and the reviews).
 
 ## Build and check
 
 ```sh
 lake exe cache get && lake build
-bash tools/fetch_paper.sh                       # the paper's source, from arXiv into .paper/
 pipx install machinechecked==0.1.25             # needs TeX Live with latexmk
-machinechecked check "$(bash tools/fetch_paper.sh)"
-machinechecked view  "$(bash tools/fetch_paper.sh)"   # the paper beside the Lean, in a browser
+machinechecked check                            # every claim's status, for CI
+machinechecked view                             # the paper beside the Lean, in a browser
 ```
 
-`machinechecked check` reports, for each numbered statement of the paper, whether a Lean
-declaration is linked to it and whether Lean proves that declaration from the three standard
-axioms. It exits 1 when a linked declaration is missing or unproved. A link says which Lean
-declaration is meant; it does not say the declaration states what the paper states. That is a
-review, recorded separately.
+[MachineChecked](https://github.com/cgarryZA/MachineChecked) reads `machinechecked.toml`,
+downloads the paper's source from arXiv into `.machinechecked/` (ignored by Git), and assesses
+each claim of the inventory:
 
-CI (`.github/workflows/ci.yml`) builds the library, runs `machinechecked check` and prints the
-table of statements and statuses in the run's summary.
+- its **Lean statement**, a closed proposition under `MVFBSDE.PaperSpec`;
+- its **proof**, a theorem under `MVFBSDE.Acceptance` whose type is exactly that proposition,
+  from the three standard axioms;
+- its **reviews** (`audit/reviews/`): whether the proposition, and each definition it depends
+  on, says what the paper says. A proof is not a review, and a review by the statement's author
+  is not independent.
+
+`machinechecked check` fails on a violation: a statement of the paper missing from the
+inventory, a passage that changed, a proof that is missing, uses `sorry` or a further axiom.
+CI (`.github/workflows/ci.yml`) builds the library and runs it.
 
 ## The paper is not in this repository
 

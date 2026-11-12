@@ -4,7 +4,8 @@
 # is public, or its visibility is not known, and a copy
 #   - is tracked by Git,
 #   - is not ignored by Git (`/paper/private/` missing from .gitignore), or
-#   - is in the history of any ref, under any name (the blob ids of paper/private-blobs.txt).
+#   - is in the history of any ref, under any name (the blob ids of paper/private-blobs.txt),
+# or when MachineChecked's working files, which hold the paper's source, are tracked.
 #
 #   bash tools/check_paper_guard.sh public|private|internal|unknown
 #
@@ -26,6 +27,11 @@ fi
 if [[ -n "$(git rev-list --all --max-count=1 -- "$PRIVATE_DIR")" ]]; then
   problems+=("the history of this repository holds files under $PRIVATE_DIR/")
 fi
+for d in .machinechecked .paper MachineChecked.html; do
+  if [[ -n "$(git ls-files -- "$d")" ]]; then
+    problems+=("$d holds the paper and is tracked: git rm -r --cached $d")
+  fi
+done
 ids="$(sed 's/#.*//' "$BLOBS" | tr -d ' \t' | grep -E '^[0-9a-f]{40}$' || true)"
 if [[ -n "$ids" ]]; then
   found="$(git rev-list --all --objects | cut -d' ' -f1 | grep -Fx -f <(echo "$ids") || true)"

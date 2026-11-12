@@ -1,0 +1,33 @@
+# MachineChecked: the audit of this repository against the journal version of the paper
+# (IMA J. Numer. Anal. 44 (2024), doi:10.1093/imanum/drad060), on the branch `main`.
+#
+# The journal's text may not be redistributed and MachineChecked cannot yet audit one version
+# of a paper on the text of another, so the paper read and shown is arXiv v3, and `published`
+# has to name it. A claim whose journal statement differs from arXiv v3's has a clause for each
+# version in audit/claims.json. The branch `arxiv-v3` holds the audit of arXiv v3 as printed.
+[project]
+name = "mvfbsde-aposteriori-lean"
+author = "cgarryZA"
+repository = "cgarryZA/mvfbsde-aposteriori-lean"
+repository_private = true
+issues = "cgarryZA/mvfbsde-aposteriori-lean"
+lean_root = "."
+modules = ["MVFBSDE"]
+scope_roots = ["MVFBSDE"]
+spec_prefix = "MVFBSDE.PaperSpec"
+accept_prefix = "MVFBSDE.Acceptance"
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+inventory = "audit/claims.json"
+reviews = ["audit/reviews/statements.md", "audit/reviews/definitions.md"]
+dismissals = "audit/dismissals.json"
+statement_authors = ["claude-author"]
+ai_reviewers = ["claude*", "llm:*"]
+
+[[paper]]
+id = "RSZ"
+title = "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs"
+source = { arxiv = "2007.07731v3" }
+root = "mft_fbsde_revision.tex"
+published = "arXiv:2007.07731v3"
+note = "This audit follows the journal version (doi:10.1093/imanum/drad060). The text shown is arXiv v3; where the journal states a claim differently, the claim has a clause for each version."
+publish = { pdf = false, source_text = false, lean = true, reviews = true }

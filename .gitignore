@@ -1,11 +1,13 @@
 /.lake
 
-# The paper's source, fetched from arXiv by tools/fetch_paper.sh; never committed
-/.paper/
-
-# MachineChecked's working files and the reader it writes (both hold the paper)
+# MachineChecked's working files (the paper's source, downloaded from arXiv, among them) and
+# the reader it writes: all hold the paper and are never committed
 /.machinechecked/
 /MachineChecked.html
+/.paper/
+
+# Review work in progress (workspaces, drafts); reports are exported to audit/
+/review-work/
 
 # Python cache
 __pycache__/

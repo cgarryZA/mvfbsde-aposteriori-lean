@@ -25,9 +25,10 @@ So:
   `paper/private-blobs.txt`). The job also runs when the repository is made public and once a
   day. It reports a problem; it cannot undo a publication. Before making the repository public,
   follow the three steps the script prints.
-- **The source MachineChecked reads** is the arXiv source of v3, downloaded by
-  `tools/fetch_paper.sh` into `.paper/` (ignored by Git) and checked against a pinned SHA-256.
-  Nothing of it is committed.
+- **The source MachineChecked reads** is the arXiv source of v3, which MachineChecked downloads
+  itself (`source = { arxiv = "2007.07731v3" }` in `machinechecked.toml`) into `.machinechecked/`
+  (ignored by Git). Nothing of it is committed. The inventory pins each claim's passage by a
+  SHA-256 of its text, so a different source fails the check.
 - **The reader MachineChecked writes** (`machinechecked build`, `MachineChecked.html`,
   `.machinechecked/`) contains the paper. Keep it private: do not publish it or upload it as an
   artifact of a public repository.
@@ -39,9 +40,9 @@ This is a reading of the two licence statements, not legal advice.
 ## Statement numbers
 
 MachineChecked reads arXiv v3, so **statement numbers in this repository are those of arXiv
-v3**. The journal numbers every statement of a section in one sequence, so some differ. The
-map below pairs the statements in order of appearance; the texts have not been compared line by
-line.
+v3**, on both branches. The journal numbers every statement of a section in one sequence, so
+some differ. The map below pairs the statements in order of appearance; the texts have not been
+compared line by line.
 
 | arXiv v3 | Journal |
 |---|---|
