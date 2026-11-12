@@ -174,3 +174,29 @@ One line per feedback item: file, item title → issue created or commented on, 
 - llm_claude-auditor-r.md, "Flag a unit whose claim is recorded as false while it is being reviewed as "as printed"" → created #685 (related #659, #655)
 - reviewer-s-2026-11-12.md, "Link interpretation-ledger rows to changing declarations" → created #686 (related #682)
 - reviewer-s-2026-11-12.md, "Preserve contextual qualifications in finding summaries" → commented on #653 (qualifier shown wherever refutation status is summarised)
+- sec5fix.md, "Flag statements that evaluate a process at a point where it is defined only almost everywhere" → created #687
+- sec5fix.md, "Support numerical sanity checks of asymptotic claims as a recorded workflow" → commented on #601 (asymptotic rates: direction for/against, attach to refutation, checklist prompt for O(·))
+- sec5fix.md, "Distinguish "C before the family" from "C after the family" in remainder claims" → skipped: duplicate of #633 and #634
+- rate55.md, "Record the instance behind a refutation and whether it depends on a reading" → skipped: duplicate of #653 and its comments (class lemmas, reading independence) and #686
+- rate55.md, "Warn when a refutation uses a family that the printed statement's quantifier order admits only weakly" → skipped: duplicate of #653 (readings a refutation covers) and #633 comment
+- rate55.md, "Bisecting elaboration timeouts reported at the declaration start" → created #688 (docs)
+- rate55.md, "Numerical sanity checks of a refutation should be attachable" → skipped: duplicate of #601 and its new comment
+- llm_claude-auditor-t.md, "`review read` for a definition repeats the same passages for each unit; offer one batch read" → skipped: duplicate of #616 (and #593)
+- llm_claude-auditor-t.md, "`review show --json` is very large; add a compact text view of declaration sources" → skipped: duplicate of #625 and #610
+- llm_claude-auditor-t.md, "Check equation numbering of a section automatically" → skipped: duplicate of #589
+- llm_claude-auditor-t.md, "Flag a parameter that totalises a paper quantity (definitions taking a mean as an argument)" → created #689
+- llm_claude-auditor-u.md, "Show a definition's value at the paper's printed parameter values" → created #690
+- llm_claude-auditor-u.md, "Flag division and real powers whose parameter range the definition does not restrict" → created #692 (related #641, #662)
+- llm_claude-auditor-u.md, "Let a reviewer record a hand derivation as a checked side condition" → created #691 (related #617, #147)
+- llm_claude-auditor-u.md, "Line references in docstrings are not checked against the source" → commented on #682 (extend to docstrings of mapped declarations)
+- llm_claude-auditor-v.md, "`review show --json` is too large to read without a custom extractor" → skipped: duplicate of #625
+- llm_claude-auditor-v.md, "Structure definitions in `show` have no source text, only field types" → skipped: duplicate of #610 comment and #607
+- llm_claude-auditor-v.md, "No workflow for a numerical sanity check of an asymptotic claim" → skipped: duplicate of #601 and its new comment
+- llm_claude-auditor-v.md, "Equation numbers of a section must be counted by hand" → commented on #589 (numbers of display passages and of each \eqref in review read)
+- llm_claude-auditor-v.md, "Verdict vocabulary has no slot for "faithful, but the printed claim looks false"" → commented on #637 (suspect flag for faithful verdicts, issue draft; related #650)
+- llm_claude-auditor-w.md, "Review show output is too large to read; offer a compact text view" → skipped: duplicate of #625
+- llm_claude-auditor-w.md, "Show the sigma-algebra argument of measurability predicates in `review show`" → skipped: duplicate of #607
+- llm_claude-auditor-w.md, "Help judge refutations: show which fields of a refuted conjunction fail" → created #693 (related #653, #611, #684)
+- llm_claude-auditor-w.md, "Let a reviewer record "coverage partial" with the missing direction explicitly" → created #694 (related #652)
+- llm_claude-auditor-w.md, "Equation numbers: show the paper's display numbers in `review read`" → skipped: duplicate of #589 and its new comment
+- reviewer-s-section5.md, "Distinguish point evaluations from conditional time averages" → skipped: covered by #687 (folded into its body)
