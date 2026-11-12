@@ -94,3 +94,9 @@ One line per feedback item: file, item title → issue created or commented on, 
 - lem23.md, "Report hypotheses of a statement that its accepted proof never uses" → skipped: duplicate of #654
 - lem23.md, "Map printed proof steps to the Lean lemmas that carry them" → commented on #125 (fixed finding vocabulary; `check` verifies named declarations exist)
 - lem23.md, "A proof that departs from the printed route" → skipped: covered by the #125 comment (followed/bypassed steps, listed separately in the status view)
+- prop21.md, "Link printed proof steps to the Lean lemmas that carry them" → skipped: covered by #125 and its comments (step-to-declaration map, followed/bypassed route note)
+- prop21.md, "Classify problems in a printed proof per step" → commented on #125 (dependence-gap kind; false-step requires a counterexample; per-proof summary in `check`)
+- prop21.md, "Check that a constant does not depend on what it should not" → skipped: covered by #633 (existential scope) and #632 (reordered sibling clause)
+- prop21.md, "Statement-number warning for the second printing" → skipped: duplicate of #640
+- prop24.md, "Record a proof of one claim from another claim (conditional acceptance)" → created #658
+- prop24.md, "Record a hypothesis that a printed proof takes from another statement's proof, not its statement" → commented on #594 (invoked stronger form as a named Lean hypothesis, status listed, blocks "proved")
