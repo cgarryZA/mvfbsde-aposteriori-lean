@@ -13,6 +13,8 @@ import MVFBSDE.Estimator
 import MVFBSDE.Acceptance.AppendixA
 import MVFBSDE.Examples.Coin
 import MVFBSDE.Examples.LinearGenerator
+import MVFBSDE.Examples.Solutions
+import MVFBSDE.Examples.OneCoin
 import MVFBSDE.Acceptance.Section3
 import MVFBSDE.Acceptance.Introduction
 import MVFBSDE.Acceptance.Section2

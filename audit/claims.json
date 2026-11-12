@@ -1626,16 +1626,19 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.rmk21_prp_M_zero"
+     "spec": "MVFBSDE.PaperSpec.rmk21_prp_M_zero",
+     "witness": "MVFBSDE.Acceptance.rmk21_prp_M_zero_hypotheses"
     },
     {
      "name": "the Bernoulli example, as printed",
-     "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp"
+     "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp",
+     "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_hypotheses"
     },
     {
      "name": "the Bernoulli example in dimension one",
      "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp_dim_one",
-     "corrects": "the Bernoulli example, as printed"
+     "corrects": "the Bernoulli example, as printed",
+     "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_dim_one_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -2285,16 +2288,19 @@
    "clauses": [
     {
      "name": "as printed (drift term as in the proof)",
-     "spec": "MVFBSDE.PaperSpec.stab_exp"
+     "spec": "MVFBSDE.PaperSpec.stab_exp",
+     "witness": "MVFBSDE.Acceptance.stab_exp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.stab_exp_adapted",
-     "corrects": "as printed (drift term as in the proof)"
+     "corrects": "as printed (drift term as in the proof)",
+     "witness": "MVFBSDE.Acceptance.stab_exp_adapted_hypotheses"
     },
     {
      "name": "journal printing of the drift term",
-     "spec": "MVFBSDE.PaperSpec.stab_exp_journal"
+     "spec": "MVFBSDE.PaperSpec.stab_exp_journal",
+     "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses"
     }
    ]
   },
@@ -2363,12 +2369,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp"
+     "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp",
+     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_adapted_hypotheses"
     }
    ]
   },
@@ -2409,7 +2417,8 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.linear_existence"
+     "spec": "MVFBSDE.PaperSpec.linear_existence",
+     "witness": "MVFBSDE.Acceptance.linear_existence_hypotheses"
     }
    ]
   },
@@ -2815,12 +2824,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.wp_bwd_imp"
+     "spec": "MVFBSDE.PaperSpec.wp_bwd_imp",
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_adapted_hypotheses"
     }
    ]
   },
@@ -3001,7 +3012,8 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.estimator_reduces_to_intro",
-     "accept": "MVFBSDE.Acceptance.estimator_reduces_to_intro"
+     "accept": "MVFBSDE.Acceptance.estimator_reduces_to_intro",
+     "witness": "MVFBSDE.Acceptance.estimator_reduces_to_intro_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3140,12 +3152,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error"
+     "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error",
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3192,12 +3206,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp"
+     "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp",
+     "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_adapted_hypotheses"
     }
    ]
   },
@@ -3847,12 +3863,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.auxiliary_inSN"
+     "spec": "MVFBSDE.PaperSpec.auxiliary_inSN",
+     "witness": "MVFBSDE.Acceptance.auxiliary_inSN_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.auxiliary_inSN_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.auxiliary_inSN_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3881,7 +3899,8 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.error_law_Theta_bar_bwd_imp",
-     "accept": "MVFBSDE.Acceptance.error_law_Theta_bar_bwd_imp"
+     "accept": "MVFBSDE.Acceptance.error_law_Theta_bar_bwd_imp",
+     "witness": "MVFBSDE.Acceptance.error_law_Theta_bar_bwd_imp_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3942,12 +3961,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp"
+     "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp",
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted_hypotheses"
     }
    ]
   },
@@ -3966,12 +3987,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.constant_dependence"
+     "spec": "MVFBSDE.PaperSpec.constant_dependence",
+     "witness": "MVFBSDE.Acceptance.constant_dependence_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.constant_dependence_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.constant_dependence_adapted_hypotheses"
     }
    ]
   },
@@ -7364,21 +7387,25 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp"
+     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp",
+     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_hypotheses"
     },
     {
      "name": "dependence of the constants",
-     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform"
+     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform",
+     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses"
     },
     {
      "name": "dependence of the constants, with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted_uniform",
-     "corrects": "dependence of the constants"
+     "corrects": "dependence of the constants",
+     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform_hypotheses"
     }
    ]
   },
