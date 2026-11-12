@@ -3172,6 +3172,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted",
+     "accept": "MVFBSDE.Acceptance.estimator_equivalent_to_error_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_adapted_hypotheses"
     }
@@ -3886,6 +3887,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.auxiliary_inSN_adapted",
+     "accept": "MVFBSDE.Acceptance.auxiliary_inSN_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.auxiliary_inSN_adapted_hypotheses"
     }
@@ -3984,6 +3986,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_adapted",
+     "accept": "MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted_hypotheses"
     }
@@ -4010,6 +4013,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.constant_dependence_adapted",
+     "accept": "MVFBSDE.Acceptance.constant_dependence_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.constant_dependence_adapted_hypotheses"
     }

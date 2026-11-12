@@ -70,6 +70,15 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   in its dependence remark). With this, Section 2 is proved under the added adaptedness.
   `Section2Refutations.lean` proves `¬ PaperSpec.wp_bwd_imp` in the formal class only: no
   `refute` mark (item 9).
+- **Theorem 3.2, Remark 3.1, the equivalence sentence, the auxiliary processes in `S_N`** (with
+  adapted coefficients): proved (`Reliability*.lean`, `Acceptance/Section3Reliability.lean`;
+  `audit/notes/thm32-proof.md`): Proposition 2.1 at `λ₀ = 1`, the auxiliary processes as the
+  second system. The printed proofs: three typos and routine justifications omitted; no gap
+  beyond the adaptedness already recorded. **With this, the discrete part (Sections 2–3,
+  Appendix A.1) is proved in Lean under the added adaptedness**, every constant with the
+  dependence the paper prints. What remains of it: reviews of the corrected clauses (#639), the
+  refutations in the paper's class that need one space for all large `N` (item 9), the scalar
+  Bernoulli example, the 122 printed proof steps (item 7).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
