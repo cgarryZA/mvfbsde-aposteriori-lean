@@ -1569,7 +1569,8 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.rmk21_no_prp"
+     "spec": "MVFBSDE.PaperSpec.rmk21_no_prp",
+     "accept": "MVFBSDE.Acceptance.rmk21_no_prp"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -1632,6 +1633,7 @@
     {
      "name": "the Bernoulli example, as printed",
      "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp",
+     "refute": "MVFBSDE.Acceptance.rmk21_bernoulli_prp",
      "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_hypotheses"
     },
     {

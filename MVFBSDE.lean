@@ -19,6 +19,8 @@ import MVFBSDE.Examples.LinearGenerator
 import MVFBSDE.Examples.Solutions
 import MVFBSDE.Examples.OneCoin
 import MVFBSDE.Examples.FutureCoin
+import MVFBSDE.Examples.DriftSource
+import MVFBSDE.Examples.TwoCoins
 import MVFBSDE.Acceptance.Section3
 import MVFBSDE.Acceptance.Introduction
 import MVFBSDE.Acceptance.Section2
