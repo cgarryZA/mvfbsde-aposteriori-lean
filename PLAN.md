@@ -14,10 +14,8 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   (`RSZ:sec3:efficiency-any-grid` is now `part-of` Theorem 3.1). No scope decision reviewed.
 - **Definitions** of Sections 2–3 (`MVFBSDE/Basic.lean` to `Estimator.lean`, plus
   `SpectralNorm`, `IntroEstimator`, `AprioriEstimate`, `Coupling`): 73 of the 75 original units
-  reviewed and promoted, and `errorSq`, `introEstimator`. Not promoted: `Generator.IsAdapted`
-  and its constructor (verdict "narrower": see "Open questions"), `specNorm` and
-  `StabAprioriEstimate` (refused: their reviewers had seen them inside a statement first; give
-  them to a fresh reviewer).
+  reviewed and promoted, and the new ones. Not promoted: `Generator.IsAdapted` and its
+  constructor (verdict "narrower": see "Open questions", MachineChecked #639).
 - **Concrete setting** `MVFBSDE/Examples/`: the coin walk (driving martingale for every
   `T > 0`, `N ≥ 1`), the linear generator ((H.1) with constants 1, adapted), a one-coin setting,
   and solutions of the linear scheme (`linSol`, `walkTuple`).
@@ -31,17 +29,18 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
 - **Reviewed and promoted statements** (no proof yet): Theorems 3.1, 3.2, Remark 3.1, the
   auxiliary processes in `S_N` (as printed), Proposition 2.4 and its dependence clause, Theorem
   2.5, Remark 2.1's PRP claims, the uniform clause of Lemma A.2.
-- **Sent back after review** (`audit/reviews/pending/` holds the reports): Proposition 2.1
-  (`stab_exp` probably false: no measurability of the second generator; the journal clause
-  must be a refutation target), the non-uniform clauses of Lemma A.2 (constant after the
-  solutions: nearly vacuous), `estimator_equivalent_to_error` (needs `∃ N₀`), the Bernoulli
-  clauses of Remark 2.1 (too narrow). Reviewer i's report covers Corollary 2.2, Lemma 2.3 and
-  the λ = 1 sentence too (faithful with representation choices) but is not promoted, since it
-  also holds the Proposition 2.1 verdicts: re-review those three with the fixed statements.
+- **Fixed after the first reviews and re-reviewed** (`53cdd41`, reviewer l, promoted): our
+  translation errors in Lemma A.2 (now the uniform statement, as the lemma prints), the
+  equivalence sentence (now for large `N`) and Remark 2.1's example (any two-valued
+  coordinates); Proposition 2.1 asks measurability of the second generator so that its
+  expectations are defined (a reading, not a correction). Corollary 2.2, Lemma 2.3 and the
+  λ = 1 sentence are reviewed too. `stab_exp_journal` and `rmk21_bernoulli_prp` (general `d`)
+  are refutation targets; their refutations must not use the uniformity over the driving
+  martingale that the Lean statements add (READINGS row 38).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
-  `audit/notes/mc-feedback/` (not yet filed as issues).
+  `audit/notes/mc-feedback/`; `FILED.md` there maps each item to its issue (#619–#651).
 
 ## How the work is run
 
