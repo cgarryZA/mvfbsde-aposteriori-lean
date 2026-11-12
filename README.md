@@ -8,9 +8,10 @@ A Lean 4 + Mathlib formalisation, in progress, of
 > [arXiv:2007.07731](https://arxiv.org/abs/2007.07731).
 
 **Status: nothing is formalised yet.** The library `MVFBSDE` declares nothing. The claim
-inventory (`audit/claims.json`) holds the paper's 22 numbered statements, none of them stated in
-Lean. `machinechecked check` prints the current count of every status; that output, not this
-paragraph, is the record.
+inventory (`audit/claims.json`) lists 302 claims of the paper: its 22 numbered statements, the
+definitions and standing settings, the claims made in running text, and 122 steps of its
+proofs. None is stated in Lean, and no scope decision is reviewed. `machinechecked check` prints
+the current count of every status; that output, not this paragraph, is the record.
 
 ## The two versions of the paper
 
