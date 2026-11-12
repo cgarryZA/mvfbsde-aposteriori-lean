@@ -4395,7 +4395,19 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.BrownianSetting",
+      "MVFBSDE.BrownianSetting.rawFiltration",
+      "MVFBSDE.BrownianSetting.filtration",
+      "MVFBSDE.BrownianSetting.W",
+      "MVFBSDE.BrownianSetting.gridW"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "eb7d51c85639506f1b32d619314932393a393c80d4b072b2bd9a567dfbada8cf",
@@ -4439,7 +4451,20 @@
    "scope": "definition",
    "scope_note": "the equation itself is displayed in the Introduction (owned by that part's inventory); this entry records how Section 4 uses it",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.SolvesMVFBSDE",
+      "MVFBSDE.InM2",
+      "MVFBSDE.tripleProcess",
+      "MVFBSDE.IsItoIntegrand",
+      "MVFBSDE.extendByZero",
+      "MVFBSDE.BrownianSetting.itoIntegral"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "2d440e825ac28ced6f5f24dac5928ebafe2adf2c734f3eb22d455b5923a97bc8",
@@ -4488,7 +4513,15 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.TimeRegularity"
+     ]
+    }
+   ]
   },
   {
    "id": "RSZ:eq:error_T",
@@ -4504,7 +4537,15 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.errCont"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "d5edc6b6e2ced10d83e7fc83b17bb2ea8795b337e13e73f4c8e7302622284ff9",
@@ -4556,7 +4597,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.errGrid",
+      "MVFBSDE.zBar"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "fcf37f8d56a4eed3b1d8f47f4ce88082d5d0134e94a7bf8261024049b0f72308",
@@ -4606,7 +4656,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.pathRegularity",
+      "MVFBSDE.zBar"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "66165e49c44726f1e7ad65e972cbfca0a16937fd0173248cdb671b31a132053d",
@@ -5419,7 +5478,20 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Trial",
+      "MVFBSDE.deepState",
+      "MVFBSDE.deepX",
+      "MVFBSDE.deepY",
+      "MVFBSDE.deepZ",
+      "MVFBSDE.deepTuple"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "5dac151592a86f6f8ffebb7d03fcd2c31a62aec25e0d0de212a99ad53dbd614c",
@@ -5462,7 +5534,18 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.trialFamily",
+      "MVFBSDE.LinearGrowth",
+      "MVFBSDE.Trial.Admissible",
+      "MVFBSDE.terminalLoss"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "00ddd6542adc5d4fcdac813a30443b141462fb368735f04241262b7b96bcdf0e",

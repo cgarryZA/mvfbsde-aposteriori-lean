@@ -6,6 +6,11 @@ Authors: Christian Garry
 import LevyStochCalc.Brownian.Multidim
 import LevyStochCalc.Brownian.MultidimIto
 import LevyStochCalc.Brownian.AugmentedFiltration
+import MVFBSDEContinuous.Setting
+import MVFBSDEContinuous.Ito
+import MVFBSDEContinuous.Equation
+import MVFBSDEContinuous.Error
+import MVFBSDEContinuous.DeepBSDE
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
