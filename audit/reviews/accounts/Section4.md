@@ -140,3 +140,77 @@ hypotheses at one instance:
 
 The witnesses of the printed clauses refuted (or to be refuted) are the same as those of the
 corrected ones: the hypotheses do not differ.
+
+## Remark 3.1 for the constants of Section 4 (`RSZ:rmk:constant_dependence`, clauses 3–8)
+
+Statements in `MVFBSDEContinuous/PaperSpec/Section4.lean`; proofs and witnesses in
+`MVFBSDEContinuous/Acceptance/Section4Dependence.lean`. Line numbers are those of arXiv v3.
+
+**What the paper prints.** Remark 3.1 (l. 2138–2152) says the constant of Theorem 3.2 depends on
+`T, α, β₁, β₂, L` and three spectral norms (of `G`, of `(G^*G)^{-1}G^*` when `m ≥ n`, of
+`(GG^*)^{-1}G` when `n ≥ m`), in particular not explicitly on `m, n, d`, and that "similar
+remarks also apply" to the constant `C` of Proposition 4.1, Theorem 4.2 and Corollary 4.3. The
+footnote to Proposition 4.1 (l. 2706–2714) points back to the remark for all three.
+
+**What the propositions say.** For each of the three results, in Remark 3.1's uniform order:
+`∀ T > 0, ∀ α β₁ β₂ L κ κ₁ κ₂, ∃ C > 0`, then `∀ n m d > 0, ∀ G` with the three spectral norms
+equal to `κ, κ₁, κ₂` (each of the last two only in its case), then the space, the Brownian
+setting, `ξ₀`, the generator, (H.1), (adaptedness for the `_adapted` clauses), the modulus `ω̄`
+with (H.2), the trial families (Corollary 4.3 only), the solution of (1.1), then `∃ N₀, ∀ N ≥ N₀`
+and the bound of the printed statement with that `C`. "No explicit dependence on the dimensions"
+is the content: `C` is chosen before them.
+
+- `time_error_constant_dependence` (Proposition 4.1 as printed), `_adapted` (corrects it).
+- `a_posterior_conts_constant_dependence`: the four inequalities of `a_posterior_conts` (the
+  printed Theorem 4.2, with the `ERR_π` sentence). `_adapted` (corrects it): the three true
+  inequalities of `a_posterior_conts_adapted` (`ERR ≤ C(R + ℰ_π)`, `ERR_π ≤ C(R + ℰ_π)`,
+  `ℰ_π ≤ C(R + ERR_π)`), without the false bound of `ℰ_π` by `ERR`.
+- `deep_bsde_constant_dependence` (Corollary 4.3 as printed), `_adapted` (corrects it).
+
+**Choices.**
+
+1. *What else `C` may depend on: the modulus of (H.2).* (H.2) (l. 2418–2425) carries no constant:
+   only the function `ω̄`, which enters each bound through `ω̄(τ_N)²`. It has no Lipschitz
+   constant of its own. The proofs say their generic constant depends "only on the constants
+   appearing in (H.1)" (Theorem 4.2, l. 2784–2786; Proposition 4.1, l. 5870–5873, "on constants
+   in (H.1) but independent of `N`"). So `C` is chosen before `ω̄`, as before the generator. This
+   is the stronger reading. The weaker one (`C` after `ω̄`) is implied by it. READINGS row 64.
+2. *What else `C` may depend on: the solution, `ξ₀`, the trial families.* The remark lists none
+   of them, and the proofs' constants are those of (H.1). So `C` comes before them. The linear
+   growth constants of the trial functions do not enter.
+3. *The threshold `N₀`.* The remark speaks of `C` only. `N₀` stays where the printed statements
+   put it, after the solution (and so after the generator, as in the Section 3 clauses).
+4. *Spectral norms.* The same encoding as `constant_dependence` (Section 3). `m ≥ n` is
+   `n ≤ m`. In the square case both conditions apply.
+5. *Theorem 4.2 as printed.* The remark is about the printed theorem, so the printed clause
+   carries all four inequalities. It is false in the formal class, because it implies
+   `a_posterior_conts`, which is refuted (`Acceptance.a_posterior_conts`). The theorem
+   `¬ PaperSpec.a_posterior_conts_constant_dependence` is in the module. Like that refutation,
+   it carries no `refute` mark until the filtration is identified (READINGS 59).
+
+**Witnesses.** `<name>_hypotheses` for each of the six: `κ = κ₁ = κ₂ = 1` (the spectral norms
+of `G = I_1`, from `constant_dependence_hypotheses`) together with the Section 4 witness of the
+underlying statement (`time_error_hypotheses`, `efficient_T_hypotheses`,
+`deep_bsde_hypotheses` and their adapted forms). The uniform statements quantify over every
+dimension, so one instance in dimension one shows only that the hypotheses are jointly
+satisfiable, not that they are uniformly so. They are, trivially: the hypotheses after `C` do not
+mention `C`.
+
+**Proofs (adapted clauses).** The constant of Proposition 4.1 is
+`C₂ · timeErrorConst T L 1`, with `C₂` the uniform constant of Theorem 3.2
+(`constant_dependence_adapted`) and `timeErrorConst T L 1 = (2 + 4T)(2T + 8L²(T + 1)) + 3`.
+The earlier constant had `d` in place of `1`. It came from Cauchy–Schwarz over the coordinates
+of `W` in the matrix Itô bound. The new bound `meanSq_ito_sub_euler_le_iso`
+(`MVFBSDEContinuous/TimeError/ItoIso.lean`) writes the residual of each entry `(a, l)` as one Itô
+integral against `W^l` (`ito_sub_euler_ae_eq`). Itô integrals against distinct coordinates are
+orthogonal in `L²` (LevyStochCalc's `integral_stochasticIntegral_mul_eq_zero`), so the second
+moment of the row sum is the sum of the second moments. Theorem 4.2's constant is
+`thm42Const C₁ C₂ C₃`, with `C₃` the constant of Theorem 3.1, which depends on `T, L` only.
+Corollary 4.3's constant is that of Theorem 4.2. The thresholds come from Theorems 2.5 and 3.2
+and are chosen after the generator.
+
+**Classification.** The remark's justification is "examining the proofs carefully". For
+Section 4 it is a **routine justification omitted**: the constants of the printed proofs depend
+on (H.1) only, and the matrix Itô isometry they use has no dimension factor. The dimension
+factor of the earlier Lean constant came from the Lean proof, not from the paper. No new gap. The
+printed Theorem 4.2 clause inherits the known false step (FINDINGS 3).

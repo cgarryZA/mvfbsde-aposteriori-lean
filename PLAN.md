@@ -96,19 +96,18 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   `ERR_π`, the bound of `ERR` by the estimator, and the three under one constant
   (`Acceptance/Section4Estimates.lean`, `audit/notes/thm42-proof.md`). The printed step that
   concludes the bound by `ERR` is false (the terminal values are not in `ERR`); the rest of the
-  printed proof holds, with two typos. These bounds are proved for each fixed dimension: the
-  constant of the Lean proof of Proposition 4.1 carries a factor `d` (Cauchy–Schwarz across
-  Brownian coordinates). Remark 3.1 claims more: the constant has no explicit dependence on
-  `m, n, d`, and "similar remarks" apply to Proposition 4.1, Theorem 4.2 and Corollary 4.3. That
-  claim is not yet stated for Section 4 (the inventory's Remark 3.1 clauses cover Theorem 3.2
-  only), nor proved: an open obligation of the formalisation, not a finding against the paper
-  (the full matrix Itô isometry has no dimension factor). Besides reviews, Section 4 still owes:
-  these dependence clauses and their proofs; the identification of the filtration (row 59);
-  Lemma A.3 as printed (not settled by the alternative route to Proposition 4.1); the printed
-  clauses of Corollary 4.3 and Remark 4.3 without adaptedness (undecided). Corollary 4.3 and
-  Remark 4.3 are proved with adapted coefficients, each for fixed dimension (Corollary 4.3's
-  constant inherits Proposition 4.1's factor `d`). Next: the dimension-free constants (in
-  progress).
+  printed proof holds, with two typos. Remark 3.1's "similar remarks" for
+  Proposition 4.1, Theorem 4.2 and Corollary 4.3 (no explicit dependence of `C` on `m, n, d`)
+  are six further clauses of `RSZ:rmk:constant_dependence`, as printed and with adapted
+  coefficients, `C` chosen before the dimensions and before the modulus of (H.2) (READINGS 64).
+  The adapted ones are proved (`Acceptance/Section4Dependence.lean`): the factor `d` of the
+  earlier Lean constant of Proposition 4.1 (Cauchy–Schwarz across Brownian coordinates) is
+  replaced by the matrix Itô isometry (`TimeError/ItoIso.lean`). Corollary 4.3 and Remark 4.3 are
+  proved with adapted coefficients. The printed Theorem 4.2 clause implies the refuted
+  `a_posterior_conts` (no `refute` mark, as above). Besides reviews, Section 4 still owes: the
+  identification of the filtration (row 59); Lemma A.3 as printed (not settled by the
+  alternative route to Proposition 4.1); the printed clauses of Corollary 4.3 and Remark 4.3
+  without adaptedness (undecided).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

@@ -8,6 +8,7 @@ import MVFBSDEContinuous.Error
 import MVFBSDEContinuous.DeepBSDE
 import MVFBSDE.Estimator
 import MVFBSDE.Scheme
+import MVFBSDE.SpectralNorm
 
 /-!
 # Statements of Section 4
@@ -449,5 +450,159 @@ def rmk43_loss_adapted : Prop :=
                 (meanSq P (fun ω => deepY P T N ξ₀ gen (S.gridW T N) c 0 ω - Y 0 ω)
                   + ∑ i : Fin N, meanSq P (fun ω => deepZ P T N ξ₀ gen (S.gridW T N) c i ω
                       - zBar P S.filtration T N Z i ω) * ENNReal.ofReal (stepSize T N)))
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Proposition 4.1 (Proposition 4.2 of the
+journal version), as printed: the constant `C` of `time_error` depends only on
+`T, α, β₁, β₂, L` and the spectral norms of `G`, of `(G^*G)^{-1}G^*` when `m ≥ n` and of
+`(GG^*)^{-1}G` when `n ≥ m`; it is chosen before the dimensions, the space, the generator, the
+modulus `ω̄` of (H.2) and the solution. The threshold `N₀` comes after the solution. -/
+def time_error_constant_dependence : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDE S T ξ₀ gen X Y Z →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+        errGrid P S.filtration T N X Y Z u.X u.Y u.Z + meanSq P (u.M (Fin.last N))
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Proposition 4.1 (Proposition 4.2 of the
+journal version) with adapted coefficients: the statement of `time_error_constant_dependence` for
+generators that are also adapted (`Generator.IsAdapted`). -/
+def time_error_constant_dependence_adapted : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDE S T ξ₀ gen X Y Z →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+        errGrid P S.filtration T N X Y Z u.X u.Y u.Z + meanSq P (u.M (Fin.last N))
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Theorem 4.2 (Theorem 4.3 of the journal
+version), as printed: the four inequalities of `a_posterior_conts` hold with one constant `C`
+that depends only on `T, α, β₁, β₂, L` and the three spectral norms of Remark 3.1, chosen before
+the dimensions, the space, the generator, the modulus `ω̄` and the solution. -/
+def a_posterior_conts_constant_dependence : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDE S T ξ₀ gen X Y Z →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xh : Fin (N + 1) → Ω → Vec n) (Yh : Fin (N + 1) → Ω → Vec m) (Zh : Fin N → Ω → Mat m d),
+        InSN0 P S.filtration T N (S.gridW T N) (Tuple.ofTriple Xh Yh Zh) →
+        errCont P T N X Y Z Xh Yh Zh ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z + errCont P T N X Y Z Xh Yh Zh) ∧
+        errGrid P S.filtration T N X Y Z Xh Yh Zh
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z + errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Theorem 4.2 (Theorem 4.3 of the journal
+version), corrected: with adapted coefficients (`Generator.IsAdapted`), the three inequalities of
+`a_posterior_conts_adapted` (`ERR ≤ C (R + ℰ_π)`, `ERR_π ≤ C (R + ℰ_π)`, `ℰ_π ≤ C (R + ERR_π)`)
+with a constant chosen as in `a_posterior_conts_constant_dependence`. -/
+def a_posterior_conts_constant_dependence_adapted : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDE S T ξ₀ gen X Y Z →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xh : Fin (N + 1) → Ω → Vec n) (Yh : Fin (N + 1) → Ω → Vec m) (Zh : Fin N → Ω → Mat m d),
+        InSN0 P S.filtration T N (S.gridW T N) (Tuple.ofTriple Xh Yh Zh) →
+        errCont P T N X Y Z Xh Yh Zh ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        errGrid P S.filtration T N X Y Z Xh Yh Zh
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z + errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Corollary 4.3 (Corollary 4.5 of the
+journal version), as printed: the constant `C` of `deep_bsde` depends only on `T, α, β₁, β₂, L`
+and the three spectral norms of Remark 3.1, chosen before the dimensions, the space, the
+generator, the modulus `ω̄`, the trial families and the solution. -/
+def deep_bsde_constant_dependence : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (𝒴 : ℕ → Set (Vec n → Vec m)) (𝒵 : ∀ N : ℕ, Fin N → Set (Vec n → Mat m d)),
+      (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+      (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), LinearGrowth c.y₀ ∧ ∀ i, LinearGrowth (c.z i)) →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDE S T ξ₀ gen X Y Z →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ c ∈ trialFamily (𝒴 N) (𝒵 N),
+        errCont P T N X Y Z (deepX P T N ξ₀ gen (S.gridW T N) c)
+            (deepY P T N ξ₀ gen (S.gridW T N) c) (deepZ P T N ξ₀ gen (S.gridW T N) c)
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + terminalLoss P T N ξ₀ gen (S.gridW T N) c)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Corollary 4.3 (Corollary 4.5 of the
+journal version) with adapted coefficients: the statement of `deep_bsde_constant_dependence` for
+generators that are also adapted (`Generator.IsAdapted`). -/
+def deep_bsde_constant_dependence_adapted : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (𝒴 : ℕ → Set (Vec n → Vec m)) (𝒵 : ∀ N : ℕ, Fin N → Set (Vec n → Mat m d)),
+      (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+      (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), LinearGrowth c.y₀ ∧ ∀ i, LinearGrowth (c.z i)) →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDE S T ξ₀ gen X Y Z →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ c ∈ trialFamily (𝒴 N) (𝒵 N),
+        errCont P T N X Y Z (deepX P T N ξ₀ gen (S.gridW T N) c)
+            (deepY P T N ξ₀ gen (S.gridW T N) c) (deepZ P T N ξ₀ gen (S.gridW T N) c)
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + terminalLoss P T N ξ₀ gen (S.gridW T N) c)
 
 end MVFBSDE.PaperSpec

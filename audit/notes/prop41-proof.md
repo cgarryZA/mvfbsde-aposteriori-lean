@@ -23,10 +23,15 @@ the comparison tuple is taken to be `0`, not `∫(Z − Z̄) dW`.
    gives `errorSq(û, u) ≤ C₂ ℰ_π(û)` for `N ≥ N₀`. `errorSq(û, u)` is exactly the left side of
    Proposition 4.1, because `𝔼|0 − M^π_N|² = 𝔼|M^π_N|²`. The constant is `C₂ K`.
 
-The constant depends on `d` (Cauchy–Schwarz over the coordinates of `W` in the matrix Itô
-bound). The statement does not restrict what `C` depends on (the paper's remark on dependence is
-not part of `time_error_adapted`). The orthogonality of Itô integrals against distinct
-coordinates (LevyStochCalc's `integral_stochasticIntegral_mul_eq_zero`) would remove the factor.
+The constant of `time_error_adapted` depends on `d` (Cauchy–Schwarz over the coordinates of `W`
+in the matrix Itô bound `meanSq_ito_sub_euler_le`), which that statement allows. The dimension-free
+form, for Remark 3.1's clause `time_error_constant_dependence_adapted`
+(`Acceptance/Section4Dependence.lean`), replaces it by the matrix Itô isometry
+`meanSq_ito_sub_euler_le_iso` (`TimeError/ItoIso.lean`): the residual of each entry is one Itô
+integral against one coordinate (`ito_sub_euler_ae_eq`), and integrals against distinct
+coordinates are orthogonal (LevyStochCalc's `integral_stochasticIntegral_mul_eq_zero`). The
+constant is then `C₂ · timeErrorConst T L 1` with `C₂` the uniform constant of Theorem 3.2.
+`estimator_gridTuple_le_of` takes the factor of the Itô bound as a parameter.
 
 ## Why not the printed route
 

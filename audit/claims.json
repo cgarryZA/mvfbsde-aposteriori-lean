@@ -4016,6 +4016,42 @@
      "accept": "MVFBSDE.Acceptance.constant_dependence_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.constant_dependence_adapted_hypotheses"
+    },
+    {
+     "name": "Proposition 4.1, as printed",
+     "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence",
+     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses"
+    },
+    {
+     "name": "Proposition 4.1, with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted",
+     "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted",
+     "corrects": "Proposition 4.1, as printed",
+     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_hypotheses"
+    },
+    {
+     "name": "Theorem 4.2, as printed",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses"
+    },
+    {
+     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted",
+     "corrects": "Theorem 4.2, as printed",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_hypotheses"
+    },
+    {
+     "name": "Corollary 4.3, as printed",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses"
+    },
+    {
+     "name": "Corollary 4.3, with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted",
+     "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted",
+     "corrects": "Corollary 4.3, as printed",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_hypotheses"
     }
    ]
   },
