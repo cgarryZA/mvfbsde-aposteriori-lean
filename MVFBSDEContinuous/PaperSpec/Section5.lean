@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import MVFBSDEContinuous.Examples5.Hybrid
 import MVFBSDEContinuous.Examples5.CuckerSmale
+import MVFBSDEContinuous.Examples5.GridError
 import MVFBSDEContinuous.Setting
 import MVFBSDEContinuous.Error
 import MVFBSDEContinuous.DeepBSDE
@@ -31,7 +32,9 @@ the initial values of (5.8) are square integrable and `𝓕_0`-measurable.
 Two printed claims are false (`audit/FINDINGS.md`, items 4 and 5): (5.1) satisfies (H.1) with
 the printed constants only when `c_g > 0` (`lq_H1` as printed, `lq_H1_pos_cg` corrected), and
 (5.8) with `β = 0` satisfies (H.2) but not (H.1) (`cs_linear_H1_H2` as printed,
-`cs_linear_H2_not_H1` corrected).
+`cs_linear_H2_not_H1` corrected). The rate `O(N^{-2})` of (5.5) is stated as printed
+(`lq_true_error`) beside a corrected remainder `O(N^{-1} rhs^{1/2} + N^{-2})` for `c_g ≥ 0`
+(`lq_true_error_relative`); `audit/FINDINGS.md` item 15 gives the evidence against the printed rate.
 -/
 
 noncomputable section
@@ -104,10 +107,11 @@ def lq_Z : Prop :=
       ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc 0 T))),
         Z p.2 p.1 = oneMat (s * lqEta cα cx cg T p.2)
 
-/-- The true error (5.5) (lines 3478–3492): for a solution `(X, Y, Z)` of (5.1) and, for each
-`N`, a numerical solution of the hybrid scheme on `π_N` (indicator basis with `K_N ≥ 3`
-functions on `[x_min, x_max]`, weights `α^N_i, β^N_i`), the squared error
-`max_{i ≤ N}(𝔼|X_{t_i} - X̂_i|² + 𝔼|Y_{t_i} - Ŷ_i|²) + ∑_{i<N} 𝔼|Z̄_i - Ẑ_i|² τ_N` equals
+/-- The true error (5.5) (lines 3478–3492), as printed: for a solution `(X, Y, Z)` of (5.1) and,
+for each `N`, a numerical solution of the hybrid scheme on `π_N` (indicator basis with `K_N ≥ 3`
+functions on `[x_min, x_max]`, weights `α^N_i, β^N_i`), the squared grid error
+`max_{i ≤ N}(𝔼|X_{t_i} - X̂_i|² + 𝔼|Y_{t_i} - Ŷ_i|²) + ∑_{i<N} 𝔼|Z_{t_i} - Ẑ_i|² τ_N`, with `Z`
+at the grid times given by its explicit version `Z_t = σ η_t`, equals
 `max_{i ≤ N}(𝔼|X^MS_i - X̂_i|² + 𝔼|η_{t_i} X^MS_i + ξ_{t_i} - Ŷ_i|²)
 + ∑_{i<N} 𝔼|σ η_{t_i} - Ẑ_i|² τ_N` up to `O(N^{-2})`, the constant depending on the family. -/
 def lq_true_error : Prop :=
@@ -125,14 +129,46 @@ def lq_true_error : Prop :=
       let Zh := hybridZ cα s x0 T N yh zh w
       let m : ℝ → ℝ := fun r => ∫ ω, Y r ω 0 ∂P
       let XMS := lqXMS cα s x0 cx h cg T m N w
-      let lhs := errGrid P S.filtration T N X Y Z (fun i ω => oneVec (Xh i ω))
-        (fun i ω => oneVec (Yh i ω)) (fun i ω => oneMat (Zh i ω))
+      let lhs := errGridAt P T N X Y
+        (fun i _ => oneMat (s * lqEta cα cx cg T (gridTime T N i)))
+        (fun i ω => oneVec (Xh i ω)) (fun i ω => oneVec (Yh i ω)) (fun i ω => oneMat (Zh i ω))
       let rhs := (⨆ i : Fin (N + 1), meanSq P (fun ω => XMS i ω - Xh i ω)
           + meanSq P (fun ω => lqEta cα cx cg T (gridTime T N i) * XMS i ω
             + lqXi cα cx h cg T m (gridTime T N i) - Yh i ω))
         + ∑ i : Fin N, meanSq P (fun ω => s * lqEta cα cx cg T (gridTime T N i) - Zh i ω)
           * ENNReal.ofReal (stepSize T N)
       lhs ≤ rhs + ENNReal.ofReal (C / (N : ℝ) ^ 2) ∧ rhs ≤ lhs + ENNReal.ofReal (C / (N : ℝ) ^ 2)
+
+/-- The true error (5.5) (lines 3478–3492), corrected, for `c_g ≥ 0`: with the two sides `lhs`,
+`rhs` of `lq_true_error`, there is a constant `C`, not depending on the numerical solution, with
+`|lhs - rhs| ≤ C (N^{-1} rhs^{1/2} + N^{-2})` for every family of numerical solutions and every
+`N`. The remainder is `O(N^{-2})` when `rhs` is. -/
+def lq_true_error_relative : Prop :=
+  ∀ x0 T cα s cx h cg : ℝ, 0 < x0 → 0 < T → 0 < cα → 0 < s → 0 < cx → 0 < h → 0 ≤ cg →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P 1) (X Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1),
+      SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →
+    ∃ C : ℝ, ∀ (K : ℕ → ℕ), (∀ N, 3 ≤ K N) → ∀ (xmin xmax : ℝ)
+      (a b : ∀ N : ℕ, Fin N → Fin (K N) → ℝ), ∀ N : ℕ, 1 ≤ N →
+      let w : Fin (N + 1) → Ω → ℝ := fun i ω => S.gridW T N i ω 0
+      let yh : Fin N → ℝ → ℝ := fun i => weightField (indicatorBasis xmin xmax (K N)) (a N i)
+      let zh : Fin N → ℝ → ℝ := fun i => weightField (indicatorBasis xmin xmax (K N)) (b N i)
+      let Xh := hybridX cα s x0 T N yh w
+      let Yh := hybridY cα s x0 cg T N yh w
+      let Zh := hybridZ cα s x0 T N yh zh w
+      let m : ℝ → ℝ := fun r => ∫ ω, Y r ω 0 ∂P
+      let XMS := lqXMS cα s x0 cx h cg T m N w
+      let lhs := errGridAt P T N X Y
+        (fun i _ => oneMat (s * lqEta cα cx cg T (gridTime T N i)))
+        (fun i ω => oneVec (Xh i ω)) (fun i ω => oneVec (Yh i ω)) (fun i ω => oneMat (Zh i ω))
+      let rhs := (⨆ i : Fin (N + 1), meanSq P (fun ω => XMS i ω - Xh i ω)
+          + meanSq P (fun ω => lqEta cα cx cg T (gridTime T N i) * XMS i ω
+            + lqXi cα cx h cg T m (gridTime T N i) - Yh i ω))
+        + ∑ i : Fin N, meanSq P (fun ω => s * lqEta cα cx cg T (gridTime T N i) - Zh i ω)
+          * ENNReal.ofReal (stepSize T N)
+      let rem := ENNReal.ofReal C * (rhs ^ (1 / 2 : ℝ) * ENNReal.ofReal (1 / (N : ℝ))
+        + ENNReal.ofReal (1 / (N : ℝ) ^ 2))
+      lhs ≤ rhs + rem ∧ rhs ≤ lhs + rem
 
 /-- Section 5.1 (lines 3489–3492): for the forward equation of (5.1) with the drift
 `-(1/c_α)(η_t x + ξ_t)` and the constant diffusion `σ`, one step of the Milstein scheme is one
@@ -261,6 +297,22 @@ def cs_reduction : Prop :=
       SolvesMVFBSDE S T v0 (csReduced Ω n γ σ) (fun t ω => sndHalf (X t ω))
         (fun t ω => sndHalf (Y t ω))
         (fun t ω => WithLp.toLp 2 fun q : Fin n × Fin n => Z t ω (Fin.natAdd n q.1, q.2))
+
+/-- The reduction of Section 5.2 (lines 4006–4013), converse: for `β = 0`, every solution
+`(V, Y², Z²)` of `csReduced` with initial value `v_0` is the velocity, second adjoint and second
+control block of a solution of (5.8) whose first adjoint and first control block vanish. -/
+def cs_reduction_converse : Prop :=
+  ∀ n : ℕ, 0 < n → ∀ T : ℝ, 0 < T → ∀ γ : ℝ, 0 < γ → ∀ σ : Matrix (Fin n) (Fin n) ℝ,
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P n) (x0 v0 : Ω → Vec n),
+      MemL2At P (S.filtration 0) x0 → MemL2At P (S.filtration 0) v0 →
+    ∀ (V Y2 : ℝ → Ω → Vec n) (Z2 : ℝ → Ω → Mat n n),
+      SolvesMVFBSDE S T v0 (csReduced Ω n γ σ) V Y2 Z2 →
+      ∃ (X Y : ℝ → Ω → Vec (n + n)) (Z : ℝ → Ω → Mat (n + n) n),
+        SolvesMVFBSDE S T (csInit x0 v0) (csGenerator Ω n 0 γ σ) X Y Z ∧
+        (∀ t ω, sndHalf (X t ω) = V t ω ∧ Y t ω = pairVec 0 (Y2 t ω)) ∧
+        ∀ t ω (i k : Fin n), Z t ω (Fin.castAdd n i, k) = 0 ∧
+          Z t ω (Fin.natAdd n i, k) = Z2 t ω (i, k)
 
 /-- The terminal loss (5.12) (lines 4025–4034): for the output
 `(V̂, Ŷ², Ẑ²)` of the deep BSDE scheme for the reduced system `csReduced` on `π_N` from

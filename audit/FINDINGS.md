@@ -131,6 +131,27 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     Brownian increments for the continuous problem. They are read as summaries, part of the
     theorems they point to.
 
+## Expected false as printed; not yet refuted in Lean
+
+15. **Section 5.1, the remainder `O(N^{-2})` in (5.5)** (lines 3478–3492). Read with `Z_{t_i}`
+    the explicit version `σ η_{t_i}` (READINGS rows 69 and 75), the two control sums agree exactly and,
+    with `e_i = X_{t_i} - X^MS_i`, the difference of the two sides comes from
+    `2𝔼[e_i (X^MS_i - X̂_i)] + 𝔼|e_i|²` and the corresponding `Y` terms, `Y_{t_i} = η_{t_i} X_{t_i}
+    + ξ_{t_i}`. Strong order one gives `𝔼|e_i|² = O(N^{-2})`, but the cross term is only
+    `O(N^{-1})` times the error of the numerical solution: the mean `𝔼 e_i` is the weak error of
+    the Euler scheme of the mean equation, of exact order `N^{-1}`. Numerically (exact Gaussian
+    second moments on a fine grid; `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`, `h̄ = 3`,
+    `c_g = 2`, so that `η ≡ 2`; `K = 3`, `ŷ_i ≡ -5`, `ẑ_i ≡ 0` for every `N`, a fixed bounded
+    family) the left side minus the right side is `-28.0/N` to three digits for
+    `N = 4, …, 128`, so no `C` gives `O(N^{-2})`. With the constants `ŷ_i ≡ 𝔼 Y_{t_i}`, close to
+    the true field, the difference is about `9/N²`: the printed rate holds when the
+    numerical error is itself small, which is what the corrected clause
+    (`lq_true_error_relative`: remainder `C(N^{-1} rhs^{1/2} + N^{-2})`, `C` independent of the
+    numerical solution, `c_g ≥ 0`) says. A Lean refutation needs an explicit solution of (5.1)
+    at these parameters (pathwise: an Ornstein–Uhlenbeck process, since `η` is constant) and a
+    lower bound on the Euler weak error; `audit/notes/sec5-proofs.md` gives the route.
+    Status: a calculation and numerical evidence, not yet established in Lean.
+
 ## Typographical
 
 `ξ̄₀ ∈ L²(ℱ₀; ℝ^m)` for `ℝ^n` (line 1233, and Lemma A.2); "for ℙ-a.s. ω" in front of an

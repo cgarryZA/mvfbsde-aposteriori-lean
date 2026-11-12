@@ -59,23 +59,35 @@ LevyStochCalc's Itô integral is available, but not an Itô formula for products
 deterministic `C¹` functions. Classification of the printed derivation: routine justification
 omitted (cited to a textbook).
 
-**`lq_true_error`** (stated, not proved). (5.5): the grid error of the hybrid output equals the
-same expression with `X` replaced by `X^MS` and `Y_{t_i}`, `Z_i` by `η_{t_i} X^MS_i + ξ_{t_i}`,
-`σ η_{t_i}`, up to `O(N^{-2})`. Readings: `Z_i` is `Z̄_i` (the left side is `errGrid`); a
-numerical solution is given for each `N` (indicator basis, `K_N ≥ 3`, arbitrary weights);
-`O(N^{-2})` is `∃ C` after the family, both inequalities in `[0, ∞]`. I think this claim is
-false as printed, though I have not refuted it in Lean: the difference of the two squared
-errors is `𝔼[(X - X^MS)(X + X^MS - 2X̂)]`, which Cauchy–Schwarz bounds by
-`O(N^{-1}) · (𝔼|X^MS - X̂|²)^{1/2} + O(N^{-2})`, and its first part does not vanish in general
-(for constant decoupling functions, `𝔼[X_{t_i} - X^MS_i]` is the weak error of the Euler scheme
-of a linear ODE with time-dependent coefficients, of exact order `N^{-1}`, multiplied by
-`𝔼[X + X^MS - 2X̂]`, of order one). Only the squared distance `𝔼|X_{t_i} - X^MS_i|²` is
-`O(N^{-2})` (strong order one for additive noise). The `Z` part differs by `|Z̄_i - σ η_{t_i}|`
-of order `N^{-1}` in the same way. Classification: a false step (the error of an approximation
-of order `N^{-1}` in the root-mean-square is turned into an `O(N^{-2})` error of the squared
-quantities); harmless for the experiments, where the errors are much larger. A refutation
-needs the solution of (5.1) (so `lq_decouple`), an explicit family (constant `ŷ`, `ẑ`) and the
-exact Euler weak error.
+**`lq_true_error`** (stated as printed, not proved, expected false). (5.5): the grid error of
+the hybrid output equals the same expression with `X` replaced by `X^MS` and `Y_{t_i}`, `Z_i` by
+`η_{t_i} X^MS_i + ξ_{t_i}`, `σ η_{t_i}`, up to `O(N^{-2})`. Readings: the left side is
+`errGridAt` (READINGS row 75), the error at the grid times, with `X_{t_i}`, `Y_{t_i}` the values
+of the given solution and `Z_{t_i}` the explicit version `σ η_{t_i}` that the paper has just
+given (lines 3335–3338): a solution's `Z` is determined only `dt ⊗ dP`-almost everywhere, so its
+value at a grid time is not determined, and the conditional average `Z̄_i` of `errGrid` would
+add a term of order `N^{-1}` that the paper does not print. With this reading the two control
+sums are identical. A numerical solution is given for each `N` (indicator basis, `K_N ≥ 3`,
+arbitrary weights); `O(N^{-2})` is `∃ C` after the family, both inequalities in `[0, ∞]`.
+
+Why I expect it to be false: with `e_i = X_{t_i} - X^MS_i` and `Y_{t_i} = η_{t_i} X_{t_i} + ξ_{t_i}`,
+the `i`-th term of the left side minus that of the right side is
+`2𝔼[e_i (X^MS_i - X̂_i)] + 𝔼|e_i|²` plus `η_{t_i}` times the same with `Ŷ`. `𝔼|e_i|² = O(N^{-2})`
+(strong order one, additive noise), but the cross term is `O(N^{-1})` times the error of the
+numerical solution, and its mean part `𝔼[e_i] 𝔼[X^MS_i - X̂_i]` does not vanish: `𝔼[e_i]` is the
+Euler weak error of the mean equation, of exact order `N^{-1}`. A numerical check (exact Gaussian
+moments on a fine grid, `FINDINGS` item 15) with a fixed bounded family (`ŷ ≡ -5`, `ẑ ≡ 0`, `K = 3`)
+gives a difference `-28.0/N`. Cauchy–Schwarz alone would only bound the difference; the
+numerical value is what indicates failure. Not refuted in Lean: that needs an explicit solution
+and a lower bound on the weak error (`audit/notes/sec5-proofs.md`).
+
+**`lq_true_error_relative`** (corrected, stated, not proved). For `c_g ≥ 0`, a constant `C`
+chosen before the family gives `|lhs - rhs| ≤ C(N^{-1} rhs^{1/2} + N^{-2})`. Mathematically:
+the triangle inequality in `L²(Ω; ℝ²)` at each `i` gives `|√L_i - √R_i| ≤ ε_N` with
+`ε_N² = max_i (1 + η_{t_i}²) 𝔼|e_i|² = O(N^{-2})`, hence `|max L - max R| ≤ 2ε_N √(max R) + ε_N²`,
+and the control sums cancel. It needs the decoupling `Y = ηX + ξ` (`lq_decouple`) and the strong
+order of the Euler scheme. `c_g ≥ 0` is added because that is where the explicit formulas are
+known to have no pole (the review's argument); for `c_g < 0` the denominators of `η` can vanish.
 
 **`lq_euler_milstein`** (proved). For the drift `-(1/c_α)(η_t x + ξ_t)` and constant diffusion
 `σ`, one Milstein step `x + aτ + bΔw + ½ b ∂_x b (Δw² - τ)` equals the Euler step, since
@@ -123,7 +135,16 @@ integrals by `StronglyMeasurable.integral_prod_right'`. Without measurability th
 fail in Lean (the law of a non-measurable map is `0`), which is why the trial functions are
 asked measurable, as Corollary 4.3 asks.
 
-**`cs_Y1_zero`, `cs_3d`, `cs_reduction`** (stated, not proved). For `β = 0` and every solution
+**`cs_Y1_zero`** (proved, no witness). The proof (`Examples5/CuckerSmaleY1.lean`): for `β = 0` the
+kernel is `v' - v`, so the first halves of the driver and of the terminal function vanish
+identically (gradients of functions constant in the position); the first half of the backward
+equation then reads `Y¹_t = -(M_T - M_t)` a.s., `M` the first rows of `∫ Z dW`, each a martingale
+for `𝔽` (LevyStochCalc's martingale property for `𝔽₊`, and `𝔽` is right-continuous). `Y¹_t` is
+`𝓕_t`-measurable (`Y ∈ ℳ²`), so it equals its conditional expectation, which is `0`. At `t = 0`,
+`M_T = M_0 = 0` a.s., and the Itô isometry with the orthogonality of integrals against distinct
+coordinates gives `𝔼 ∫_0^T |Z¹|² = 0`. No witness: it needs a solution of (5.8).
+
+**`cs_3d`, `cs_reduction`** (stated, not proved). For `β = 0` and every solution
 of (5.8): `Y¹ = 0` (a.s. at each `t`) and `Z¹ = 0` (`dt ⊗ dP`-a.e.); for every `a` solving
 `a' - 2a - a²/(2γ) + 2 = 0` on `[0, T]` with `a_T = 2`, `Y²_t = a_t(V_t - 𝔼V_t)` and `Z² = σ a`;
 `(V, Y², Z²)` solves `csReduced` from `v_0`. Typos in the passage: "`Y²_T = 0`" for `Y¹_T = 0`,
@@ -137,6 +158,16 @@ uniqueness of the solution, which the paper cannot cite from Section 4 since (H.
 `cs_reduction`, the block structure of the Itô integral of `Z`. Classification: routine
 justification omitted, except that the uniqueness `cs_3d` relies on is not covered by the
 paper's cited results (gap).
+
+**`cs_reduction_converse`** (stated, not proved). The direction the paper also uses: a solution
+`(V, Y², Z²)` of `csReduced` from `v_0` extends to a solution of (5.8) with `Y¹ = 0`, `Z¹ = 0` and
+the given second halves. It is stated with `∃ X Y Z` rather than with the explicit positions
+`x_0 + ∫_0^t V_s ds`: `ℳ²` asks `V` to be adapted and jointly measurable, not progressively
+measurable, and the pathwise integral of such a `V` need not be `𝓕_t`-measurable as it stands;
+the existential form leaves the choice of version to the proof. Not done: a lemma that in
+`cs_linear_H2_not_H1` only the monotonicity item (H.1)(1) fails while the measurability,
+Lipschitz and integrability items hold (the Lipschitz item for `β = 0` is the linear bound of
+`csReduced`-type coefficients; not checked in Lean).
 
 **`cs_terminal_3d`** (proved). (5.12): for the deep BSDE output of `csReduced` from any
 measurable trial, (1.2) equals `𝔼|Ŷ²_N - 2(V̂_N - 𝔼V̂_N)|²`. Line 4032 refers to (5.10) for this

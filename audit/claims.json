@@ -6534,8 +6534,13 @@
    "scope_reviewed": false,
    "clauses": [
     {
-     "name": "statement",
+     "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_true_error"
+    },
+    {
+     "name": "corrected remainder, c_g >= 0",
+     "spec": "MVFBSDE.PaperSpec.lq_true_error_relative",
+     "corrects": "as printed"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -7582,7 +7587,8 @@
    "clauses": [
     {
      "name": "statement",
-     "spec": "MVFBSDE.PaperSpec.cs_Y1_zero"
+     "spec": "MVFBSDE.PaperSpec.cs_Y1_zero",
+     "accept": "MVFBSDE.Acceptance.cs_Y1_zero"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -7644,6 +7650,10 @@
     {
      "name": "statement",
      "spec": "MVFBSDE.PaperSpec.cs_reduction"
+    },
+    {
+     "name": "converse",
+     "spec": "MVFBSDE.PaperSpec.cs_reduction_converse"
     }
    ],
    "source_hash_scheme": "tex-region-v1",

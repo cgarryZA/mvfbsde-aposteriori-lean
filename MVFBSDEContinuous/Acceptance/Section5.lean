@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import MVFBSDEContinuous.PaperSpec.Section5
 import MVFBSDEContinuous.Examples5.Measurable
+import MVFBSDEContinuous.Examples5.CuckerSmaleY1
 import MVFBSDEContinuous.Acceptance.Section4Witnesses
 import MVFBSDEContinuous.Acceptance.Section4DeepBSDE
 
@@ -193,6 +194,16 @@ lemma measurable_of_memL2At {Ω : Type*} [m0 : MeasurableSpace Ω] {P : Measure 
     {𝓕 : Filtration ℝ m0} {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {t : ℝ} {X : Ω → E} (h : MemL2At P (𝓕 t) X) : Measurable X :=
   h.1.measurable.mono (𝓕.le t) le_rfl
+
+theorem cs_Y1_zero : PaperSpec.cs_Y1_zero := by
+  intro n _ T hT γ _ σ Ω _ P _ S x0 v0 _ _ X Y Z hsol
+  refine ⟨fun t ht => ?_, ?_⟩
+  · filter_upwards [ae_all_iff.2 fun i => cs_Y1_eq_zero hsol ht i] with ω hω
+    ext i
+    simpa [fstHalf] using hω i
+  · filter_upwards [ae_all_iff.2 fun i => ae_all_iff.2 fun k => cs_Z1_eq_zero hT hsol i k]
+      with p hp
+    exact hp
 
 theorem cs_terminal_3d : PaperSpec.cs_terminal_3d := by
   intro n _ T _ γ _ σ Ω _ P _ S v0 hv0 N _ c hc gen Vh Yh
