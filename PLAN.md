@@ -79,6 +79,16 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   dependence the paper prints. What remains of it: reviews of the corrected clauses (#639), the
   refutations in the paper's class that need one space for all large `N` (item 9), the scalar
   Bernoulli example, the 122 printed proof steps (item 7).
+- **Section 4**: definitions (`MVFBSDEContinuous/`, on LevyStochCalc) and statements reviewed
+  and promoted; the Brownian grid increments are a driving martingale for the same filtration.
+  Theorem 4.2's bound by `ERR` is refuted for every Brownian setting of the formal class, but
+  carries no `refute` mark until the Lean filtration is identified with the paper's (READINGS
+  row 59; FINDINGS item 3): one consistent standard for every `refute`. Non-vacuity of the
+  Section 4 hypotheses is already shown by the zero solution of the linear generator; a nonzero
+  solution is being added as a further test. Remark 4.1's printed justification is too brief
+  for a general `M²` process, but the remark is about the solution, whose equations give more
+  regularity: probably a routine justification left implicit, to be settled by its proof.
+  Next: Proposition 4.1 (in progress), then the corrected estimator bounds of Theorem 4.2.
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

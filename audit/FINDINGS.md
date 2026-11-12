@@ -55,6 +55,12 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    does not depend on `K`. The proof's last step (lines 2996–2997) bounds the terminal terms
    by `ERR`. The same bound with the grid error `ERR_π` holds, and so do the theorem's other
    three inequalities.
+   In Lean: refuted for every Brownian setting of the formal class, with deterministic data
+   (`MVFBSDEContinuous/Acceptance/Section4Refutations.lean`). One interpretation step remains
+   before it counts as a refutation of the printed statement: that the Lean filtration (the
+   augmentation of the right-continuous version) is the paper's augmented filtration, by a
+   Blumenthal-type theorem not yet in Lean, or a transfer lemma for this counterexample. Until
+   then the clause carries no `refute` mark.
 4. **Section 5.2: the example with `β = 0` is said to satisfy (H.1)** (around line 3891). The
    monotonicity condition (H.1)(1) fails for every full-rank `G`: inputs that differ only in
    `Z` force `β₁ = 0`, and deterministic inputs that differ only in the state force

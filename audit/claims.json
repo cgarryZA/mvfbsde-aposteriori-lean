@@ -4915,8 +4915,7 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.a_posterior_conts",
-     "refute": "MVFBSDE.Acceptance.a_posterior_conts"
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts"
     },
     {
      "name": "with adapted coefficients, without the bound by ERR",
@@ -4980,8 +4979,7 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.reliable_T",
-     "refute": "MVFBSDE.Acceptance.reliable_T"
+     "spec": "MVFBSDE.PaperSpec.reliable_T"
     },
     {
      "name": "with ERR_pi and adapted coefficients",
