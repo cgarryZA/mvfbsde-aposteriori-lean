@@ -77,7 +77,8 @@ Things that bit, and how to avoid them:
 - `decide … "faithful with representation choices"` and `narrower` need `--detail FILE`;
   `review lock` takes no `--json`; `broader` takes coverage `full` or `partial`.
 - **Reviewers are AI models of the author's family**; promotion needs `--accept-same-family`.
-  The README says what "accepted" therefore means. The owner may reverse this.
+  The README says what "accepted" therefore means. The owner confirmed on 12 November that
+  such reviews are to be accepted; keep saying so wherever a status is reported.
 - **Disk and memory.** A Lean build and `machinechecked check` at once, on a nearly full disk,
   ended the container. Keep the disk well below full and run one of them at a time per
   checkout.
