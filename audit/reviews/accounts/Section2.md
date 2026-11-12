@@ -3,7 +3,7 @@
 Written by the statement author, for reviewers to read after their verdict. It is not a review.
 Line numbers refer to `mft_fbsde_revision.tex` (arXiv v3). Every statement is a closed
 proposition built on the definitions of `MVFBSDE/Setting.lean` to `Estimator.lean` and the
-readings of `audit/READINGS.md`; none is proved, and none has a witness yet.
+readings of `audit/READINGS.md`. Proofs and witnesses are listed in the sections at the end.
 
 ### Choices common to the section
 
@@ -247,3 +247,46 @@ lattices.
   the reading with independent two-valued coordinates in dimension `d ≥ 2`, at `d = 2`; it says
   nothing against the scalar example or against "the representation property gives `M = 0`".
 - `rmk21_no_prp` is proved (`Acceptance.rmk21_no_prp`) by the same two-coin instance.
+
+### Proofs of Corollary 2.2, the sentence on `λ = 1` and Theorem 2.5 (`MVFBSDE/Acceptance/Section2WellPosedness.lean`)
+
+What the printed arguments leave out, classified, and how the formal proofs supply it. No typo,
+gap or false step was found in these three arguments.
+
+- **Corollary 2.2** (`uniqueness_bwd_imp_adapted`; the printed proof is the sentence at
+  l. 1285–1288: take the barred data equal to the unbarred ones in Proposition 2.1). *Routine
+  justification omitted*: the left side of Proposition 2.1 controls the martingale component only
+  at the last index (`𝔼|M_N − M̄_N|²`), so it gives `M_N = M̄_N`, not `M_i = M̄_i` for `i < N`; the
+  formal proof recovers the earlier indices from the martingale property,
+  `M_i = 𝔼[M_{i+1} | 𝓕_{t_i}]`, by backward induction (`ae_eq_of_isGridMartingale_last`).
+  Equality of `Z_i` uses `τ_N > 0`. Only the adapted clause is proved, since it goes through
+  Proposition 2.1 with adapted coefficients.
+- **The sentence on `λ = 1`** (`lambda_one_implies`, "clear" at l. 1163). *Routine
+  justification omitted*: with `λ = 1` and the zero sources the `(1 − λ)` terms vanish and (2.3)
+  is (2.1) (`solvesLambda_one_zero_iff`); the zero sources are admissible (*integrability
+  justified explicitly*, `zero_sources_admissible`). Neither (H.1) nor adaptedness is used, so the
+  printed clause is proved as it stands.
+- **Theorem 2.5** (`wp_bwd_imp_adapted`; the printed proof is the sentence at l. 1477–1479
+  combining Corollary 2.2, Lemma 2.3 and Proposition 2.4). *Routine justifications omitted*:
+  (1) the finitely many continuation steps need one step length for every `λ₀`; the statement of
+  Proposition 2.4 chooses `c₀` after `λ₀` (`moc_bwd_imp`), so the iteration rests on its "depending
+  only on `T, L, G, α, β₁, β₂`" (the dependence clause, and the lead-in at l. 1353–1358), not on
+  its main conclusion. The formal proof uses the continuation step with
+  `c₀ = contLength C K`, fixed before `λ₀` (`uniquelySolvable_of_assumptionH1`), and steps
+  `λ₀ ↦ λ₀ + c` with `c ≤ c₀` and `λ₀ = max(λ − c₀, 0)`, `⌈1/c₀⌉` times. (2) The thresholds of
+  Corollary 2.2 and Proposition 2.4 are both that of Proposition 2.1, so one `N₀` serves; the
+  formal proof takes it from Proposition 2.1. (3) Lemma 2.3 needs `β₁, β₂ ≥ 0` (and a full-rank
+  `G`), which (H.1)(1) supplies; the uniqueness at `λ = 0` is Corollary 2.2. (4) The last step
+  is the sentence on `λ = 1`. The proof goes through Proposition 2.1 with adapted coefficients,
+  so only the adapted clause is proved; the printed clause has a refutation,
+  `Acceptance.wp_bwd_imp : ¬ PaperSpec.wp_bwd_imp` (`Section2Refutations.lean`), which the
+  inventory does not yet name.
+
+**Witnesses** (coin space of `Section2.lean`, `T = 1`, the linear generator, `G = I_1`,
+`α = β₁ = β₂ = L = 1`, initial value `coinInit`). `lambda_one_implies_hypotheses`: (H.1), and for
+every `N` past some `N₀` the coin walk is a driving martingale and (2.3) at `λ = 1` is uniquely
+solvable for all admissible sources. `moc_bwd_imp_hypotheses` (also for the dependence clause):
+the same with unique solvability at every `λ₀ ∈ [0, 1)`; `moc_bwd_imp_adapted_hypotheses` adds the
+adaptedness of the linear generator. Each holds for all large `N`, so for every threshold the
+statements may choose; the unique solvability comes from the proof of Theorem 2.5 with adapted
+coefficients at this instance (`coin_uniquelySolvable`), not from a hand-made solution.

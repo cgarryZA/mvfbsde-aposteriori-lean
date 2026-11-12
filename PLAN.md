@@ -62,8 +62,13 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   closes the dependence clause of 2.4. The printed proofs: routine justifications omitted, two
   typos, and two stated dependences that are too narrow or unstated (K₁ needs β₂ and ‖G‖ besides
   `T, L`; Proposition 2.1 does not print the uniformity that 2.4's dependence claim uses).
-  Next: Corollary 2.2, Theorem 2.5, the λ = 1 sentence; Theorem 3.2, Remark 3.1, the
-  equivalence sentence, the auxiliary processes in `S_N`.
+- **Corollary 2.2, Theorem 2.5** (with adapted coefficients) and **the λ = 1 sentence** (as
+  printed): proved (`Acceptance/Section2WellPosedness.lean`), with witnesses for the λ = 1
+  sentence and all of Proposition 2.4. The printed proofs omit routine justifications only
+  (Theorem 2.5's repetition uses that `c₀` is uniform in `λ₀`, which Proposition 2.4 states only
+  in its dependence remark). With this, Section 2 is proved under the added adaptedness.
+  `Section2Refutations.lean` proves `¬ PaperSpec.wp_bwd_imp` in the formal class only: no
+  `refute` mark (item 9).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

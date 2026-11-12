@@ -46,6 +46,7 @@ import MVFBSDE.Acceptance.Section2
 import MVFBSDE.Acceptance.Section2Refutations
 import MVFBSDE.Acceptance.Section2Continuation
 import MVFBSDE.Acceptance.Section2Stability
+import MVFBSDE.Acceptance.Section2WellPosedness
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs

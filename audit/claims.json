@@ -2216,7 +2216,9 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.lambda_one_implies"
+     "spec": "MVFBSDE.PaperSpec.lambda_one_implies",
+     "accept": "MVFBSDE.Acceptance.lambda_one_implies",
+     "witness": "MVFBSDE.Acceptance.lambda_one_implies_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -2379,7 +2381,8 @@
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp_adapted",
      "corrects": "as printed",
-     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_adapted_hypotheses"
+     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_adapted_hypotheses",
+     "accept": "MVFBSDE.Acceptance.uniqueness_bwd_imp_adapted"
     }
    ]
   },
@@ -2513,23 +2516,27 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp"
+     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp",
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_adapted",
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses"
     },
     {
      "name": "dependence of the constants",
-     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence"
+     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence",
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses"
     },
     {
      "name": "dependence of the constants, with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted",
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_adapted",
-     "corrects": "dependence of the constants"
+     "corrects": "dependence of the constants",
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses"
     }
    ]
   },
@@ -2837,7 +2844,8 @@
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_adapted",
      "corrects": "as printed",
-     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_adapted_hypotheses"
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_adapted_hypotheses",
+     "accept": "MVFBSDE.Acceptance.wp_bwd_imp_adapted"
     }
    ]
   },
