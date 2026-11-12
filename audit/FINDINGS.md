@@ -73,6 +73,8 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    `Z` force `β₁ = 0`, and deterministic inputs that differ only in the state force
    `β₂ = 0` and `α = 0`. So no theorem of the paper covers the experiments of Section 5.2.
    In Lean: refuted as printed (`MVFBSDEContinuous/Acceptance/Section5.lean`); (H.2) holds.
+   The corrected clause ("(H.2) holds, (H.1) fails") records the failure; it does not restore
+   the coverage the paper claims: no theorem of the paper, as stated, applies to this example.
 5. **Section 5.1: the first example satisfies (H.1) only if the terminal-cost constant `c_g`
    is positive**, which is not among the stated conditions (line 3283). The experiments use
    `c_g = 0.3`. In Lean: refuted as printed at `c_g = 0`, and the corrected statement proved.
