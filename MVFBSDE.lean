@@ -21,9 +21,13 @@ import MVFBSDE.Examples.OneCoin
 import MVFBSDE.Examples.FutureCoin
 import MVFBSDE.Examples.DriftSource
 import MVFBSDE.Examples.TwoCoins
+import MVFBSDE.Examples.TwoCoin
+import MVFBSDE.Examples.FutureDrift
+import MVFBSDE.Examples.GrowthGenerator
 import MVFBSDE.Acceptance.Section3
 import MVFBSDE.Acceptance.Introduction
 import MVFBSDE.Acceptance.Section2
+import MVFBSDE.Acceptance.Section2Refutations
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs

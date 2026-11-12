@@ -3209,7 +3209,6 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp",
-     "refute": "MVFBSDE.Acceptance.error_efficient_discrete_exp",
      "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses"
     },
     {
@@ -3868,6 +3867,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.auxiliary_inSN",
+     "refute": "MVFBSDE.Acceptance.auxiliary_inSN",
      "witness": "MVFBSDE.Acceptance.auxiliary_inSN_hypotheses"
     },
     {

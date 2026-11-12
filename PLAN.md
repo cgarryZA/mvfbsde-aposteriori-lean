@@ -187,12 +187,18 @@ new ones as decisions, except where marked.
 9. **Refutations** of the printed clauses: the theorems without adapted coefficients; the
    journal's drift term at `λ₀ = 0`. Each must lie in the paper's class (complete space,
    complete right-continuous filtration, jointly measurable coefficients). Where the printed
-   statement fixes the space before `∃ N₀` (Propositions 2.1, 2.4, Corollary 2.2, Theorems 2.5,
-   3.2), one space must serve arbitrarily large `N`, so a finite coin space cannot: the
-   admissible setting needed is a completed space of countably many coins, coin `(N, j)`
-   revealed at `t^N_{j+1}`, with the augmented filtration, right-continuous by a 0-1-law
-   argument. Until it exists those refutations (`stab_exp_journal` so far) hold in the formal
-   class only and carry no `refute` mark. Done in the paper's class: the Bernoulli example of
+   statement fixes the space (and the filtration, the generator and everything else quantified
+   before `∃ N₀`) before the threshold (Propositions 2.1, 2.4, Corollary 2.2, Theorems 2.5,
+   3.2), one setting must serve arbitrarily large `N` with all of those held fixed; a finite
+   space cannot (`N` orthogonal nonzero increments in `L²`). Which admissible setting to build
+   is an implementation choice: a Brownian motion on its usual augmented filtration (if a
+   library provides it), or the usual augmentation of a countable coin space (right-continuous
+   by construction; the work is that the martingale and covariance properties survive the
+   augmentation). Not urgent: until it exists these refutations hold in the formal class only
+   and carry no `refute` mark. For the journal's drift term, first isolate the defect as a
+   lemma: on any admissible setting and grid, the deterministic data of
+   `Examples/DriftSource.lean` violate the printed bound at `λ₀ = 0`. The omitted adaptedness
+   is one omission with several affected statements, not several findings. Done in the paper's class: the Bernoulli example of
    Remark 2.1 for `d = 2` (`Examples/TwoCoins.lean`).
 10. **Section 4**: definitions (Brownian setting, the continuous equation, `ERR`, `ERR_π`,
     `R_π`), statements, the refutation of the bound by `ERR`, Proposition 4.1 through

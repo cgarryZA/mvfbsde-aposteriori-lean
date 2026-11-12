@@ -6,6 +6,8 @@ Authors: Christian Garry
 import MVFBSDE.PaperSpec.Section3
 import MVFBSDE.Examples.Solutions
 import MVFBSDE.Examples.FutureCoin
+import MVFBSDE.Examples.TwoCoin
+import MVFBSDE.Examples.GrowthGenerator
 import MVFBSDE.Efficiency
 
 /-!
@@ -121,6 +123,77 @@ theorem error_efficient_discrete_exp : ¬ PaperSpec.error_efficient_discrete_exp
     push_cast
     linarith
   linarith
+
+/-- Theorem 3.2 as stated in Lean, `PaperSpec.error_reliable_discrete_exp`, is false in the
+class of the Lean definitions. The generator `growthGenerator` satisfies `AssumptionH1` with
+`G = I_1`, `α = 1`, `β₁ = 0`, `β₂ = 3/4`, `L = 2`, but its diffusion coefficient
+`-z + coinSign t · x` reads the coin of the current step, so it is not adapted, which (H.1)
+omits and the paper's proof uses. With `T = 1` and initial value `1`, the zero tuple has
+estimator `1` and squared error at least `N` against the solution `growTuple N`.
+The space is the coin space, whose filtration is neither right-continuous nor complete and on
+which `σ` is not shown jointly measurable in `(ω, t)`: the counterexample lies in the class of
+the Lean definitions only, not in the paper's, so it is not recorded as a refutation of the
+printed claim. -/
+theorem error_reliable_discrete_exp : ¬ PaperSpec.error_reliable_discrete_exp := by
+  intro h
+  obtain ⟨C, -, N₀, hall⟩ := h 1 1 1 one_pos one_pos one_pos 1 one_pos CoinSpace coinMeasure
+    coinFiltration oneInit growthGenerator 1 1 0 (3 / 4) 2 (growthGenerator_assumptionH1 1)
+  refine not_errorSq_zero_growTuple_le C N₀ fun N hN hN₀ => ?_
+  have key := hall N hN hN₀ (coinWalk 1 N) (isDrivingMartingale_coinWalk one_pos hN) 0
+    (zero_inSN _ _ _ _ _) (growTuple N) (growTuple_isSolution N)
+  rwa [estimator_zero_growthGenerator, mul_one] at key
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) as stated in Lean,
+`PaperSpec.constant_dependence`, is false in the class of the Lean definitions: at `T = 1`,
+`α = 1`, `β₁ = 0`, `β₂ = 3/4`, `L = 2`, `G = I_1`, whatever `C`, the non-adapted
+`growthGenerator` of `error_reliable_discrete_exp` breaks the bound for large `N`.
+The space is the coin space, whose filtration is neither right-continuous nor complete and on
+which `σ` is not shown jointly measurable in `(ω, t)`: the counterexample lies in the class of
+the Lean definitions only, not in the paper's, so it is not recorded as a refutation of the
+printed claim. -/
+theorem constant_dependence : ¬ PaperSpec.constant_dependence := by
+  intro h
+  obtain ⟨C, -, hall⟩ := h 1 one_pos 1 0 (3 / 4) 2 1 1 1
+  have h1 := specNorm_one_eq (k := 1) one_pos
+  obtain ⟨N₀, hN₀⟩ := hall 1 1 1 one_pos one_pos one_pos 1 h1 (fun _ => by simpa using h1)
+    (fun _ => by simpa using h1) CoinSpace coinMeasure coinFiltration oneInit growthGenerator
+    (growthGenerator_assumptionH1 1)
+  refine not_errorSq_zero_growTuple_le C N₀ fun N hN hN' => ?_
+  have key := hN₀ N hN hN' (coinWalk 1 N) (isDrivingMartingale_coinWalk one_pos hN) 0
+    (zero_inSN _ _ _ _ _) (growTuple N) (growTuple_isSolution N)
+  rwa [estimator_zero_growthGenerator, mul_one] at key
+
+/-- The sentence that the estimator is equivalent to the squared error, as stated in Lean,
+`PaperSpec.estimator_equivalent_to_error`, is false in the class of the Lean definitions: its
+upper bound fails for the non-adapted `growthGenerator`, as in `error_reliable_discrete_exp`.
+The space is the coin space, whose filtration is neither right-continuous nor complete and on
+which `σ` is not shown jointly measurable in `(ω, t)`: the counterexample lies in the class of
+the Lean definitions only, not in the paper's, so it is not recorded as a refutation of the
+printed claim. -/
+theorem estimator_equivalent_to_error : ¬ PaperSpec.estimator_equivalent_to_error := by
+  intro h
+  obtain ⟨C, -, N₀, hall⟩ := h 1 1 1 one_pos one_pos one_pos 1 one_pos CoinSpace coinMeasure
+    coinFiltration oneInit growthGenerator 1 1 0 (3 / 4) 2 (growthGenerator_assumptionH1 1)
+  refine not_errorSq_zero_growTuple_le C N₀ fun N hN hN₀ => ?_
+  have key := (hall N hN hN₀ (coinWalk 1 N) (isDrivingMartingale_coinWalk one_pos hN) 0
+    (zero_inSN _ _ _ _ _) (growTuple N) (growTuple_isSolution N)).2
+  rwa [estimator_zero_growthGenerator, mul_one] at key
+
+/-- The claim that the auxiliary processes lie in `𝒮_N` (Section 3), as printed, is false.
+On two fair coins with the filtration revealing the first at time `1` (a complete space, a
+complete right-continuous filtration), take `T = N = 1` and the drift `b = -y + c · x`, where
+`c` is the sign of the second coin, which the filtration never reveals: the generator satisfies
+`AssumptionH1`, its coefficients do not depend on the law and are measurable jointly in
+`(ω, t, x, y, z)` (`signDriftGenerator_jointlyMeasurable`), and it is not adapted, an assumption
+that (H.1) omits and that the paper uses. From the constant tuple `X̂ = 1`,
+`Ŷ = Ẑ = M̂ = 0` in `𝒮_1` it gives `X̄_1 = (1 + c) e`, which is not `𝓕_{t_1}`-measurable. -/
+theorem auxiliary_inSN : ¬ PaperSpec.auxiliary_inSN := fun h =>
+  not_inSN_auxiliary_pair
+    (h 1 1 1 one_pos one_pos one_pos 1 one_pos (Bool × Bool) pairMeasure pairFiltration pairInit
+      (signDriftGenerator secondSign) 1 1 (1 / 2) (1 / 2) 2
+      (signDriftGenerator_assumptionH1 measurable_secondSign abs_secondSign pairMeasure
+        pairFiltration 1 (memL2At_const _))
+      1 le_rfl pairWalk isDrivingMartingale_pairWalk pairConstTuple pairConstTuple_inSN)
 
 /-- The hypotheses of Theorem 3.1, `error_efficient_discrete_exp`, hold together on the coin
 space with `T = 1` and `L = 1`: the linear generator is measurable and satisfies (H.1)(2) with
