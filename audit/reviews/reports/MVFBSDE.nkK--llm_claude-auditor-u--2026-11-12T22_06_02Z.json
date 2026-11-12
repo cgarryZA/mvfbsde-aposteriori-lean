@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.nkK",
+  "kind": "def",
+  "name": "MVFBSDE.nkK",
+  "lean": [
+   "MVFBSDE.nkK"
+  ],
+  "claims": [
+   "RSZ:eq:NKLambda"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "0d56076fcf17c46d2f6cb66bf6b006f2",
+  "fingerprint": "pl-fp-v1:918fad497d06f23f17480d268d82933bdc781bbad1b8aca7234ab1a374962bc5",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:eq:NKLambda": "cedcf5c4d555dd872e492fdc2f2045706bc20373f56850ac032a1675bfda097d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): nkK\n\n(5.7): K = max{ ceil(sqrt(2)^{j-1}), 3 }, ceil = smallest integer not less than x. j = 2..9.\nValues: ceil of 1.41, 2, 2.83, 4, 5.66, 8, 11.31, 16 = 2,2,3,4,6,8,12,16 -> K = 3,3,3,4,6,8,12,16.\nThe max with 3 ensures K >= 3 as the basis needs (l.3389). Expected: natural number equal to that\nexpression.\n",
+  "locked_at": "2026-11-12T22:01:26Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: `nkK j = max ⌈√2 ^ (j - 1)⌉ 3 : ℤ`, Int.ceil = smallest integer not less than x, as the\npaper defines. Matches (5.7) (values 3,3,3,4,6,8,12,16 for j = 2..9). Representation choices:\nℤ codomain; truncated j - 1 at j = 0 (out of range).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. ℤ codomain: harmless (values >= 3).\n2. j - 1 natural subtraction: differs only at j = 0, outside j = 2..9.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:31Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:02Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.nkK: faithful with representation choices (RSZ:eq:NKLambda)",
+  "body": "Review unit `def:MVFBSDE.nkK`, verdict **faithful with representation choices**.\n\n1. ℤ codomain: harmless (values >= 3).\n2. j - 1 natural subtraction: differs only at j = 0, outside j = 2..9."
+ }
+}

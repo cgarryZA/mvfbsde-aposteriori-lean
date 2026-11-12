@@ -1,0 +1,71 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.hybridX",
+  "kind": "def",
+  "name": "MVFBSDE.hybridX",
+  "lean": [
+   "MVFBSDE.hybridX"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:errorEstimate",
+   "RSZ:sec5.1:hybrid-scheme"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "337da5a33c464f0ef5fc15e9768c7ce2",
+  "fingerprint": "pl-fp-v1:1321f7a0e8299de456927133599a9c37b76d0cc08f24ba630fae201412edc97f",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:hybrid-scheme": "13d4ce8bf7005fefa068b225e63ea88831679df18098a20e23d0903e9954169d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-t",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-t",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:MVFBSDE.hybridX (my interpretation)\n\nPassages: hybrid-scheme outline (lines ~3341-3383), (5.3); also (5.5) and (5.6). Data: N, uniform\ngrid tau_N = T/N, a basis gamma = (gamma_1..gamma_K) of functions R -> R, weights\nalpha^P_i in R^K for i = 0..N-1, the decoupling field yhat^P_i = (alpha^P_i)^* gamma, i.e.\nx |-> sum_k alpha^P_{i,k} gamma_k(x). Then\n  Xhat^P_0 = x_0,\n  Xhat^P_{i+1} = Xhat^P_i - (1/c_alpha) yhat^P_i(Xhat^P_i) tau_N + sigma Delta W_i, i = 0..N-1,\nwith Delta W_i the Brownian increments of W (the true ones, not the regression samples).\nWeights are deterministic. Note the drift uses the approximate field yhat (not Yhat at i+1).\nFaithful: this recursion on indices 0..N for any weights/basis (the definition need not fix the\nindicator basis or the Picard weights; those are separate). Defects: yhat_{i+1}, step other than\nT/N, wrong sign, missing sigma.\nSetting (my reading of Section 5.1 of arXiv v3, lines 3265-3530). Equation numbers, checked\nagainst the source (\\numberwithin{equation}{section}; a subequations block is one number):\n(5.1) = eq:fbsde_lq (5.1a fwd, 5.1b bwd), (5.2) = eq:decouple_lq, (5.3) = eq:X^P,\n(5.4) = eq:X^P-1, (5.5) = eq:TrueError, (5.6) = eq:errorEstimate, (5.7) = eq:NKLambda.\nThe example is scalar: n = m = d = 1. Parameters x_0, T, c_alpha, sigma, c_x, hbar are stated\npositive (line ~3283); c_g is NOT in that list (it appears only in Y_T = c_g X_T and later is set\nto 0.3). Grid: uniform pi_N, tau_N = T/N, t_i = i tau_N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\nIn the paper's general frame (Section 2, (2.1)/(H.1)) the generator is (b, sigma, f, g) with\nb, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> ..., g : Omega x R^n x\nP_2(R^n) -> R^m, and the backward equation is Delta Y = -f tau + Z Delta W + Delta M. This is my\ninterpretation, not the paper's words.\n",
+  "locked_at": "2026-11-12T22:03:00Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.hybridX\n\nVerdict: faithful with representation choices.\n\nLean: hybridX cα s x0 T N yhat w: X_0 = x0, X_{i+1}(ω) = X_i(ω) - (1/cα)·yhat_i(X_i(ω))·(T/N) + s·(w_{i+1}(ω) - w_i(ω)), i < N. Matches (5.3): field ŷ_i at time i (not i+1), sign, step T/N, σ ΔW_i. Difference: yhat : Fin N → ℝ → ℝ is any function, not necessarily (α_i)^*γ. This is no extension: any function is a basis expansion with K = 1, γ_1 = that function, α = 1, and the paper allows an arbitrary set of basis functions; conversely weightField γ (α_i) instantiates yhat. The driver w is generic grid values (Brownian property left to the claims).\n\nAll from `review show` after the lock; my reading is my interpretation of the paper.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:06:09Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices, and why each is harmless\n\n- Decoupling functions given directly as functions ŷ_i rather than as weights and basis; equivalent (K = 1 shows every function is of the paper's form; weightField recovers the paper's parametrisation).\n- Driver given as grid values w_i of a generic scalar process; the paper's is w_i = W_{t_i}.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:06:29Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:07:02Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.hybridX: faithful with representation choices (RSZ:eq:TrueError, RSZ:eq:errorEstimate, RSZ:sec5.1:hybrid-scheme)",
+  "body": "Review unit `def:MVFBSDE.hybridX`, verdict **faithful with representation choices**.\n\n# Representation choices, and why each is harmless\n\n- Decoupling functions given directly as functions ŷ_i rather than as weights and basis; equivalent (K = 1 shows every function is of the paper's form; weightField recovers the paper's parametrisation).\n- Driver given as grid values w_i of a generic scalar process; the paper's is w_i = W_{t_i}."
+ }
+}

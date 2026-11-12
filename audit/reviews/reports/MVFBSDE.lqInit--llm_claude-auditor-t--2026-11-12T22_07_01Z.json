@@ -1,0 +1,76 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.lqInit",
+  "kind": "def",
+  "name": "MVFBSDE.lqInit",
+  "lean": [
+   "MVFBSDE.lqInit"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:decouple_lq",
+   "RSZ:eq:errorEstimate",
+   "RSZ:eq:fbsde_lq",
+   "RSZ:sec5.1:H1-verification",
+   "RSZ:sec5.1:Z-formula",
+   "RSZ:sec5.1:mean-Y",
+   "RSZ:sec5.1:parameters"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "e0f0dc3e16adc144a2796695cd1b0282",
+  "fingerprint": "pl-fp-v1:f151692382fc65d3d990dbea03255348b3438fb95ed097ab86c827c002f288e8",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:eq:fbsde_lq": "0874fe9ced2f17bd792c11a428f5ee496d4782ced5b0294b8d1ca90ed8af36eb"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-t",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-t",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:MVFBSDE.lqInit (my interpretation)\n\nPassage: (5.1a), \"X_0 = x_0\", with x_0 > 0 a given constant. In the paper's general frame the\ninitial condition xi_0 is an element of L^2(F_0; R^n) (Section 2, (2.1), (H.1)(3)). For the\nexample, xi_0 is the deterministic random variable omega |-> x_0 in R^1 (n = 1). Later x_0 = 1.\n\nFaithful: the constant random variable equal to x_0 (as an element of R^1 or of the library's\n1-dimensional type), for an arbitrary real parameter x_0 (positivity is a hypothesis of the\nclaims, not of the definition). Since it is constant it is F_0-measurable and square integrable;\nthe definition need not assert that. Defect: a value other than x_0, a random value, dependence\non other parameters in a way that changes the value.\nSetting (my reading of Section 5.1 of arXiv v3, lines 3265-3530). Equation numbers, checked\nagainst the source (\\numberwithin{equation}{section}; a subequations block is one number):\n(5.1) = eq:fbsde_lq (5.1a fwd, 5.1b bwd), (5.2) = eq:decouple_lq, (5.3) = eq:X^P,\n(5.4) = eq:X^P-1, (5.5) = eq:TrueError, (5.6) = eq:errorEstimate, (5.7) = eq:NKLambda.\nThe example is scalar: n = m = d = 1. Parameters x_0, T, c_alpha, sigma, c_x, hbar are stated\npositive (line ~3283); c_g is NOT in that list (it appears only in Y_T = c_g X_T and later is set\nto 0.3). Grid: uniform pi_N, tau_N = T/N, t_i = i tau_N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\nIn the paper's general frame (Section 2, (2.1)/(H.1)) the generator is (b, sigma, f, g) with\nb, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> ..., g : Omega x R^n x\nP_2(R^n) -> R^m, and the backward equation is Delta Y = -f tau + Z Delta W + Delta M. This is my\ninterpretation, not the paper's words.\n",
+  "locked_at": "2026-11-12T22:02:59Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.lqInit\n\nVerdict: faithful with representation choices.\n\nLean: lqInit x0 : Ω → Vec 1 := fun _ => oneVec x0, the constant random variable x_0 in R^1. Matches X_0 = x_0 of (5.1a) as xi_0 in the paper's frame. No measurability or integrability is stated in the definition; for a constant map these hold for every σ-algebra, so nothing is lost. Ω is an arbitrary type; positivity of x_0 is (correctly) not part of the definition.\n\nAll from `review show` after the lock; my reading is my interpretation of the paper.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:06:07Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices, and why each is harmless\n\n- Initial value as a constant map Ω → Vec 1 via oneVec: the paper's xi_0 ∈ L^2(F_0; R^1) equal to x_0; constant maps are F_0-measurable and square integrable, so the membership the paper asserts holds automatically.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:06:26Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:07:01Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.lqInit: faithful with representation choices (RSZ:eq:TrueError, RSZ:eq:decouple_lq, RSZ:eq:errorEstimate, RSZ:eq:fbsde_lq, RSZ:sec5.1:H1-verification, RSZ:sec5.1:Z-formula, RSZ:sec5.1:mean-Y, RSZ:sec5.1:parameters)",
+  "body": "Review unit `def:MVFBSDE.lqInit`, verdict **faithful with representation choices**.\n\n# Representation choices, and why each is harmless\n\n- Initial value as a constant map Ω → Vec 1 via oneVec: the paper's xi_0 ∈ L^2(F_0; R^1) equal to x_0; constant maps are F_0-measurable and square integrable, so the membership the paper asserts holds automatically."
+ }
+}

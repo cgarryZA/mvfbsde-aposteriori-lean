@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.lq_mean_Y",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.lq_mean_Y",
+  "lean": [
+   "MVFBSDE.PaperSpec.lq_mean_Y"
+  ],
+  "claims": [
+   "RSZ:sec5.1:mean-Y"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba14ba07abb95bcb683",
+  "fingerprint": "pl-fp-v1:a54f5203df80145a72afc79b31775c6b0721c3a93f967110846f4eb763db7c05",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:mean-Y": "6962fbf6af760fe825cd4126f9a796743d86ebca992b35d43dd75b4da6af71a7"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-v",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-v",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:MVFBSDE.PaperSpec.lq_mean_Y (line 3323) -- my interpretation\n\nCommon setting (my reading, Section 5.1, arXiv v3 lines 3265-3290). Equation (5.1) [subequations\n(5.1a) forward, (5.1b) backward]: one-dimensional (n = m = d = 1) continuous-time MV-FBSDE driven\nby a one-dimensional Brownian motion W on [0,T]:\n  dX = -(1/c_a) Y dt + sigma dW, X_0 = x_0;  dY = -(c_x X + (hbar/c_a) E[Y_t]) dt + Z dW, Y_T = c_g X_T.\nThe paper states x_0, T, c_a, sigma, c_x, hbar > 0. It does NOT list c_g among the positive\nconstants (c_g is otherwise unrestricted in the printed text; the experiments use c_g = 0.3).\nIn the paper's generator notation (H.1 / eq. (1.1)): b(t,x,y,z,mu) = -y/c_a, sigma(...) = sigma\n(constant), f(t,x,y,z,mu) = c_x x + (hbar/c_a) * (mean of the y-marginal of mu), g(x,nu) = c_g x,\nxi_0 = x_0 (deterministic). The mean-field dependence is only through E[Y_t].\nEquation numbers in Section 5 (counted in source order myself): (5.1) fbsde_lq, (5.2)\ndecouple_lq, (5.3) X^P, (5.4) X^{P-1}, (5.5) TrueError, (5.6) errorEstimate, (5.7) N,K,Lambda\nchoice, (5.8)-(5.12) Section 5.2.\n\n\nClaim: for the solution of (5.1), for all t in [0,T]:\nE[Y_t] = x_0 etabar_t exp(-(1/c_a) int_0^t etabar_u du), where, with e(t) = exp((d+ - d-)(T-t)),\netabar_t = (-C (e - 1) - c_g (d+ e - d-)) / ((d- e - d+) - c_g B (e - 1)),\nB = 1/c_a, C = \"C_x\", d+- = -D +- sqrt(D^2 + B C), D = -hbar/(2 c_a).\n- \"C = C_x\": C_x is not defined anywhere; I read it as a typo for c_x (the coefficient in (5.1b)).\n  Under that reading I checked numerically that etabar solves the Riccati\n  etabar' = etabar^2/c_a - (hbar/c_a) etabar - c_x with etabar_T = c_g, which is what E[Y] = etabar E[X]\n  with dE[X] = -(1/c_a)E[Y]dt, dE[Y] = -(c_x E[X] + (hbar/c_a)E[Y])dt requires; and then\n  E[X_t] = x_0 exp(-(1/c_a) int_0^t etabar). So the formula is right with C = c_x.\n  A Lean statement using c_x for C is a representation choice (reading of an undefined symbol);\n  this must be said.\n- Denominator: d- < 0 < d+, so d- e - d+ < 0; with c_g >= 0 the whole denominator is < 0, never 0.\n  With c_g < 0 it may vanish. Same remark on hypotheses as for (5.2).\n- Hypotheses: the setting's positive parameters, a solution of (5.1). The claim does not need the\n  decoupling ansatz of (5.2) (only the ODE system for the means, which follows by taking\n  expectations, using integrability of the Ito integral).\n",
+  "locked_at": "2026-11-12T22:01:55Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: spec:MVFBSDE.PaperSpec.lq_mean_Y\n\nLean: same setting and solution hypothesis as lq_decouple; ∀ t ∈ [0,T], E[Y_t] (Bochner integral)\n= x0 · lqEtaBar(t) · exp(-(1/cα) ∫_0^t lqEtaBar(u) du), lqEtaBar with B = 1/cα, C = cx,\nD = -h/(2cα), δ± = -D ± √(D² + BC), E = exp((δ⁺-δ⁻)(T-t)), and the printed fraction verbatim.\nMatches my reading, including my reading of the undefined \"C = C_x\" as C = c_x (which I checked\nmakes η̄ solve the right Riccati equation with η̄_T = c_g). That is a reading of a typo, recorded as\na representation choice: harmless because C_x has no other meaning in the paper and c_x is the\nonly constant that makes the printed formula correct.\nE[Y_t] as a Bochner integral: for a solution Y_t is integrable for every t (from the backward\nequation), so no totalisation enters. Denominator: never zero for c_g ≥ 0; for negative c_g it may\nvanish (same flag as lq_decouple; the Lean states the printed claim with c_g unrestricted).\nNot proved yet.\nVerdict: faithful with representation choices, coverage full, basis direct.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:09:16Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) the undefined symbol \"C = C_x\" read as C = c_x, the only reading that\nmakes the formula correct (I checked η̄ then solves η̄' = η̄²/c_α - (h̄/c_α)η̄ - c_x, η̄_T = c_g);\n(2) E[Y_t] as a Bochner integral, which is the true mean since Y_t is integrable for a solution;\n(3) per-t statement for t ∈ [0,T]. Flag: denominators may vanish for negative c_g, as printed.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:09:27Z",
+  "disagreements": "Minor, not a disagreement on the statement: the account says Y_s of an M² solution is square\nintegrable for a.e. s. For the per-t statement here, Y_t is integrable for every t ∈ [0,T]: the\nbackward equation gives Y_t a.s. equal to g(X_T) + ∫_t^T f ds - (stochastic integral), each term\nintegrable (X_T is a.s. equal to the forward expression, which is in L²). So the Bochner\nintegral E[Y_t] is the true mean at every t and no junk value enters."
+ },
+ "submitted_at": "2026-11-12T22:10:08Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.lq_mean_Y: faithful with representation choices (RSZ:sec5.1:mean-Y)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.lq_mean_Y`, verdict **faithful with representation choices**.\n\nRepresentation choices: (1) the undefined symbol \"C = C_x\" read as C = c_x, the only reading that\nmakes the formula correct (I checked η̄ then solves η̄' = η̄²/c_α - (h̄/c_α)η̄ - c_x, η̄_T = c_g);\n(2) E[Y_t] as a Bochner integral, which is the true mean since Y_t is integrable for a solution;\n(3) per-t statement for t ∈ [0,T]. Flag: denominators may vanish for negative c_g, as printed."
+ }
+}

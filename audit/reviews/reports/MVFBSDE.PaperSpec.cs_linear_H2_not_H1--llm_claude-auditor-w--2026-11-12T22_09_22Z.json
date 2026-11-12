@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.cs_linear_H2_not_H1",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.cs_linear_H2_not_H1",
+  "lean": [
+   "MVFBSDE.PaperSpec.cs_linear_H2_not_H1"
+  ],
+  "claims": [
+   "RSZ:sec5.2:beta0-H1-H2"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba112ad8a1196dc1d12",
+  "fingerprint": "pl-fp-v1:c716c2aea9231844892911799e6e68cadb0869e7ae25c520bc001af504836ad7",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.2:beta0-H1-H2": "bb9763688c393373d4cfea4fdd75b069c5a27fd50c8673e009a6aa1e42ca0266"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-w",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-w",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: claim sec5.2:beta0-H1-H2 (line 3889), unit cs_linear_H2_not_H1 (the correction of the same passage) (my interpretation)\n\nPrinted: if beta = 0 in (5.9), then (5.8) reduces to a linear MV-FBSDE which satisfies (H.1) and (H.2).\n\nClauses: (a) with beta = 0 the coefficients of (5.8) are affine in the state and depend on the law\nonly through means (linear MV-FBSDE); (b) its generator (b, sigma, f, g) satisfies (H.1) (all three\nitems: monotonicity with some full-rank G, alpha, beta1, beta2 and the side conditions; Lipschitz;\nintegrability, incl. xi0 = (x0,v0) in L^2(F0)); (c) it satisfies (H.2) (some modulus omega-bar).\nQuantifiers: for all T>0, n, gamma>0, sigma in R^{n x n}, square-integrable (x0,v0); constants of\n(H.1) may depend on these.\n\nWhich system: the natural reading is the full (5.8) with the natural generator (common setting);\nan alternative reading is the reduced n-dim system (V,Y2,Z2). Weakest reasonable reading of\n\"satisfies (H.1)\": there EXIST G, alpha, beta1, beta2 (any full-rank G) for the natural generator\nof either formulation.\n\nMy assessment of truth (before seeing Lean): (b) is FALSE in every such reading.\n- sigma is constant and b,f do not depend on z: take dX = dY = 0, dZ != 0: LHS of (2.2) is 0,\n  RHS is -beta1 E|G^T dZ|^2, so beta1 = 0 (G square, full rank); hence beta2 > 0 and alpha > 0.\n- Take dY = dZ = 0 and dX a nonzero deterministic vector: df = 0 (f depends on the forward state\n  only through v - E v), so LHS = 0 <= -beta2 |G dX|^2 < 0, contradiction.\n- Independently, g: deterministic dX gives E<dg, G dX> = 0 >= alpha |G dX|^2 forces alpha = 0.\nThe same holds for the reduced system. Lipschitz and integrability hold; (H.2) holds trivially\n(time-independent coefficients, omega-bar = 0 or r). (a) holds.\n\nSo a faithful Lean statement of this printed claim is false; a refutation should refute (H.1)\n(monotonicity item) for the natural generator, for all (or at least some admissible) parameters,\nand must not rely on a stronger form of (H.1) than (2.2) as printed. A correction \"satisfies (H.2)\nbut not (H.1)\" (optionally: satisfies H.1 items (2),(3) but not (1)) is what I would expect.\n## Common setting (my reading, Section 5.2 of arXiv v3, eqs (5.8)-(5.12) counted in source order)\n\nEquation numbers checked in the LaTeX: (5.1) LQ FBSDE, (5.2) decoupling field, (5.3)-(5.4) Picard\nforward passes, (5.5) true error, (5.6) estimator, (5.7) N,K,Lambda; (5.8) the Cucker-Smale\nMV-FBSDE (eq:fbsde_cs), (5.9) the kernel kappa(x,v,x',v') = (v'-v)/(1+|x-x'|^2)^beta, beta >= 0,\n(5.10) two-dimensional terminal loss, (5.11) explicit beta = 0 solution, (5.12) reduced terminal loss.\n\n(5.8): T>0, n in N, gamma>0, sigma in R^{n x n}, x0,v0 square-integrable R^n-valued, W an n-dim BM.\nUnknowns X,V,Y1,Y2,Z1,Z2 (all printed as \"n-dimensional\"; Z1,Z2 are n x n since W is n-dim).\n dX = V dt; dV = (E[kappa(x,v,X_t,V_t)]|_{(x,v)=(X_t,V_t)} - Y2/(2 gamma)) dt + sigma dW;\n dY1 = -(E[d_x kappa(x,v,X,V)]|.. Y2 + E[d_{x'} kappa(X,V,x,v) Y2]|..) dt + Z1 dW;\n dY2 = -(Y1 + E[d_v kappa(x,v,X,V)]|.. Y2 + E[d_{v'} kappa(X,V,x,v) Y2]|.. + 2(V - E V)) dt + Z2 dW;\n X0 = x0, V0 = v0, Y1_T = 0, Y2_T = 2(V_T - E V_T).\nAs an instance of (1.1) [eq:fbsde_conts_intro]: forward state (x,v) in R^{2n}, backward (y1,y2) in\nR^{2n}, Z in R^{2n x n}, d = n, xi0 = (x0,v0); dY = -f dt + Z dW, Y_T = g(X_T, law X_T).\n\nWith beta = 0 (my computation): kappa = v'-v; E[kappa(x,v,X,V)] at (X,V) = E V - V; d_x kappa = d_{x'} kappa = 0;\nd_v kappa = -I, d_{v'} kappa = I. Natural generator:\n b((x,v),(y1,y2),z,mu) = (v, E_mu[v] - v - y2/(2 gamma)); sigma_total = (0; sigma) constant;\n f = (0, y1 - y2 + E_mu[y2] + 2(v - E_mu[v])); g((x,v),nu) = (0, 2(v - E_nu[v])).\nReduced n-dim system (forward V, backward Y2, Z2 n x n): b = E_mu v - v - y/(2 gamma), sigma,\nf = -y + E_mu y + 2(v - E_mu v), g = 2(v - E_nu v), V0 = v0.\nSolution notion: Section 4 (adapted, M^2, filtration generated by W and independent F_0).\nConcrete values T=1, sigma = 0.1 I_n, (x0,v0) ~ Unif([0,1]^{2n}) are experiment choices, not hypotheses.\nThis is my interpretation.\n\nFor the correction unit: I expect a statement that, for beta = 0, the natural generator of (5.8)\n(or the reduced system) satisfies (H.2) and does NOT satisfy (H.1) [monotonicity], under all\nparameter values, and possibly that it is linear / satisfies H.1(2),(3). It must not claim\nmore than the printed passage supports beyond the negation. Under-claiming (e.g. only some\nparameters) would be acceptable if said.\n",
+  "locked_at": "2026-11-12T22:02:50Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: cs_linear_H2_not_H1 (clause \"corrected: (H.2) holds and (H.1) fails\")\n\nLean: same data and hypotheses as the printed clause; conclusion (exists rho, TimeRegularity) and\nfor all G, alpha, beta1, beta2, L, not AssumptionH1. Proved (Acceptance).\n\nMatches the correction I expected: (H.2) holds; (H.1) fails for every choice of constants, for\nevery admissible parameter set (n > 0, T > 0, gamma > 0, any sigma, any setting and initial data),\nwhich is what my hand argument gives (it uses only a deterministic dX != 0 and constant sigma).\nIt is the exact negation of the H.1 part of the printed clause, with the H.2 part kept, so it\ndoes not claim more than the passage plus its refutation. It does not say which item fails;\nby my analysis it is monotonicity (H.1)(1) (the others hold), which the correction leaves unstated\n(under-claims, harmlessly). Same representation choices as the printed clause.\nDefinitions followed (from `review show`): csGenerator (b = (v, int kappa dmu - y2/(2 gamma)),\nsigma = (0; sigma), f = (int grad_x<kappa(x,v,x',v'),y2> + int grad_x<kappa(x',v',x,v),y2'>,\ny1 + int grad_v<..> + int grad_v<..> + 2(v - int v')), g = (0, 2(v - int v'))), csKernel\n((1+|x-x'|^2)^(-beta) (v'-v); rpow at beta = 0 is 1), csInit, csDiffusion, AssumptionH1\n(measurable + MonotonicityH1 + LipschitzH1 + IntegrabilityH1), MonotonicityConstants (rank = min m n,\nalpha,beta1,beta2 >= 0, alpha+beta1 > 0, beta1+beta2 > 0, the m<n / m>n side conditions),\nTimeRegularity (rho : [0,inf] -> [0,inf] monotone, rho 0 = 0, continuous at 0, a.s. bound),\nBrownianSetting (d-dim BM, F0 independent), filtration (augmented right-continuous F0 v sigma(W)).\nAt beta = 0 I checked by hand: grad_x terms vanish (kappa constant in x, x'); grad_v<v'-v,y2> = -y2,\nintegrated against a probability law gives -y2; grad_v<v-v',y2'> = y2' gives E y2; so f2 =\ny1 - y2 + E y2 + 2(v - E v) and b2 = E v - v - y2/(2 gamma): the natural generator of my reading.\nSigma-algebras: I read the source of MemL2At (StronglyMeasurable[m], here m = F_0 or F_t),\nInM2 (StronglyMeasurable[F_t] per t, jointly measurable, E int |U|^2 < inf), IsItoIntegrand\n(progressive: StronglyMeasurable[F_t (x) Borel] on Omega x [0,t]) and Generator.IsMeasurable\n(plain product measurability, matching \"measurable functions\" of (H.1)).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:08:38Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices:\n1. 0 < n: the paper's n in N; n = 0 is degenerate. Harmless.\n2. x0, v0 in L^2(F_0) rather than \"square integrable\": Section 4 takes xi0 in L^2(F_0). Harmless;\n   for a refuted universal claim an added hypothesis only strengthens the refutation.\n3. \"reduces to a linear MV-FBSDE\" not stated as a Lean conjunct: an informal adjective, true.\n4. (H.1)(3) on b, sigma, f at (0, delta_0): Lean asks L^2(F_t) for each t instead of membership\n   of M^2(0,T); for csGenerator these are deterministic constants (0, constant sigma), in both.\n5. (H.2)'s omega-bar as ENNReal -> ENNReal with Monotone; matches [0, inf] -> [0, inf] increasing.\n6. Lean's csGenerator writes the adjoint terms as gradients of <kappa, y2> (Jacobian transpose);\n   at beta = 0 these are 0, -y2, E y2, the same as the printed d kappa Y2. Harmless here.\n7. The correction does not name the failing item (monotonicity); an under-claim, not a defect.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:08:45Z",
+  "disagreements": "No author review or READINGS.md row is recorded for this claim, so nothing to disagree with. I note\nthat the account should say which item of (H.1) fails and why (monotonicity: constant sigma forces\nbeta1 = 0; deterministic perturbations give df = 0 and a zero g-pairing), so that a reader can see\nthe refutation is not a Lean artefact. My hand argument agrees with the refutation's existence."
+ },
+ "submitted_at": "2026-11-12T22:09:22Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.cs_linear_H2_not_H1: faithful with representation choices (RSZ:sec5.2:beta0-H1-H2)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.cs_linear_H2_not_H1`, verdict **faithful with representation choices**.\n\nRepresentation choices:\n1. 0 < n: the paper's n in N; n = 0 is degenerate. Harmless.\n2. x0, v0 in L^2(F_0) rather than \"square integrable\": Section 4 takes xi0 in L^2(F_0). Harmless;\n   for a refuted universal claim an added hypothesis only strengthens the refutation.\n3. \"reduces to a linear MV-FBSDE\" not stated as a Lean conjunct: an informal adjective, true.\n4. (H.1)(3) on b, sigma, f at (0, delta_0): Lean asks L^2(F_t) for each t instead of membership\n   of M^2(0,T); for csGenerator these are deterministic constants (0, constant sigma), in both.\n5. (H.2)'s omega-bar as ENNReal -> ENNReal with Monotone; matches [0, inf] -> [0, inf] increasing.\n6. Lean's csGenerator writes the adjoint terms as gradients of <kappa, y2> (Jacobian transpose);\n   at beta = 0 these are 0, -y2, E y2, the same as the printed d kappa Y2. Harmless here.\n7. The correction does not name the failing item (monotonicity); an under-claim, not a defect."
+ }
+}

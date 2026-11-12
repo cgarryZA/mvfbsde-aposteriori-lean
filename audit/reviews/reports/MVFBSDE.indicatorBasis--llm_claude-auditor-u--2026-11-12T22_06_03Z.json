@@ -1,0 +1,71 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.indicatorBasis",
+  "kind": "def",
+  "name": "MVFBSDE.indicatorBasis",
+  "lean": [
+   "MVFBSDE.indicatorBasis"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:errorEstimate",
+   "RSZ:sec5.1:basis"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "6e8e0a3c9ff26e647b1cdb6eeb7bf11f",
+  "fingerprint": "pl-fp-v1:b9e832a3ff3b95e9e6348948e61f48b044f133f11483ca4a0f9035be442ac004",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:basis": "44e0a84593df2b80db9fb459a8475913eeb5d4a6ef60467b3517ad8f84f72520"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): indicatorBasis\n\nl.3386-3393: for K >= 3 and a computational domain [x_min, x_max] (x_min < x_max implicit),\ngamma = (gamma_1..gamma_K) : R -> R^K with\ngamma_1 = 1_{(-inf, x_min)}, gamma_K = 1_{[x_max, inf)},\ngamma_{k+1} = 1_{[x_min + (x_max-x_min)(k-1)/(K-2), x_min + (x_max-x_min)k/(K-2))}, k = 1..K-2.\nSo K-2 equal half-open cells cover [x_min, x_max); with the two tails, the indicators partition\nR (exactly one equals 1 at each x) when x_min < x_max. Index conventions to check: 1-based in the\npaper (gamma_1..gamma_K); a 0-based Lean index must shift consistently (cell k+1 for k=1..K-2\nmeans the interior basis functions are gamma_2..gamma_{K-1}, the cell of gamma_{k+1} has left\nend x_min + (x_max-x_min)(k-1)/(K-2)). Open/closed ends: tails (-inf,x_min) open at x_min,\n[x_max,inf) closed at x_max, cells closed left open right. K < 3 is not defined by the paper. In\n5.1 the domain is [0,2] (l.3535).\n",
+  "locked_at": "2026-11-12T22:01:26Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean (0-indexed, j : Fin K): j = 0 -> 1_{(-∞, x_min)} (Iio); else j = K-1 -> 1_{[x_max, ∞)}\n(Ici); else 1 on Ico(x_min + (x_max - x_min)(j-1)/(K-2), x_min + (x_max - x_min) j/(K-2)).\nPaper (1-indexed): γ_1 = Iio x_min, γ_K = Ici x_max, γ_{k+1} on [x_min + Δ(k-1)/(K-2),\nx_min + Δ k/(K-2)) for k = 1..K-2. Lean index j = paper index j+1; the interior cell of Lean index\nj = k is the paper's γ_{k+1}: same endpoints; open/closed ends as printed; the (j - 1) is real\nsubtraction (j >= 1 in that branch), K - 2 real and positive for K >= 3. Matches for K >= 3.\nRepresentation choices: 0-indexing; for K < 3 the Lean gives values (K = 1: only Iio; K = 2:\nIio, Ici) where the paper defines nothing; x_min < x_max not required.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. 0-based indexing (Lean index j = paper's γ_{j+1}): harmless, endpoints checked to coincide.\n2. K < 3 and x_min >= x_max are given junk-but-defined values; the paper defines the basis only\n   for K >= 3 on a domain [x_min, x_max] (here [0, 2]); harmless as long as uses take K >= 3,\n   which nkK guarantees.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:33Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:03Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.indicatorBasis: faithful with representation choices (RSZ:eq:TrueError, RSZ:eq:errorEstimate, RSZ:sec5.1:basis)",
+  "body": "Review unit `def:MVFBSDE.indicatorBasis`, verdict **faithful with representation choices**.\n\n1. 0-based indexing (Lean index j = paper's γ_{j+1}): harmless, endpoints checked to coincide.\n2. K < 3 and x_min >= x_max are given junk-but-defined values; the paper defines the basis only\n   for K >= 3 on a domain [x_min, x_max] (here [0, 2]); harmless as long as uses take K >= 3,\n   which nkK guarantees."
+ }
+}

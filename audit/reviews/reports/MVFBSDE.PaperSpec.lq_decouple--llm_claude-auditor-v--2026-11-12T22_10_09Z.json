@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.lq_decouple",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.lq_decouple",
+  "lean": [
+   "MVFBSDE.PaperSpec.lq_decouple"
+  ],
+  "claims": [
+   "RSZ:eq:decouple_lq"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba164c32d800c17482b",
+  "fingerprint": "pl-fp-v1:3d84b6e5a44c60f3a8d2936ec2b794e2a3d4b9c299fe2288d4a319d79c22e5ac",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:eq:decouple_lq": "59ec7fc5bee0dc706aaae2f806295ac835a2db0073e71db9fb39e990813acb47"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-v",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-v",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:MVFBSDE.PaperSpec.lq_decouple (line 3310, eq. (5.2)) -- my interpretation\n\nCommon setting (my reading, Section 5.1, arXiv v3 lines 3265-3290). Equation (5.1) [subequations\n(5.1a) forward, (5.1b) backward]: one-dimensional (n = m = d = 1) continuous-time MV-FBSDE driven\nby a one-dimensional Brownian motion W on [0,T]:\n  dX = -(1/c_a) Y dt + sigma dW, X_0 = x_0;  dY = -(c_x X + (hbar/c_a) E[Y_t]) dt + Z dW, Y_T = c_g X_T.\nThe paper states x_0, T, c_a, sigma, c_x, hbar > 0. It does NOT list c_g among the positive\nconstants (c_g is otherwise unrestricted in the printed text; the experiments use c_g = 0.3).\nIn the paper's generator notation (H.1 / eq. (1.1)): b(t,x,y,z,mu) = -y/c_a, sigma(...) = sigma\n(constant), f(t,x,y,z,mu) = c_x x + (hbar/c_a) * (mean of the y-marginal of mu), g(x,nu) = c_g x,\nxi_0 = x_0 (deterministic). The mean-field dependence is only through E[Y_t].\nEquation numbers in Section 5 (counted in source order myself): (5.1) fbsde_lq, (5.2)\ndecouple_lq, (5.3) X^P, (5.4) X^{P-1}, (5.5) TrueError, (5.6) errorEstimate, (5.7) N,K,Lambda\nchoice, (5.8)-(5.12) Section 5.2.\n\n\nClaim: for the solution (X,Y,Z) of (5.1), there exist deterministic functions eta, xi on [0,T]\nwith Y_t = eta_t X_t + xi_t for all t in [0,T] (a.s.), and for all t in [0,T] (5.2) holds:\neta_t = -A (A - c_g - (A + c_g) e^{2k(T-t)}) / (A - c_g + (A + c_g) e^{2k(T-t)}),\nwith k = sqrt(c_x/c_a), A = c_a k = sqrt(c_a c_x); and\nxi_t = (hbar/c_a) int_t^T E[Y_s] exp(-(1/c_a) int_t^s eta_u du) ds.\nNotes and ambiguities:\n- Which hypotheses: the passage relies on the setting (positive parameters) and the existence of\n  a (unique) solution; it does not restate -c_x + hbar^2/(4c_a) < 0 or c_g > 0. With c_g >= 0\n  (indeed c_g > -A) the denominator of eta never vanishes; for c_g < -A it vanishes at some t if\n  T is large, so the formula needs at least that. I read the claim for the parameters of the\n  section (positive constants), and a Lean statement assuming c_g > 0 and/or the H.1 condition is\n  narrower than the text read literally, but reasonably so; I will judge it as such.\n- The xi formula is implicit: it involves E[Y_s] of the solution itself; it is a representation,\n  not a closed form. A faithful Lean statement states xi through E[Y_s] of the same solution.\n- My own check: Ito with the ansatz gives the Riccati eta' = eta^2/c_a - c_x, eta_T = c_g, and the\n  linear ODE xi' = (eta/c_a) xi - (hbar/c_a) E[Y_t], xi_T = 0. I checked numerically that the\n  printed eta solves the Riccati with eta_T = c_g (for the experiment's parameters) and that the\n  printed xi solves the linear ODE. So (5.2) is correct as printed (given a solution with the\n  affine form).\n- \"Y_t = eta_t X_t + xi_t for all t\" -- a.s., for each t, or a.s. for all t simultaneously (both\n  equivalent by continuity of paths). The solution concept: adapted, square-integrable,\n  continuous-path (X,Y), Z in M^2.\n- The statement is about the solution of (5.1) (existence, uniqueness of which the paper takes\n  from (H.1) and the literature). A Lean statement that takes a solution as hypothesis (any\n  solution) is the natural form; one that also assumes the affine form as hypothesis would be\n  weaker than the \"there exist eta, xi\" part.\n",
+  "locked_at": "2026-11-12T22:01:55Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: spec:MVFBSDE.PaperSpec.lq_decouple (5.2)\n\nLean: for the setting's positive parameters (c_g unrestricted), every Brownian setting and every\n(X, Y, Z) with SolvesMVFBSDE S T (lqInit x0) (lqGenerator ...) X Y Z: ∀ t ∈ [0,T], a.s.,\nY_t = lqEta(t) X_t + lqXi(m)(t), m(r) = E[Y_r] of the same solution.\n- lqEta is (5.2)'s η verbatim (c_α√(c_x/c_α) written out); lqXi is (h/cα) ∫_t^T m(s)\n  exp(-(1/cα)∫_t^s η_u du) ds (interval integrals, t ≤ T): matches.\n- SolvesMVFBSDE (read from `show`; I also read the source of `InM2` and `IsItoIntegrand` for their\n  σ-algebras: `StronglyMeasurable[𝓕 t] (U t)` and progressive measurability for `(𝓕 t).prod\n  Borel`): X, Y ∈ M² (adapted, jointly measurable, E∫|·|² < ∞), Z and σ(Θ) Itô integrands, b(Θ),\n  f(Θ) a.s. integrable, and for each t a.s. the integral forms of (1.1); for (5.1) these are the\n  forward and backward equations with laws of (X_s, Y_s, Z_s). This is a standard (possibly more\n  permissive: no path continuity) solution concept; since the conclusion is per-t a.s. it is\n  harmless.\n- \"there exist deterministic η, ξ with Y_t = η_t X_t + ξ_t\" plus the formulas = the Lean's direct\n  assertion with the explicit η, ξ: the same content.\nEdge case (flag, not a Lean defect): for c_g < -√(c_α c_x) and T large, the denominator of η\nvanishes at some t; the paper's formula is then undefined, Lean's division gives 0. The paper\ndoes not exclude these parameters (c_g is not listed as positive), so the Lean states the printed\nclaim as printed; whether a solution exists there is unclear (if none does, the case is vacuous).\nIf the proof needs it, the honest route is a corrected clause with c_g > 0 (as for (H.1)), not a\nsilent hypothesis. The statement is not proved yet (no acceptance theorem).\nRepresentation choices: per-t a.s. equality; scalar components via `.ofLp 0`; solution concept.\nVerdict: faithful with representation choices, coverage full, basis direct.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:09:16Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) \"Y_t = η_t X_t + ξ_t for all t\" as: for each t ∈ [0,T], almost\nsurely (equivalent for continuous versions, and all the paper can mean for an L² process);\n(2) \"there exist deterministic η, ξ ... and (5.2)\" asserted directly with the explicit η and the\nξ of (5.2), with E[Y_s] of the same solution; (3) the solution concept SolvesMVFBSDE (M² processes,\nintegral equations per t a.s.), the paper's notion up to path regularity, harmless for a per-t\na.s. conclusion; (4) scalar components via `.ofLp 0`. Flag (not a choice): Lean's division is\ntotal where η's denominator vanishes (only possible for c_g < -√(c_α c_x)); the paper does not\nexclude those parameters.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:09:26Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:10:09Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.lq_decouple: faithful with representation choices (RSZ:eq:decouple_lq)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.lq_decouple`, verdict **faithful with representation choices**.\n\nRepresentation choices: (1) \"Y_t = η_t X_t + ξ_t for all t\" as: for each t ∈ [0,T], almost\nsurely (equivalent for continuous versions, and all the paper can mean for an L² process);\n(2) \"there exist deterministic η, ξ ... and (5.2)\" asserted directly with the explicit η and the\nξ of (5.2), with E[Y_s] of the same solution; (3) the solution concept SolvesMVFBSDE (M² processes,\nintegral equations per t a.s.), the paper's notion up to path regularity, harmless for a per-t\na.s. conclusion; (4) scalar components via `.ofLp 0`. Flag (not a choice): Lean's division is\ntotal where η's denominator vanishes (only possible for c_g < -√(c_α c_x)); the paper does not\nexclude those parameters."
+ }
+}

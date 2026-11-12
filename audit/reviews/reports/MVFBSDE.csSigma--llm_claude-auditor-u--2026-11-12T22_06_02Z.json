@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.csSigma",
+  "kind": "def",
+  "name": "MVFBSDE.csSigma",
+  "lean": [
+   "MVFBSDE.csSigma"
+  ],
+  "claims": [
+   "RSZ:sec5.2:parameters"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "843fdf05cf01e01d50315b52cd371e62",
+  "fingerprint": "pl-fp-v1:a987e465a3e7ce53f9ed97b78b3fef3cf578482bbaea2980a4654bff391f4c64",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.2:parameters": "87731850656182f69dab36f8633f4212570bbfdf8e2da83e2a9e78917aad09e7"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): csSigma\n\nl.3900: \"fix T=1, sigma = 0.1 I_n\": the volatility matrix sigma in R^{n x n} of (5.8) is 0.1 times\nthe n x n identity, for every n. Expected: an n x n real matrix with 0.1 on the diagonal and 0\nelsewhere (0.1 as a real number, i.e. 1/10).\n",
+  "locked_at": "2026-11-12T22:01:25Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "`csSigma n = (1/10) • 1 : Matrix (Fin n) (Fin n) ℝ`: 0.1 times the identity. Matches l.3900.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:18Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:30Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:02Z",
+ "issue_draft": null
+}

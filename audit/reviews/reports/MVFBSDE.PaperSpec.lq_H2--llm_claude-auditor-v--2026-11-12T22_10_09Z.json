@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.lq_H2",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.lq_H2",
+  "lean": [
+   "MVFBSDE.PaperSpec.lq_H2"
+  ],
+  "claims": [
+   "RSZ:sec5.1:H2-verification"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba1e01240e04fe7b9c4",
+  "fingerprint": "pl-fp-v1:dcf5a63709f4fb12a7487c8028a1967fbebfd458735af1451a4b97def9ba8774",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:H2-verification": "07ebff57a48b2d62eff991b85b8967dfdbee48416cf9dad01c5e3edadb77d163"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-v",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-v",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:MVFBSDE.PaperSpec.lq_H2 (line 3306, (H.2) for (5.1)) -- my interpretation\n\nCommon setting (my reading, Section 5.1, arXiv v3 lines 3265-3290). Equation (5.1) [subequations\n(5.1a) forward, (5.1b) backward]: one-dimensional (n = m = d = 1) continuous-time MV-FBSDE driven\nby a one-dimensional Brownian motion W on [0,T]:\n  dX = -(1/c_a) Y dt + sigma dW, X_0 = x_0;  dY = -(c_x X + (hbar/c_a) E[Y_t]) dt + Z dW, Y_T = c_g X_T.\nThe paper states x_0, T, c_a, sigma, c_x, hbar > 0. It does NOT list c_g among the positive\nconstants (c_g is otherwise unrestricted in the printed text; the experiments use c_g = 0.3).\nIn the paper's generator notation (H.1 / eq. (1.1)): b(t,x,y,z,mu) = -y/c_a, sigma(...) = sigma\n(constant), f(t,x,y,z,mu) = c_x x + (hbar/c_a) * (mean of the y-marginal of mu), g(x,nu) = c_g x,\nxi_0 = x_0 (deterministic). The mean-field dependence is only through E[Y_t].\nEquation numbers in Section 5 (counted in source order myself): (5.1) fbsde_lq, (5.2)\ndecouple_lq, (5.3) X^P, (5.4) X^{P-1}, (5.5) TrueError, (5.6) errorEstimate, (5.7) N,K,Lambda\nchoice, (5.8)-(5.12) Section 5.2.\n\n\nClaim: the generator of (5.1) satisfies (H.2) (assum:time_reg, lines 2418-2428): there is an\nincreasing omega_bar: [0,inf] -> [0,inf], vanishing and continuous at 0, with, for a.e. omega, all\nt, s in [0,T], all (x,y,z), all mu in P_2(R^3) and phi = b, sigma, f:\n|phi(t,x,y,z,mu) - phi(s,x,y,z,mu)| <= omega_bar(|t-s|). (g is not involved.)\nReason printed: all coefficients are constant in t, so omega_bar = 0 works. No hypothesis on the\nparameters is needed (the sentence carries none beyond the setting). \"Increasing\" I read as\nnon-decreasing (the zero function must be admissible for the paper's own reasoning); a Lean\nstatement demanding strictly increasing would still be satisfiable (e.g. omega_bar(r) = r) and\nthus also fine. Whether the Lean takes omega_bar on [0,inf] or [0,inf) is immaterial here.\nThe claim is essentially trivial; check that the Lean's (H.2) is the paper's (all three of b,\nsigma, f; all mu in P_2; uniform in (x,y,z,mu)) and that it is applied to the same generator as\nfor (H.1).\n",
+  "locked_at": "2026-11-12T22:01:55Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: spec:MVFBSDE.PaperSpec.lq_H2\n\nLean: ∀ x0 T cα s cx h cg with the six positivity hypotheses, ∀ Ω P (S : BrownianSetting P 1),\n∃ ρ : [0,∞] → [0,∞], TimeRegularity P T (lqGenerator Ω cα s cx h cg) ρ, where TimeRegularity =\nMonotone ρ ∧ ρ 0 = 0 ∧ ContinuousAt ρ 0 ∧ outside one null set, ∀ t s ∈ [0,T], ∀ θ, ∀ μ ∈ P₂:\n‖φ(t,θ,μ) - φ(s,θ,μ)‖ ≤ ρ(|t-s|) for φ = b, σ, f.\nMatches (H.2) (lines 2418-2428): domain [0,∞], monotone (= \"increasing\" read as non-decreasing,\nas I expected), vanishing and continuous at 0, the three coefficients, all states and all μ ∈ P₂,\na.s. in ω. Same generator as for (H.1). c_g unrestricted (the claim needs nothing).\nRepresentation choices: ρ valued in ENNReal with the norm in extended form (the paper's [0,∞]);\nthe BrownianSetting binder S is unused (only fixes the setting of the section; it cannot make the\nstatement vacuous in a way that matters, since the conclusion does not depend on it and settings\nexist); the positivity hypotheses are the section's standing ones.\nVerdict: faithful with representation choices, coverage full, basis direct.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:09:16Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices: (1) the modulus ρ takes values in [0,∞] as ENNReal and the differences are\ncompared in extended norm (the paper's ω̄ : [0,∞] → [0,∞]); (2) \"increasing\" as Monotone\n(non-decreasing), the reading under which the paper's own argument (constant coefficients, ω̄ = 0)\nworks; (3) an unused Brownian-setting binder and the section's standing positivity hypotheses.\nNone changes the content.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:09:26Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:10:09Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.lq_H2: faithful with representation choices (RSZ:sec5.1:H2-verification)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.lq_H2`, verdict **faithful with representation choices**.\n\nRepresentation choices: (1) the modulus ρ takes values in [0,∞] as ENNReal and the differences are\ncompared in extended norm (the paper's ω̄ : [0,∞] → [0,∞]); (2) \"increasing\" as Monotone\n(non-decreasing), the reading under which the paper's own argument (constant coefficients, ω̄ = 0)\nworks; (3) an unused Brownian-setting binder and the section's standing positivity hypotheses.\nNone changes the content."
+ }
+}

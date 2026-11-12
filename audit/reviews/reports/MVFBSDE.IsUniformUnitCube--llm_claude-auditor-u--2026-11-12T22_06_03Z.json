@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.IsUniformUnitCube",
+  "kind": "def",
+  "name": "MVFBSDE.IsUniformUnitCube",
+  "lean": [
+   "MVFBSDE.IsUniformUnitCube"
+  ],
+  "claims": [
+   "RSZ:sec5.2:parameters"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "e9ed9729598f2e712f4809c8b81ab34c",
+  "fingerprint": "pl-fp-v1:a3fa52308ab71cb3141048e3a75b1af71fcc9129f6c0fcf5bf45dea4ddcc8045",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.2:parameters": "87731850656182f69dab36f8633f4212570bbfdf8e2da83e2a9e78917aad09e7"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): IsUniformUnitCube\n\nl.3901: (x_0, v_0) ~ Unif([0,1]^{2n}): the joint law of the stacked initial state is the uniform\ndistribution on the unit cube of R^{2n}, i.e. Lebesgue measure restricted to [0,1]^{2n}\n(which has mass 1). Equivalently the 2n coordinates are i.i.d. Unif[0,1]. As a predicate on a\nrandom variable xi_0 : Omega -> R^{2n} (with probability P): the push-forward of P under xi_0\nequals volume restricted to [0,1]^{2n} (open/closed cube immaterial: boundary null). Expected:\nlaw equality, not just support or a density condition on a sub-cube; and it needs xi_0\nmeasurable (implicit). Note: this also gives square integrability (bounded) and, if xi_0 is\nF_0-measurable, independence from W is a separate standing assumption (F_0 independent of W).\n",
+  "locked_at": "2026-11-12T22:01:27Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: `law P ξ = volume.restrict {u | ∀ i, u_i ∈ [0,1]}`, law = `Measure.map ξ P`, volume on\nthe Euclidean space R^{n+n} (Lebesgue). So the law of (x_0, v_0) is Lebesgue measure on\n[0,1]^{2n}, i.e. Unif([0,1]^{2n}), as in my reading. Since `Measure.map` of a non-AE-measurable\nmap is 0 and the right side has mass 1, the predicate forces ξ AE-measurable and P(Ω) = 1:\nnothing vacuous or weaker. Nothing differs.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:19Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:33Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:03Z",
+ "issue_draft": null
+}

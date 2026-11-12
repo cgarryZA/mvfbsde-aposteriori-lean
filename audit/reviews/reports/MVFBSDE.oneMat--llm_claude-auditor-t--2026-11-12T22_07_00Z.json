@@ -1,0 +1,77 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.oneMat",
+  "kind": "def",
+  "name": "MVFBSDE.oneMat",
+  "lean": [
+   "MVFBSDE.oneMat"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:decouple_lq",
+   "RSZ:eq:errorEstimate",
+   "RSZ:eq:fbsde_lq",
+   "RSZ:sec5.1:H1-verification",
+   "RSZ:sec5.1:H2-verification",
+   "RSZ:sec5.1:Z-formula",
+   "RSZ:sec5.1:mean-Y",
+   "RSZ:sec5.1:parameters"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "bda5dad3de7339818ecec3c0d0ef99fd",
+  "fingerprint": "pl-fp-v1:fbe7214b7e6f7100de6e3216f0d0732b650a8cf8351d35b1a08db91d42a34ebd",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:eq:fbsde_lq": "0874fe9ced2f17bd792c11a428f5ee496d4782ced5b0294b8d1ca90ed8af36eb"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-t",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-t",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:MVFBSDE.oneMat (my interpretation)\n\nNo passage of the paper prints this object. The passages `read` returns (5.1), (5.2), (5.5),\n(5.6), the H.1/H.2 verifications and the parameters) all concern the scalar example n = m = d = 1.\nThe only matrix the paper names there is G = 1 in the monotonicity condition of (H.1)(1)\n(G in R^{m x n}, full rank). I expect `oneMat` to be the 1 x 1 matrix whose single entry is 1\n(the identity of R^{1x1}), used as G and/or as the scalar-to-matrix device for sigma (a 1x1\nmatrix sigma in R^{n x d}) or for Z in R^{m x d}.\n\nWhat would be faithful: the 1x1 matrix with entry 1 (the identity), in whatever matrix type the\nSection 4 library uses for R^{m x n}. What would be a defect: any other entry, or a matrix of\nanother size. Nothing is left open by the paper because the paper prints nothing; the verdict\ncan at most be that the object is a harmless representation device.\nSetting (my reading of Section 5.1 of arXiv v3, lines 3265-3530). Equation numbers, checked\nagainst the source (\\numberwithin{equation}{section}; a subequations block is one number):\n(5.1) = eq:fbsde_lq (5.1a fwd, 5.1b bwd), (5.2) = eq:decouple_lq, (5.3) = eq:X^P,\n(5.4) = eq:X^P-1, (5.5) = eq:TrueError, (5.6) = eq:errorEstimate, (5.7) = eq:NKLambda.\nThe example is scalar: n = m = d = 1. Parameters x_0, T, c_alpha, sigma, c_x, hbar are stated\npositive (line ~3283); c_g is NOT in that list (it appears only in Y_T = c_g X_T and later is set\nto 0.3). Grid: uniform pi_N, tau_N = T/N, t_i = i tau_N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\nIn the paper's general frame (Section 2, (2.1)/(H.1)) the generator is (b, sigma, f, g) with\nb, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> ..., g : Omega x R^n x\nP_2(R^n) -> R^m, and the backward equation is Delta Y = -f tau + Z Delta W + Delta M. This is my\ninterpretation, not the paper's words.\n",
+  "locked_at": "2026-11-12T22:02:58Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.oneMat\n\nVerdict: faithful with representation choices.\n\nLean: oneMat a = a • Mat.identity 1 : Mat 1 1 (Mat k l = EuclideanSpace over Fin k × Fin l, identity = ofMatrix 1). So oneMat a is the 1x1 matrix with entry a. My reading expected the fixed matrix with entry 1; the Lean object is the embedding R -> R^{1x1}, whose value at 1 is that matrix. The paper prints no such object; in the scalar example it identifies a real with a 1x1 matrix (sigma in R^{n x d}, G = 1). Matches that identification exactly.\n\nAll from `review show` after the lock; my reading is my interpretation of the paper.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:06:07Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices, and why each is harmless\n\n- oneMat is the scalar-to-1x1-matrix embedding a |-> a I_1, not a constant: the paper's identification of R with R^{1x1} in the scalar example; linear and bijective, so no content is lost or added.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:06:25Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:07:00Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.oneMat: faithful with representation choices (RSZ:eq:TrueError, RSZ:eq:decouple_lq, RSZ:eq:errorEstimate, RSZ:eq:fbsde_lq, RSZ:sec5.1:H1-verification, RSZ:sec5.1:H2-verification, RSZ:sec5.1:Z-formula, RSZ:sec5.1:mean-Y, RSZ:sec5.1:parameters)",
+  "body": "Review unit `def:MVFBSDE.oneMat`, verdict **faithful with representation choices**.\n\n# Representation choices, and why each is harmless\n\n- oneMat is the scalar-to-1x1-matrix embedding a |-> a I_1, not a constant: the paper's identification of R with R^{1x1} in the scalar example; linear and bijective, so no content is lost or added."
+ }
+}

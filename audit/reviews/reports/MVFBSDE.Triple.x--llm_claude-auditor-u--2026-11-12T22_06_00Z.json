@@ -1,0 +1,78 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Triple.x",
+  "kind": "def",
+  "name": "MVFBSDE.Triple.x",
+  "lean": [
+   "MVFBSDE.Triple.x"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:cs_3d",
+   "RSZ:eq:cs_terminal",
+   "RSZ:eq:cs_terminal_3d",
+   "RSZ:eq:decouple_lq",
+   "RSZ:eq:errorEstimate",
+   "RSZ:eq:fbsde_cs",
+   "RSZ:eq:fbsde_lq",
+   "RSZ:sec5.1:H1-verification",
+   "RSZ:sec5.1:H2-verification",
+   "RSZ:sec5.1:Z-formula",
+   "RSZ:sec5.1:mean-Y",
+   "RSZ:sec5.1:parameters",
+   "RSZ:sec5.2:beta0-H1-H2",
+   "RSZ:sec5.2:beta0-Y1-zero",
+   "RSZ:sec5.2:reduction"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "9936df4c31ec86e44d7056b968dd979a",
+  "fingerprint": "pl-fp-v1:f4668278384400b7cb0f6033a40c4baae05afb9fabf79a84831fcd85f3f337ae",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): Triple.x\n\nThe passages are every Section 5 passage that speaks of a solution triple (X,Y,Z) or\n(X,V,Y^1,Y^2,Z^1,Z^2) and its numerical approximation. I read `Triple` as a container for a\ntriple (forward component, backward component, control/Z component), as in \"the solution\ntriple (X,Y,Z)\" (l.3341, l.3374), and `Triple.x` as its first field: the forward component X\n(in Section 5.2, the forward state (X,V) in R^{2n}; in 5.1, X in R). Only expectation: the field\nreturns the X component, with the dimension/type of the forward state, nothing else; it must not\nbe confused with Y or Z. Nothing in the paper constrains a field projection further.\n\n## Setting of Section 5 (my reading, shared by the units below)\n\nEquation numbers by LaTeX source order (I checked): (5.1) the 1-d LQ MV-FBSDE (eq:fbsde_lq,\nl.3268), (5.2) decoupling fields eta, xi (l.3317), (5.3) Euler scheme for X^P (l.3376), (5.4)\nthe sample paths X^{p-1,lambda} (l.3425), (5.5) true grid error (l.3481), (5.6) simplified\nestimator (l.3498), (5.7) N, K, Lambda (l.3541), (5.8) Cucker-Smale MV-FBSDE (l.3840), (5.9) the\nkernel kappa (l.3871), (5.10) terminal loss, 2-d (l.3939), (5.11) reference solution, beta=0\n(l.3996), (5.12) terminal loss, reduced (l.4026). The display for E[Y_t] (l.3329) is unnumbered.\n\n(5.8) is an instance of the continuous MV-FBSDE of Section 4 (dX = b dt + sigma dW,\ndY = -f dt + Z dW, X_0 = xi_0, Y_T = g(X_T, law X_T)), with forward state (X,V) in R^{2n},\nbackward state (Y^1,Y^2) in R^{2n}, an n-dimensional Brownian motion (d = n), so Z = (Z^1,Z^2)\nis 2n x n (the paper calls Z^1, Z^2 \"n-dimensional\", which is loose: each is n x n).\nCoefficients, read off (5.8) in my words, with mu the joint law and (X',V',Y2') a copy under mu:\n- b = ( v , E[kappa(x,v,X',V')] - y2/(2 gamma) ), depends on (x,v), y2 and the law of (X,V);\n- sigma = the constant 2n x n block matrix (0 ; sigma), sigma in R^{n x n} a constant;\n- f = ( E[d_x kappa(x,v,X',V')] y2 + E[d_{x'} kappa(X',V',x,v) Y2'] ,\n        y1 + E[d_v kappa(x,v,X',V')] y2 + E[d_{v'} kappa(X',V',x,v) Y2'] + 2(v - E[V']) );\n  f depends on the joint law of (X,V,Y^2), not only of (X,V);\n- g((x,v), nu) = ( 0 , 2(v - E_nu[V]) );\n- xi_0 = (x_0, v_0), square-integrable, later (x_0,v_0) ~ Unif([0,1]^{2n}).\nOpen points in the text: whether d_x kappa acting on y2 means the Jacobian or its transpose (for\nbeta>0 the Jacobian d_x kappa is v'-v times a gradient row; the Pontryagin adjoint would take the\ntranspose); for beta = 0 the point is moot since d_x kappa = d_{x'} kappa = 0. kappa is\nR^n-valued and d_v kappa = -(1+|x-x'|^2)^{-beta} I_n, d_{v'} kappa = +(1+|x-x'|^2)^{-beta} I_n.\nFor beta = 0: drift of V is E[V] - V - Y^2/(2gamma); driver of Y^2 is\n-Y^2 + E[Y^2] + 2(V - E[V]) (plus Y^1, which is 0); Y^1 has zero driver and zero terminal value.\nPrinted slips: l.3990 \"gamma in {0,2, 0.3, 0.5}\" (meant 0.2); l.3993 \"Y^2_T = 0\" (meant Y^1_T);\nl.4002-4003 names the function alpha and then writes the ODE for a.\n",
+  "locked_at": "2026-11-12T22:01:24Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "`Triple n m d` is the Euclidean space over `Fin n ⊕ Fin m ⊕ (Fin m × Fin d)`, i.e. R^n x R^m x\nR^{m x d} with the sum inner product (the paper's L^2 norm of (x,y,z)). `Triple.x` returns the\n`Sum.inl` block as an element of `Vec n` = R^n: the forward component X. Matches my reading (the\nfirst component of the solution triple, with the forward state's type). In 5.2 it gives the\nstacked (X,V) in R^{2n}. Nothing differs.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:17Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:26Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:00Z",
+ "issue_draft": null
+}

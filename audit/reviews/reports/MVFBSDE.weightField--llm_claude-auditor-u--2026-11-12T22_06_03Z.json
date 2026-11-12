@@ -1,0 +1,68 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.weightField",
+  "kind": "def",
+  "name": "MVFBSDE.weightField",
+  "lean": [
+   "MVFBSDE.weightField"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:errorEstimate",
+   "RSZ:sec5.1:hybrid-scheme",
+   "RSZ:sec5.1:picard-lsmc"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "77634b1da22504767537f54dc0a0d809",
+  "fingerprint": "pl-fp-v1:c7c80a811b2dedccfec0416a16c6132c4a871c50e08a1a6ff95c040ce92e6045",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:hybrid-scheme": "13d4ce8bf7005fefa068b225e63ea88831679df18098a20e23d0903e9954169d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): weightField\n\nl.3360-3366 and l.3400-3449: the approximate decoupling fields y_i = (alpha_i)^* gamma : R -> R,\nz_i = (beta_i)^* gamma, i = 0..N-1, with weights alpha_i, beta_i in R^K: y(x) = sum_k alpha_k\ngamma_k(x), the Euclidean inner product of the weight vector with the basis vector at x. A\nweightField is presumably this map (weights, basis) -> field. Used in (5.3), (5.4), the argmin\nregressions and the estimator (5.6)/(5.5) through Y^P_i = y_i(X^P_i), Z^P_i = z_i(X^P_i).\nExpected: x |-> sum_{k=1}^K w_k gamma_k(x); for a family over i, per-time weights. No\nconventions beyond the transpose (real, so ^* is plain transpose).\n",
+  "locked_at": "2026-11-12T22:01:26Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: `weightField γ a x = ∑_{k : Fin K} a_k γ_k(x)`: (a)^* γ evaluated at x, real weights,\nfor any family of basis functions. Matches l.3362 (y = α^* γ, z = β^* γ). Nothing differs.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:19Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:32Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:03Z",
+ "issue_draft": null
+}

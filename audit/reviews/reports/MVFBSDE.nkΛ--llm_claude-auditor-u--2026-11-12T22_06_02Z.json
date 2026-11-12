@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.nkΛ",
+  "kind": "def",
+  "name": "MVFBSDE.nkΛ",
+  "lean": [
+   "MVFBSDE.nkΛ"
+  ],
+  "claims": [
+   "RSZ:eq:NKLambda"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "02a05c77cf6460f848a66ffae4b0412f",
+  "fingerprint": "pl-fp-v1:8faa54f07fd8d9e839c7629b244f430bf539d43ecdf832d4a3df1346f994e2f9",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:eq:NKLambda": "cedcf5c4d555dd872e492fdc2f2045706bc20373f56850ac032a1675bfda097d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): nkΛ\n\n(5.7): Lambda = [2 sqrt(2)^{l(j-1)}], [x] nearest integer, j = 2..9, l = 3,4,5. Parameters j and\nl. The exponent l(j-1) is a natural number; sqrt2^{l(j-1)} is a power of 2 (even exponent) or 2^k\nsqrt2 (odd exponent): no rounding ties. Expected: natural number, nearest integer to\n2*sqrt(2)^(l*(j-1)). Order of operations: sqrt(2) raised to l(j-1), times 2, then rounded.\n",
+  "locked_at": "2026-11-12T22:01:26Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: `nkΛ l j = round (2 * √2 ^ (l * (j - 1))) : ℤ`: √2 to the natural power l(j-1), times 2,\nrounded to nearest (no ties possible). Matches (5.7) for j = 2..9, l = 3,4,5. Representation\nchoices: ℤ codomain; argument order (l, j); truncated j - 1 outside the range.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:20Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. ℤ codomain: harmless (values positive).\n2. round half up: no half-integers occur.\n3. j - 1 natural subtraction: only j = 0 affected, outside the paper's range.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:32Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:06:02Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.nkΛ: faithful with representation choices (RSZ:eq:NKLambda)",
+  "body": "Review unit `def:MVFBSDE.nkΛ`, verdict **faithful with representation choices**.\n\n1. ℤ codomain: harmless (values positive).\n2. round half up: no half-integers occur.\n3. j - 1 natural subtraction: only j = 0 affected, outside the paper's range."
+ }
+}

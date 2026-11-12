@@ -1,0 +1,71 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.hybridZ",
+  "kind": "def",
+  "name": "MVFBSDE.hybridZ",
+  "lean": [
+   "MVFBSDE.hybridZ"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError",
+   "RSZ:eq:errorEstimate",
+   "RSZ:sec5.1:hybrid-scheme"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "dc0bc46507a1a708f06d4cb49544f126",
+  "fingerprint": "pl-fp-v1:be35dd62121fad9bf1c3bc77b940599b61dac4f1193df31ae0272a621e4c5c24",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:hybrid-scheme": "13d4ce8bf7005fefa068b225e63ea88831679df18098a20e23d0903e9954169d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-t",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-t",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: def:MVFBSDE.hybridZ (my interpretation)\n\nPassage: hybrid-scheme outline: Zhat^P_i = zhat^P_i(Xhat^P_i) = (beta^P_i)^* gamma (Xhat^P_i),\ni = 0..N-1. Zhat_N is not defined by the paper and never used ((5.5) sums Z over i <= N-1, (5.6)\nover j <= i <= N-1). A Lean value at i = N (e.g. 0, or the formula extended with some beta_N) is\na harmless totalisation provided no use reads it. Defects: evaluation at the wrong point, using\nalpha instead of beta, wrong index.\nSetting (my reading of Section 5.1 of arXiv v3, lines 3265-3530). Equation numbers, checked\nagainst the source (\\numberwithin{equation}{section}; a subequations block is one number):\n(5.1) = eq:fbsde_lq (5.1a fwd, 5.1b bwd), (5.2) = eq:decouple_lq, (5.3) = eq:X^P,\n(5.4) = eq:X^P-1, (5.5) = eq:TrueError, (5.6) = eq:errorEstimate, (5.7) = eq:NKLambda.\nThe example is scalar: n = m = d = 1. Parameters x_0, T, c_alpha, sigma, c_x, hbar are stated\npositive (line ~3283); c_g is NOT in that list (it appears only in Y_T = c_g X_T and later is set\nto 0.3). Grid: uniform pi_N, tau_N = T/N, t_i = i tau_N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\nIn the paper's general frame (Section 2, (2.1)/(H.1)) the generator is (b, sigma, f, g) with\nb, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> ..., g : Omega x R^n x\nP_2(R^n) -> R^m, and the backward equation is Delta Y = -f tau + Z Delta W + Delta M. This is my\ninterpretation, not the paper's words.\n",
+  "locked_at": "2026-11-12T22:03:00Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.hybridZ\n\nVerdict: faithful with representation choices.\n\nLean: hybridZ ... (i : Fin N) ω = zhat i (hybridX ... i.castSucc ω): Ẑ_i = ẑ_i(X̂_i) for i < N only; Ẑ_N is not defined, as in the paper (my reading allowed a totalisation; there is none). Note: zhat and yhat are independent arguments; X̂ is driven by yhat, as in the paper.\n\nAll from `review show` after the lock; my reading is my interpretation of the paper.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:06:09Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices, and why each is harmless\n\n- ẑ_i as arbitrary functions (equivalent to (β_i)^*γ with K = 1); driver as generic grid values.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:06:30Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T22:07:02Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.hybridZ: faithful with representation choices (RSZ:eq:TrueError, RSZ:eq:errorEstimate, RSZ:sec5.1:hybrid-scheme)",
+  "body": "Review unit `def:MVFBSDE.hybridZ`, verdict **faithful with representation choices**.\n\n# Representation choices, and why each is harmless\n\n- ẑ_i as arbitrary functions (equivalent to (β_i)^*γ with K = 1); driver as generic grid values."
+ }
+}

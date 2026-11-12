@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.extendedField",
+  "kind": "def",
+  "name": "MVFBSDE.extendedField",
+  "lean": [
+   "MVFBSDE.extendedField"
+  ],
+  "claims": [
+   "RSZ:sec5.1:picard-lsmc"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-75a436c467bc",
+  "project_commit": "1ab44cf27952e465062ed9c516e41279b1998fe1",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "0fa08fee3e27d8cc06e74cc9c4ed94a6",
+  "fingerprint": "pl-fp-v1:5edd94dac40abf5ea3683a9fd2bf7fbe1690354490185a725653bfd90a22b0d6",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.1:picard-lsmc": "1601a8fbc6c357a3b3d043ccdd77961d3e2bc1ed62a028aee4dc3cfeeb13c0ea"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-u",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-u",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): extendedField\n\nl.3432: in the backward pass, \"set y^p_N(x) = c_g x for all x\" and for i = N-1..0 the fields\ny^p_i = (alpha^p_i)^* gamma. So the field is defined for i = 0..N: the regression fields for\ni < N and the terminal field x |-> c_g x at i = N (matching Y_T = c_g X_T, and Y^P_N := c_g X^P_N\nat l.3380). Expected: a function of i in {0..N} and x: (if i < N then (alpha_i)^* gamma (x)\nelse c_g x). For i > N the paper says nothing.\n",
+  "locked_at": "2026-11-12T22:01:27Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: `extendedField cg yhat i` for i : Fin (N+1): `Fin.lastCases` gives x |-> cg * x at\ni = N (last) and yhat i at i < N (castSucc i). Matches l.3432 (y^p_N(x) = c_g x, y^p_i for\ni < N). The docstring cites \"line 3427\"; the passage is at l.3432 of the v3 source (cosmetic).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T22:04:19Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T22:04:33Z",
+  "disagreements": "No disagreement on the mathematics (READINGS row 68 agrees with my reading). One cosmetic point:\nthe docstring cites \"line 3427\" for y^p_N(x) = c_g x; in the arXiv v3 source the sentence is at\nl.3432 (l.3425-3429 is (5.4))."
+ },
+ "submitted_at": "2026-11-12T22:06:03Z",
+ "issue_draft": null
+}

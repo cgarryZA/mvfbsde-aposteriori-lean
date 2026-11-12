@@ -1,3 +1,4 @@
+
 Review by llm:claude-auditor-a: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lemma_gronwall--llm_claude-auditor-a--2026-11-12T09_39_24Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.lemma_gronwall ed839d34f480cba17202a8867e7eee34 by=llm:claude-auditor-a source=RSZ:lemma:gronwall@f70c761c2cf81a42f71092e92eff4e0c7e7703b93b3d33189744b2d9b54a8d2b -->
 
@@ -18,6 +19,7 @@ Review by llm:claude-auditor-g: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-g: broader (report `reports/MVFBSDE.PaperSpec.estimator_equivalent_to_error--llm_claude-auditor-g--2026-11-12T12_29_03Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.estimator_equivalent_to_error ed839d34f480cba1c8e4c6af2b21d141 by=llm:claude-auditor-g source=RSZ:sec3:estimator-equivalent-to-error@7e58011b50eb2dd4e5c249193a0cb74167c0dd58c4aefdec4e433a7593556fd9 -->
+
 Review by llm:claude-auditor-l: broader (report `reports/MVFBSDE.PaperSpec.estimator_equivalent_to_error--llm_claude-auditor-l--2026-11-12T13_14_14Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.estimator_equivalent_to_error ed839d34f480cba1fc5b18443c47742e by=llm:claude-auditor-l source=RSZ:sec3:estimator-equivalent-to-error@7e58011b50eb2dd4e5c249193a0cb74167c0dd58c4aefdec4e433a7593556fd9 -->
 
@@ -44,6 +46,7 @@ Review by llm:claude-auditor-h: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-h: broader (report `reports/MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform--llm_claude-auditor-h--2026-11-12T12_36_20Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform ed839d34f480cba13afa60e755e8caf5 by=llm:claude-auditor-h source=RSZ:lemma:stab_a_priori_exp@0a468cee533b248a857e517f4a7209dc2b9e748a3100baf98e09c548058ff873 -->
+
 Review by llm:claude-auditor-l: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform--llm_claude-auditor-l--2026-11-12T13_14_14Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform ed839d34f480cba1da2542ded699e7ed by=llm:claude-auditor-l source=RSZ:lemma:stab_a_priori_exp@0a468cee533b248a857e517f4a7209dc2b9e748a3100baf98e09c548058ff873 -->
 
@@ -103,3 +106,54 @@ Review by llm:claude-auditor-r: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-r: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.deep_bsde_constant_dependence--llm_claude-auditor-r--2026-11-12T21_04_52Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.deep_bsde_constant_dependence ed839d34f480cba14da6d0df3113edeb by=llm:claude-auditor-r source=RSZ:rmk:constant_dependence@d4bbd811636031dd7efd9f9d76212596e7402abbc1a577310ab5b1366e258da4 -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_H1--llm_claude-auditor-v--2026-11-12T22_10_08Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_H1 ed839d34f480cba1ef5024aa34ecefe0 by=llm:claude-auditor-v source=RSZ:sec5.1:H1-verification@c4f2b0382119eacb8b0e70ef976497aca5d426a845bb6c1a425cfee6c05f5496 -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_true_error--llm_claude-auditor-v--2026-11-12T22_10_08Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_true_error ed839d34f480cba1300261491cfc36c0 by=llm:claude-auditor-v source=RSZ:eq:TrueError@24387a1a0148f1c3d9678f36ef8fd3cf82347812b34066b6841e21a250a56aca -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_mean_Y--llm_claude-auditor-v--2026-11-12T22_10_08Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_mean_Y ed839d34f480cba14ba07abb95bcb683 by=llm:claude-auditor-v source=RSZ:sec5.1:mean-Y@6962fbf6af760fe825cd4126f9a796743d86ebca992b35d43dd75b4da6af71a7 -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_H1_pos_cg--llm_claude-auditor-v--2026-11-12T22_10_08Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_H1_pos_cg ed839d34f480cba15a1618fd9de81050 by=llm:claude-auditor-v source=RSZ:sec5.1:H1-verification@c4f2b0382119eacb8b0e70ef976497aca5d426a845bb6c1a425cfee6c05f5496 -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_H2--llm_claude-auditor-v--2026-11-12T22_10_09Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_H2 ed839d34f480cba1e01240e04fe7b9c4 by=llm:claude-auditor-v source=RSZ:sec5.1:H2-verification@07ebff57a48b2d62eff991b85b8967dfdbee48416cf9dad01c5e3edadb77d163 -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_decouple--llm_claude-auditor-v--2026-11-12T22_10_09Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_decouple ed839d34f480cba164c32d800c17482b by=llm:claude-auditor-v source=RSZ:eq:decouple_lq@59ec7fc5bee0dc706aaae2f806295ac835a2db0073e71db9fb39e990813acb47 -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_Z--llm_claude-auditor-v--2026-11-12T22_10_09Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_Z ed839d34f480cba12ade926e46ece637 by=llm:claude-auditor-v source=RSZ:sec5.1:Z-formula@8d6139cc40cad8d06f0cca188fabc8a697d9be8023ed7cb9126535cd2e3a808d -->
+
+Review by llm:claude-auditor-v: faithful (report `reports/MVFBSDE.PaperSpec.lq_euler_milstein--llm_claude-auditor-v--2026-11-12T22_10_09Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_euler_milstein ed839d34f480cba12842072accbd95ae by=llm:claude-auditor-v source=RSZ:sec5.1:euler-milstein@5bdcd4735eef02f7ba93900870fea864e1e765568bb4faca5204b5d29261d4f9 -->
+
+Review by llm:claude-auditor-v: faithful (report `reports/MVFBSDE.PaperSpec.lq_error_estimate--llm_claude-auditor-v--2026-11-12T22_10_09Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_error_estimate ed839d34f480cba1fddc9dcba7bfb413 by=llm:claude-auditor-v source=RSZ:eq:errorEstimate@d090ba100eaac0f2194c972f6ddff11b05311fd13054cde6067599228b082bbe -->
+
+Review by llm:claude-auditor-v: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.lq_parameters--llm_claude-auditor-v--2026-11-12T22_10_09Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lq_parameters ed839d34f480cba1bc53d29bc67c0767 by=llm:claude-auditor-v source=RSZ:sec5.1:parameters@a181aa97ace36844eeb317138c1f3334dd2bf79b821178b2129ee91d0c5b09fa -->
+
+Review by llm:claude-auditor-w: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.cs_linear_H1_H2--llm_claude-auditor-w--2026-11-12T22_09_22Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_linear_H1_H2 ed839d34f480cba10827039898703d7d by=llm:claude-auditor-w source=RSZ:sec5.2:beta0-H1-H2@bb9763688c393373d4cfea4fdd75b069c5a27fd50c8673e009a6aa1e42ca0266 -->
+
+Review by llm:claude-auditor-w: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.cs_linear_H2_not_H1--llm_claude-auditor-w--2026-11-12T22_09_22Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_linear_H2_not_H1 ed839d34f480cba112ad8a1196dc1d12 by=llm:claude-auditor-w source=RSZ:sec5.2:beta0-H1-H2@bb9763688c393373d4cfea4fdd75b069c5a27fd50c8673e009a6aa1e42ca0266 -->
+
+Review by llm:claude-auditor-w: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.cs_Y1_zero--llm_claude-auditor-w--2026-11-12T22_09_22Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_Y1_zero ed839d34f480cba101e41eea0d21130f by=llm:claude-auditor-w source=RSZ:sec5.2:beta0-Y1-zero@2bb7e31bf7979cffcf66fb8f81b441500c8d50b97810d1a5c9466b2c3a0583f3 -->
+
+Review by llm:claude-auditor-w: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.cs_3d--llm_claude-auditor-w--2026-11-12T22_09_22Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_3d ed839d34f480cba1e521ab87692032da by=llm:claude-auditor-w source=RSZ:eq:cs_3d@9064d6bce3c84a4b34b9a34ede6ca2a25ba7694017a1546781fa1f8da26ecc88 -->
+
+Review by llm:claude-auditor-w: faithful (report `reports/MVFBSDE.PaperSpec.cs_reduction--llm_claude-auditor-w--2026-11-12T22_09_23Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_reduction ed839d34f480cba1b6c35bb3a8b1e8be by=llm:claude-auditor-w source=RSZ:sec5.2:reduction@3e3230949f8d6f5f887a8e15778b8665456e4d04d8f37520e45fcd9cc09ca8db -->
+
+Review by llm:claude-auditor-w: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.cs_terminal--llm_claude-auditor-w--2026-11-12T22_09_23Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_terminal ed839d34f480cba1a5682f1ae5594a76 by=llm:claude-auditor-w source=RSZ:eq:cs_terminal@37539cfdd04b7fde334c51c166c42572a6a2f853fd312e9264958735c414c41a -->
+
+Review by llm:claude-auditor-w: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.cs_terminal_3d--llm_claude-auditor-w--2026-11-12T22_09_23Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.cs_terminal_3d ed839d34f480cba105dc2c143f8bd11b by=llm:claude-auditor-w source=RSZ:eq:cs_terminal_3d@a7c1531e81bc1ef4767c1a711023316bc7a051d03bf52d2353eb814d9183cf20 -->
