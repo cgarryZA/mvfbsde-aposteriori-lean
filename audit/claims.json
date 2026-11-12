@@ -3207,11 +3207,13 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp",
+     "refute": "MVFBSDE.Acceptance.error_efficient_discrete_exp",
      "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted",
+     "accept": "MVFBSDE.Acceptance.error_efficient_discrete_exp_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_adapted_hypotheses"
     }

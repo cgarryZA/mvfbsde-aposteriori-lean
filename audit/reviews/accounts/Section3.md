@@ -186,3 +186,35 @@ All: `n, m, d ≥ 1`, `T > 0`, a probability space with a filtration, `N ≥ 1` 
   with the three norm hypotheses (`G = I`: all norms `1`).
 - `auxiliary_inSN`, `error_law_Theta_bar_bwd_imp`: `AssumptionH1` (and `IsAdapted`), `û ∈ 𝒮_N`.
 - `estimator_reduces_to_intro`: a triple with `(X, Y, Z, 0) ∈ 𝒮_N`.
+
+### Theorem 3.1: the proof and the refutation (author's account)
+
+**With adapted coefficients** (`Acceptance.error_efficient_discrete_exp_adapted`). The constant
+is `efficiencyConstant T L`, a function of `T` and `L` only (`MVFBSDE/Efficiency.lean`). The
+proof follows the paper's: each term of the estimator is written, almost surely, through the
+differences `δX, δY, δZ, δM` and the differences of the coefficients (the solution's equations
+summed over the grid, and `M_0 = 0`); squares of sums are split with
+`|a + b|² ≤ 2|a|² + 2|b|²`; the drift sums by Cauchy–Schwarz with `(i + 1) τ_N ≤ T`; the
+stochastic sums `∑ H_j ΔW_j` by the discrete isometry `𝔼|∑_{j ≤ i} H_j ΔW_j|² =
+τ_N ∑_{j ≤ i} 𝔼|H_j|²` (`MVFBSDE/CondExp.lean`), which needs `H_j` measurable for `𝓕_{t_j}`:
+this is where adaptedness of `σ` enters (for `Z`, membership in `𝒮_N`); the martingale term by
+`𝔼|δM_{i+1}|² ≤ 𝔼|δM_N|²`; the coefficients by (H.1)(2) and the coupling bound
+`𝒲₂(ℙ_{Θ̂}, ℙ_Θ)² ≤ 𝔼|Θ̂ − Θ|²`. Unlike the paper, the cross term between `∑ δZ_j ΔW_j` and
+`δM_{i+1}` is not shown to vanish; it is absorbed by the factor 2, which changes only the
+constant. The proof does not use `IsMeasurable` (adaptedness implies it) nor `M̂_0 = 0`. All
+second moments are in `[0, ∞]`; no integrability of the coefficients at `û` is assumed beyond
+what (H.1)(2) and `𝒮_N` give.
+
+**As printed** (`Acceptance.error_efficient_discrete_exp`, a proof of the negation). With
+`T = L = 1` and any `C`, take `N = ⌈C⌉ + 1`, dimensions `1`, the coin space and the coin walk,
+`ξ₀ = 0` and `peekGenerator` (`MVFBSDE/Examples/FutureCoin.lean`): `b = f = g = 0`,
+`σ(ω, t, θ, μ) = x · coinSign t ω`. It is measurable and Lipschitz with constant `1`, and at
+`t_i` it reads the coin that drives `ΔW_i`. The zero tuple solves (2.1); the constant tuple
+`X̂ = 1` (and `Ŷ = Ẑ = M̂ = 0`) has error `1` and estimator at least `N > C` (its forward term
+at the last index is `N² τ_N = N`), so `ℰ/C ≤ Err` fails. The generator, the space, `ξ₀` and
+the dimensions do not depend on `N`, so the negation also refutes every weaker reading in which
+`C` may depend on them; only the driver depends on `N`, as DESIGN 6 and the paper's "for each
+`N` … a given (possibly piecewise-constant) martingale" (lines 844–870) allow. A reading with
+one driver for all `N` (a Brownian motion) is not refuted in Lean (no Brownian motion is
+available here); a sketch: `σ = x · sgn(W_{t + 2^{-ℓ(t)}T} − W_t)` at dyadic `t` of level
+`ℓ(t)`, `N = 2^k`, gives a forward term of order `N T`.

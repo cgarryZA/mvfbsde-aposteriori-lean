@@ -5,6 +5,8 @@ Authors: Christian Garry
 -/
 import MVFBSDE.PaperSpec.Section3
 import MVFBSDE.Examples.Solutions
+import MVFBSDE.Examples.FutureCoin
+import MVFBSDE.Efficiency
 
 /-!
 # Proofs of the statements of Section 3
@@ -91,6 +93,34 @@ theorem estimator_reduces_to_intro : PaperSpec.estimator_reduces_to_intro := by
     ring
   simp only [introEstimator, Fin.val_castSucc, hΔ]
   simp only [estimator, Tuple.ofTriple, sub_zero]
+
+theorem error_efficient_discrete_exp_adapted : PaperSpec.error_efficient_discrete_exp_adapted := by
+  intro T hT L
+  refine ⟨efficiencyConstant T L, efficiencyConstant_pos T L, ?_⟩
+  intro n m d _ _ _ Ω m0 P _ 𝓕 ξ₀ gen _ hadapt hlip N hN W hW û hû u hu
+  refine ENNReal.div_le_of_le_mul ?_
+  rw [mul_comm]
+  exact estimator_le_errorSq hT hadapt hlip hN hW hû hu
+
+theorem error_efficient_discrete_exp : ¬ PaperSpec.error_efficient_discrete_exp := by
+  intro h
+  obtain ⟨C, hC, hall⟩ := h 1 one_pos 1
+  set N := ⌈C⌉₊ + 1 with hNdef
+  have hN : 1 ≤ N := by omega
+  have key := hall 1 1 1 one_pos one_pos one_pos CoinSpace coinMeasure coinFiltration 0
+    peekGenerator (peekGenerator_isMeasurable 1) (peekGenerator_lipschitz _ 1) N hN
+    (coinWalk 1 N) (isDrivingMartingale_coinWalk one_pos hN) (peekTuple N)
+    (peekTuple_inSN 1 N _) 0 (zero_isSolution_peekGenerator N _)
+  have h1 := key.trans (errorSq_peekTuple_zero_le 1 N)
+  rw [ENNReal.div_le_iff (by simp [hC]) ENNReal.ofReal_ne_top, one_mul] at h1
+  have h2 := (estimator_peekTuple_ge hN).trans h1
+  rw [ENNReal.ofReal_le_ofReal_iff hC.le] at h2
+  have h3 : C < N := by
+    have := Nat.le_ceil C
+    rw [hNdef]
+    push_cast
+    linarith
+  linarith
 
 /-- The hypotheses of Theorem 3.1, `error_efficient_discrete_exp`, hold together on the coin
 space with `T = 1` and `L = 1`: the linear generator is measurable and satisfies (H.1)(2) with
