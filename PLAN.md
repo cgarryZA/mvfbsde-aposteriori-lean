@@ -203,6 +203,11 @@ machinechecked cache restore cgarryZA/mvfbsde-aposteriori-lean
 lake build --rehash
 ```
 
+That took two minutes and twenty seconds in a new cloud session (12 November, toolchain
+download included). The restore needs `zstd`, `elan` and MachineChecked. The cloud environment
+these sessions run in has a setup script that installs the three; where they are missing,
+`apt-get update && apt-get install -y zstd` and `pip install machinechecked==0.1.25` do it.
+
 The release is written by CI only: a session cannot publish to it. So push to `main` before
 the end of a session whose build was long, and let CI publish it. After adding or changing a
 dependency, the first CI run on `main` builds it from source and may take hours; later runs
