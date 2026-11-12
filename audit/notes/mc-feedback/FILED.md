@@ -87,3 +87,7 @@ One line per feedback item: file, item title → issue created or commented on, 
 - refute2.md, "Decide on paper whether a statement is false without a hypothesis" → commented on #650 (decision record: refute/accept/undecided with reason)
 - finitecoin.md, "Record the class a refutation's counterexample lies in, against the paper's standing assumptions" → skipped: covered by the #653 comment
 - finitecoin.md, "Show the quantifier order a counterexample may exploit" → skipped: covered by #633 and its comments
+- lemA2proof.md, "Report the hypotheses of a proved proposition that its proof does not use" → skipped: duplicate of #654
+- lemA2proof.md, "Distinguish "proved, awaiting review" from "no proof" in the claim status" → created #656 (reframed: 0.1.25 already says review-pending when all clauses are proved; the gap is a claim with some clauses proved)
+- lemA2proof.md, "Link intermediate Lean lemmas to the printed proof steps they carry" → skipped: covered by #125 (map a step to a declaration) and its comment
+- lemA2proof.md, "Flag printed proof steps whose expectations may be undefined" → created #657
