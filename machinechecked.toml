@@ -16,14 +16,10 @@ spec_prefix = "MVFBSDE.PaperSpec"
 accept_prefix = "MVFBSDE.Acceptance"
 allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
 inventory = "audit/claims.json"
-# statements.md and definitions.md hold the author's accounts. promoted.md holds the markers
-# that `machinechecked review promote` writes, each after its `Review by` line; it has no
-# heading, and it is listed last so that promotion writes there.
-reviews = [
-  "audit/reviews/statements.md",
-  "audit/reviews/definitions.md",
-  "audit/reviews/promoted.md",
-]
+# RSZ.md holds the markers of propositions and definitions.md those of definitions, each
+# written by `machinechecked review promote` after its `Review by` line. Neither file has a
+# heading. The authors' accounts are under accounts/, without markers.
+reviews = ["audit/reviews/RSZ.md", "audit/reviews/definitions.md"]
 dismissals = "audit/dismissals.json"
 statement_authors = ["claude-author"]
 ai_reviewers = ["claude*", "llm:*"]

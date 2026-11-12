@@ -1,5 +1,3 @@
-# Statement reviews
-
 ## Lemma A.1 (`MVFBSDE.PaperSpec.lemma_gronwall`): the author's account
 
 Written by the statement author, for reviewers to read after their verdict. It is not a review.
