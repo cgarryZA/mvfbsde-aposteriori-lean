@@ -184,8 +184,16 @@ new ones as decisions, except where marked.
    `N₀`); Corollary 2.2; Lemma 2.3 (matrix recursions of Riccati type and the decomposition);
    Proposition 2.4 (completeness of the solution space, Banach's fixed point); Theorem 2.5;
    Theorem 3.2 (Proposition 2.1 at `λ₀ = 1`).
-9. **Refutations** of the printed clauses, on the concrete setting: the theorems without
-   adapted coefficients; the journal's drift term at `λ₀ = 0`.
+9. **Refutations** of the printed clauses: the theorems without adapted coefficients; the
+   journal's drift term at `λ₀ = 0`. Each must lie in the paper's class (complete space,
+   complete right-continuous filtration, jointly measurable coefficients). Where the printed
+   statement fixes the space before `∃ N₀` (Propositions 2.1, 2.4, Corollary 2.2, Theorems 2.5,
+   3.2), one space must serve arbitrarily large `N`, so a finite coin space cannot: the
+   admissible setting needed is a completed space of countably many coins, coin `(N, j)`
+   revealed at `t^N_{j+1}`, with the augmented filtration, right-continuous by a 0-1-law
+   argument. Until it exists those refutations (`stab_exp_journal` so far) hold in the formal
+   class only and carry no `refute` mark. Done in the paper's class: the Bernoulli example of
+   Remark 2.1 for `d = 2` (`Examples/TwoCoins.lean`).
 10. **Section 4**: definitions (Brownian setting, the continuous equation, `ERR`, `ERR_π`,
     `R_π`), statements, the refutation of the bound by `ERR`, Proposition 4.1 through
     Theorem 3.2 (`audit/notes/verification-section4.md`), Theorem 4.2, Corollary 4.3.
