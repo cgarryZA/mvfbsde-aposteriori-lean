@@ -119,6 +119,10 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   formula's `O(N^{-2})` may be only `O(N^{-1})`. The reduced Cucker–Smale system is the author's
   derivation (the paper does not print it): a reviewer must check it. Equation numbers of
   Section 5 counted by hand; the inventory titles' (5.4) for the Cucker–Smale system is (5.8).
+- **Second reading of the ledger** (`audit/reviews/second-reading-2026-11-12.md`, a non-blind
+  AI review; PR cgarryZA/mvfbsde-aposteriori-lean#1): all 64 rows assessed; its amendments and
+  qualifications are applied to READINGS and FINDINGS. Left open: expose Remark 4.3's Euler bound
+  for every `N ≥ 1` (the Lean proof gives it; the inventory clause has a threshold).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:

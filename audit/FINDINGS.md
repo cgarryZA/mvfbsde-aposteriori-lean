@@ -56,18 +56,26 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    by `ERR`. The same bound with the grid error `ERR_π` holds, and so do the theorem's other
    three inequalities.
    In Lean: refuted for every Brownian setting of the formal class, with deterministic data
-   (`MVFBSDEContinuous/Acceptance/Section4Refutations.lean`). One interpretation step remains
-   before it counts as a refutation of the printed statement: that the Lean filtration (the
-   augmentation of the right-continuous version) is the paper's augmented filtration, by a
-   Blumenthal-type theorem not yet in Lean, or a transfer lemma for this counterexample. Until
-   then the clause carries no `refute` mark.
+   (`MVFBSDEContinuous/Acceptance/Section4Refutations.lean`). The Lean filtration is the
+   usual augmentation, our reading of the paper's "augmented filtration" (`audit/READINGS.md`,
+   rows 45, 59). If the phrase is read as completion of the raw filtration alone, the
+   identification needs a Blumenthal-type theorem not yet in Lean, or a transfer lemma for this
+   counterexample. Until the reading is settled or the transfer supplied, the clause carries no
+   `refute` mark.
+   A second reader's example strengthens this (`audit/reviews/second-reading-2026-11-12.md`,
+   R1): with the generator `b = −y`, `σ = −z`, `f = x`, `g = x`, which satisfies all of
+   (H.1)–(H.2) with adapted coefficients, the exact solution `0` and an approximation that is
+   `0` except `X̂_N = Ŷ_N = a`, the approximation meets the initial and terminal conditions
+   exactly, `ERR = R_π = 0`, and the estimator is `2a²`. One setting serves every `N`. The
+   journal version keeps the inequality (its Theorem 4.3).
 4. **Section 5.2: the example with `β = 0` is said to satisfy (H.1)** (around line 3891). The
    monotonicity condition (H.1)(1) fails for every full-rank `G`: inputs that differ only in
    `Z` force `β₁ = 0`, and deterministic inputs that differ only in the state force
    `β₂ = 0` and `α = 0`. So no theorem of the paper covers the experiments of Section 5.2.
+   In Lean: refuted as printed (`MVFBSDEContinuous/Acceptance/Section5.lean`); (H.2) holds.
 5. **Section 5.1: the first example satisfies (H.1) only if the terminal-cost constant `c_g`
    is positive**, which is not among the stated conditions (line 3283). The experiments use
-   `c_g = 0.3`.
+   `c_g = 0.3`. In Lean: refuted as printed at `c_g = 0`, and the corrected statement proved.
 
 ## A gap in a printed proof; the statement survives
 
