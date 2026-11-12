@@ -54,11 +54,15 @@ Kinds as in `lemA2-proof.md`. None changes the statement.
    generator's terms at `Θ̄_i` are not assumed square integrable; the proof splits on whether the
    right-hand side is finite (`errorSq_le_of_real`). A proof technique, not evidence that an
    expectation of the printed proof is undefined.
-3. *Gap in a stated dependence* (`appA:stab:K1`): the proof says `K₁` depends "only on `T` and
-   `L`". The absorption it performs uses the Lipschitz constant of `f^{λ₀}`, which contains
-   `(1-λ₀)β₂ G x`, so the argument gives `K₁` depending on `T, L, β₂, ‖G‖` (here
-   `bwdStep β₂ G L`). No counterexample to the narrower claim was constructed. Harmless: the
-   proposition lets `N₀` depend on all of (H.1).
+3. *Routine justification omitted* (`appA:stab:K1`): the proof says `K₁` depends "only on `T`
+   and `L`". The absorption uses the Lipschitz constant of `f^{λ₀}`, which contains
+   `(1-λ₀)β₂ G x`, so the Lean constant (`bwdStep β₂ G L`) is written with `β₂` and `‖G‖`. That
+   does not contradict the printed dependence: (H.1) itself gives `β₂‖G‖ ≤ 2L` (compare the
+   deterministic triples `(x,0,0)` and `(0,0,0)`, whose laws are Diracs at distance `|x|`:
+   monotonicity and the Lipschitz bound give `β₂|Gx|² ≤ 𝔼⟨Δf, Gx⟩ ≤ 2L|x||Gx|`; take `x` a unit
+   vector attaining `‖G‖`), so the term's Lipschitz constant is at most `2L`, uniformly in `λ₀`,
+   and `K₁` can be chosen from `T` and `L` alone. An earlier version of this note called it a
+   gap in the stated dependence; that was an error of the audit.
 4. *Routine justification omitted* (`appA:stab:K1`): absorbing `(1/ε + C(ε+τ))τ 𝔼|δY_i|²` and
    `C(ε+τ) ∑ 𝔼|δZ_j|² τ` changes the coefficients of `𝔼|δY_N|²` and of the left side by a factor;
    the printed display keeps coefficient 1 (the generic `C` absorbs it).

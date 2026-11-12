@@ -60,8 +60,9 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   `Acceptance/Section2Stability.lean`; `audit/notes/prop21-proof.md`, `prop24-proof.md`). The
   constants are explicit functions of `T, G, α, β₁, β₂, L`, not of `d` or the space, which
   closes the dependence clause of 2.4. The printed proofs: routine justifications omitted, two
-  typos, and two stated dependences that are too narrow or unstated (K₁ needs β₂ and ‖G‖ besides
-  `T, L`; Proposition 2.1 does not print the uniformity that 2.4's dependence claim uses).
+  typos, and one uniformity used but not printed (Proposition 2.1 does not print the uniformity
+  that 2.4's dependence claim uses). `K₁` does depend only on `T, L` as printed: (H.1) gives
+  `β₂‖G‖ ≤ 2L` (an earlier note said otherwise; corrected).
 - **Corollary 2.2, Theorem 2.5** (with adapted coefficients) and **the λ = 1 sentence** (as
   printed): proved (`Acceptance/Section2WellPosedness.lean`), with witnesses for the λ = 1
   sentence and all of Proposition 2.4. The printed proofs omit routine justifications only
