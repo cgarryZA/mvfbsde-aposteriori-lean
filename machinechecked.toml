@@ -20,6 +20,14 @@ reviews = ["audit/reviews/statements.md", "audit/reviews/definitions.md"]
 dismissals = "audit/dismissals.json"
 statement_authors = ["claude-author"]
 ai_reviewers = ["claude*", "llm:*"]
+# The paper's typographic shorthands (\sE for the expectation sign, \cN for the index set,
+# and so on): a reading of a passage records their definitions with it.
+notation_macros = [
+  "Om", "a", "argmin", "b", "bb", "cC", "cE", "cF", "cG", "cI", "cM", "cN", "cO", "cP", "cR",
+  "cS", "cU", "cV", "cW", "cY", "cZ", "ee", "eps", "err", "fa", "fbsde", "l", "la", "lam", "ms",
+  "nb", "ol", "om", "p", "q", "qq", "ra", "sE", "sF", "sI", "sN", "sP", "sR", "sS", "t", "to",
+  "tr",
+]
 
 [[paper]]
 id = "RSZ"
