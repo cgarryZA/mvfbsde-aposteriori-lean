@@ -150,7 +150,15 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     numerical solution, `c_g ≥ 0`) says. A Lean refutation needs an explicit solution of (5.1)
     at these parameters (pathwise: an Ornstein–Uhlenbeck process, since `η` is constant) and a
     lower bound on the Euler weak error; `audit/notes/sec5-proofs.md` gives the route.
-    Status: a calculation and numerical evidence, not yet established in Lean.
+    Status: refuted in Lean (`MVFBSDE.Acceptance.lq_true_error : ¬ PaperSpec.lq_true_error`,
+    `MVFBSDEContinuous/Acceptance/Section5Rate.lean`) at these parameters with the family
+    `ŷ_i ≡ -N⁴`, `ẑ_i ≡ 0` (a growing family, which keeps the Lean bounds crude: the right side
+    exceeds the left by at least `5 lqA (N² - 2) - 20κ`); the bounded family above is evidence
+    only. Axioms `propext`, `Classical.choice`, `Quot.sound`; not yet reviewed. The clause
+    carries no `refute` mark yet, for two reasons: the family grows with `N` (`ŷ ≡ -N⁴`), which
+    the encoding allows but a reviewer must judge against the paper's "a given numerical
+    solution" (the bounded family `ŷ ≡ -5` would settle it); and that the solution also solves
+    under the paper's filtration is argued in prose, not in Lean (READINGS row 59).
 
 ## Typographical
 

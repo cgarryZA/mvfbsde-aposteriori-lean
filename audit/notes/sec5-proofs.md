@@ -18,7 +18,19 @@ are by AI reviewers of the author's family, not human reviews.
   (`BrownianSetting.martingale_itoIntegral_apply`), and the coordinate Itô isometry
   (`BrownianSetting.lintegral_sq_itoIntegral_apply`).
 
-## The rate of (5.5): expected false, not refuted in Lean
+## The rate of (5.5): refuted in Lean
+
+`MVFBSDE.Acceptance.lq_true_error : ¬ PaperSpec.lq_true_error`
+(`MVFBSDEContinuous/Acceptance/Section5Rate.lean`; axioms `propext`, `Classical.choice`,
+`Quot.sound`; not reviewed), along the route below with the family `ŷ ≡ -N⁴`, `ẑ ≡ 0`,
+`K_N = 3` on `[0, 0]`. New modules: `Examples5/LQExplicit.lean` (`p`, `q`, `η ≡ 2`,
+`ξ = q - 2p`, the Euler lag `lqPE_error`), `Examples5/LQSolution.lean` (the Ornstein–Uhlenbeck
+process from `contW`, its moments, `𝔼 U_t = 0`, `lqSolution_solves`). Witnesses
+`lq_decouple_hypotheses`, `lq_mean_Y_hypotheses`, `lq_Z_hypotheses`,
+`lq_true_error_relative_hypotheses` (all from `lq_solution_exists`). The account is in
+`audit/reviews/accounts/Section5.md`. What follows is the route as planned.
+
+### Route (as planned)
 
 Mathematics (my analysis). Write `e_i = X_{t_i} - X^MS_i`, `a_i = X^MS_i - X̂_i`,
 `b_i = η_{t_i} X^MS_i + ξ_{t_i} - Ŷ_i`. With `Y_{t_i} = η_{t_i} X_{t_i} + ξ_{t_i}` a.s., the
@@ -62,6 +74,22 @@ parameters above:
    `-10 N² d_N ~ -N` dominate terms bounded uniformly in `N` (second moments of `U`, `U^E`, `W`),
    and makes `i = N` the maximum of both sides by a margin of order `N⁴`. Then for each `C`,
    `rhs > lhs + C/N²` for large `N`.
+
+### Remaining: `lq_true_error_relative`
+
+Not proved. It quantifies over every solution of (5.1) for every `c_g ≥ 0`, so it needs the
+general facts first: `lq_decouple` (`Y_{t_i} = η_{t_i} X_{t_i} + ξ_{t_i}` a.s.), `𝔼 Y = m`
+(`lq_mean_Y` or directly from the decoupling), and a strong bound
+`max_i 𝔼|X_{t_i} - X^MS_i|² ≤ K/N²` for `dX = -(1/c_α)(η_t X + ξ_t) dt + σ dW` with `C¹`
+coefficients (`X - X^MS` satisfies a linear recursion with local errors
+`∫_{t_i}^{t_{i+1}} (a_s X_s - a_{t_i} X_{t_i}) ds + ...`; additive noise, so no Itô formula is
+needed for the strong rate, only `𝔼|X_s - X_{t_i}|² ≤ K|s - t_i|`). The exact remaining goals:
+(a) `lq_decouple` for all parameters with `c_g ≥ 0` (needs the product rule `d(η_t X_t)`;
+LevyStochCalc has no product rule for a deterministic `C¹` function and an Itô process in the
+form of `SolvesMVFBSDE`); (b) the strong Euler bound above for a solution in the sense of
+`SolvesMVFBSDE`; (c) the elementary step `|max L - max R| ≤ 2ε √(max R) + ε²` in `ℝ≥0∞`. At the
+parameters `c_g = c_α √(c_x/c_α)` of the refutation (a) is immediate for the explicit solution
+but not for every solution: uniqueness is not available.
 
 Route for `lq_true_error_relative`: the triangle inequality in `L²(Ω; ℝ²)` at each `i`, the
 cancellation of the control sums, `lq_decouple` (for `Y_{t_i} = η X_{t_i} + ξ_{t_i}`) and a

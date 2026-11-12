@@ -211,3 +211,41 @@ formula above) or of (5.8) with `β = 0` (the same with the Riccati function `a`
   `lq_error_estimate` the same Bochner integral appears on both sides of the identity once the
   law is pushed forward (the proofs use only measurability), so a non-integrable junk value
   could not make them true by accident.
+
+### The refutation of `lq_true_error` and the solution of (5.1) at `c_g = 2`
+
+**`lq_true_error`** is refuted (`MVFBSDE.Acceptance.lq_true_error`,
+`MVFBSDEContinuous/Acceptance/Section5Rate.lean`). Instance: `x_0 = T = c_α = 1`, `σ = 0.7`,
+`c_x = 4`, `h̄ = 3`, `c_g = 2` (so `c_g = c_α √(c_x/c_α)` and `η ≡ 2`, `lqEta_two`), on the
+complete space of `exists_complete_setting`. The solution is explicit
+(`Examples5/LQSolution.lean`, `lqSolution_solves`): `X = p + U`, `Y = q + 2U`, `Z = 2σ`, with
+`p_t = A e^t + B e^{-4t}`, `q = -p'`, `A = 2/(2 + 3e^5)`, `B = 3e^5/(2 + 3e^5)`
+(`Examples5/LQExplicit.lean`), and `U_t = σ W_t - 2σ e^{-2t} ∫_0^t e^{2r} W_r dr` built from the
+continuous version `contW` of `W`; both equations of (5.1) hold pathwise for the continuous
+version, and the two Itô integrals, of the constant integrands `σ` and `2σ`, are `σ W_t`,
+`2σ W_t` almost surely. `𝔼[U_t] = 0` (Fubini), so the mean entering `ξ` is `q`, and
+`ξ = q - 2p` on `[0, 1]` (`lqXi_two`). The family: `K_N = 3`, `x_min = x_max = 0` (the middle
+indicator is empty, the outer two partition `ℝ`), all weights of `ŷ` equal to `-N⁴`, all
+weights of `ẑ` equal to `0`. Then `X̂_i = 1 + N⁴ t_i + σ(W_{t_i} - W_0)`; the mean of `X^MS_N`
+is the Euler scheme `lqPE` of `p' = -(2p + ξ)`, whose lag behind `p_1` is at least `A τ_N²/2`
+(`lqPE_error`, from the convexity bound `p(t+τ) - p(t) + τq(t) ≥ Aτ²/2`). At `i = N` the right
+side is at least `5(P_N - 1 - N⁴)²` (Jensen) and the left side at most `5((p_1 - 1 - N⁴)² + 4κ)`
+(`𝔼[U_1 - σW_1] = 0`, `κ = 𝔼(∫_0^1 |W_r| dr)²`); at `i < N` the left side is at most
+`4(N⁴ + 4)² + B_c`. The difference exceeds `5A(N² - 2) - 20κ`, so for every `C` some `N`
+violates `rhs ≤ lhs + C/N²` (`lq_true_error_counterexample`, which holds in every Brownian
+setting of dimension one).
+
+The counterexample does not depend on the identification of the filtration (READINGS rows 45,
+59): it holds for every `BrownianSetting` (every `𝓕₀`); the integrands of both Itô integrals
+are constants, whose integrals are `c W_t` for any filtration for which `W` is a Brownian
+motion; `X`, `Y` are functionals of the path of `W` on `[0, t]` (modified on a null set), hence
+adapted to the completion of `σ(W_s : s ≤ t)` as well as to `S.filtration`; and neither side of
+(5.5) involves the filtration. That `SolvesMVFBSDE` would also hold for the completed raw
+filtration is argued here, not proved in Lean (the predicate is tied to `S.filtration`). The
+family grows with `N`; the printed `O(N^{-2})` has its constant after the family, so a growing
+family is admissible. The bounded family of `audit/FINDINGS.md` item 15 is numerical evidence
+only.
+
+**Witnesses.** `lq_decouple_hypotheses`, `lq_mean_Y_hypotheses`, `lq_Z_hypotheses` and
+`lq_true_error_relative_hypotheses` are all `lq_solution_exists`: the parameters above with
+`c_g = 2 ≥ 0` and the explicit solution on a complete space (and `K_N = 3` for the last).

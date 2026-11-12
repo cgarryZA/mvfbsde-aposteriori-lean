@@ -21,6 +21,7 @@ import MVFBSDEContinuous.Acceptance.Section4Remark41
 import MVFBSDEContinuous.Acceptance.Section4Dependence
 import MVFBSDEContinuous.PaperSpec.Section5
 import MVFBSDEContinuous.Acceptance.Section5
+import MVFBSDEContinuous.Acceptance.Section5Rate
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
