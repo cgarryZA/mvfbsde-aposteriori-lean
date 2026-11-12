@@ -148,3 +148,19 @@ One line per feedback item: file, item title → issue created or commented on, 
 - prop41.md, "Record a proof that bypasses a flawed printed proof" → created #677 (related #658, #596)
 - prop41.md, "Check a hand-classified proof step against the paper by the same review flow" → created #678
 - prop41.md, "Long `check` for a one-clause change" → commented on #615 (timing; text and JSON from one run)
+- thm42.md, "Docstring number check ignores a declared second numbering" → skipped: duplicate of #640
+- thm42.md, "Show what a proved clause still lacks before it counts" → skipped: duplicate of #615 and its comment (per-clause blocking reason)
+- thm42.md, "Classify printed proof steps in the inventory" → commented on #678 (verdict shown in reader; proving or refuting Lean declaration)
+- thm42.md, "Proof routes that differ from the printed one" → commented on #677 (derive used claims from the declaration graph for every accepted clause)
+- cor43.md, "Mark a printed proof step as "holds without the hypothesis the correction adds"" → created #679
+- cor43.md, "Status "undecided" for an as-printed clause with a recorded reason" → skipped: duplicate of #650 and its comment (decision record with "undecided")
+- cor43.md, "Reuse check: a statement proved for every N while the spec asks for a threshold" → created #680
+- cor43.md, "Docstring number check misreads "N of the journal version"" → skipped: duplicate of #640
+- rmk41.md, "Record the classification of a printed justification next to the proof of a claim" → commented on #678 (claim-level justification verdict, counts in check; same comment as thm42.md item)
+- rmk41.md, "Show which hypotheses of a proposition a proof actually used" → commented on #654 (unused fields/conjuncts of a bundled hypothesis)
+- rmk41.md, "Warn when a needed library module is not yet built" → created #681
+- dimfree.md, "Docstring number check flags a second printing's numbers given in parentheses" → skipped: duplicate of #640
+- dimfree.md, "Uniformity clauses: check the quantifier order and derive the pointwise statement" → commented on #632 (carry accepted/refuted status across a confirmed reordering)
+- dimfree.md, "Show the structural difference between two clauses' propositions" → skipped: duplicate of #631
+- dimfree.md, "Line citations in a readings ledger are not checked against the source" → created #682
+- dimfree.md, "A witness for a statement uniform over dimensions shows one dimension only" → created #683 (docs; related #611)
