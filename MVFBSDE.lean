@@ -24,6 +24,7 @@ import MVFBSDE.Examples.TwoCoins
 import MVFBSDE.Examples.TwoCoin
 import MVFBSDE.Examples.FutureDrift
 import MVFBSDE.Examples.GrowthGenerator
+import MVFBSDE.Examples.FiniteCoin
 import MVFBSDE.Acceptance.Section3
 import MVFBSDE.Acceptance.Introduction
 import MVFBSDE.Acceptance.Section2
