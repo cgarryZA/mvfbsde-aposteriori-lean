@@ -259,11 +259,13 @@ of both libraries and of every dependency Mathlib's cache does not supply, and p
 the `build-cache` release (`machinechecked cache`; the three newest are kept). The release is
 written by CI only.
 
-The cloud environment's setup script does, at every fresh container, before the session starts:
-TeX Live, `latexmk` and Poppler (MachineChecked compiles the paper), `zstd`, elan,
-MachineChecked 0.1.25, then in this checkout `lake exe cache get` and `machinechecked cache
-restore cgarryZA/mvfbsde-aposteriori-lean`. A session then needs only `lake build --rehash`
-(seconds). If something is missing (another environment, a failed step), the same by hand:
+The cloud environment's setup script installs, at every fresh container: TeX Live, `latexmk`
+and Poppler (MachineChecked compiles the paper), `zstd`, elan and MachineChecked 0.1.25. The
+SessionStart hook `.claude/hooks/session-start.sh` then, in the session (the release is private,
+so the restore needs the session's GitHub credentials): installs what is still missing, clones
+MachineChecked's sources to `/home/user/machinechecked`, and runs `lake exe cache get` and
+`machinechecked cache restore` once per set of Lean inputs (about ten seconds). A session then
+needs only `lake build --rehash`. If something is missing (another environment, a failed step), the same by hand:
 
 ```sh
 apt-get update && apt-get install -y zstd latexmk poppler-utils texlive-latex-extra \
