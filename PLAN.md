@@ -174,6 +174,9 @@ Things that bit, and how to avoid them:
 - MachineChecked needs TeX Live with `latexmk` and Poppler (the list in
   `.github/workflows/ci.yml`), `~/.elan/bin` on `PATH`, and `pipx install machinechecked==0.1.25`.
 
+- **Pull requests from the owner's reviewers** (documentation, review reports) are merged by the
+  session without asking (owner's instruction, 12 November).
+
 ## Settled decisions
 
 - **One audit, of arXiv v3's text.** The journal version is arXiv v3 after copy-editing
