@@ -11,10 +11,19 @@ Lean statement: a false printed statement is stated as printed and refuted besid
 one, and a reading is recorded with the definition it concerns (`audit/READINGS.md`, once the
 definitions exist). Counterexamples below are sketches for that work, not results.
 
+**How to read these items.** The paper is the authors' published work, and the audit starts
+from the assumption that its arguments are sound: a discrepancy is first sought in our own
+encoding, reading or treatment of an implicit convention, and several early candidates were
+exactly that (they are not listed here). An item below says something narrower than "the paper
+is wrong": a printed statement that, read literally, fails, together with the repair the
+paper's own proof indicates. Typos and routine justifications the paper leaves implicit are
+recorded with the proofs (`audit/notes/*-proof.md`), not here.
+
 ## False as printed, with a counterexample
 
-1. **(H.1) does not say the coefficients are adapted** (lines 919–1011: "measurable functions"
-   of `ω` and the other arguments). The proofs use adaptedness: the proof of Theorem 3.1 cites
+1. **The written assumptions omit a condition that the proofs explicitly use; adding it repairs
+   the results.** (H.1) asks the coefficients to be measurable (lines 919–1011) and adapted only
+   at `(0, δ₀)`; the proofs use adaptedness at every argument: the proof of Theorem 3.1 cites
    it (line 1785), the continuation map of Proposition 2.4 needs it to be well defined, and so
    does the scheme itself. Without it:
    - Theorem 2.5 fails. With a drift `−y + ε·1{W_T > 0}·x`, (H.1) holds as printed and the
@@ -24,10 +33,15 @@ definitions exist). Counterexamples below are sketches for that work, not result
      error 1 and estimator `1 + L²NT`, so no constant depending only on `T` and `L` serves
      every `N`.
 
-   Affects Theorems 2.5, 3.1, 3.2, Proposition 2.4 and everything in Section 4. Treatment: an
-   adaptedness hypothesis kept apart from (H.1); each affected claim stated as printed and
-   refuted, and stated with the hypothesis.
-2. **Proposition 2.1, the drift term of the stability bound** (line 1268). arXiv v3 leaves a
+   One omission, several affected statements (Theorems 2.5, 3.1, 3.2, Proposition 2.4 and
+   everything in Section 4). It does not show that the estimator fails in the intended adapted
+   setting: with the condition added, Theorem 3.1 and Lemma A.2 are proved in Lean. Treatment:
+   an adaptedness hypothesis kept apart from (H.1); each affected claim stated as printed and
+   refuted, and stated with the hypothesis. In Lean so far: printed Theorem 3.1 refuted in the
+   paper's class (`Examples/FiniteCoin.lean`), the auxiliary processes' membership in `S_N`
+   likewise (`Examples/TwoCoin.lean`); the others in the formal class only (`PLAN.md`, item 9).
+2. **Proposition 2.1, the drift term of the stability bound** (line 1268): a difference of
+   typesetting between the two printings, not of mathematics. arXiv v3 leaves a
    parenthesis open; the journal (its Proposition 2.4) closes it so that the difference of the
    source terms is multiplied by `λ₀` too. That printing is false at `λ₀ = 0` (two systems that
    differ only in the source term of the forward equation: positive left side, zero right
