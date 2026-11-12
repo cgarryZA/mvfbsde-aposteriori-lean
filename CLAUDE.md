@@ -40,7 +40,12 @@ acceptance theorems, review markers), `docs/REVIEWING.md` (the review protocol) 
   is exactly the proposition. A statement module never imports a proof module.
 - `audit/reviews/` holds the reviews. An independent reviewer goes through `machinechecked
   review` (the paper is read and the reading locked before the Lean is shown); the maintainer
-  promotes reports with `machinechecked review promote`. Nobody writes a marker by hand.
+  promotes reports with `machinechecked review promote`, which writes the marker into
+  `promoted.md` and the report into `reports/`. Nobody writes a marker by hand. The author's
+  account of a statement goes into `statements.md` or `definitions.md`, without a marker.
+- The reviewers are AI models of the author's family. MachineChecked refuses their reports
+  unless the maintainer passes `--accept-same-family`. Say so wherever a status is reported:
+  "accepted" here is not a human review.
 - A claim counts as established only when `machinechecked check` says so. Report its words.
 
 The journal version is arXiv v3 after copy-editing: a comparison found the same mathematics in
