@@ -75,3 +75,6 @@ One line per feedback item: file, item title → issue created or commented on, 
 - llm_claude-auditor-l.md, "Flag quantifier-order differences between a clause and its sibling clauses / an "order" checklist item" → commented on #633 (variables an existential may not depend on)
 - llm_claude-auditor-l.md, "Witness coverage is not summarised against the hypothesis parameters" → skipped: already covered by the #611 comment
 - llm_claude-auditor-l.md, "Hand check that a refuted clause is not a straw man should be a workflow" → commented on #650
+- thm31.md, "Record which reading of a quantifier a refutation covers" → created #653
+- thm31.md, "Report hypotheses of an acceptance theorem that the proof never uses" → created #654
+- thm31.md, "Proof planning: show which printed proof steps a Lean proof deviates from" → commented on #125 (followed/bypassed steps cited from the acceptance side)
