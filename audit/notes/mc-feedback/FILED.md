@@ -120,3 +120,22 @@ One line per feedback item: file, item title → issue created or commented on, 
 - llm_claude-auditor-n.md, "`read` gives no context window around a passage, and no statement numbers for prose claims" → created #666 (numbers of displays/remark claims left to #589, #623)
 - llm_claude-auditor-n.md, "`show --json` is very verbose for a terminal reviewer; no compact text view of bodies and fields" → skipped: covered by #625 (compact listing) and #607 (σ-algebras)
 - llm_claude-auditor-n.md, "Verdict for a definition that drops a condition from the paper's object is under-specified" → created #667 (relation verdict; related to #652, coverage)
+- sec4stmts.md, "Shared hypothesis prefixes cannot be factored without a reviewed definition" → created #668
+- sec4stmts.md, "Detect a sub-claim whose corrected clause coincides with another claim's clause" → created #669 (cross-claim analogue of #631)
+- sec4stmts.md, "Record that a refutation is robust to a reading the formal class does not settle" → commented on #653 (class lemmas: proved / up to an unproved identity / not addressed; reading-independence lemma)
+- sec4stmts.md, "Warn when a definition linked to one passage carries a hypothesis printed in another" → commented on #626 (flag fields whose key term occurs only in a `uses` passage)
+- sec4stmts.md, "The spec layer is a module prefix as well as a namespace prefix; say so in the violation" → created #670 (enhancement: ASSURANCE.md already documents module prefixes and list form; gap is the bare error code)
+- sec4stmts.md, "Docstring number check flags the second (journal) number" → skipped: duplicate of #640
+- llm_claude-auditor-o.md, "`review show` should print the σ-algebra of `Measurable`" → skipped: duplicate of #607 and its comment
+- llm_claude-auditor-o.md, "`show` should expand type abbreviations used in a definition's fields" → commented on #625 (constants in binder and field types, including abbrevs)
+- llm_claude-auditor-o.md, "A definition unit's reading should be told which conditions printed in the passages belong to it" → commented on #626 (record the definition's intended printed condition, shown at read)
+- llm_claude-auditor-p.md, "`review show --json` is too large to read; offer a compact text view" → skipped: duplicate of #625
+- llm_claude-auditor-p.md, "Show the source sigma-algebra of `Measurable[m]` / `StronglyMeasurable[m]`" → skipped: duplicate of #607
+- llm_claude-auditor-p.md, "Let a reviewer see the witness model of a refutation after the verdict, with its class" → commented on #653 (same comment: class lemmas in review show/author; flag refutation of a spec reviewed broader without them)
+- llm_claude-auditor-p.md, "Check that a quantity in an inequality ignores components the other side uses" → commented on #604 (Lean-side dependency analysis, optional update lemma)
+- llm_claude-auditor-q.md, "Show the elaborated type of numeric literals" → skipped: duplicate of #629
+- llm_claude-auditor-q.md, "Show σ-algebra arguments of StronglyMeasurable[m] / Measurable[m]" → skipped: duplicate of #607
+- llm_claude-auditor-q.md, "One passage serving several units: say which part each unit covers" → created #671
+- llm_claude-auditor-q.md, "Digest shown at `read` differs from the digest shown at `author`" → created #672
+- llm_claude-auditor-q.md, "Let a reviewer record "verdict depends on a reading of the standing assumptions"" → created #673
+- llm_claude-auditor-q.md, "Checks I made by hand that could be workflows" → created #674 (checklist items; vacuity points to witness obligations)
