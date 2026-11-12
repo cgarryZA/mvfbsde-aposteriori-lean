@@ -15,8 +15,8 @@ functions `y₀ : ℝ^n → ℝ^m` and `z_i : ℝ^n → ℝ^{m×d}`, `i < N`, an
 in the coefficients are the exact laws. The scheme defines `Ẑ_i` for `i < N` only.
 
 * `Trial n m d N` is a choice `(y₀, (z_i)_{i<N})`, and `trialFamily 𝒴 𝒵` the family `𝒞`.
-* `LinearGrowth` is linear growth, and `Trial.Admissible` asks it with measurability of every
-  trial function.
+* `Trial.Admissible` asks that every trial function be measurable, and `LinearGrowth` is linear
+  growth (the hypothesis of Corollary 4.3 on the trial family).
 * `deepX`, `deepY`, `deepZ` are `X̂^{y,z}`, `Ŷ^{y,z}`, `Ẑ^{y,z}`.
 * `terminalLoss` is `𝔼|Ŷ^{y,z}_N - g(X̂^{y,z}_N, ℙ_{X̂^{y,z}_N})|²`.
 -/
@@ -48,12 +48,10 @@ def trialFamily (𝒴 : Set (Vec n → Vec m)) (𝒵 : Fin N → Set (Vec n → 
 def LinearGrowth {E F : Type*} [Norm E] [Norm F] (φ : E → F) : Prop :=
   ∃ K : ℝ, ∀ x, ‖φ x‖ ≤ K * (1 + ‖x‖)
 
-/-- The trial functions are measurable and of linear growth. -/
+/-- The trial functions `y₀` and `z_i`, `i < N`, are measurable. -/
 structure Trial.Admissible (c : Trial n m d N) : Prop where
   measurable_y₀ : Measurable c.y₀
   measurable_z : ∀ i, Measurable (c.z i)
-  growth_y₀ : LinearGrowth c.y₀
-  growth_z : ∀ i, LinearGrowth (c.z i)
 
 /-- The pair `(X̂_i, Ŷ_i)` of the scheme (lines 3031–3054) driven by `W` from `ξ₀`:
 `X̂_0 = ξ₀`, `Ŷ_0 = y₀(X̂_0)`, `Ẑ_i = z_i(X̂_i)`, and for `i < N`

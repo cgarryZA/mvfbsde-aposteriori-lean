@@ -11,6 +11,8 @@ import MVFBSDEContinuous.Ito
 import MVFBSDEContinuous.Equation
 import MVFBSDEContinuous.Error
 import MVFBSDEContinuous.DeepBSDE
+import MVFBSDEContinuous.PaperSpec.Section4
+import MVFBSDEContinuous.Acceptance.Section4Refutations
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

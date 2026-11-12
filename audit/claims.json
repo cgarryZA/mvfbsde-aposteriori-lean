@@ -4765,7 +4765,12 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "5fcd8057ee18bacd1fb9ddb36092749a20e4fe005a263e3c8788dffd660b4e09",
@@ -4818,7 +4823,12 @@
    "scope": "formal",
    "scope_note": "a claim with a two-line sketch; when in doubt, formal",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "d6d27e53993287cc456e6a31acb91fd3bc64a0479649b1f4016b84e1cf75b419",
@@ -4878,7 +4888,17 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.time_error"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.time_error_adapted",
+     "corrects": "as printed"
+    }
+   ]
   },
   {
    "id": "RSZ:thm:a_posterior_conts",
@@ -4892,7 +4912,18 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts",
+     "refute": "MVFBSDE.Acceptance.a_posterior_conts"
+    },
+    {
+     "name": "with adapted coefficients, without the bound by ERR",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted",
+     "corrects": "as printed"
+    }
+   ]
   },
   {
    "id": "RSZ:eq:efficient_T",
@@ -4908,7 +4939,17 @@
    "scope": "formal",
    "scope_note": "labelled display inside Theorem 4.2, used by Corollary 4.3; listed as its own entry so each inequality gets its own verdict",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.efficient_T"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.efficient_T_adapted",
+     "corrects": "as printed"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "8503a0fa5f101a29c7c6181eac5b310d05b823d9e0e4e08ad9a2eceba50b9e90",
@@ -4936,7 +4977,18 @@
    "scope": "formal",
    "scope_note": "labelled display inside Theorem 4.2",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.reliable_T",
+     "refute": "MVFBSDE.Acceptance.reliable_T"
+    },
+    {
+     "name": "with ERR_pi and adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted",
+     "corrects": "as printed"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "b11b4ca186c00769a40d69f084d0f73538b4c3942e13b0ae9b7c5ff763876e3c",
@@ -4965,7 +5017,17 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted",
+     "corrects": "as printed"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "ce3b5876704423a81d0a5d58ed81237f77563b83938ecc898b1c0bb606a99aaf",
@@ -5618,7 +5680,17 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted",
+     "corrects": "as printed"
+    }
+   ]
   },
   {
    "id": "RSZ:sec4:cor43-step-membership",
@@ -5731,7 +5803,17 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmk43_euler"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.rmk43_euler_adapted",
+     "corrects": "as printed"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "530d24184054eca5b9ed7c8dede1f4a5f8dcb8b28519d96a9052313ecb7e63f3",
@@ -5787,7 +5869,17 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmk43_loss"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted",
+     "corrects": "as printed"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "52fe9d6d321e90b44c16568b275630fa674f8c07d132d3059087d913c96432c1",
