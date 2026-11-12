@@ -66,3 +66,12 @@ One line per feedback item: file, item title → issue created or commented on, 
 - witnesses.md, "Record what a witness's instance covers (quantifier coverage)" → commented on #611
 - witnesses.md, "Partial witnesses for hypotheses behind an expensive premise" → created #646
 - witnesses.md, "Local instance capture inside an existential over a structure" → created #647
+- llm_claude-auditor-k.md, "`review read` joins LaTeX lines, so a `%` comment appears to swallow the rest of the passage" → skipped: duplicate of #620
+- llm_claude-auditor-k.md, "Let a definition unit's reading say which claim clause it serves, and record coverage for definitions" → created #652
+- llm_claude-auditor-k.md, "Show the paper's own identification/norm when reviewing an equality relation" → commented on #630
+- llm_claude-auditor-l.md, "Passage text keeps LaTeX comments inline, so later text reads as commented out" → skipped: duplicate of #620
+- llm_claude-auditor-l.md, "`review show` text truncates the conclusion with ellipses in the "exact" block" → skipped: duplicate of #619 (JSON part included)
+- llm_claude-auditor-l.md, "Comparing two printings of one statement (arXiv vs journal) needs the second printing in the tool" → skipped: already covered by #584 and its comment (page image of the other printing)
+- llm_claude-auditor-l.md, "Flag quantifier-order differences between a clause and its sibling clauses / an "order" checklist item" → commented on #633 (variables an existential may not depend on)
+- llm_claude-auditor-l.md, "Witness coverage is not summarised against the hypothesis parameters" → skipped: already covered by the #611 comment
+- llm_claude-auditor-l.md, "Hand check that a refuted clause is not a straw man should be a workflow" → commented on #650
