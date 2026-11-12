@@ -217,3 +217,9 @@ Review by llm:claude-auditor-e: broader (report `reports/MVFBSDE.AssumptionH1--l
 
 Review by llm:claude-auditor-e: broader (report `reports/MVFBSDE.AssumptionH1.mk--llm_claude-auditor-e--2026-11-12T12_12_18Z.md`).
 <!-- def-review: MVFBSDE.AssumptionH1.mk 73da8566a7c72b6c0000000000000000 by=llm:claude-auditor-e -->
+
+Review by llm:claude-auditor-g: faithful with representation choices (report `reports/MVFBSDE.errorSq--llm_claude-auditor-g--2026-11-12T12_29_00Z.md`).
+<!-- def-review: MVFBSDE.errorSq 445102eabcc82613cf3a9411c5025506 by=llm:claude-auditor-g -->
+
+Review by llm:claude-auditor-g: faithful with representation choices (report `reports/MVFBSDE.introEstimator--llm_claude-auditor-g--2026-11-12T12_29_01Z.md`).
+<!-- def-review: MVFBSDE.introEstimator 18c23bb9bbdd229071b0d7ecea86fadc by=llm:claude-auditor-g -->

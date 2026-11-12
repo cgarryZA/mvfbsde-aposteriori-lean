@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.wp_bwd_imp",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.wp_bwd_imp",
+  "lean": [
+   "MVFBSDE.PaperSpec.wp_bwd_imp"
+  ],
+  "claims": [
+   "RSZ:thm:wp_bwd_imp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-c373a4a88d36",
+  "project_commit": "682856cba0a24af0ee88469a140b5dfa5ee7b9d7",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba13be2798704776eaa",
+  "fingerprint": "pl-fp-v1:1b8f377bf302b965151d2d7b0045492fa04ca8f65ddb50804bcb4e0dda862b3c",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:thm:wp_bwd_imp": "6443ecd8db93f921f2c45dad9fe53208325938e2610bed4ba459d238f8ea9fd2"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-j",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-j",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of spec:MVFBSDE.PaperSpec.wp_bwd_imp (my interpretation)\n\nExpected clause: Theorem 2.5 as printed (no adaptedness).\n\n## Theorem 2.5 of arXiv v3 (line 1482): my reading\n\nHypothesis: (H.1) (generator measurable, monotone, Lipschitz, integrable at (0, delta_0),\nxi_0 in L^2(F_0)), W as in the setting. Conclusion: there is N_0 such that for every N >= N_0,\nsystem (2.1) on pi_N (forward Euler with b, sigma, backward with f, Z Delta W + Delta M,\nX_0 = xi_0, Y_N = g(X_N, law of X_N)) has exactly one solution (X, Y, Z, M) in S_N.\n\n- \"For all sufficiently large N\" = exists N_0, for all N >= N_0. N_0 may depend on all the\n  data (the theorem says nothing on its dependence); it must not depend on N.\n- W and the covariance condition: E_i[Delta W_i Delta W_i^*] = tau_N I_d involves N. The\n  statement makes sense either with one W satisfying it on every uniform grid, or with a W per\n  N. In the second reading, whether N_0 may depend on the whole family is not said; a version\n  with N_0 uniform over the family is the stronger. Any formalisation must say which; either\n  is a reasonable reading, but one where the covariance condition is required only at a\n  single fixed N while N varies would be wrong.\n- Solution: a 4-tuple in S_N (M strongly orthogonal martingale, M_0 = 0). Uniqueness among\n  4-tuples in S_N, not only triples. Law arguments P_{(X_i,Y_i,Z_i)} and P_{X_N} are the laws\n  under P of the solution's own components (McKean-Vlasov).\n- Adaptedness: as for Prop. 2.4, (H.1) prints no adaptedness of the coefficients except at\n  (0, delta_0). \"As printed\" = without it; \"adapted\" = plus exactly the F_t- (resp. F_T-)\n  measurability of omega -> coefficient for fixed other arguments.\n- Vacuity: (H.1) is satisfiable (e.g. the linear generator b = -beta1 G^* y, sigma =\n  -beta1 G^* z, f = beta2 G x, g = G x with suitable G); the Lean hypotheses must remain\n  satisfiable.\n\n## Standing setting (my reading of lines 732-874, 919-1011, 1091-1162 of arXiv v3)\n\n- A complete probability space with a complete, right-continuous filtration F on [0,T], T>0,\n  in general larger than the filtration of the driving noise. All (in)equalities are a.s.\n- Uniform grid t_i = i T/N, i = 0..N; E_i = conditional expectation given F_{t_i}.\n- W is an R^d-valued square-integrable F-adapted martingale on [0,T] (possibly piecewise\n  constant) with E_i[ΔW_i ΔW_i^*] = (T/N) I_d for all i < N. NB this condition depends on N, so\n  a statement \"for all large N\" either needs one W satisfying it on every uniform grid\n  (Brownian-like) or a W given per N; the paper does not say which. (My observation.)\n- S_N: 4-tuples (X,Y,Z,M) of F-adapted, square-integrable processes valued in\n  R^n x R^m x R^{m x d} x R^m, constant on each [t_i,t_{i+1}), with M_0 = 0, M a martingale\n  strongly orthogonal to W (M W^* is a martingale). Only grid values enter the equations.\n- (H.1): b, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> R^n, R^{n x d},\n  R^m and g : Omega x R^n x P_2(R^n) -> R^m are *measurable* (jointly; no adaptedness in\n  omega is printed); (1) monotonicity with a full-rank G in R^{m x n}, alpha, beta1, beta2 >= 0,\n  alpha+beta1>0, beta1+beta2>0, beta1>0 if m<n, alpha>0 and beta2>0 if m>n, the two\n  inequalities in expectation for a.s. omega(sic), all t, all square-integrable F-measurable\n  Theta_1, Theta_2; (2) Lipschitz with constant L in (theta, W_2) uniformly in (omega, t);\n  (3) xi_0 in L^2(F_0), b, sigma, f at (0, delta_0) in M^2 (i.e. F-adapted, square integrable)\n  and g(.,0,delta_0) in L^2(F_T). Only at the point (0, delta_0) does (H.1) require adaptedness.\n- (2.3): the family indexed by lambda in [0,1] with sources (phi, psi, gamma) in M^2 and eta in\n  L^2(F_T), interpolating between the linear system (beta1 terms, beta2 G X, G X_N) at\n  lambda=0 and (2.1) (with sources) at lambda=1. xi_0 is the fixed initial value of (H.1)(3).\n- \"Admits a unique solution in S_N\" = there is a solution in S_N and any two solutions in S_N\n  agree (a.s., at every grid time; as processes, since they are piecewise constant).\n- M^2(0,T): \"F-adapted square integrable process\"; only its grid values are used. Whether\n  \"square integrable\" means E|phi_t|^2 < infinity for each t or integrability in (t, omega) is not\n  said; for the grid values the first is what the equations need (my reading).\n\n",
+  "locked_at": "2026-11-12T12:27:53Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison for spec:MVFBSDE.PaperSpec.wp_bwd_imp (verdict: broader)\n\n## Theorem 2.5: what the Lean says\n\n∀ n, m, d > 0, T > 0, probability space, filtration, ξ_0, generator, constants with (H.1) ⇒\n∃ N_0 ≥ 1, ∀ N ≥ N_0, ∀ W driving martingale on π_N, (∃ u, u ∈ S_N ∧ u solves (2.1)) ∧\n(any two solutions in S_N agree a.s. at every grid index).\n\nMatches: \"for all sufficiently large N\" as ∃ N_0 ∀ N ≥ N_0; a solution is a 4-tuple in S_N\nsatisfying (2.1) (`IsSolution = InSN ∧ SolvesScheme`; `SolvesScheme` is (2.1) term by term,\nincluding the McKean-Vlasov laws of the solution's own components, X_0 = ξ_0 a.s. and\nY_N = g(X_N, P_{X_N})); uniqueness among 4-tuples.\n\nDifferences:\n- The covariance condition depends on N, and the Lean takes W per N (after N), with N_0 before\n  W: uniform over all driving martingales on π_N. My reading allowed either one W valid on all\n  grids or a family W^N; the Lean implies both readings (instantiate W := W^N or W restricted to\n  π_N). It is stronger than the printed claim, which says nothing on N_0's dependence on W.\n- The generalisations of the shared section (weaker measurability, no completeness or\n  right-continuity, W only a grid martingale).\n- No adaptedness assumed: this is the printed sentence.\n\nVacuity: (H.1) satisfiable; the conclusion is a genuine existence and uniqueness claim.\nInstantiation: the printed claim for a given setting follows by applying the Lean to the same\ndata with W (or W^N) restricted to π_N.\n\n## Shared definitions, checked against the setting of my reading\n\nI followed every definition `show` gives down to Mathlib, and read the source text of\n`MemL2At`, `GridAdaptedL2`, `IsGridMartingale`, `IsDrivingMartingale`, `StronglyOrthogonal`,\n`InSN`, `Generator.IsMeasurable`, `Generator.IsAdapted`, `CoeffIntegrability`,\n`IntegrabilityH1` and `Sources.Admissible` in `MVFBSDE/` (those declarations only) to see the\nsigma-algebras that `show` drops: `MemL2At P m X` is `StronglyMeasurable[m] X` and `MemLp X 2 P`;\n`GridAdaptedL2` uses `𝓕 (t_i)` at index i; `IsGridMartingale.adapted` is\n`StronglyMeasurable[𝓕 (t_i)]`; `Generator.IsMeasurable` is measurability for `m0 ⊗ Borel`;\n`Generator.IsAdapted` is measurability for `𝓕 t ⊗ Borel` (b, σ, f, every t in [0,T]) and\n`𝓕 T ⊗ Borel` (g); `CoeffIntegrability` uses `𝓕 t` and `𝓕 T`; `IntegrabilityH1.init` uses `𝓕 0`.\n\nMatches: (H.1)(1) (constants: full rank as `rank = min m n`, the sign conditions; the two\ninequalities in expectation, for all t in [0,T] and all square-integrable random triples, laws\nas push-forwards); (H.1)(2) (a.s. ω, all t, θ, μ, ν in P_2, Euclidean/Frobenius norms, W_2 as\nthe coupling infimum, L ≥ 0); (H.1)(3) (ξ_0 in L^2(F_0); coefficients at (0, δ_0) in L^2(F_t)\nfor each t, g in L^2(F_T)); (2.3) and (2.1) term by term, including signs, (1-λ)β_1(-G^*Y_i),\n(1-λ)β_1(-G^*Z_i) as `leftMul Gᵀ`, (1-λ)β_2 G X_i, X_0 = ξ_0, Y_N = (1-λ)GX_N + λg(X_N, P_{X_N}) + η;\nt_i = i T/N; the driving martingale's conditional covariance τ_N I_d; S_N: grid-adapted\nsquare-integrable X, Y, Z, M, M_0 = 0 a.s., M a grid martingale, M W^* a grid martingale.\n\"Unique\" is existence plus a.s. equality at every grid index of any two solutions in S_N.\n\nRepresentation choices (harmless, my judgement):\n- Processes are grid families (X, Y, M on {0..N}, Z and the sources on {0..N-1}) instead of\n  piecewise-constant processes on [0,T]: only grid values enter (2.1)/(2.3), and Definition 2.1\n  says the tuples are \"defined on π_N\". Dropping Z_N is needed for uniqueness to make sense\n  (Z_N does not enter the equations).\n- Martingale and strong orthogonality are for the grid σ-algebras. Definition 2.1 is ambiguous\n  between this and continuous-time martingales; the discrete-time Kunita-Watanabe decomposition\n  the paper cites for existence supports the grid reading.\n- Sources in M^2(0,T) are represented by their grid values in L^2(F_{t_i}); every such family\n  extends to a piecewise-constant adapted process and conversely (per-time square\n  integrability reading).\n- The monotonicity's \"for P-a.s. ω\" before an inequality between expectations is dropped; it is\n  meaningless there.\n\nGeneralisations (Lean asks less than the paper):\n- Measurability of the generator only for each fixed t and law (in (ω, θ)), not jointly in all\n  variables; joint measurability implies it.\n- The filtration need not be complete or right-continuous, the probability space need not be\n  complete; W is only a grid martingale (any continuous-time martingale restricted to the grid\n  is one).\n\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:33:18Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Broader. Instantiation: apply the Lean to the paper's data with W (or W^N) restricted to π_N;\nthe paper's measurability, completeness and right-continuity imply the Lean's weaker hypotheses.\nStrengthening: N_0 uniform over the driving martingale on π_N. Representation choices: grid\nprocesses and grid martingales (Definition 2.1, \"defined on π_N\").\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:33:25Z",
+  "disagreements": "No author review is recorded for this unit (`review author` shows none). I read audit/READINGS.md after the verdict. Disagreements: READINGS.md does not record that N_0 is chosen before W (uniform over driving martingales on pi_N), a strengthening of the printed 'for all sufficiently large N'. Row 13 says Theorem 2.5 is false without adaptedness; if so, this as-printed clause is a false printed statement and should be refuted beside the adapted one; I did not check that claim."
+ },
+ "submitted_at": "2026-11-12T12:34:08Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.wp_bwd_imp: broader (Theorem 2.5)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.wp_bwd_imp`, verdict **broader**.\n\nBroader. Instantiation: apply the Lean to the paper's data with W (or W^N) restricted to π_N;\nthe paper's measurability, completeness and right-continuity imply the Lean's weaker hypotheses.\nStrengthening: N_0 uniform over the driving martingale on π_N. Representation choices: grid\nprocesses and grid martingales (Definition 2.1, \"defined on π_N\")."
+ }
+}

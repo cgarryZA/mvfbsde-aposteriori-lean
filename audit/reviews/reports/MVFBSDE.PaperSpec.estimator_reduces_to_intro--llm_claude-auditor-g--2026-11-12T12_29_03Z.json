@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.estimator_reduces_to_intro",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.estimator_reduces_to_intro",
+  "lean": [
+   "MVFBSDE.PaperSpec.estimator_reduces_to_intro"
+  ],
+  "claims": [
+   "RSZ:sec3:estimator-reduces-to-intro"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-333a56b26af1",
+  "project_commit": "e397a21acb1b446b3b6725451124ad6e59cd8d1f",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba1971f2af91ac31cea",
+  "fingerprint": "pl-fp-v1:a19c9b645d64fdd449fe9fa32be9937e0ec73117d1a5e054e215108d93eb3ccf",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec3:estimator-reduces-to-intro": "da4256ff3ec4d93c03bde50dc81020e39a3870bdde14cf96bcf82077f892c03d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-g",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-g",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of the claim that (3.1) reduces to (1.2) when Mh = 0\n\nThis is my interpretation.\n\nStanding setting (my reading, from Section 1 \"Notation\" and Section 2 of arXiv v3): T > 0; a\ncomplete probability space with a filtration F = (F_t)_{t in [0,T]}; for N in the naturals\n(positive), the uniform grid t_i = i*tau_N, tau_N = T/N, i in {0..N}; E_i = E[. | F_{t_i}].\nW is an R^d-valued square-integrable F-adapted martingale with E_i[dW_i dW_i^*] = tau_N I_d.\nxi_0 in L^2(F_0; R^n). The generator (b, sigma, f, g) consists of (possibly random) measurable\nfunctions b, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> R^n,\nR^{n x d}, R^m and g : Omega x R^n x P_2(R^n) -> R^m. S_N (Definition 2.1): 4-tuples\n(X, Y, Z, M) of F-adapted square-integrable processes valued in R^n, R^m, R^{m x d}, R^m, on\npi_N (constant on [t_i, t_{i+1})), with M_0 = 0 and M a martingale strongly orthogonal to W\n(M W^* a martingale). S_N^0: those with M = 0. A solution of (2.1) on pi_N is a tuple in S_N\nsatisfying the forward/backward difference equations and X_0 = xi_0, Y_N = g(X_N, law X_N).\nP_{Theta} denotes the law. Norms: Euclidean / Frobenius. \"(H.1)\" = Assumption 1 with items\n(1) monotonicity (full-rank G in R^{m x n}, alpha, beta_1, beta_2 >= 0 with the sign\nconditions), (2) Lipschitz with constant L (b, sigma, f in (theta, mu) with W_2; g in (x, nu)),\n(3) integrability (xi_0 in L^2(F_0), b(.,.,0,delta_0), sigma(.,.,0,delta_0), f(.,.,0,delta_0)\nin M^2, g(.,0,delta_0) in L^2(F_T)).\nNote (mine): (H.1) states measurability of the coefficients jointly, and adaptedness only of\nthe coefficients at (0, delta_0) (item (3)); it does not state that b(t, Theta, law) is\nF_t-measurable for F_t-measurable Theta. The proof of Theorem 3.1 uses \"the adaptedness of\ncoefficients\".\n\nClaim: for a numerical solution (Xh, Yh, Zh) in S_N^0 (i.e. (Xh, Yh, Zh, 0) in S_N), the\nestimator (3.1) evaluated at (Xh, Yh, Zh, 0) equals the introduction's estimator (1.2) of\n(Xh, Yh, Zh), on the grid pi_N (so Delta_j = tau_N, t_N = T, Yh_T = Yh_N). Same xi_0, W,\ngenerator. Hypotheses: none beyond the setting (the identity is algebraic: the -Mh_{i+1} term\nvanishes). Also \"takes a more general form\" and \"takes into account numerical approximations of\nM\" are descriptive, not formal claims. The membership in S_N^0 is a hypothesis of the printed\nsentence; a statement for arbitrary triples would be broader (harmless).\n",
+  "locked_at": "2026-11-12T12:24:25Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: for (X, Y, Z) with ofTriple X Y Z = (X, Y, Z, 0) in S_N^0, N >= 1, W driving:\nestimator(X, Y, Z, 0) = introEstimator on the grid gridTime T N. On this grid t_{j+1} - t_j =\ntau_N, t_N = T, the Theta are the same, and the -M_{i+1} term vanishes since M = 0: the printed\nreduction. Hypotheses: S_N^0 as printed; W driving and the setting are standing. Verdict: faithful.\n\nVerdict: faithful.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:28:15Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:28:24Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T12:29:03Z",
+ "issue_draft": null
+}

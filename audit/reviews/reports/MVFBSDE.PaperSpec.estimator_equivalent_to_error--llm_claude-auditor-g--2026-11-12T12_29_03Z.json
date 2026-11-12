@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.estimator_equivalent_to_error",
+  "lean": [
+   "MVFBSDE.PaperSpec.estimator_equivalent_to_error"
+  ],
+  "claims": [
+   "RSZ:sec3:estimator-equivalent-to-error"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-333a56b26af1",
+  "project_commit": "e397a21acb1b446b3b6725451124ad6e59cd8d1f",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba1c8e4c6af2b21d141",
+  "fingerprint": "pl-fp-v1:d8b2f630f3acb957eb3400dcb24dfb482897f2a5e958d39c8ce3b0966afb3cda",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec3:estimator-equivalent-to-error": "7e58011b50eb2dd4e5c249193a0cb74167c0dd58c4aefdec4e433a7593556fd9"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-g",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-g",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of the prose claim 'the estimator is equivalent to the squared L^2 error' (Section 3, before Theorem 3.1)\n\nThis is my interpretation.\n\nStanding setting (my reading, from Section 1 \"Notation\" and Section 2 of arXiv v3): T > 0; a\ncomplete probability space with a filtration F = (F_t)_{t in [0,T]}; for N in the naturals\n(positive), the uniform grid t_i = i*tau_N, tau_N = T/N, i in {0..N}; E_i = E[. | F_{t_i}].\nW is an R^d-valued square-integrable F-adapted martingale with E_i[dW_i dW_i^*] = tau_N I_d.\nxi_0 in L^2(F_0; R^n). The generator (b, sigma, f, g) consists of (possibly random) measurable\nfunctions b, sigma, f : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> R^n,\nR^{n x d}, R^m and g : Omega x R^n x P_2(R^n) -> R^m. S_N (Definition 2.1): 4-tuples\n(X, Y, Z, M) of F-adapted square-integrable processes valued in R^n, R^m, R^{m x d}, R^m, on\npi_N (constant on [t_i, t_{i+1})), with M_0 = 0 and M a martingale strongly orthogonal to W\n(M W^* a martingale). S_N^0: those with M = 0. A solution of (2.1) on pi_N is a tuple in S_N\nsatisfying the forward/backward difference equations and X_0 = xi_0, Y_N = g(X_N, law X_N).\nP_{Theta} denotes the law. Norms: Euclidean / Frobenius. \"(H.1)\" = Assumption 1 with items\n(1) monotonicity (full-rank G in R^{m x n}, alpha, beta_1, beta_2 >= 0 with the sign\nconditions), (2) Lipschitz with constant L (b, sigma, f in (theta, mu) with W_2; g in (x, nu)),\n(3) integrability (xi_0 in L^2(F_0), b(.,.,0,delta_0), sigma(.,.,0,delta_0), f(.,.,0,delta_0)\nin M^2, g(.,0,delta_0) in L^2(F_T)).\nNote (mine): (H.1) states measurability of the coefficients jointly, and adaptedness only of\nthe coefficients at (0, delta_0) (item (3)); it does not state that b(t, Theta, law) is\nF_t-measurable for F_t-measurable Theta. The proof of Theorem 3.1 uses \"the adaptedness of\ncoefficients\".\n\nClaim: \"as an efficient and reliable error estimator\", E_pi(hat) is equivalent to errorSq(hat,\nsol), sol the solution of (2.1). Read in context, it is the conjunction of Theorems 3.1 and 3.2\n(the sentence anticipates them): under (H.1), there exist constants c, C > 0 (and N_0) such that\nfor all N >= N_0 and all hat in S_N,\n\n  E_pi(hat)/c <= errorSq(hat, sol) <= C E_pi(hat).\n\nHypothesis: the paper does not repeat one in the sentence; the context (Section 3 opens with\n(H.1) as standing \"Throughout this work\" from Section 2, and reliability needs (H.1)) gives\n(H.1). \"equivalent\" is two-sided comparability with multiplicative constants independent of N\nand of hat; uniform for sufficiently large N (reliability only for large N; efficiency for all\nN). A Lean statement could use one constant for both directions (C with E/C <= err <= C E),\nequivalent by taking max. Whether c, C may depend on the data: yes (the sentence says nothing).\nAmbiguity: \"equivalent\" might also be read as for all N (not just large), which reliability\ndoes not give; I read \"sufficiently large N\" as implied. The solution: any/the solution in S_N.\n",
+  "locked_at": "2026-11-12T12:24:24Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: under AssumptionH1 there is C > 0 such that for ALL N >= 1, W, u_hat in S_N and solutions u:\nestimator/C <= errorSq and errorSq <= C * estimator.\nAgainst my reading: the sentence is the consequence of Theorems 3.1 and 3.2 ('Hence, as an\nefficient and reliable error estimator'), and reliability is printed only for sufficiently large\nN. The clause has no threshold N0: it asserts reliability for every N >= 1, which neither Theorem\n3.2 nor the sentence's justification gives. The literal sentence names no N; so the clause is the\nliteral sentence read in its strongest form, not its weakest reasonable reading. It implies my\nreading (take N0 = 1), so it is broader. If this clause is meant to be refuted, a counterexample at\nsmall N would refute only this strong form, not what the paper claims. One constant for both\ndirections is harmless (take the max). No adaptedness, as printed.\n\nI read the source text of MemL2At, IsGridMartingale, IsDrivingMartingale, Generator.IsMeasurable, Generator.IsAdapted and CoeffIntegrability in MVFBSDE/Setting.lean and MVFBSDE/Generator.lean (those declarations only), after locking: GridAdaptedL2/MemL2At use StronglyMeasurable[F_{t_i}], IsGridMartingale uses StronglyMeasurable[F_{t_i}] and conditional expectations given F_{t_i}, IsMeasurable is for the ambient sigma-algebra m0 (x Borel), IsAdapted is Measurable[(F_t).prod Borel] for b, sigma, f and (F_T).prod Borel for g, CoeffIntegrability is MemL2At at F_t (F_T for g). These are the paper's sigma-algebras.\n\nVerdict: broader.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:28:14Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Instantiation recovering the printed claim (my reading, with 'sufficiently large N'): the Lean gives both inequalities for every N >= 1, so the printed claim follows with N0 = 1 (or any N0). The Lean claims more: reliability for every N >= 1, which Theorem 3.2 does not assert. Fix: add 'exists N0, for all N >= N0' after the constant, as in the adapted clause.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:28:24Z",
+  "disagreements": "I disagree with the author's scope note that the clause 'is their conjunction'. Theorem 3.2 gives\nreliability only for sufficiently large N; the 'as printed' clause asserts both inequalities for\nevery N >= 1 with no threshold N0, so it is stronger than the conjunction of Theorems 3.1 and 3.2\n(and the adapted clause has an N0, so the two clauses differ by more than adaptedness). Fix: put\n'exists N0, for all N >= N0' in the 'as printed' clause, as in the adapted one."
+ },
+ "submitted_at": "2026-11-12T12:29:03Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.estimator_equivalent_to_error: broader (RSZ:sec3:estimator-equivalent-to-error)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error`, verdict **broader**.\n\nInstantiation recovering the printed claim (my reading, with 'sufficiently large N'): the Lean gives both inequalities for every N >= 1, so the printed claim follows with N0 = 1 (or any N0). The Lean claims more: reliability for every N >= 1, which Theorem 3.2 does not assert. Fix: add 'exists N0, for all N >= N0' after the constant, as in the adapted clause."
+ }
+}

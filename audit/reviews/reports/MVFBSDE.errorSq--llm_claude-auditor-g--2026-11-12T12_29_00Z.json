@@ -1,0 +1,70 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.errorSq",
+  "kind": "def",
+  "name": "MVFBSDE.errorSq",
+  "lean": [
+   "MVFBSDE.errorSq"
+  ],
+  "claims": [
+   "RSZ:rmk:constant_dependence",
+   "RSZ:sec3:estimator-equivalent-to-error",
+   "RSZ:thm:error_efficient_discrete_exp",
+   "RSZ:thm:error_reliable_discrete_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-333a56b26af1",
+  "project_commit": "e397a21acb1b446b3b6725451124ad6e59cd8d1f",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "445102eabcc82613cf3a9411c5025506",
+  "fingerprint": "pl-fp-v1:1852dd0391e20b9774adfe1eabd2989f85bb490efecf56c155e63d7e5ef4694e",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-g",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-g",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of the squared L^2 error (left side of Theorems 3.1 and 3.2)\n\nThis is my interpretation.\n\nObject: for N, the grid pi_N, and two 4-tuples (Xh, Yh, Zh, Mh) and (X, Y, Z, M) of processes on\npi_N (in the paper: the approximation in S_N and a solution of (2.1) in S_N), the nonnegative\nreal number\n\n  max_{i in {0..N}} ( E|Xh_i - X_i|^2 + E|Yh_i - Y_i|^2 )\n  + sum_{i=0}^{N-1} E|Zh_i - Z_i|^2 * tau_N\n  + E|Mh_N - M_N|^2,\n\nwith tau_N = T/N, |.| the Euclidean norm on R^n, R^m and the Frobenius norm on R^{m x d}.\n\nConventions and edge cases:\n- The max runs over i = 0..N inclusive (both endpoints), and the max is of the sum of the X and\n  Y terms at the same i (not the sum of two separate maxima). The Z sum runs over i = 0..N-1,\n  weighted by tau_N. The M term is only at the terminal index N.\n- All tuples are in S_N, hence square-integrable: every expectation is finite. A Lean\n  definition on arbitrary processes may totalise non-integrable expectations; this matters\n  only outside S_N.\n- Remark 3.1, the prose \"equivalent to the squared L^2-error\", and Theorems 3.1 and 3.2 all use\n  this same quantity. The phrase \"squared L^2-error between (Xh,..) and (X^pi,..)\" refers to it.\n- Order of the arguments (approximation minus solution) is immaterial (squares).\n",
+  "locked_at": "2026-11-12T12:24:22Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: errorSq P T N u v = iSup over i in Fin (N+1) of (meanSq(u.X i - v.X i) + meanSq(u.Y i - v.Y i))\n+ sum over i in Fin N of meanSq(u.Z i - v.Z i) * ofReal(T/N) + meanSq(u.M N - v.M N), in [0, infinity];\nmeanSq = lintegral of the squared extended norm; Vec = Euclidean, Mat = Frobenius (Euclidean on\nindex pairs). Matches my reading term by term: max over i = 0..N of the sum of the X and Y terms at\nthe same i; Z sum over 0..N-1 weighted by tau_N; M only at N. Differences: values in [0, infinity]\n(finite on S_N); defined for all tuples. Verdict: faithful with representation choices.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:28:13Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. Values in ENNReal via lintegral: on S_N every term is finite, and outside S_N an infinite value is the honest one (no totalisation to 0).\n2. max over {0..N} as iSup over Fin (N+1): equal for a finite nonempty index set.\n3. tau_N = T/N cast by ofReal: T > 0 and N >= 1 in every use, so it is the positive real step.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:28:21Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-12T12:29:00Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.errorSq: faithful with representation choices (RSZ:rmk:constant_dependence, RSZ:sec3:estimator-equivalent-to-error, RSZ:thm:error_efficient_discrete_exp, RSZ:thm:error_reliable_discrete_exp)",
+  "body": "Review unit `def:MVFBSDE.errorSq`, verdict **faithful with representation choices**.\n\n1. Values in ENNReal via lintegral: on S_N every term is finite, and outside S_N an infinite value is the honest one (no totalisation to 0).\n2. max over {0..N} as iSup over Fin (N+1): equal for a finite nonempty index set.\n3. tau_N = T/N cast by ofReal: T > 0 and N >= 1 in every use, so it is the positive real step."
+ }
+}
