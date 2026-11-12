@@ -2296,6 +2296,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.stab_exp_adapted",
+     "accept": "MVFBSDE.Acceptance.stab_exp_adapted",
      "corrects": "as printed (drift term as in the proof)",
      "witness": "MVFBSDE.Acceptance.stab_exp_adapted_hypotheses"
     },
@@ -2517,6 +2518,7 @@
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_adapted",
+     "accept": "MVFBSDE.Acceptance.moc_bwd_imp_adapted",
      "corrects": "as printed"
     },
     {
@@ -2526,6 +2528,7 @@
     {
      "name": "dependence of the constants, with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted",
+     "accept": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_adapted",
      "corrects": "dependence of the constants"
     }
    ]

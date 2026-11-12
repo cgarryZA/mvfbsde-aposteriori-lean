@@ -55,6 +55,15 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   adaptedness. The Lean route is shorter than the printed one (no case split on `m` and `n`,
   no rank condition); the printed proof omits four routine justifications and has no gap.
   `OrthDecomp.lean` is the decomposition Proposition 2.4 needs.
+- **Proposition 2.1** (with adapted coefficients) and **Proposition 2.4** (both clauses, with
+  adapted coefficients): proved (`Stability*.lean`, `Continuation.lean`,
+  `Acceptance/Section2Stability.lean`; `audit/notes/prop21-proof.md`, `prop24-proof.md`). The
+  constants are explicit functions of `T, G, α, β₁, β₂, L`, not of `d` or the space, which
+  closes the dependence clause of 2.4. The printed proofs: routine justifications omitted, two
+  typos, and two stated dependences that are too narrow or unstated (K₁ needs β₂ and ‖G‖ besides
+  `T, L`; Proposition 2.1 does not print the uniformity that 2.4's dependence claim uses).
+  Next: Corollary 2.2, Theorem 2.5, the λ = 1 sentence; Theorem 3.2, Remark 3.1, the
+  equivalence sentence, the auxiliary processes in `S_N`.
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
