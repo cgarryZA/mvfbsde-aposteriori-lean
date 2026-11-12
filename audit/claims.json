@@ -4768,7 +4768,8 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing"
+     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing",
+     "witness": "MVFBSDE.Acceptance.rmkR_vanishing_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -4826,7 +4827,8 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling"
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling",
+     "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -4891,12 +4893,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.time_error"
+     "spec": "MVFBSDE.PaperSpec.time_error",
+     "witness": "MVFBSDE.Acceptance.time_error_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.time_error_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.time_error_adapted_hypotheses"
     }
    ]
   },
@@ -4915,12 +4919,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.a_posterior_conts"
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts",
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
      "name": "with adapted coefficients, without the bound by ERR",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
    ]
   },
@@ -4941,12 +4947,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.efficient_T"
+     "spec": "MVFBSDE.PaperSpec.efficient_T",
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.efficient_T_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -4979,12 +4987,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.reliable_T"
+     "spec": "MVFBSDE.PaperSpec.reliable_T",
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
      "name": "with ERR_pi and adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5018,12 +5028,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid"
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid",
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5681,12 +5693,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.deep_bsde"
+     "spec": "MVFBSDE.PaperSpec.deep_bsde",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses"
     }
    ]
   },
@@ -5804,12 +5818,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.rmk43_euler"
+     "spec": "MVFBSDE.PaperSpec.rmk43_euler",
+     "witness": "MVFBSDE.Acceptance.rmk43_euler_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.rmk43_euler_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5870,12 +5886,14 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.rmk43_loss"
+     "spec": "MVFBSDE.PaperSpec.rmk43_loss",
+     "witness": "MVFBSDE.Acceptance.rmk43_loss_hypotheses"
     },
     {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted",
-     "corrects": "as printed"
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",

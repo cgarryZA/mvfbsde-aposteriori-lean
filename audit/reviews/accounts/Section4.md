@@ -109,17 +109,34 @@ the bound of the second by `C(ρ² + R_π + inf_𝒞(𝔼|Ŷ_0 − Y_0|² + ∑ 
 conjunction under one `C, N₀`; `Y_0` is the solution at time `0`, `Z̄_i` is `zBar` for
 `S.filtration`. The equality holds for every `N` (the scheme's residuals vanish identically).
 
-### Witnesses (not written)
+### Witnesses (`MVFBSDEContinuous/Acceptance/Section4Witnesses.lean`)
 
-None is written. Every proposition needs, for a witness: a Brownian setting (LevyStochCalc's Wiener
-space with `𝓕₀ = ⊥`), a generator with (H.1) for `S.filtration` (e.g. the linear generator of
-`MVFBSDE/Examples/`, constants 1, which is adapted, so it serves the `_adapted` clauses), a
-modulus with (H.2) (`timeRegularity_of_const` with `ρ = 0` for time-independent coefficients),
-and a solution `SolvesMVFBSDE` of (1.1): the hard part. A deterministic one (`ξ₀ = 0`,
-coefficients vanishing at `0`, `X = Y = Z = 0`) exists now (`solves_zero` in
-`Section4Refutations.lean`, through `itoIntegral_ae_zero`), but it is degenerate (zero
-solution), and a non-degenerate one
-(`X = ξ₀ + W`, explicit `Y, Z` for a decoupled linear equation) needs Itô integrals of simple
-integrands. Corollary 4.3 and Remark 4.3 also need a nonempty family of measurable trials of
-linear growth (constant functions). Remark 4.1's rate needs decoupling fields of the witness
-solution (for the zero solution, `U = V = 0`).
+Every clause has a witness `<name>_hypotheses` (the four statements of Theorem 4.2 share
+`efficient_T_hypotheses` and `efficient_T_adapted_hypotheses`, Remark 4.3's loss shares Corollary
+4.3's). Each is an existential: a complete probability space (the completion of the Wiener space,
+`completedSetting`, `𝓕₀ = ⊥`) with a Brownian setting in dimension one, `T = 1`, and the
+hypotheses at one instance:
+
+- **Generator** `terminalGenerator S 1`: `b = -y`, `σ = I - z`, `f = 0`, `g(ω, x, ν) = W_1(ω)`.
+  (H.1) with `G = I_1`, `α = 0`, `β₁ = 1`, `β₂ = 0`, `L = 1` (monotonicity:
+  `⟨-δY, δY⟩ + ⟨-δZ, δZ⟩ = -(|δY|² + |δZ|²)`, and the terminal inequality is `0 ≤ 0`), adapted,
+  (H.2) with `ω̄ = 0`, `ξ₀ = 0`. The suggested `b = σ = f = 0` or `σ` constant with `g = x` fail
+  (H.1)(1): its left side is `0` while `β₁ + β₂ > 0` makes its right side negative for
+  `δX = δY ≠ 0`; with `α = 0` the condition `α + β₁ > 0` forces `b` to carry `-β₁ y`, and then `Y`
+  enters the drift of `X`.
+- **Solution** `Y = W` (a version with continuous paths everywhere, `contW`), `Z = I`,
+  `X_t = -∫_0^t W_s ds`: `Y_t =ᵐ W_t`, `𝔼|Y_t|² = t`, `Z ≠ 0`. The Itô integrals used: of
+  `Z = I` (`= W_t` through LevyStochCalc's `stochasticIntegralBrownian_one`) and of
+  `σ(Θ) = I - Z = 0`.
+- **Discrete objects, for every `N ≥ 1`** (so for every threshold): the solution of (2.1)
+  `termTuple S 1 N` (`Y_i = W_{t_i}`, `Z_i = I`, `X_i = -τ_N ∑_{j<i} W_{t_j}`, `M = 0`) for
+  Proposition 4.1 and Remark 4.3's Euler bound; its triple in `𝒮_N^0` for Theorem 4.2; the trial
+  family with the one trial `y₀ = 0`, `z_i = I` (measurable, linear growth, nonempty) for
+  Corollary 4.3 and Remark 4.3.
+- **Remark 4.1, rate**: the solution above has no decoupling field (`Y_t = W_t` is not a function
+  of `X_t`), so the witness is the linear generator with `ξ₀ = e₁` and the deterministic solution
+  `X_t = Y_t = e^{-t} e₁`, `Z = 0`, `𝒰(t, x, μ) = x`, `𝒱 = 0` (Hölder constant `0`, Lipschitz
+  constant `1`). Nonzero, but deterministic and with `Z = 0`.
+
+The witnesses of the printed clauses refuted (or to be refuted) are the same as those of the
+corrected ones: the hypotheses do not differ.
