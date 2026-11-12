@@ -2298,7 +2298,7 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_adapted_hypotheses"
     },
     {
-     "name": "journal printing of the drift term",
+     "name": "journal printing of the drift term (false; to be refuted)",
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal",
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses"
     }
@@ -7387,24 +7387,13 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp",
-     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_hypotheses"
-    },
-    {
-     "name": "with adapted coefficients",
-     "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted",
-     "corrects": "as printed",
-     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_hypotheses"
-    },
-    {
-     "name": "dependence of the constants",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform",
      "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses"
     },
     {
-     "name": "dependence of the constants, with adapted coefficients",
+     "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_adapted_uniform",
-     "corrects": "dependence of the constants",
+     "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform_hypotheses"
     }
    ]

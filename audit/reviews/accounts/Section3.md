@@ -109,15 +109,19 @@ there is `N₀` such that Theorem 3.2's bound holds for all `N ≥ max(N₀, 1)`
 **What the paper prints** (lines 1631–1633). As efficient and reliable, the estimator is
 equivalent to the squared `L²` error between `û` and the solution.
 
-**What the propositions say.** As printed: under (H.1) there is `C > 0` such that for every
-`N ≥ 1`, every driver, `û ∈ 𝒮_N` and solution `u`, both `estimator/C ≤ errorSq` and
-`errorSq ≤ C · estimator`. Corrected: with `IsAdapted`, and for `N ≥ N₀` with `∃ N₀` after `C`.
+**What the propositions say.** As printed: under (H.1) there are `C > 0` and `N₀` such that
+for every `N ≥ N₀`, every driver, `û ∈ 𝒮_N` and solution `u`, both `estimator/C ≤ errorSq` and
+`errorSq ≤ C · estimator`. With adapted coefficients: the same with `IsAdapted`, and nothing
+else.
 
-**Choices.** The sentence names no grid size; read literally it holds for all `N`, which
-Theorem 3.2 does not give (expected false: at a coarse grid a scheme with two solutions gives
-estimator `0` and positive error). The corrected clause adds the "sufficiently large `N`" of
-Theorem 3.2 and adaptedness. One `C` serves both directions (the maximum of the two theorems'
-constants).
+**Choices.** The sentence names no grid size. It opens with "Hence" after the definitions of
+efficiency and reliability and summarises Theorems 3.1 and 3.2; the second holds only for
+sufficiently large `N`, so the weakest reasonable reading of the summary carries that threshold
+(READINGS row 41). An earlier version read it for every `N ≥ 1`, which claims more than both
+theorems; a refutation of that reading at a coarse grid would have refuted a statement the paper
+does not make (a reviewer's point, accepted). The printed clause is still expected false, for
+want of adaptedness (FINDINGS 1); the adapted clause differs from it by `IsAdapted` alone. One
+`C` serves both directions (the maximum of the two theorems' constants).
 
 ### The auxiliary processes lie in `𝒮_N` (`auxiliary_inSN`, `_adapted`)
 

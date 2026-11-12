@@ -51,6 +51,7 @@ theorem stab_exp_hypotheses :
             SolvesLambda coinMeasure 1 N 1 1 1 lam coinInit (linearGenerator CoinSpace 1) 0
               (coinWalk 1 N) (linSol 1 1 N coinInit)) ∧
           (InSN coinMeasure coinFiltration 1 N (coinWalk 1 N) (walkTuple 1 N) ∧
+            (linearGenerator CoinSpace 1).IsMeasurable (m0 := MeasurableSpace.pi) 1 ∧
             CoeffIntegrability coinMeasure coinFiltration 1 (linearGenerator CoinSpace 1) ∧
             (walkSources 1 N).Admissible coinMeasure coinFiltration 1 N ∧
             MemL2At coinMeasure (coinFiltration 0) (coinWalk 1 N 0) ∧
@@ -61,7 +62,8 @@ theorem stab_exp_hypotheses :
     fun N hN => ⟨isDrivingMartingale_coinWalk one_pos hN, fun lam _ => ?_⟩⟩
   exact ⟨⟨(coin_linSol_lambda N lam).1, Sources.zero_admissible _ _ _ _, memL2At_coinInit,
       (coin_linSol_lambda N lam).2⟩,
-    ⟨(coin_walkTuple_lambda hN lam).1, h.integrable.coeff, walkSources_admissible one_pos hN,
+    ⟨(coin_walkTuple_lambda hN lam).1, h.measurable, h.integrable.coeff,
+      walkSources_admissible one_pos hN,
       memL2At_coinWalk_zero one_pos hN, (coin_walkTuple_lambda hN lam).2⟩⟩
 
 /-- The hypotheses of Proposition 2.1 with adapted coefficients, `stab_exp_adapted`, hold
@@ -82,6 +84,7 @@ theorem stab_exp_adapted_hypotheses :
             SolvesLambda coinMeasure 1 N 1 1 1 lam coinInit (linearGenerator CoinSpace 1) 0
               (coinWalk 1 N) (linSol 1 1 N coinInit)) ∧
           (InSN coinMeasure coinFiltration 1 N (coinWalk 1 N) (walkTuple 1 N) ∧
+            (linearGenerator CoinSpace 1).IsMeasurable (m0 := MeasurableSpace.pi) 1 ∧
             CoeffIntegrability coinMeasure coinFiltration 1 (linearGenerator CoinSpace 1) ∧
             (linearGenerator CoinSpace 1).IsAdapted coinFiltration 1 ∧
             (walkSources 1 N).Admissible coinMeasure coinFiltration 1 N ∧
@@ -91,8 +94,8 @@ theorem stab_exp_adapted_hypotheses :
   obtain ⟨hP, hm, hmo, hl, hc, h⟩ := stab_exp_hypotheses
   have ha := linearGenerator_isAdapted (Ω := CoinSpace) (k := 1) coinFiltration 1
   refine ⟨hP, hm, hmo, hl, hc, ha, fun N hN => ⟨(h N hN).1, fun lam hlam => ?_⟩⟩
-  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := (h N hN).2 lam hlam
-  exact ⟨h1, h2, h3, ha, h4, h5, h6⟩
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := (h N hN).2 lam hlam
+  exact ⟨h1, h2, h3, h4, ha, h5, h6, h7⟩
 
 /-- The hypotheses of Proposition 2.1 as the journal prints it, `stab_exp_journal`, are those of
 `stab_exp`; they hold together at the instance of `stab_exp_hypotheses`. -/
@@ -111,6 +114,7 @@ theorem stab_exp_journal_hypotheses :
             SolvesLambda coinMeasure 1 N 1 1 1 lam coinInit (linearGenerator CoinSpace 1) 0
               (coinWalk 1 N) (linSol 1 1 N coinInit)) ∧
           (InSN coinMeasure coinFiltration 1 N (coinWalk 1 N) (walkTuple 1 N) ∧
+            (linearGenerator CoinSpace 1).IsMeasurable (m0 := MeasurableSpace.pi) 1 ∧
             CoeffIntegrability coinMeasure coinFiltration 1 (linearGenerator CoinSpace 1) ∧
             (walkSources 1 N).Admissible coinMeasure coinFiltration 1 N ∧
             MemL2At coinMeasure (coinFiltration 0) (coinWalk 1 N 0) ∧
@@ -232,15 +236,14 @@ theorem rmk21_prp_M_zero_hypotheses :
 
 /-- The hypotheses of the Bernoulli example of Remark 2.1, `rmk21_bernoulli_prp`, hold together
 on one coin (`T = N = 1`, `m = d = 1`): the walk `W_0 = 0`, `W_1 = ±1` is a driving martingale
-with increments `±√τ_1`, independent of the past, the filtration is generated at the grid times
-by `W`, the trivial σ-algebra and the null sets, and `U = W` is a square-integrable grid
-martingale. -/
+whose increment takes the two values `±√τ_1` and is independent of the past, the filtration is
+generated at the grid times by `W`, the trivial σ-algebra and the null sets, and `U = W` is a
+square-integrable grid martingale. -/
 theorem rmk21_bernoulli_prp_hypotheses :
     IsProbabilityMeasure fairCoin ∧
       IsDrivingMartingale fairCoin oneCoinFiltration 1 1 oneCoinWalk ∧
-      (∀ i : Fin 1, ∀ᵐ ω ∂fairCoin, ∀ k : Fin 1,
-        increment oneCoinWalk i ω k = Real.sqrt (stepSize 1 1) ∨
-          increment oneCoinWalk i ω k = -Real.sqrt (stepSize 1 1)) ∧
+      (∀ (i : Fin 1) (k : Fin 1), ∃ a b : ℝ, ∀ᵐ ω ∂fairCoin,
+        increment oneCoinWalk i ω k = a ∨ increment oneCoinWalk i ω k = b) ∧
       (∀ i : Fin 1, Indep (MeasurableSpace.comap (increment oneCoinWalk i) inferInstance)
         (⨆ (j : Fin (1 + 1)) (_ : j ≤ i.castSucc),
           MeasurableSpace.comap (oneCoinWalk j) inferInstance) fairCoin) ∧
@@ -254,7 +257,8 @@ theorem rmk21_bernoulli_prp_hypotheses :
                 {A | MeasurableSet[Bool.instMeasurableSpace] A ∧ fairCoin A = 0}) ∧
       GridAdaptedL2 fairCoin oneCoinFiltration 1 1 oneCoinWalk ∧
       IsGridMartingale fairCoin oneCoinFiltration 1 1 oneCoinWalk :=
-  ⟨inferInstance, isDrivingMartingale_oneCoinWalk, oneCoinWalk_increment_values,
+  ⟨inferInstance, isDrivingMartingale_oneCoinWalk,
+    fun i k => ⟨_, _, (oneCoinWalk_increment_values i).mono fun _ h => h k⟩,
     oneCoinWalk_increment_indep, oneCoinFiltration_generated,
     isDrivingMartingale_oneCoinWalk.adaptedL2, isDrivingMartingale_oneCoinWalk.martingale⟩
 
@@ -264,9 +268,8 @@ at the instance of `rmk21_bernoulli_prp_hypotheses`. -/
 theorem rmk21_bernoulli_prp_dim_one_hypotheses :
     IsProbabilityMeasure fairCoin ∧
       IsDrivingMartingale fairCoin oneCoinFiltration 1 1 oneCoinWalk ∧
-      (∀ i : Fin 1, ∀ᵐ ω ∂fairCoin, ∀ k : Fin 1,
-        increment oneCoinWalk i ω k = Real.sqrt (stepSize 1 1) ∨
-          increment oneCoinWalk i ω k = -Real.sqrt (stepSize 1 1)) ∧
+      (∀ (i : Fin 1) (k : Fin 1), ∃ a b : ℝ, ∀ᵐ ω ∂fairCoin,
+        increment oneCoinWalk i ω k = a ∨ increment oneCoinWalk i ω k = b) ∧
       (∀ i : Fin 1, Indep (MeasurableSpace.comap (increment oneCoinWalk i) inferInstance)
         (⨆ (j : Fin (1 + 1)) (_ : j ≤ i.castSucc),
           MeasurableSpace.comap (oneCoinWalk j) inferInstance) fairCoin) ∧

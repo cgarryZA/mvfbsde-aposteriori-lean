@@ -118,25 +118,25 @@ def constant_dependence_adapted : Prop :=
       ∀ u : Tuple Ω n m d N, IsSolution P 𝓕 T N ξ₀ gen W u →
         errorSq P T N û u ≤ ENNReal.ofReal C * estimator P T N ξ₀ gen W û
 
-/-- The equivalence of the estimator and the error stated before Theorem 3.1, as printed: under
-(H.1) there is `C > 0` such that for every `N`, every tuple `û ∈ 𝒮_N` and every solution `u` of
-(2.1) on `π_N`, `ℰ_π(û) / C` is at most the squared error, which is at most `C ℰ_π(û)`. -/
+/-- The equivalence of the estimator and the error stated before Theorem 3.1, as printed and
+read as the conjunction of Theorems 3.1 and 3.2: under (H.1) there are `C > 0` and `N₀` such
+that for every `N ≥ N₀`, every tuple `û ∈ 𝒮_N` and every solution `u` of (2.1) on `π_N`,
+`ℰ_π(û) / C` is at most the squared error, which is at most `C ℰ_π(û)`. -/
 def estimator_equivalent_to_error : Prop :=
   ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
     ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
       (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
       AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
-      ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
       ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P 𝓕 T N W →
       ∀ û : Tuple Ω n m d N, InSN P 𝓕 T N W û →
       ∀ u : Tuple Ω n m d N, IsSolution P 𝓕 T N ξ₀ gen W u →
         estimator P T N ξ₀ gen W û / ENNReal.ofReal C ≤ errorSq P T N û u ∧
           errorSq P T N û u ≤ ENNReal.ofReal C * estimator P T N ξ₀ gen W û
 
-/-- The equivalence of the estimator and the error, corrected: under (H.1) with adapted
-coefficients there are `C > 0` and `N₀` such that the two bounds of
-`estimator_equivalent_to_error` hold for every `N ≥ N₀`. -/
+/-- The equivalence of the estimator and the error with adapted coefficients: the statement of
+`estimator_equivalent_to_error` for generators that are also adapted (`Generator.IsAdapted`). -/
 def estimator_equivalent_to_error_adapted : Prop :=
   ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
     ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]

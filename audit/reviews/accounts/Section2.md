@@ -56,12 +56,27 @@ at `(t_i, Θ̄_i, ℙ_{Θ̄_i})`.
 proof (Lemma A.2); `stab_exp_journal` takes the journal's closing, `λ₀(b − b̄ + φ_i − φ̄_i)`.
 The journal printing is expected false at `λ₀ = 0` (FINDINGS 2): two systems differing only in
 `φ` have a positive left side and a zero right side. `stab_exp_journal` keeps the rest of the
-printed statement, without adaptedness.
+printed statement, without adaptedness, and is a clause to be refuted (its inventory name says
+so; it gets a `refute`, never an `accept`). The refutation must not lean on non-adapted or
+non-measurable coefficients: at `λ₀ = 0` take the same adapted linear generator for both systems
+and sources differing only in `φ`, so that it hits the printed sentence.
+
+**The second generator is measurable** (READINGS row 35). The paper asks the second generator
+only "(H.1)(3)", but the bound takes expectations of its coefficients at `Θ̄_i`, which are
+defined only for random variables; and "generator" refers to (H.1) (l. 863), whose preamble
+makes the coefficients measurable. The printed specification is incomplete, and the hypothesis
+makes the printed expectations defined; it does not correct a false claim. A reviewer observed
+that without it the Lean statement, whose right side is a sum of lower integrals, fails through
+a non-measurable second drift and diffusion (a Bernstein set) that leave every right-hand term
+zero; that concerns the encoding, not Proposition 2.1, which is not shown false by it. All three
+clauses now assume `gen'.IsMeasurable T`; for `stab_exp_adapted` this is implied by
+`gen'.IsAdapted` and is kept so that the clause differs from `stab_exp` by adaptedness alone.
 
 **Representation.** The second system's data are primed (`u'`, `gen'`, `s'`, `ξ₀'`). Its
 initial value lies in `L²(𝓕_0; ℝ^n)`; the printed `ℝ^m` is a typo (DESIGN 14), since `X̄_0` is
-in `ℝ^n`. The second generator is asked only `CoeffIntegrability` (item (3) of (H.1) for the
-coefficients; its `ξ` clause concerns the initial value, quantified separately). The left side
+in `ℝ^n`. The second generator is asked `IsMeasurable` (above) and `CoeffIntegrability` (item
+(3) of (H.1) for the coefficients; its `ξ` clause concerns the initial value, quantified
+separately). The left side
 is `errorSq P T N u u'` (READINGS row 29); `Θ̄_i` is `u'.Θ i` and its law `law P (u'.Θ i)`. Each
 system is given by `InSN` and `SolvesLambda` with the same `lam`, `G`, `β₁`, `β₂` and `W`.
 
@@ -105,7 +120,9 @@ quantified again.
 threshold serving Proposition 2.1 serves here. This under-claims: the identification of the two
 thresholds is lost. Stating it would require restating Proposition 2.1's conclusion inside, and
 for a generator for which Proposition 2.1 has no threshold (one that is not adapted, under the
-expected refutation) the strong reading would be vacuously true.
+expected refutation) the strong reading would be vacuously true. Recorded as READINGS row 37; that `N₀`
+(here and in Propositions 2.1, Corollary 2.2, Theorem 2.5) is chosen before the driving
+martingale, uniformly over the drivers on `π_N`, is row 38.
 
 **Constants.** `moc_bwd_imp` has `c₀` where printed: after `N`, `W` and `λ₀`. The dependence
 clause states the printed "depending only on" in the uniform order: `c₀` chosen from
@@ -165,13 +182,21 @@ conclusion is stated for every tuple of `𝒮_N`, which covers solutions of (2.1
 proof needs only the representation property and strong orthogonality; the filtration
 hypothesis is kept as printed.
 
-**The Bernoulli example.** Read as: every coordinate of each increment is `±√τ_N` almost
-surely, each increment is independent of `σ(W_0, …, W_i)`, and the filtration is as above;
-conclusion: the representation property. `rmk21_bernoulli_prp` is for every `d ≥ 1` and is
-expected false for `d ≥ 2` (with two coordinates, the product of their signs is a martingale
-increment not of the form `Z ΔW`); `rmk21_bernoulli_prp_dim_one` is `d = 1`. Two-valued
-increments with other values than `±√τ_N` are not covered (narrower than "Bernoulli" in
-general; in `d = 1` with symmetric values the covariance condition forces `±√τ_N`).
+**The Bernoulli example** (READINGS row 36). "Bernoulli processes with independent
+increments" is read as: for each step `i` and coordinate `k` there are two reals `a, b` with
+`ΔW_i^k ∈ {a, b}` almost surely; each increment is independent of `σ(W_0, …, W_i)`; the
+filtration is as above; conclusion: the representation property. No symmetry and no common law
+is asked: the covariance condition already makes each coordinate centred with variance `τ_N`,
+and an asymmetric two-valued walk is a Bernoulli process too (an earlier version asked
+`±√τ_N`, which a reviewer rightly found narrower than the text). The values may depend on `i`
+and `k`. `rmk21_bernoulli_prp` is for every `d ≥ 1` and is expected false for `d ≥ 2` (two
+independent coordinates give four values per step, and the product of the centred coordinates
+is a martingale increment not of the form `Z ΔW`); `rmk21_bernoulli_prp_dim_one` is `d = 1`,
+where it holds (a centred two-valued increment spans, with the constants, every function of
+itself). The other reading, a two-valued vector increment, makes the hypothesis unsatisfiable
+for `d ≥ 2` (its conditional covariance has rank at most one, not `τ_N I_d`), so the clause
+would be vacuous there; the coordinatewise reading is the one under which the sentence says
+something for every `d`, and a refutation of the printed clause says that it uses it.
 
 **Witness needs**: a space with a driving martingale having the representation property and the
 generated filtration, e.g. the coin walk of PLAN item 1 with `𝓖` trivial; for the generation
@@ -180,8 +205,6 @@ times (the coin filtration of PLAN item 1 also holds the coins off the grid).
 
 ### Warnings from `machinechecked check`
 
-- `totalised`, `Real.sqrt` in the two Bernoulli clauses: its argument is `stepSize T N = T / N`
-  with `0 < T` and `1 ≤ N` among the premises, so it is positive and `√` is the paper's.
 - `paper-reference`: the docstrings give the journal's numbers beside arXiv v3's, as the
   repository's rules ask; the check reads them as numbers of arXiv v3 (absent, or of another
   kind). The docstring of `stab_exp` cites the journal's Proposition 2.4, which in arXiv v3 is a
