@@ -43,13 +43,12 @@ acceptance theorems, review markers), `docs/REVIEWING.md` (the review protocol) 
   promotes reports with `machinechecked review promote`. Nobody writes a marker by hand.
 - A claim counts as established only when `machinechecked check` says so. Report its words.
 
-The journal version differs from arXiv v3. The branch `main` audits the journal's statements,
-`arxiv-v3` audits arXiv v3 as printed; both show arXiv v3's text, the only version whose source
-may be read. The Lean library is the same on both: develop it on `main` and merge `main` into
-`arxiv-v3`. They differ in `machinechecked.toml` and `audit/`. Where the two versions state a
-claim differently, the library holds a proposition for each, `main` gives the claim a clause
-for each version, and `arxiv-v3` only the one it prints. A printed statement that is false is
-refuted beside the corrected one.
+The journal version is arXiv v3 after copy-editing: a comparison found the same mathematics in
+both, different numbers for twelve statements (`paper/README.md`), and one difference of
+typesetting that changes a statement read literally (the parenthesis of the drift term in
+Proposition 2.1, which the journal numbers 2.4). So one audit, of arXiv v3's text, covers both.
+Where the two printings of a statement differ, the claim has a clause for each. A printed
+statement that is false is refuted beside the corrected one.
 
 ## Statement numbers
 

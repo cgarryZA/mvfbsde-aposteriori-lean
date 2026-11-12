@@ -5,6 +5,11 @@ McKean–Vlasov forward-backward SDEs*, IMA Journal of Numerical Analysis 44 (20
 [doi:10.1093/imanum/drad060](https://doi.org/10.1093/imanum/drad060);
 [arXiv:2007.07731](https://arxiv.org/abs/2007.07731) (v3, 7 June 2023, the revised version).
 
+The journal version is arXiv v3 after copy-editing. A comparison of the two, statement by
+statement and display by display, found the same mathematics in both, apart from typesetting:
+the stability estimate of Proposition 2.1 (journal: 2.4) has a parenthesis left open in arXiv v3
+and closed after the wrong term in the journal, and the journal has a few stray characters.
+
 ## Rights, and what may be in this repository
 
 The paper is not ours and neither version may be redistributed:
@@ -41,8 +46,9 @@ This is a reading of the two licence statements, not legal advice.
 
 MachineChecked reads arXiv v3, so **statement numbers in this repository are those of arXiv
 v3**, on both branches. The journal numbers every statement of a section in one sequence, so
-some differ. The map below pairs the statements in order of appearance; the texts have not been
-compared line by line.
+some differ. The map below has been checked against both texts. Equation numbers are the same
+in both versions. "Proposition 2.4" names a different statement in each, so a reference to it
+must say which version it means.
 
 | arXiv v3 | Journal |
 |---|---|

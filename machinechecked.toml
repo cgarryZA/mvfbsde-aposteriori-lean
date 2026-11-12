@@ -1,10 +1,8 @@
-# MachineChecked: the audit of this repository against the journal version of the paper
-# (IMA J. Numer. Anal. 44 (2024), doi:10.1093/imanum/drad060), on the branch `main`.
+# MachineChecked: the audit of this repository against the paper, arXiv:2007.07731v3.
 #
-# The journal's text may not be redistributed and MachineChecked cannot yet audit one version
-# of a paper on the text of another, so the paper read and shown is arXiv v3, and `published`
-# has to name it. A claim whose journal statement differs from arXiv v3's has a clause for each
-# version in audit/claims.json. The branch `arxiv-v3` holds the audit of arXiv v3 as printed.
+# The journal version (IMA J. Numer. Anal. 44 (2024), doi:10.1093/imanum/drad060) is arXiv v3
+# after copy-editing: the same mathematics under other statement numbers (paper/README.md). Its
+# text may not be redistributed, so the paper read and shown is arXiv v3.
 [project]
 name = "mvfbsde-aposteriori-lean"
 author = "cgarryZA"
@@ -29,5 +27,5 @@ title = "A posteriori error estimates for fully coupled McKean–Vlasov forward-
 source = { arxiv = "2007.07731v3" }
 root = "mft_fbsde_revision.tex"
 published = "arXiv:2007.07731v3"
-note = "This audit follows the journal version (doi:10.1093/imanum/drad060). The text shown is arXiv v3; where the journal states a claim differently, the claim has a clause for each version."
+note = "The journal version (doi:10.1093/imanum/drad060) is this version after copy-editing: the same mathematics under other statement numbers."
 publish = { pdf = false, source_text = false, lean = true, reviews = true }
