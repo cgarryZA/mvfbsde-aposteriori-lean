@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.w2_coupling_bound",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.w2_coupling_bound",
+  "lean": [
+   "MVFBSDE.PaperSpec.w2_coupling_bound"
+  ],
+  "claims": [
+   "RSZ:intro:W2-coupling-bound"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-333a56b26af1",
+  "project_commit": "e397a21acb1b446b3b6725451124ad6e59cd8d1f",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba14111f40329d67220",
+  "fingerprint": "pl-fp-v1:a97bd31b6ad3eec1f8754b250cddf55858d6901572f992730bd2db0e35f876f6",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:W2-coupling-bound": "349489e6e9475f9ae8a51c4a77681cb17aa36d341808d06762d1c8215d9f9f6e"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-h",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-h",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: spec:MVFBSDE.PaperSpec.w2_coupling_bound (Introduction, notation, line 827), my interpretation\n\nContext (lines ~800-830): P_2(R^n) is the set of probability measures on R^n with finite second\nmoment, with W_2(mu1,mu2) = inf over couplings nu in Pi(mu1,mu2) of (int |x-y|^2 dnu)^{1/2};\nPi(mu1,mu2) = probability measures on R^n x R^n with marginals mu1 (first) and mu2 (second).\n\nClaim: for every n in N (positive integer), every mu1, mu2 in P_2(R^n), and every pair of\nR^n-valued random vectors X1, X2 defined on one probability space (the paper's (Omega,F,P), or\nany probability space: \"random vectors\" leaves it open; the broader reading, any probability\nspace, is what the argument gives) with Law(X1) = mu1 and Law(X2) = mu2:\n  W_2(mu1,mu2)^2 <= E[|X1 - X2|^2].\n\n- |.| Euclidean norm. X1, X2 measurable. E|X1-X2|^2 is finite since both have finite second\n  moments; a formal statement may phrase it as a real expectation or an extended one.\n- The content is: the joint law of (X1,X2) is a coupling, so the infimum is at most its cost.\n  The square: W_2^2 = inf of int |x-y|^2 dnu (squaring commutes with the inf of nonnegatives).\n- Edge cases: n >= 1 in the paper; allowing n = 0 is harmless (trivial). If a Lean W_2 is\n  defined through a totalised operation (sInf of an empty set, a real integral of a\n  non-integrable function, sqrt of a negative), check that on P_2 it coincides with the paper's;\n  if the Lean statement does not require mu1, mu2 in P_2 it is broader (fine if still true and\n  the definition matches on P_2).\n- Vacuity check: the hypotheses are satisfiable (e.g. X1 = X2 with any law in P_2).\n",
+  "locked_at": "2026-11-12T12:31:22Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: spec:MVFBSDE.PaperSpec.w2_coupling_bound (Introduction, line 827)\n\nLean: for all n : N, mu1, mu2 in P2 (Vec n), every probability space (Omega : Type, P), every\nmeasurable X1, X2 : Omega -> Vec n with law P X1 = mu1, law P X2 = mu2:\nwasserstein2 mu1 mu2 ^ 2 <= meanSq P (X1 - X2).\n\nDefinitions followed: P2 = probability measures with lintegral ||x||^2 < infinity (finite second\nmoment); couplings = probability measures on E x E with map fst = mu, map snd = nu (the paper's\nPi); wasserstein2 = inf over couplings of (lintegral ||x-y||^2)^(1/2) in [0, infinity], where\nthe source text shows the exponent is the real number 1/2 (`(1 / 2 : R)`, rpow), not a natural\nnumber (the elaborated text printed by `show` hides this type; I checked the lean_source field);\nlaw = Measure.map; meanSq = lintegral of ||U||^2; Vec n = EuclideanSpace R (Fin n).\n\nMatches: the quantifiers (n, mu1, mu2, then any pair of random vectors with these laws), the\ndefinition of W_2 and of couplings, the square, the Euclidean norm, the conclusion.\n\nRepresentation choices (harmless): values in [0, infinity] (ENNReal) for W_2 and E|X1-X2|^2:\non P2 both are finite and agree with the paper's reals; n = 0 allowed (trivial); the\nprobability space is arbitrary (Omega : Type) rather than the paper's fixed one (broader in a\nharmless way: the paper's space is an instance); measurability of X1, X2 stated explicitly\n(the paper's \"random vectors\").\n\nVacuity: hypotheses satisfiable (X1 = X2 with any law in P2). Verdict: faithful with\nrepresentation choices.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:35:26Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices:\n1. W_2 and the second moment take values in [0, infinity]: on P2 they are finite and equal to\n   the paper's real quantities, so the inequality is the same.\n2. n ranges over all of N, including 0: the case n = 0 is trivial and adds nothing false.\n3. The random vectors live on any probability space (Omega : Type): the paper's space is an\n   instance, so the Lean statement implies the printed one.\n4. Measurability of X1, X2 is an explicit hypothesis: it is what \"random vector\" means.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:35:47Z",
+  "disagreements": "None. The author's account (READINGS row 8) matches my comparison. One remark for the tool, not\nthe author: the elaborated text `show` prints, `^ (1 / 2)`, hides that the exponent is the real\n1/2; only the source text shows it."
+ },
+ "submitted_at": "2026-11-12T12:36:20Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.w2_coupling_bound: faithful with representation choices (RSZ:intro:W2-coupling-bound)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.w2_coupling_bound`, verdict **faithful with representation choices**.\n\nRepresentation choices:\n1. W_2 and the second moment take values in [0, infinity]: on P2 they are finite and equal to\n   the paper's real quantities, so the inequality is the same.\n2. n ranges over all of N, including 0: the case n = 0 is trivial and adds nothing false.\n3. The random vectors live on any probability space (Omega : Type): the paper's space is an\n   instance, so the Lean statement implies the printed one.\n4. Measurability of X1, X2 is an explicit hypothesis: it is what \"random vector\" means."
+ }
+}

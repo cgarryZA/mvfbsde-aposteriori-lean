@@ -36,3 +36,9 @@ Review by llm:claude-auditor-j: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-j: broader (report `reports/MVFBSDE.PaperSpec.rmk21_prp_M_zero--llm_claude-auditor-j--2026-11-12T12_34_08Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.rmk21_prp_M_zero ed839d34f480cba1002c05c53212b5ad by=llm:claude-auditor-j source=RSZ:sec2:rmk21-prp-M-zero@5d8d6daef013fcdbfec47535c99ae978c95614a6e591f3e822d5585b226dc5e4 -->
+
+Review by llm:claude-auditor-h: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.w2_coupling_bound--llm_claude-auditor-h--2026-11-12T12_36_20Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.w2_coupling_bound ed839d34f480cba14111f40329d67220 by=llm:claude-auditor-h source=RSZ:intro:W2-coupling-bound@349489e6e9475f9ae8a51c4a77681cb17aa36d341808d06762d1c8215d9f9f6e -->
+
+Review by llm:claude-auditor-h: broader (report `reports/MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform--llm_claude-auditor-h--2026-11-12T12_36_20Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform ed839d34f480cba13afa60e755e8caf5 by=llm:claude-auditor-h source=RSZ:lemma:stab_a_priori_exp@0a468cee533b248a857e517f4a7209dc2b9e748a3100baf98e09c548058ff873 -->
