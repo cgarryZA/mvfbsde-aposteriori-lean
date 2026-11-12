@@ -1,0 +1,195 @@
+## Section 2 (`MVFBSDE/PaperSpec/Section2.lean`): the author's account
+
+Written by the statement author, for reviewers to read after their verdict. It is not a review.
+Line numbers refer to `mft_fbsde_revision.tex` (arXiv v3). Every statement is a closed
+proposition built on the definitions of `MVFBSDE/Setting.lean` to `Estimator.lean` and the
+readings of `audit/READINGS.md`; none is proved, and none has a witness yet.
+
+### Choices common to the section
+
+- **Order of quantifiers.** The printed order: dimensions and `T`, the probability space and
+  filtration, (where printed) the initial value, the generator and the constants of (H.1);
+  then the constants of the statement (`N₀`, `C`, `c₀`); then `N`, the driver `W` (after `N`,
+  DESIGN 6) and the rest. The constants of (H.1) are universally quantified with (H.1) as a
+  hypothesis (READINGS row 19); since none of them occurs in a conclusion except through the
+  family (2.3), whose `G, β₁, β₂` are "given in (H.1)", this is the printed "let ... be the
+  constants in (H.1)(1)".
+- **Positivity.** `0 < n`, `0 < m`, `0 < d` (as in Section 3: (H.1) takes `n, m, d ∈ ℕ`)
+  and `1 ≤ N` (also `1 ≤ N₀`), because the paper's `ℕ` starts at 1; `0 < T` and `IsProbabilityMeasure P` explicitly. `Ω : Type`.
+- **(H.1) when the initial value is quantified later.** Proposition 2.1 and Corollary 2.2
+  assume (H.1) of the generator and quantify the initial value `ξ₀ ∈ L²(𝓕_0)` afterwards. Their
+  hypothesis on the generator is (H.1) without its clause on `ξ₀`: `IsMeasurable`,
+  `MonotonicityH1`, `LipschitzH1` and `CoeffIntegrability`, with `MemL2At P (𝓕 0) ξ₀` where the
+  statement names `ξ₀`. This is equivalent to `∃ ξ, AssumptionH1 … ξ …` (take `ξ = 0`). Where
+  the initial value is that of (2.1) and is not quantified again (Proposition 2.4, Theorem 2.5,
+  the sentence on `λ = 1`), the hypothesis is `AssumptionH1 P 𝓕 T ξ₀ gen …` with `ξ₀` fixed
+  first.
+- **"Admits a unique solution in `𝒮_N`"**: existence of a tuple in `𝒮_N` solving the system,
+  and any two such tuples agree almost surely at every index (`Tuple.AEEq`, READINGS row 23).
+  "At most one" is the second half alone.
+- **Sources** "(φ, ψ, γ) ∈ ℳ², η ∈ L²(𝓕_T)" are `Sources.Admissible`; `λ` is `lam`.
+- **Adaptedness.** (H.1) as printed does not make the coefficients adapted (FINDINGS 1). Every
+  result whose proof uses it has a clause "as printed" without it and one "with adapted
+  coefficients" (`Generator.IsAdapted 𝓕 T`, `corrects`). In Proposition 2.1 both generators
+  are made adapted in the corrected clause, since the proof expands the perturbation terms of
+  the second one too. Lemma 2.3 and the sentence on `λ = 1` do not involve the coefficients'
+  measurability and have no such pair. Sketch (mine, not established) of why Proposition 2.1 as
+  printed is expected false: a diffusion coefficient `L x s_i(ω)` on the `i`-th step, with
+  `s_i` the sign of the next increment of `W`, makes `σ ΔW_i = L√τ x`, so two solutions with
+  different initial values separate by a factor `(1 + L√τ)^N`, unbounded in `N`.
+- **Squared quantities** are in `[0, ∞]` (`meanSq`, `errorSq`), `τ_N` enters as
+  `ENNReal.ofReal (stepSize T N)` and `C` as `ENNReal.ofReal C` (READINGS rows 28–29).
+
+### Proposition 2.1 (journal 2.4): `stab_exp`, `stab_exp_adapted`, `stab_exp_journal`
+
+**Printed.** Under (H.1) for `(b, σ, f, g)` with constants `G, β₁, β₂`, there are `N₀` and
+`C > 0` such that for every `N ≥ N₀` and `λ₀ ∈ [0, 1]`: if `(X, Y, Z, M) ∈ 𝒮_N` solves (2.3)
+with `λ₀`, the generator, some sources and `ξ₀`, and `(X̄, Ȳ, Z̄, M̄) ∈ 𝒮_N` solves (2.3) with
+`λ₀`, a second generator satisfying (H.1)(3), other sources and `ξ̄₀`, then the squared error
+between them is at most `C` times: `𝔼|ξ₀ − ξ̄₀|²`, plus the squared `L²` norm of
+`λ₀(g − ḡ)(X̄_N, ℙ_{X̄_N}) + η − η̄`, plus `τ_N` times the sum over steps of the squared norms of
+`λ₀(f − f̄) + γ_i − γ̄_i`, of the drift term, and of `λ₀(σ − σ̄) + ψ_i − ψ̄_i`, all coefficients
+at `(t_i, Θ̄_i, ℙ_{Θ̄_i})`.
+
+**The drift term.** arXiv v3 opens a parenthesis after `λ₀` and does not close it (l. 1268).
+`stab_exp` reads it as `λ₀(b − b̄) + φ_i − φ̄_i`, the form of the other three terms and of the
+proof (Lemma A.2); `stab_exp_journal` takes the journal's closing, `λ₀(b − b̄ + φ_i − φ̄_i)`.
+The journal printing is expected false at `λ₀ = 0` (FINDINGS 2): two systems differing only in
+`φ` have a positive left side and a zero right side. `stab_exp_journal` keeps the rest of the
+printed statement, without adaptedness.
+
+**Representation.** The second system's data are primed (`u'`, `gen'`, `s'`, `ξ₀'`). Its
+initial value lies in `L²(𝓕_0; ℝ^n)`; the printed `ℝ^m` is a typo (DESIGN 14), since `X̄_0` is
+in `ℝ^n`. The second generator is asked only `CoeffIntegrability` (item (3) of (H.1) for the
+coefficients; its `ξ` clause concerns the initial value, quantified separately). The left side
+is `errorSq P T N u u'` (READINGS row 29); `Θ̄_i` is `u'.Θ i` and its law `law P (u'.Θ i)`. Each
+system is given by `InSN` and `SolvesLambda` with the same `lam`, `G`, `β₁`, `β₂` and `W`.
+
+**Witness needs.** A concrete space with a driving martingale for each `N ≥ 1`; a generator
+satisfying `IsMeasurable`, `MonotonicityH1` (with constants meeting `MonotonicityConstants`),
+`LipschitzH1`, `CoeffIntegrability` (and `IsAdapted` for the adapted clause); `λ₀ ∈ [0, 1]`;
+two tuples in `𝒮_N` solving (2.3) for admissible sources and `L²(𝓕_0)` initial values, the
+second for a generator with `CoeffIntegrability` (and `IsAdapted`), not both trivial. The linear
+generator of PLAN item 1 at `λ₀ = 0` with zero sources and two initial values needs solutions of
+the linear system, i.e. Lemma 2.3 at that instance.
+
+### Corollary 2.2 (journal 2.5): `uniqueness_bwd_imp`, `uniqueness_bwd_imp_adapted`
+
+**Printed.** Under (H.1) there is `N₀` such that for every `N ≥ N₀`, `λ₀ ∈ [0, 1]`, sources and
+`ξ₀ ∈ L²(𝓕_0; ℝ^n)`, (2.3) with `λ₀` has at most one solution in `𝒮_N`. **Lean**: two tuples
+in `𝒮_N` solving (2.3) with the same data agree almost surely at every index. Whether the
+printed statement fails without adaptedness is not known to me; the pair of clauses follows the
+rule for results whose proof (here through Proposition 2.1) uses it. **Witness needs**: as for
+Proposition 2.1 with one generator, plus a solution of (2.3) to compare.
+
+### Lemma 2.3 (journal 2.6): `linear_existence`
+
+**Printed.** For `β₁, β₂ ≥ 0`, a full-rank `G ∈ ℝ^{m×n}` and `ξ₀ ∈ L²(𝓕_0; ℝ^n)`, for every
+`N` and all sources, (2.3) with `λ = 0` has a solution in `𝒮_N`. **Lean**: as printed, full
+rank as `G.rank = min m n` (READINGS row 14). (2.3) is defined with a generator, multiplied by
+`λ = 0`; the proposition quantifies over every generator after the sources (at `λ = 0` the
+equations do not depend on it, so this is the printed claim). No (H.1) and no constraint between
+`m` and `n` is assumed, as printed. **Witness needs**: a space with a driving martingale,
+`β₁, β₂ ≥ 0`, a full-rank `G`, `ξ₀ ∈ L²(𝓕_0)` and admissible sources (zero sources and a
+nonzero `ξ₀` would do); no generator condition.
+
+### Proposition 2.4 (journal 2.7): `moc_bwd_imp`, `moc_bwd_imp_adapted`, `moc_bwd_imp_dependence`, `moc_bwd_imp_dependence_adapted`
+
+**Printed.** Under (H.1), with `N₀` "the natural number in Proposition 2.1" and `N ≥ N₀`: if
+for some `λ₀ ∈ [0, 1)` (2.3) is uniquely solvable in `𝒮_N` for all sources, then there is
+`c₀ ∈ (0, 1)`, depending only on `T, L, G, α, β₁, β₂`, such that (2.3) is uniquely solvable for
+all sources at every `λ ∈ [λ₀, λ₀ + c₀] ∩ [0, 1]`. The initial value is that of (2.1), not
+quantified again.
+
+**The threshold.** The proposition asserts `∃ N₀` after the generator, not that every
+threshold serving Proposition 2.1 serves here. This under-claims: the identification of the two
+thresholds is lost. Stating it would require restating Proposition 2.1's conclusion inside, and
+for a generator for which Proposition 2.1 has no threshold (one that is not adapted, under the
+expected refutation) the strong reading would be vacuously true.
+
+**Constants.** `moc_bwd_imp` has `c₀` where printed: after `N`, `W` and `λ₀`. The dependence
+clause states the printed "depending only on" in the uniform order: `c₀` chosen from
+`n, m, T, G, α, β₁, β₂, L` before `d`, the space, `ξ₀`, the generator, `N₀`, `N`, `W` and
+`λ₀`. The dimension `d` is not among the printed dependencies and comes after `c₀`; `n, m` are
+fixed by `G`. Each has its adapted clause.
+
+**Witness needs**: (H.1) with `ξ₀` (`AssumptionH1`) on a space with driving martingales, (and
+`IsAdapted`); a `λ₀ ∈ [0, 1)` at which (2.3) is uniquely solvable for all sources (`λ₀ = 0`
+needs Lemma 2.3 and Corollary 2.2 at the instance).
+
+### Theorem 2.5 (journal 2.8): `wp_bwd_imp`, `wp_bwd_imp_adapted`
+
+**Printed.** Under (H.1), for all sufficiently large `N`, (2.1) has a unique solution in `𝒮_N`.
+**Lean**: `∃ N₀ ≥ 1, ∀ N ≥ N₀, ∀ W` driving: existence of an `IsSolution` and almost sure
+equality of any two. As printed it is expected false (FINDINGS 1: a drift looking at the sign
+of `W_T`). **Witness needs**: `AssumptionH1` (and `IsAdapted`) on a space with driving
+martingales for every `N`.
+
+### The sentence after (2.3): `lambda_one_implies`
+
+**Printed** (l. 1163): well-posedness of (2.3) at `λ = 1` implies that of (2.1). **Lean**: for
+each `N ≥ 1` and `W`, if (2.3) at `λ = 1` is uniquely solvable for all admissible sources, then
+(2.1) is uniquely solvable. Reading (mine): "well-posedness of (2.3)" is unique solvability for
+all sources, as the continuation argument uses it; the zero sources give (2.1). (H.1) is kept
+as the context assumes it, although the implication does not use it. **Witness needs**:
+`AssumptionH1` and a `W`; the premise (unique solvability at `λ = 1`) is the content of
+Theorem 2.5's proof, so a witness of the whole premise needs a solved instance.
+
+### Remark 2.1: `rmk21_no_prp`
+
+**Printed** (l. 888–896): discrete martingales such as `(W_i)` in general lack the predictable
+representation property: for a martingale `U`, a process `Z` with `ΔU_i = Z_i ΔW_i` and
+`Z_i ∈ L²(𝓕_{t_i})` may not exist. **Lean**: an existential, there are positive dimensions `m, d`,
+`T > 0`, `N ≥ 1`, a probability space with a filtration, a driving martingale `W` and an adapted
+square-integrable grid martingale `U` in `ℝ^m` with no adapted square-integrable `Z` in
+`ℝ^{m×d}` representing its increments almost surely. The printed `Z_i ∈ L²(𝓕_{t_i}; ℝ^m)` has
+the wrong dimension; `Z_i ΔW_i ∈ ℝ^m` needs `Z_i ∈ ℝ^{m×d}`. "In general" for martingales with
+jumps is read as this existence; the claim about general jump martingales is informal. The
+existential needs no witness; its proof is the inventory's three-point example.
+
+### Remark 2.1: `rmk21_prp_M_zero`, `rmk21_bernoulli_prp`, `rmk21_bernoulli_prp_dim_one`
+
+**Printed** (l. 903–911): when `W` has the predictable representation property, for example
+Bernoulli processes with independent increments, and the filtration is the augmented filtration
+generated by `W` and an independent initial σ-algebra, then `M = 0`, by the uniqueness of the
+Kunita–Watanabe decomposition.
+
+**`rmk21_prp_M_zero`.** The property is the one the remark defines: every adapted
+square-integrable `ℝ^m`-valued grid martingale has such a `Z`. The filtration hypothesis is
+read at grid times (processes are their grid values, READINGS row 6): there is `𝓖 ≤ m0`
+independent of `σ(W_0, …, W_N)` with `𝓕_{t_i} = 𝓖 ∨ σ(W_0, …, W_i) ∨ 𝒩` for every `i`, `𝒩`
+the σ-algebra generated by the `m0`-measurable `P`-null sets ("augmented"; `m0` is not assumed
+complete, READINGS row 1). Conclusion: the `M` of every tuple in `𝒮_N` is `0` almost surely at
+every index. Reading (mine): the remark's `M` is the component of Definition 2.1, so the
+conclusion is stated for every tuple of `𝒮_N`, which covers solutions of (2.1) and (2.3). The
+proof needs only the representation property and strong orthogonality; the filtration
+hypothesis is kept as printed.
+
+**The Bernoulli example.** Read as: every coordinate of each increment is `±√τ_N` almost
+surely, each increment is independent of `σ(W_0, …, W_i)`, and the filtration is as above;
+conclusion: the representation property. `rmk21_bernoulli_prp` is for every `d ≥ 1` and is
+expected false for `d ≥ 2` (with two coordinates, the product of their signs is a martingale
+increment not of the form `Z ΔW`); `rmk21_bernoulli_prp_dim_one` is `d = 1`. Two-valued
+increments with other values than `±√τ_N` are not covered (narrower than "Bernoulli" in
+general; in `d = 1` with symmetric values the covariance condition forces `±√τ_N`).
+
+**Witness needs**: a space with a driving martingale having the representation property and the
+generated filtration, e.g. the coin walk of PLAN item 1 with `𝓖` trivial; for the generation
+hypothesis the coin filtration must be replaced by the one generated by the walk's coins at grid
+times (the coin filtration of PLAN item 1 also holds the coins off the grid).
+
+### Warnings from `machinechecked check`
+
+- `totalised`, `Real.sqrt` in the two Bernoulli clauses: its argument is `stepSize T N = T / N`
+  with `0 < T` and `1 ≤ N` among the premises, so it is positive and `√` is the paper's.
+- `paper-reference`: the docstrings give the journal's numbers beside arXiv v3's, as the
+  repository's rules ask; the check reads them as numbers of arXiv v3 (absent, or of another
+  kind). The docstring of `stab_exp` cites the journal's Proposition 2.4, which in arXiv v3 is a
+  different statement; it is not flagged.
+- Every clause has a `witness` obligation (the needs are listed above) and its review pending.
+
+`ENNReal.toReal` inside `LipschitzH1` (answered by `wasserstein2_lt_top`, READINGS row 9) and
+the Bochner integrals inside `MonotonicityH1` (READINGS row 16) reach every proposition through
+the definitions. The only division is `τ_N = T / N`, with `1 ≤ N`; there is no real supremum
+or `toReal` in the statements, and the suprema in `errorSq` and of σ-algebras are in complete
+lattices.
