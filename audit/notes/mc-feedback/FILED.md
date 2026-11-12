@@ -78,3 +78,4 @@ One line per feedback item: file, item title → issue created or commented on, 
 - thm31.md, "Record which reading of a quantifier a refutation covers" → created #653
 - thm31.md, "Report hypotheses of an acceptance theorem that the proof never uses" → created #654
 - thm31.md, "Proof planning: show which printed proof steps a Lean proof deviates from" → commented on #125 (followed/bypassed steps cited from the acceptance side)
+- orchestrator.md: refutation in the formal class only (omitted standing assumptions: completeness, right-continuity, joint measurability) → commented on #653

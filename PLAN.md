@@ -37,6 +37,15 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   λ = 1 sentence are reviewed too. `stab_exp_journal` and `rmk21_bernoulli_prp` (general `d`)
   are refutation targets; their refutations must not use the uniformity over the driving
   martingale that the Lean statements add (READINGS row 38).
+- **Theorem 3.1**: proved with adapted coefficients (`Efficiency.lean`). The refutation of the
+  printed clause (`Examples/FutureCoin.lean`) lies in the Lean's wider class only: its coin
+  filtration is not right-continuous and the coefficients are not shown jointly measurable,
+  both of which the paper assumes. `machinechecked check` says "refuted as printed"; treat it as
+  "refuted in the formal class" until the admissible counterexample (finite coins revealed at
+  the right endpoint, `Examples/FiniteCoin.lean`, in progress) lands. The counterexample meets
+  what Theorem 3.1 assumes ((H.1)(2) and measurability), not the full (H.1). Every refutation
+  must lie in the paper's class: complete space, complete right-continuous filtration, jointly
+  measurable coefficients (MachineChecked #653).
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
