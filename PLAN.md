@@ -191,10 +191,22 @@ new ones as decisions, except where marked.
 
 ## Build caches
 
-This repository builds in minutes from Mathlib's cache and needs none yet. When Section 4
-brings in LevyStochCalc, add to CI the restore, save and publish steps that the well-posedness
-formalisation's CI uses (`machinechecked cache`, published to a `build-cache` release on pushes
-to `main`), so that no session or CI run builds that dependency from scratch.
+CI restores the nearest saved build before `lake build`, and every push to `main` saves its
+build and publishes it to the `build-cache` release of this repository (`machinechecked cache`;
+the three newest are kept). The archive holds the build of this library and of every dependency
+that Mathlib's own cache does not supply, so a dependency built from source is built once, by
+CI. In a new checkout:
+
+```sh
+lake exe cache get
+machinechecked cache restore cgarryZA/mvfbsde-aposteriori-lean
+lake build --rehash
+```
+
+The release is written by CI only: a session cannot publish to it. So push to `main` before
+the end of a session whose build was long, and let CI publish it. After adding or changing a
+dependency, the first CI run on `main` builds it from source and may take hours; later runs
+and sessions restore it.
 
 ## MachineChecked feedback
 

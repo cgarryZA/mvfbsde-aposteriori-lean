@@ -44,8 +44,14 @@ jobs:
     needs: paper-guard
     if: github.event_name != 'schedule' && github.event_name != 'public'
     runs-on: ubuntu-latest
+    # `contents: write` lets a push to main publish its build to the `build-cache` release.
+    permissions:
+      contents: write
     steps:
+      # The full history: a cached build is used only for an ancestor of the checked-out commit.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Install elan
         run: |
@@ -63,10 +69,33 @@ jobs:
           done
           exit 1
 
-      - name: Build
+      - name: Install MachineChecked
+        run: pipx install machinechecked==0.1.25
+
+      # The build cache: archives of the Lean build output attached to the `build-cache` release
+      # of this repository by `machinechecked cache`. They hold the build of this library and of
+      # every dependency that Mathlib's own cache does not supply. Restore takes the nearest
+      # archive of an ancestor commit with the same toolchain, manifest and platform, checks its
+      # SHA-256, and `lake build --rehash` then rebuilds only what changed.
+      - name: Restore the build
+        env:
+          MACHINECHECKED_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           lake exe cache get
-          lake build
+          machinechecked cache restore "${{ github.repository }}" \
+            || echo "no compatible cached build; building from source"
+
+      - name: Build
+        run: lake build --rehash
+
+      - name: Save and publish the build
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          MACHINECHECKED_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          machinechecked cache save --out "$RUNNER_TEMP/lean-cache"
+          machinechecked cache publish --out "$RUNNER_TEMP/lean-cache" "${{ github.repository }}"
+          machinechecked cache prune --keep 3 "${{ github.repository }}"
 
       - name: Install TeX Live and Poppler
         run: |
@@ -90,7 +119,6 @@ jobs:
       # or a further axiom.
       - name: MachineChecked
         run: |
-          pipx install machinechecked==0.1.25
           status=0
           machinechecked check > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
           { echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
