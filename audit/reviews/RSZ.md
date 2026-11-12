@@ -64,3 +64,18 @@ Review by llm:claude-auditor-l: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-l: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.rmk21_bernoulli_prp--llm_claude-auditor-l--2026-11-12T13_14_14Z.md`).
 <!-- spec-review: MVFBSDE.PaperSpec.rmk21_bernoulli_prp ed839d34f480cba17d56f774780bc586 by=llm:claude-auditor-l source=RSZ:sec2:rmk21-prp-M-zero@5d8d6daef013fcdbfec47535c99ae978c95614a6e591f3e822d5585b226dc5e4 -->
+
+Review by llm:claude-auditor-p: broader (report `reports/MVFBSDE.PaperSpec.time_error--llm_claude-auditor-p--2026-11-12T18_04_54Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.time_error ed839d34f480cba1c1e193d142269362 by=llm:claude-auditor-p source=RSZ:thm:time_error@939f67dc3a4ccfa27ea8d2cdd0fc90e350b9f41824739e8c84b2b895adaec335 -->
+
+Review by llm:claude-auditor-p: broader (report `reports/MVFBSDE.PaperSpec.efficient_T--llm_claude-auditor-p--2026-11-12T18_04_54Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.efficient_T ed839d34f480cba197f6a260a2b8dbc6 by=llm:claude-auditor-p source=RSZ:eq:efficient_T@f5764359ea1e54202fd543a24e5e174546a32cb1883c7c14728489562d2be556 -->
+
+Review by llm:claude-auditor-p: broader (report `reports/MVFBSDE.PaperSpec.reliable_T--llm_claude-auditor-p--2026-11-12T18_04_54Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.reliable_T ed839d34f480cba1dfbae3f02c06952a by=llm:claude-auditor-p source=RSZ:eq:reliable_T@66a83babd75b48274b347bba1a9e2a008ac9c145605f8ffc30a551d20147ddf9 -->
+
+Review by llm:claude-auditor-p: broader (report `reports/MVFBSDE.PaperSpec.a_posterior_conts--llm_claude-auditor-p--2026-11-12T18_04_54Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.a_posterior_conts ed839d34f480cba10a46f07dbc2c5a43 by=llm:claude-auditor-p source=RSZ:thm:a_posterior_conts@89de77776abe18124accdb35629617a30c14c74dc5622e8671c75e387878f762 -->
+
+Review by llm:claude-auditor-p: broader (report `reports/MVFBSDE.PaperSpec.a_posterior_conts_errGrid--llm_claude-auditor-p--2026-11-12T18_04_54Z.md`).
+<!-- spec-review: MVFBSDE.PaperSpec.a_posterior_conts_errGrid ed839d34f480cba1d35d7e5a1dae1f6c by=llm:claude-auditor-p source=RSZ:sec4:thm42-errpi@30ecaf02a9fa57f737571d77344fb8aa2e89a39538d51158538ea6f6f6f2b69b -->
