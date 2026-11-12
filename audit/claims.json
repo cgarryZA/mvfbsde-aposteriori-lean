@@ -1037,7 +1037,16 @@
    "scope": "definition",
    "scope_note": "Notation; all theorems use this grid.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.stepSize",
+      "MVFBSDE.gridTime"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "86cb267d0b5a0bbe59095df413a8fc8c9653eef7ad13a0d9b917674b189afdaa",
@@ -1062,7 +1071,15 @@
    "scope": "definition",
    "scope_note": "Notation.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.gridTime"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "653caee45b20f579fa6be3fe6dee327a1c961177be0ddf12cca4c1ac94f73c22",
@@ -1085,7 +1102,15 @@
    "scope": "definition",
    "scope_note": "Notation.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.increment"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "b1e264c866e5baf6dd654f66dcd4567ad8fea568d5c6f7f83711ea6d87812f61",
@@ -1137,7 +1162,15 @@
    "scope": "definition",
    "scope_note": "Notation.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Mat.identity"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "248b44880ae9d9ee68afa67f01667167bf708eeee909195352d0fafc0f15a176",
@@ -1158,7 +1191,20 @@
    "scope": "definition",
    "scope_note": "Notation; every Lipschitz and monotonicity bound uses it.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Vec",
+      "MVFBSDE.Mat",
+      "MVFBSDE.Triple",
+      "MVFBSDE.Triple.mk",
+      "MVFBSDE.Mat.ofMatrix",
+      "MVFBSDE.Mat.toMatrix"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "1ebd72088d492a946a535538774455c96346a1b6eec6c106f5ae7610b3f67157",
@@ -1191,7 +1237,15 @@
    "scope": "definition",
    "scope_note": "Notation.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.MemL2At"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "dd63206305928875401e13605cb74048a9645568b919cdea1546fe612a4ea19e",
@@ -1226,7 +1280,15 @@
    "scope": "definition",
    "scope_note": "Notation.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.GridAdaptedL2"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "45fa7f4ec2ac242f4674be21ff60d15c0c63c66990034033c7b6d87f020927a3",
@@ -1248,7 +1310,18 @@
    "scope": "definition",
    "scope_note": "Notation; used in (H.1)(2) and every coefficient's law argument.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.P2",
+      "MVFBSDE.couplings",
+      "MVFBSDE.wasserstein2",
+      "MVFBSDE.law"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "936e34b9185d9f8a2848699aac8319dd1f4fdf9ba8540333cbe88f81d9e48c4a",
@@ -1327,7 +1400,17 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.SolvesScheme",
+      "MVFBSDE.Tuple.Θ",
+      "MVFBSDE.Mat.mulVec"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "cb7e44dac0e525e4fe20f95d2fe54eb9062cf7c6f286797577bf0ebce34e9eae",
@@ -1377,7 +1460,15 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Generator"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "c9ea42b1a1f30e37ed113a96fc8b56136bc2da7a3a7f55722c9dd118ac112774",
@@ -1413,7 +1504,17 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.IsDrivingMartingale",
+      "MVFBSDE.IsGridMartingale",
+      "MVFBSDE.Mat.outer"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "3bf64076d7c4bbfadfc1f417cd48303c57de51c3d6f2d816bd66f11ea954c375",
@@ -1536,7 +1637,15 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.AssumptionH1"
+     ]
+    }
+   ]
   },
   {
    "id": "RSZ:sec2:H1-measurable",
@@ -1552,7 +1661,23 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Generator",
+      "MVFBSDE.Generator.IsMeasurable"
+     ]
+    },
+    {
+     "name": "adaptedness (added)",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Generator.IsAdapted"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "62134b677e24f87b7b670f1ae819910901d36f45eea97e86fd332a7674344261",
@@ -1580,7 +1705,17 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.MonotonicityH1",
+      "MVFBSDE.MonotonicityConstants",
+      "MVFBSDE.Mat.leftMul"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "6320cfdce6aac9aa6d3ab2ca46b4ce575b3092063c69a411708a94965c3d231f",
@@ -1634,7 +1769,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.LipschitzH1",
+      "MVFBSDE.IsLipschitzW2"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "bc9a8b9a1c3ccfea040b616c8ab1740325ffcb8bf1141d2e1aba0dd1d62ddbef",
@@ -1669,7 +1813,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.IntegrabilityH1",
+      "MVFBSDE.CoeffIntegrability"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "ba1f95a2efe146eaa389f011f73a29357c76490e7b5f466aeef2c9f59eae97ba",
@@ -1824,7 +1977,19 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Tuple",
+      "MVFBSDE.InSN",
+      "MVFBSDE.InSN0",
+      "MVFBSDE.IsSolution",
+      "MVFBSDE.IsSolutionTriple"
+     ]
+    }
+   ]
   },
   {
    "id": "RSZ:sec2:space-SN",
@@ -1840,7 +2005,17 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Tuple",
+      "MVFBSDE.InSN",
+      "MVFBSDE.InSN0"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "2093c21eb5d5dd7faa459ce48352dc08a1cee9a8ab3395a484c5afd708f56fd4",
@@ -1873,7 +2048,17 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.IsSolution",
+      "MVFBSDE.IsSolutionTriple",
+      "MVFBSDE.Tuple.ofTriple"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "0597f441dcca7c9bb0a79da4d94d03c523c031a3384009afff47ac1fd1a72b95",
@@ -1907,7 +2092,15 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.StronglyOrthogonal"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "13cb9d35744c2504745de5f1da9bb42a5ef137fc3690bc6a999b3f453491e41d",
@@ -1937,7 +2130,17 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.SolvesLambda",
+      "MVFBSDE.Sources",
+      "MVFBSDE.Sources.Admissible"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "ce0f31e29c98c601455a46d2d5747404bd13e5eeae8543ac7c2a94a241a49b11",
@@ -2582,7 +2785,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Tuple",
+      "MVFBSDE.InSN"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "c2c117e6ae9514d40b08af106782b394ac56081755af7ad66e09e4583200f132",
@@ -2618,7 +2830,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.estimator",
+      "MVFBSDE.meanSq"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "439dfb56ae7527e07537941a00966a1a80ebd4278eeb60fc90fb8da7929a47b3",
@@ -3458,7 +3679,15 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.Tuple.auxiliary"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "b559b8f20a4f57eccf3918404a6f34a53d16c6230b2eab5ecd32b21fe64aa309",

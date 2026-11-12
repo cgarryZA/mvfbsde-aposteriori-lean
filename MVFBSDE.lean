@@ -3,6 +3,13 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
+import MVFBSDE.Basic
+import MVFBSDE.Wasserstein
+import MVFBSDE.Setting
+import MVFBSDE.Generator
+import MVFBSDE.SolutionSpace
+import MVFBSDE.Scheme
+import MVFBSDE.Estimator
 import MVFBSDE.Acceptance.AppendixA
 
 /-!
@@ -12,7 +19,9 @@ The root of the library for the paper of Reisinger, Stockinger and Zhang, *A pos
 estimates for fully coupled McKean–Vlasov forward-backward SDEs*, IMA J. Numer. Anal. 44 (2024),
 2323–2369 (arXiv:2007.07731).
 
-`MVFBSDE.PaperSpec` holds the statements, one closed proposition for each clause of a claim of
-the paper; `MVFBSDE.Acceptance` holds a theorem for each proposition that is proved, with that
-proposition as its type.
+The modules `Basic` to `Estimator` define the discrete setting of Sections 2 and 3: the
+spaces, the grid and the driving martingale, the generator and Assumption (H.1), the solution
+space, the scheme (2.1), the family (2.3) and the estimator (3.1). `MVFBSDE.PaperSpec` holds the
+statements, one closed proposition for each clause of a claim of the paper; `MVFBSDE.Acceptance`
+holds a theorem for each proposition that is proved, with that proposition as its type.
 -/

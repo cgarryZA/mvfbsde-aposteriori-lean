@@ -7,12 +7,16 @@ A Lean 4 + Mathlib formalisation, in progress, of
 > [doi:10.1093/imanum/drad060](https://doi.org/10.1093/imanum/drad060),
 > [arXiv:2007.07731](https://arxiv.org/abs/2007.07731).
 
-**Status: one lemma is stated and proved; the rest is not formalised.** The claim inventory
-(`audit/claims.json`) lists 302 claims of the paper: its 22 numbered statements, the definitions
-and standing settings, the claims made in running text, and 122 steps of its proofs. Lemma A.1
-(a discrete Grönwall inequality) has a Lean statement and proof, not yet reviewed. No scope
-decision is reviewed. `machinechecked check` prints the current count of every status; that
-output, not this paragraph, is the record.
+**Status: the definitions of the discrete part and one lemma are in Lean; nothing is reviewed.**
+The claim inventory (`audit/claims.json`) lists 302 claims of the paper: its 22 numbered
+statements, the definitions and standing settings, the claims made in running text, and 122
+steps of its proofs. The setting of Sections 2 and 3 is defined (the grid, the driving
+martingale, Assumption (H.1), the solution space, the scheme, the estimator), with every
+departure from the printed text listed in [`audit/READINGS.md`](audit/READINGS.md). Lemma A.1
+(a discrete Grönwall inequality) is stated and proved. No definition, statement or scope
+decision has an independent review yet, and no theorem of Sections 2 to 4 is stated.
+`machinechecked check` prints the current count of every status; that output, not this
+paragraph, is the record.
 [`audit/FINDINGS.md`](audit/FINDINGS.md) lists what reading the paper turned up: statements
 that are false as printed, gaps in printed proofs, and readings the text leaves open. Two
 independent readings agree on each; none is established in Lean yet.
