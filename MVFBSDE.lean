@@ -11,6 +11,8 @@ import MVFBSDE.SolutionSpace
 import MVFBSDE.Scheme
 import MVFBSDE.Estimator
 import MVFBSDE.Acceptance.AppendixA
+import MVFBSDE.Examples.Coin
+import MVFBSDE.Examples.LinearGenerator
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs
@@ -24,4 +26,6 @@ spaces, the grid and the driving martingale, the generator and Assumption (H.1),
 space, the scheme (2.1), the family (2.3) and the estimator (3.1). `MVFBSDE.PaperSpec` holds the
 statements, one closed proposition for each clause of a claim of the paper; `MVFBSDE.Acceptance`
 holds a theorem for each proposition that is proved, with that proposition as its type.
+`MVFBSDE.Examples` holds a concrete filtered probability space with a driving martingale and a
+generator satisfying (H.1), for witnesses and counterexamples.
 -/
