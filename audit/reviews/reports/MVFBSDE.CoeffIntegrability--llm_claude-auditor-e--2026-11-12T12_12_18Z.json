@@ -1,0 +1,70 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.CoeffIntegrability",
+  "kind": "def",
+  "name": "MVFBSDE.CoeffIntegrability",
+  "lean": [
+   "MVFBSDE.CoeffIntegrability"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:item:integrable_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "f3d9b53d42a97eaa0000000000000000",
+  "fingerprint": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:item:integrable_exp": "b4eedffc955b4a2cd723f6c710e1593cb58b9f4c97069a41b74d5711bcdc0de7"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-e",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-e",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: integrability of the coefficients at zero, (H.1)(3) (my interpretation)\n\nPassages: (H.1) preamble and (H.1)(3), line 1000-1009. (H.1)(3) states:\n  xi_0 in L^2(F_0; R^n);\n  b(.,.,0,delta_0) in M^2(0,T; R^n); sigma(.,.,0,delta_0) in M^2(0,T; R^{n x d});\n  f(.,.,0,delta_0) in M^2(0,T; R^m); g(.,0,delta_0) in L^2(F_T; R^m),\nwith delta_0 the Dirac mass at 0 (printed as in P_2(R^n x R^m x R^{m x d}); for g it must be\nthe Dirac mass at 0 in P_2(R^n), a typographical slip in the paper; the 0 in b(.,.,0,delta_0) is\nthe zero triple).\nM^2(0,T; R^k): F-adapted R^k-valued \"square integrable process\": so (omega,t) -> b(omega,t,0,\ndelta_0) is adapted (b(.,t,0,delta_0) is F_t-measurable for every t in [0,T]) and square\nintegrable. \"Square integrable\" is not made precise: E int_0^T |U_t|^2 dt < infinity, or\nsup_t E|U_t|^2 < infinity, or E|U_t|^2 < infinity for each t. For processes defined on [0,T]\nthese differ; on the grid times they agree. Progressive/joint measurability is not printed.\nL^2(F_T; R^m): F_T-measurable and square integrable.\nA unit named for the coefficients may exclude xi_0 (xi_0 is part of (H.1)(3) but not a\ncoefficient); if so, (H.1)(3) as printed is the coefficient part plus xi_0 in L^2(F_0).\nAdaptedness enters here only at the point (0, delta_0).\n",
+  "locked_at": "2026-11-12T12:08:11Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: CoeffIntegrability\n\nI read the declaration's source (MVFBSDE/Generator.lean, this structure only) and the one-line\ndefinition of MemL2At it uses (MVFBSDE/Setting.lean) to see the σ-algebras:\nMemL2At P m X = StronglyMeasurable[m] X ∧ MemLp X 2 P; the fields use m = 𝓕 t for b, σ, f at t\nand m = 𝓕 T for g.\nLean: ∀ t ∈ [0,T], b(·,t,0,δ₀) ∈ L²(𝓕_t), σ(·,t,0,δ₀) ∈ L²(𝓕_t), f(·,t,0,δ₀) ∈ L²(𝓕_t), and\ng(·,0,δ₀) ∈ L²(𝓕_T), δ₀ the Dirac mass at 0 of Triple (resp. of Vec n for g).\nPaper (H.1)(3) without ξ₀: b, σ, f at (0, δ₀) in M²(0,T) (F-adapted square-integrable process),\ng(·,0,δ₀) ∈ L²(F_T).\nMatches: F_t-measurability at every t (the adaptedness in M²), F_T for g, Dirac at 0 on the right\nspaces (the type forces δ₀ ∈ P(R^n) for g, which is what the printed text must mean; the paper's\nδ₀ ∈ P_2(R^n×R^m×R^{m×d}) for g is a slip; not silently repaired here, recorded).\nRepresentation choice (an interpretation, mine): \"square integrable process\" in M²(0,T) read as\nE|U_t|² < ∞ at every t ∈ [0,T]. The paper leaves the norm of M² unstated. This is the reading\nunder which its discrete arguments work (they use E|b(t_i,0,δ₀)|² < ∞ at grid times); a\nsup_t reading implies it; an integral-in-time reading E∫|U_t|²dt < ∞ would neither imply nor be\nimplied by it (it says nothing at single times). No joint (progressive) measurability in (ω,t)\nis required; the paper does not print one.\nξ₀ is not part of this predicate (it is in IntegrabilityH1), consistent with the name.\nVerdict: faithful with representation choices.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:11:34Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. M²(0,T; R^k) membership read as: adapted (U_t F_t-strongly measurable for every t ∈ [0,T])\n   and E|U_t|² < ∞ for every t ∈ [0,T]. The paper does not define the norm of M²; this reading\n   is the one its discrete-time arguments use (values at grid times), and only grid-time values\n   of the generator enter the paper's discrete results. Under a time-integral reading of M² the\n   two conditions are incomparable at individual times; a reviewer who takes that reading\n   should treat this as a choice of interpretation, not an equivalence.\n2. δ₀ for g is the Dirac mass at 0 of R^n (the printed δ₀ on the triple space cannot be an\n   argument of g); for b, σ, f it is the Dirac mass at 0 of the triple space, as printed.\n3. StronglyMeasurable for an F_t-measurable random vector: equivalent for finite-dimensional\n   real vector spaces.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:11:46Z",
+  "disagreements": "on classification only: READINGS.md row 18 lists the pointwise-in-t reading of M² as a deviation (D); I recorded it as a representation choice of an undefined phrase. We agree on the content. I add that under a time-integral reading of M² the Lean condition and the printed one are incomparable at single times, so the choice is an interpretation, not an equivalence; and that the paper's δ₀ for g (printed on the triple space) is a slip the Lean resolves by type."
+ },
+ "submitted_at": "2026-11-12T12:12:18Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.CoeffIntegrability: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:item:integrable_exp)",
+  "body": "Review unit `def:MVFBSDE.CoeffIntegrability`, verdict **faithful with representation choices**.\n\n1. M²(0,T; R^k) membership read as: adapted (U_t F_t-strongly measurable for every t ∈ [0,T])\n   and E|U_t|² < ∞ for every t ∈ [0,T]. The paper does not define the norm of M²; this reading\n   is the one its discrete-time arguments use (values at grid times), and only grid-time values\n   of the generator enter the paper's discrete results. Under a time-integral reading of M² the\n   two conditions are incomparable at individual times; a reviewer who takes that reading\n   should treat this as a choice of interpretation, not an equivalence.\n2. δ₀ for g is the Dirac mass at 0 of R^n (the printed δ₀ on the triple space cannot be an\n   argument of g); for b, σ, f it is the Dirac mass at 0 of the triple space, as printed.\n3. StronglyMeasurable for an F_t-measurable random vector: equivalent for finite-dimensional\n   real vector spaces."
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.stepSize",
+  "kind": "def",
+  "name": "MVFBSDE.stepSize",
+  "lean": [
+   "MVFBSDE.stepSize"
+  ],
+  "claims": [
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:eq:Theta_bar_exp",
+   "RSZ:eq:error_law_exp",
+   "RSZ:intro:notation-M2",
+   "RSZ:intro:notation-conditional-expectation",
+   "RSZ:intro:notation-grid",
+   "RSZ:sec2:driving-martingale",
+   "RSZ:sec2:solution-notion",
+   "RSZ:sec2:space-SN",
+   "RSZ:sec2:strong-orthogonality",
+   "RSZ:sec3:approximation"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "a8a80bf6aa8d49c536a5c8f21921f5c9",
+  "fingerprint": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-grid": "eb8eb8a0dbe87bc208b5f38a4e895b8f0f0269dd4a448b22875606f705bd3628"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the time step tau_N (def:MVFBSDE.stepSize)\n\nPassage l.754-759: tau_N = T / N, for N in N (N >= 1) and T > 0 given.\n- Parameters: T (real, T > 0 a standing assumption), N (natural, N >= 1).\n- Edge: N = 0 is outside the paper; a Lean total division gives T/0 = 0, harmless as long as\n  claims assume N >= 1 (to be checked in claims, not here).\n",
+  "locked_at": "2026-11-12T12:08:16Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.stepSize\n\nVerdict: faithful with representation choices.\n\nLean: `stepSize T N := T / N` with T : ℝ, N : ℕ. Matches tau_N = T/N. N = 0 is admitted and\ngives 0 (total division).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:47Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices: def:MVFBSDE.stepSize\n\n- Totalisation: N : ℕ includes 0, where Lean's T/0 = 0. The paper only uses N >= 1. Harmless for\n  the definition; whether claims exclude N = 0 where it matters belongs to those claims.\n- T is any real; the standing assumption T > 0 belongs to the setting/claims.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:57Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.stepSize\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:32Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.stepSize: faithful with representation choices (RSZ:def:MV-fbsde, RSZ:eq:MV-fbsde_exp, RSZ:eq:MV-fbsde_exp_lambda, RSZ:eq:Theta_bar_exp, RSZ:eq:error_law_exp, RSZ:intro:notation-M2, RSZ:intro:notation-conditional-expectation, RSZ:intro:notation-grid, RSZ:sec2:driving-martingale, RSZ:sec2:solution-notion, RSZ:sec2:space-SN, RSZ:sec2:strong-orthogonality, RSZ:sec3:approximation)",
+  "body": "Review unit `def:MVFBSDE.stepSize`, verdict **faithful with representation choices**.\n\n# Representation choices: def:MVFBSDE.stepSize\n\n- Totalisation: N : ℕ includes 0, where Lean's T/0 = 0. The paper only uses N >= 1. Harmless for\n  the definition; whether claims exclude N = 0 where it matters belongs to those claims.\n- T is any real; the standing assumption T > 0 belongs to the setting/claims."
+ }
+}

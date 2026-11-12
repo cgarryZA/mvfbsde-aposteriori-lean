@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.IsDrivingMartingale.mk",
+  "kind": "def",
+  "name": "MVFBSDE.IsDrivingMartingale.mk",
+  "lean": [
+   "MVFBSDE.IsDrivingMartingale.mk"
+  ],
+  "claims": [
+   "RSZ:sec2:driving-martingale"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "e3701e1798d5321b0000000000000000",
+  "fingerprint": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): constructor of the driving-martingale structure (def:MVFBSDE.IsDrivingMartingale.mk)\n\nRead with IsDrivingMartingale (see its reading). The constructor should take exactly: grid\nvalues in L^2(F_{t_i}; R^d), the martingale property on the grid, and\nE_i[Delta W_i (Delta W_i)^*] = tau_N I_d a.s. for i < N; faithful iff the structure has those\nfields and no others (e.g. no W_0 = 0, no independence).\n",
+  "locked_at": "2026-11-12T12:08:17Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.IsDrivingMartingale.mk\n\nVerdict: faithful with representation choices.\n\nThe constructor of IsDrivingMartingale: takes exactly GridAdaptedL2, IsGridMartingale and the\nconditional covariance identity for every i < N. Judged with the structure: same verdict.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:48Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices: def:MVFBSDE.IsDrivingMartingale.mk\n\n- Grid values only: W is given by W_0..W_N, not as a process on [0,T]. Harmless, and in fact\n  exact at the level of what the paper uses (my argument): every paper W restricts on the grid\n  to a Lean driving martingale (the grid restriction of an F-martingale in M^2 is a grid\n  martingale in L^2 with the same conditional covariance); conversely, any Lean W is the grid\n  restriction of the F-martingale W'_t = E[W_{i+1} | F_t] on [t_i, t_{i+1}] (in M^2, equal to\n  W_i at t_i, a cadlag version exists under the usual conditions), which satisfies the paper's\n  condition. Only grid values of W enter the scheme and the estimator.\n- The martingale property is the grid one (see IsGridMartingale); adaptedness and L^2 through\n  GridAdaptedL2 (σ-algebra 𝓕 t_i, source read).\n- The covariance condition uses Lean's conditional expectation, which is 0 for a\n  non-integrable function; here W_i in L^2 makes the outer product integrable, so the\n  condition has its meaning. Equality of matrix-valued functions a.e. = componentwise a.s.\n  (l.742-746). No W_0 = 0 or independence is added, as in the paper.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:59Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.IsDrivingMartingale.mk\n\nThe tool records no author review. With the author's account (row on (2.1)) I agree. It could be\nstrengthened by the argument I give in my detail: every Lean driving martingale is the grid\nrestriction of the paper's continuous-time W'_t = E[W_{i+1} | F_t] on [t_i, t_{i+1}], so the\ngrid representation loses nothing for W (unlike for M, where piecewise constancy is imposed).\nNo disagreement."
+ },
+ "submitted_at": "2026-11-12T12:11:34Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.IsDrivingMartingale.mk: faithful with representation choices (RSZ:sec2:driving-martingale)",
+  "body": "Review unit `def:MVFBSDE.IsDrivingMartingale.mk`, verdict **faithful with representation choices**.\n\n# Representation choices: def:MVFBSDE.IsDrivingMartingale.mk\n\n- Grid values only: W is given by W_0..W_N, not as a process on [0,T]. Harmless, and in fact\n  exact at the level of what the paper uses (my argument): every paper W restricts on the grid\n  to a Lean driving martingale (the grid restriction of an F-martingale in M^2 is a grid\n  martingale in L^2 with the same conditional covariance); conversely, any Lean W is the grid\n  restriction of the F-martingale W'_t = E[W_{i+1} | F_t] on [t_i, t_{i+1}] (in M^2, equal to\n  W_i at t_i, a cadlag version exists under the usual conditions), which satisfies the paper's\n  condition. Only grid values of W enter the scheme and the estimator.\n- The martingale property is the grid one (see IsGridMartingale); adaptedness and L^2 through\n  GridAdaptedL2 (σ-algebra 𝓕 t_i, source read).\n- The covariance condition uses Lean's conditional expectation, which is 0 for a\n  non-integrable function; here W_i in L^2 makes the outer product integrable, so the\n  condition has its meaning. Equality of matrix-valued functions a.e. = componentwise a.s.\n  (l.742-746). No W_0 = 0 or independence is added, as in the paper."
+ }
+}

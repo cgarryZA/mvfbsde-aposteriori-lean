@@ -1,0 +1,66 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.LipschitzH1",
+  "kind": "def",
+  "name": "MVFBSDE.LipschitzH1",
+  "lean": [
+   "MVFBSDE.LipschitzH1"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:item:lipschitz_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "0adfeacceea4243f0000000000000000",
+  "fingerprint": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:item:lipschitz_exp": "7dd4b7c74b8dca0df6fd45af8dff7049c0d222a1720a5b9268893bacaf08d404"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-e",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-e",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: Lipschitz condition (H.1)(2) (my interpretation)\n\nThere exists a constant L >= 0 such that for P-a.e. omega (one null set, chosen before t and the\narguments: \"for P-a.s. omega in Omega, all t in [0,T], ...\"), for all t in [0,T], all\ntheta_1, theta_2 in R^n x R^m x R^{m x d}, mu_1, mu_2 in P_2(R^{n+m+md}), and nu_1, nu_2 in\nP_2(R^n):\n  |phi(omega,t,theta1,mu1) - phi(omega,t,theta2,mu2)| <= L (|theta1-theta2| + W_2(mu1,mu2))\n       for phi = b, sigma, f;\n  |g(omega,x1,nu1) - g(omega,x2,nu2)| <= L (|x1-x2| + W_2(nu1,nu2)).\nOne L for all four coefficients. Norms Euclidean (Frobenius on matrices), W_2 for the Euclidean\nmetric on R^{n+m+md} (resp. R^n).\nQuantifier order: L exists first, independent of omega and t; the exceptional null set is\nuniform over t, theta, mu, nu. A weaker reading (for each t, theta, mu, a.s.) is not what is\nprinted; it is weaker. A Lean version that requires the inequality for every omega (no null\nset) is stronger than printed (a narrower assumption), though for a random generator one could\nmodify on a null set; flag either way.\nL >= 0 (a constant, real).\n",
+  "locked_at": "2026-11-12T12:08:10Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: LipschitzH1 (fields nonneg, ae)\n\nLean: 0 ≤ L, and ∀ᵐ ω ∂P, (∀ t ∈ [0,T], IsLipschitzW2 L (b ω t) ∧ IsLipschitzW2 L (σ ω t) ∧\nIsLipschitzW2 L (f ω t)) ∧ IsLipschitzW2 L (g ω).\nPaper (H.1)(2): there exists L ≥ 0 such that for P-a.s. ω, all t ∈ [0,T], all θ_i, μ_i ∈ P_2,\nν_i ∈ P_2, the Lipschitz bounds for b, σ, f, g with the same L.\nMatches: one L for the four coefficients, L ≥ 0, a single exceptional null set chosen before\nt, θ, μ, ν (the ∀ᵐ encloses the ∀ t), t over [0,T], laws in P_2, Euclidean norms and W₂.\nL is a parameter (the existential is taken by the user of the predicate), harmless.\nVerdict: faithful.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:11:34Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:11:45Z",
+  "disagreements": "none. READINGS.md row 17: one null set for all arguments, as I read it."
+ },
+ "submitted_at": "2026-11-12T12:12:17Z",
+ "issue_draft": null
+}

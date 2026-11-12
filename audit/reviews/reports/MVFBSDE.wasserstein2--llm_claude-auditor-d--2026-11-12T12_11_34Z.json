@@ -1,0 +1,71 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.wasserstein2",
+  "kind": "def",
+  "name": "MVFBSDE.wasserstein2",
+  "lean": [
+   "MVFBSDE.wasserstein2"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:intro:notation-P2-W2",
+   "RSZ:item:lipschitz_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "6e694fea4529496c2b0846b717dd2a6a",
+  "fingerprint": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-P2-W2": "012eb4782f0114c4a3355560120cb1ad6166e834b6356bcdd30eec93d727f152"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the 2-Wasserstein distance (def:MVFBSDE.wasserstein2)\n\nPassage l.812-820: W_2(mu1, mu2) = inf over nu in Pi(mu1, mu2) of\n(int_{R^n x R^n} |x - y|^2 dnu(x,y))^{1/2}, for mu1, mu2 in P_2(R^n). Used in (H.1(2)) on\nP_2(R^{n+m+md}) and P_2(R^n).\n- |x - y| the Euclidean norm (on the triple space: the l^2 combination with Frobenius on z).\n- The infimum is over a nonempty set (product coupling), and the cost is finite on P_2, so\n  W_2 is a finite nonnegative real. inf of square roots = square root of inf (monotone), so\n  placing the 1/2 power inside or outside is harmless.\n- Edge: if a Lean version uses a real-valued integral, non-integrable costs give 0, but for\n  mu_i in P_2 every coupling has finite cost (|x-y|^2 <= 2|x|^2 + 2|y|^2), so harmless on\n  P_2; for measures outside P_2 the Lean value is irrelevant. If the Lean takes sInf in R over\n  an empty or unbounded set it would be 0: must check nonemptiness is not an issue.\n- The remark W_2^2 <= E|X1 - X2|^2 is a consequence, not part of the definition.\n",
+  "locked_at": "2026-11-12T12:08:18Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.wasserstein2\n\nVerdict: faithful with representation choices.\n\nLean: `wasserstein2 μ ν := ⨅ π ∈ couplings μ ν, (∫⁻ p, ‖p.1 - p.2‖ₑ^2 ∂π)^(1/2)` in [0,∞].\nMatches inf over couplings of (int |x - y|^2 dnu)^{1/2} with the norm of E (Euclidean for Vec\nand Triple). The infimum is in [0,∞], so no real-valued sInf / non-integrable-cost pitfall.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:49Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices: def:MVFBSDE.wasserstein2\n\n- Value in [0, ∞] (ENNReal infimum of lower integrals) instead of a real number on P_2. Harmless:\n  for mu, nu in P_2 the product coupling exists and has finite cost (|x - y|^2 <= 2|x|^2 +\n  2|y|^2), so the value is finite and equals the paper's W_2; ENNReal rpow 1/2 is monotone, so\n  the placement of the square root is immaterial. Values for measures outside P_2 (possibly\n  ∞, or ⊤ for an empty coupling set) are never used by the paper.\n- Defined for any measures on any normed space E, not only P_2(R^n): broader domain,\n  agreeing on the paper's domain.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:59Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.wasserstein2\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:34Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.wasserstein2: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:intro:notation-P2-W2, RSZ:item:lipschitz_exp)",
+  "body": "Review unit `def:MVFBSDE.wasserstein2`, verdict **faithful with representation choices**.\n\n# Representation choices: def:MVFBSDE.wasserstein2\n\n- Value in [0, ∞] (ENNReal infimum of lower integrals) instead of a real number on P_2. Harmless:\n  for mu, nu in P_2 the product coupling exists and has finite cost (|x - y|^2 <= 2|x|^2 +\n  2|y|^2), so the value is finite and equals the paper's W_2; ENNReal rpow 1/2 is monotone, so\n  the placement of the square root is immaterial. Values for measures outside P_2 (possibly\n  ∞, or ⊤ for an empty coupling set) are never used by the paper.\n- Defined for any measures on any normed space E, not only P_2(R^n): broader domain,\n  agreeing on the paper's domain."
+ }
+}

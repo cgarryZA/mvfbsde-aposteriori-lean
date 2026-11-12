@@ -1,0 +1,81 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Vec",
+  "kind": "def",
+  "name": "MVFBSDE.Vec",
+  "lean": [
+   "MVFBSDE.Vec"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:eq:Theta_bar_exp",
+   "RSZ:eq:error_law_exp",
+   "RSZ:intro:notation-inner-product",
+   "RSZ:item:integrable_exp",
+   "RSZ:item:lipschitz_exp",
+   "RSZ:item:monotone_exp",
+   "RSZ:sec2:H1-measurable",
+   "RSZ:sec2:driving-martingale",
+   "RSZ:sec2:random-coefficients",
+   "RSZ:sec2:solution-notion",
+   "RSZ:sec2:space-SN",
+   "RSZ:sec2:strong-orthogonality",
+   "RSZ:sec3:approximation"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "bb2b0466dd1e5475cb2ee1d2b13560a2",
+  "fingerprint": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-inner-product": "368a4e44919464351943220c72c4a301ddd0fcce88d20acde9dc5a95ebc541bf"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): R^n, the vector type (def:MVFBSDE.Vec)\n\nPassages: the notation paragraph on inner products (l.782-795) and every claim that uses R^n,\nR^m, R^d (Assumption 1, (2.1), (2.3), Definition 2.1, the estimator, the auxiliary processes).\n\n- Object: the real Euclidean space R^n for a dimension n in N (the paper's N is {1,2,...};\n  n = 0 is never used, and allowing it would be harmless for a type).\n- Structure the paper uses: the usual inner product <x,y> = sum_k x_k y_k and the norm it\n  induces, |x| = sqrt(<x,x>) (Euclidean, NOT the sup norm). The norm enters the Lipschitz\n  condition (H.1(2)), the L^2 spaces, W_2 (|x - y|^2), and the estimator (E|.|^2).\n- Also needed: Borel measurable structure (laws, measurability of coefficients), completeness\n  (Bochner integrals / conditional expectations of R^n-valued variables), and a vector-space\n  structure for the differences and sums in the scheme.\n- What a Lean definition should give: a type whose norm is the Euclidean 2-norm and whose inner\n  product is the dot product. A type with the sup norm (e.g. a bare function type) would be a\n  different norm: equivalent up to constants, but it changes L in (H.1(2)), W_2, and every\n  constant of the estimates, so it would not be a harmless representation.\n- Open/edge: none besides n = 0.\n",
+  "locked_at": "2026-11-12T12:08:14Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.Vec\n\nVerdict: faithful.\n\nLean: `Vec k := EuclideanSpace ℝ (Fin k)`. My reading asked for R^k with the dot product\nand the Euclidean 2-norm, not the sup norm. EuclideanSpace is PiLp 2: norm sqrt(sum x_i^2),\ninner product sum x_i y_i, Borel measurable space, complete. Matches every use (Lipschitz\ncondition, L^2, W_2, estimator). k = 0 allowed as a type: harmless.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:45Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:55Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.Vec\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:30Z",
+ "issue_draft": null
+}

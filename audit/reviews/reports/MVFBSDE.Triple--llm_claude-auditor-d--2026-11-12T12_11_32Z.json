@@ -1,0 +1,81 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Triple",
+  "kind": "def",
+  "name": "MVFBSDE.Triple",
+  "lean": [
+   "MVFBSDE.Triple"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:eq:Theta_bar_exp",
+   "RSZ:eq:error_law_exp",
+   "RSZ:intro:notation-inner-product",
+   "RSZ:item:integrable_exp",
+   "RSZ:item:lipschitz_exp",
+   "RSZ:item:monotone_exp",
+   "RSZ:sec2:H1-measurable",
+   "RSZ:sec2:random-coefficients",
+   "RSZ:sec2:solution-notion"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "d68fe71f65d1320f254a67b52e6d8e73",
+  "fingerprint": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-inner-product": "368a4e44919464351943220c72c4a301ddd0fcce88d20acde9dc5a95ebc541bf"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the triple space R^n x R^m x R^{m x d} (def:MVFBSDE.Triple)\n\nPassages: l.782-795 and every claim with theta = (x,y,z) or Theta = (X,Y,Z), and laws\nP_Theta in P_2(R^{n+m+md}).\n- Object: triples theta = (x, y, z), x in R^n, y in R^m, z in R^{m x d}.\n- Inner product fixed by the paper: <theta1, theta2> = <x1,x2> + <y1,y2> + <z1,z2> (with the\n  Frobenius product on z), hence |theta|^2 = |x|^2 + |y|^2 + |z|^2: the l^2 combination of the\n  three norms, NOT the max of them (Mathlib's default norm on a product type is the max).\n- Where it matters: Lipschitz condition (H.1(2)), |theta1 - theta2|; W_2 on\n  P_2(R^{n+m+md}) (cost |theta1 - theta2|^2), which the paper writes as a space of measures on\n  R^{n+m+md}: the triple is identified with R^{n+m+md} with its Euclidean norm, consistent with\n  the l^2 combination. A max norm would change L and W_2 (equivalent within a factor sqrt 3)\n  and is not a harmless choice.\n- Needed: vector space, Borel structure, completeness.\n",
+  "locked_at": "2026-11-12T12:08:15Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.Triple\n\nVerdict: faithful with representation choices.\n\nLean: `Triple n m d := EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ (Fin m × Fin d))`. Norm:\n|theta|^2 = sum over all coordinates = |x|^2 + |y|^2 + |z|_F^2 and inner product the sum of the\nthree inner products (l.791), NOT the max norm of a product type. It is a Euclidean space of\ndimension n + m + md, so P_2 and W_2 on it are those of R^{n+m+md} with the Euclidean metric,\nas (H.1) requires.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:47Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices: def:MVFBSDE.Triple\n\n- Representation: the triple space is a single Euclidean space indexed by the disjoint union\n  of the coordinate sets, rather than a product type. Harmless: the norm and inner product are\n  exactly the paper's l^2 combination (l.791), and it is isometric to R^{n+m+md}, which is the\n  space the paper puts the laws P_Theta in.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:57Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.Triple\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:32Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.Triple: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:def:MV-fbsde, RSZ:eq:MV-fbsde_exp, RSZ:eq:MV-fbsde_exp_lambda, RSZ:eq:Theta_bar_exp, RSZ:eq:error_law_exp, RSZ:intro:notation-inner-product, RSZ:item:integrable_exp, RSZ:item:lipschitz_exp, RSZ:item:monotone_exp, RSZ:sec2:H1-measurable, RSZ:sec2:random-coefficients, RSZ:sec2:solution-notion)",
+  "body": "Review unit `def:MVFBSDE.Triple`, verdict **faithful with representation choices**.\n\n# Representation choices: def:MVFBSDE.Triple\n\n- Representation: the triple space is a single Euclidean space indexed by the disjoint union\n  of the coordinate sets, rather than a product type. Harmless: the norm and inner product are\n  exactly the paper's l^2 combination (l.791), and it is isometric to R^{n+m+md}, which is the\n  space the paper puts the laws P_Theta in."
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Generator",
+  "kind": "def",
+  "name": "MVFBSDE.Generator",
+  "lean": [
+   "MVFBSDE.Generator"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:eq:Theta_bar_exp",
+   "RSZ:eq:error_law_exp",
+   "RSZ:item:integrable_exp",
+   "RSZ:item:lipschitz_exp",
+   "RSZ:item:monotone_exp",
+   "RSZ:sec2:H1-measurable",
+   "RSZ:sec2:random-coefficients",
+   "RSZ:sec2:solution-notion"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "4f4d1f77ebb7f16f0000000000000000",
+  "fingerprint": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec2:H1-measurable": "e22ca53f7cdb2b35b140c56b527c39ca2083711967c83c65ad1af9a3879534dc",
+   "RSZ:sec2:random-coefficients": "3ae90f83d5554ebb4b4d66f54169de0f8fdadb2cad68dcceee5fc53a9d7f7a42"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-e",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-e",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: the generator (b, sigma, f, g) (my interpretation)\n\nPassages: preamble of (H.1) (line 919-929), the sentence after (2.1) (line 858: \"possibly random\"\nfunctions \"with appropriate dimensions\"), and its uses in (2.1), (2.3), Definition 2.1, the\nerror estimator (line 1535) and the auxiliary scheme (line 2048).\n\nSetting: n, m, d positive integers (\\sN = \\mathbb N; the paper's N is evidently {1,2,...}, the\ndimensions of Euclidean spaces), T > 0, a complete probability space (Omega, F, P) with a\nfiltration (complete, right-continuous; only relevant for the integrability/adaptedness parts).\n\nObject: a 4-tuple of functions\n- b : Omega x [0,T] x R^n x R^m x R^{m x d} x P_2(R^{n+m+md}) -> R^n\n- sigma : same domain -> R^{n x d}\n- f : same domain -> R^m\n- g : Omega x R^n x P_2(R^n) -> R^m.\nConventions: R^n x R^m x R^{m x d} is identified with R^{n+m+md} (the measure argument is a law\nof the triple Theta = (X,Y,Z)), with the Euclidean inner product <theta1,theta2> = <x1,x2> +\n<y1,y2> + tr(z1^* z2); the matrix norm is Frobenius. P_2 is the set of probability measures\nwith finite second moment, with the 2-Wasserstein distance.\nThe time argument ranges over the whole interval [0,T] (not only grid times), although every use\nin the scheme evaluates at grid times t_i. g has no time argument. The functions are random\n(depend on omega) and in uses are evaluated as b(omega, t_i, Theta_i(omega), P_{Theta_i}).\nThe structure itself carries no conditions; \"measurable\" and (H.1)(1)-(3) are separate.\n\nWhat a Lean counterpart may do harmlessly (my view): represent the measure argument by a type of\nall (probability) measures on the product, provided the conditions that use it restrict to P_2\n(or the values off P_2 never matter); represent R^{m x d} by matrices or by Euclidean space with\nthe Frobenius norm. Restricting the time argument to grid points, or dropping omega, or fixing T\nwould differ from the printed object; restricting to grid times is at most a representation\nchoice if every passage using the generator only evaluates at grid times (they do, in the\npassages listed), but the conditions (H.1)(1),(2) are quantified over all t in [0,T].\nOpen: whether N includes 0 (I read n,m,d >= 1).\n",
+  "locked_at": "2026-11-12T12:08:08Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: Generator (structure with fields b, σ, f, g)\n\nLean: a structure over Ω and n m d : ℕ with fields\nb : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec n, σ : same → Mat n d,\nf : same → Vec m, g : Ω → Vec n → Measure (Vec n) → Vec m.\nTriple n m d is EuclideanSpace over Fin n ⊕ Fin m ⊕ (Fin m × Fin d) (so |θ|² = |x|²+|y|²+|z|²_F,\nthe paper's inner product); Vec k = EuclideanSpace ℝ (Fin k); Mat k l = EuclideanSpace over\nFin k × Fin l (trace inner product, Frobenius norm).\nMatches: four random coefficients, the right arguments in the right order, codomains R^n,\nR^{n×d}, R^m, R^m; g has no time argument; the law argument of b, σ, f is a law on the triple\nspace and that of g a law on R^n; no conditions are attached (they are separate predicates).\nDifferences, all representation choices: time argument in ℝ rather than [0,T] (every predicate\nrestricts to Set.Icc 0 T); law argument ranges over all measures rather than P_2 (every predicate\nrestricts to P2, and the uses evaluate at laws of square-integrable variables); n, m, d may be 0\n(the paper's are positive; a degenerate extra case of a type, not a weakening of a condition).\nVerdict: faithful with representation choices.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:11:31Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices:\n1. Time argument of b, σ, f in ℝ instead of [0,T]: harmless, every condition on the generator\n   (IsMeasurable, MonotonicityH1, LipschitzH1, CoeffIntegrability) quantifies over Set.Icc 0 T,\n   and values outside are never used.\n2. Law argument in Measure (all measures) instead of P_2: harmless, conditions restrict to P2,\n   and the scheme evaluates at laws of L² variables (in P2 for a probability measure P).\n3. R^n × R^m × R^{m×d} as one EuclideanSpace over a sum index type and R^{k×l} as EuclideanSpace\n   over index pairs: the norms and inner products are exactly the paper's (Euclidean, trace).\n4. n, m, d : ℕ allow 0: an extra degenerate instance of a type, no printed case lost.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:11:43Z",
+  "disagreements": "none. No author review was recorded for this unit; audit/READINGS.md row 11 gives the same account (time in ℝ, laws over all measures, every condition restricted to [0,T] and P_2)."
+ },
+ "submitted_at": "2026-11-12T12:12:15Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.Generator: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:def:MV-fbsde, RSZ:eq:MV-fbsde_exp, RSZ:eq:MV-fbsde_exp_lambda, RSZ:eq:Theta_bar_exp, RSZ:eq:error_law_exp, RSZ:item:integrable_exp, RSZ:item:lipschitz_exp, RSZ:item:monotone_exp, RSZ:sec2:H1-measurable, RSZ:sec2:random-coefficients, RSZ:sec2:solution-notion)",
+  "body": "Review unit `def:MVFBSDE.Generator`, verdict **faithful with representation choices**.\n\nRepresentation choices:\n1. Time argument of b, σ, f in ℝ instead of [0,T]: harmless, every condition on the generator\n   (IsMeasurable, MonotonicityH1, LipschitzH1, CoeffIntegrability) quantifies over Set.Icc 0 T,\n   and values outside are never used.\n2. Law argument in Measure (all measures) instead of P_2: harmless, conditions restrict to P2,\n   and the scheme evaluates at laws of L² variables (in P2 for a probability measure P).\n3. R^n × R^m × R^{m×d} as one EuclideanSpace over a sum index type and R^{k×l} as EuclideanSpace\n   over index pairs: the norms and inner products are exactly the paper's (Euclidean, trace).\n4. n, m, d : ℕ allow 0: an extra degenerate instance of a type, no printed case lost."
+ }
+}

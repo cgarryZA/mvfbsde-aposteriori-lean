@@ -1,0 +1,70 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.MonotonicityH1",
+  "kind": "def",
+  "name": "MVFBSDE.MonotonicityH1",
+  "lean": [
+   "MVFBSDE.MonotonicityH1"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:item:monotone_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "f830eeb7c3617bfd0000000000000000",
+  "fingerprint": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:item:monotone_exp": "ea9becb100ecb88ddd77400505e29d525515c8e301b562a9df26a243f5b7a52d"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-e",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-e",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: monotonicity condition (H.1)(1) (my interpretation)\n\nGiven the generator and constants (G, alpha, beta_1, beta_2) as in the constants reading\n(full rank, sign conditions), (H.1)(1) requires: for all t in [0,T] and all\nTheta_i = (X_i, Y_i, Z_i) in L^2(F; R^n x R^m x R^{m x d}), i = 1, 2 (F the full sigma-algebra:\nany square-integrable F-measurable random triple), with dX = X1 - X2, dY = Y1 - Y2, dZ = Z1 - Z2,\nwriting phi_i = phi(omega, t, Theta_i(omega), P_{Theta_i}) for phi = b, sigma, f:\n  E<b_1 - b_2, G^* dY> + E<sigma_1 - sigma_2, G^* dZ> + E<-f_1 + f_2, G dX>\n     <= -beta_1 (E|G^* dY|^2 + E|G^* dZ|^2) - beta_2 E|G dX|^2,                       (M1)\nand, with g_i = g(omega, X_i(omega), P_{X_i}),\n  E<g_1 - g_2, G dX> >= alpha E|G dX|^2.                                            (M2)\nG^* is the transpose (n x m); G^* dZ is n x d; <.,.> on matrices is the trace (Frobenius) inner\nproduct. P_{Theta} is the law of Theta (in P_2 since Theta is in L^2).\nThe prefix \"for P-a.s. omega\" is printed but the inequalities are between expectations, so it\nhas no content; I read (M1), (M2) as deterministic inequalities. (A reading that puts the\ninequality pointwise in omega without expectations is not what is printed.)\n(M2) does not involve t; it ranges over X_1, X_2 in L^2(F; R^n) (equivalently the X-components).\nWell-definedness: the expectations need b_i etc. in L^2, which follows from (H.1)(2)-(3)\n(if b(t,0,delta_0) is square integrable for every t); as a standalone condition the paper\nsilently assumes the expectations exist. A Lean version with totalised integrals (value 0 for\nnon-integrable integrands) agrees whenever (H.1)(2)-(3) hold; standalone it could differ.\nt ranges over all of [0,T], not only grid times. Quantifier order: G, alpha, betas first\n(exist), then for all t, Theta_1, Theta_2.\n",
+  "locked_at": "2026-11-12T12:08:10Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: MonotonicityH1 (fields constants, coeff, terminal)\n\nLean: constants : MonotonicityConstants G α β₁ β₂; coeff: ∀ t ∈ [0,T], ∀ X_i, Y_i, Z_i with\nMemLp · 2 P, with Θ_i = Triple.mk X_i Y_i Z_i,\n∫<b(ω,t,Θ₁ω,law Θ₁) − b(ω,t,Θ₂ω,law Θ₂), Gᵀ(Y₁−Y₂)> + ∫<σ₁−σ₂, Gᵀ(Z₁−Z₂)> + ∫<−f₁+f₂, G(X₁−X₂)>\n≤ −β₁(∫|Gᵀ δY|² + ∫|Gᵀ δZ|²) − β₂ ∫|G δX|²; terminal: ∀ X₁ X₂ ∈ L², α ∫|G δX|² ≤\n∫<g(ω,X₁ω,law X₁) − g(ω,X₂ω,law X₂), G δX>.\nMatches my reading term by term: signs, G^* as transpose (toEuclideanLin Gᵀ on vectors, left\nmultiplication by Gᵀ on m×d matrices giving n×d), trace inner product for σ (Mat is Euclidean over\nindex pairs), laws as push-forwards (law = Measure.map), t over [0,T], Θ_i over all\nsquare-integrable F-measurable triples, the g-inequality over X_i ∈ L² without t, constants\nfirst and the inequalities for all t, Θ. The printed \"for P-a.s. ω\" prefix is dropped, which is\nmy reading (the inequalities are between expectations).\nRepresentation choices: (1) expectations are Bochner integrals, 0 for non-integrable\nintegrands; the paper's expectations are presupposed to exist. Under LipschitzH1 and\nCoeffIntegrability (both in AssumptionH1, the only context (H.1)(1) appears in), |b(ω,t,Θ,P_Θ)|\n≤ |b(ω,t,0,δ₀)| + L(|Θ| + W₂(P_Θ, δ₀)) with W₂(P_Θ,δ₀)² = E|Θ|², so every integrand is a product\nof L² functions and integrable, and the integrals are the paper's expectations. (Measurability of\nthe integrands follows from IsMeasurable's sections.) Standalone, MonotonicityH1 with\nnon-integrable coefficients is a totalised statement the paper does not make, but it is never\nused standalone in the paper. (2) Θ_i given by three MemLp components (AE-strongly measurable)\nrather than one F-measurable triple: equivalent (a null modification changes neither the\nintegrals nor the law). (3) P is not required here to be a probability measure; the paper's P is.\nVerdict: faithful with representation choices.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:11:33Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. Bochner integrals for expectations (value 0 if not integrable): harmless in the paper's\n   context, since under (H.1)(2)-(3) all integrands are integrable (bound via the Lipschitz\n   constant, the integrability at (0, δ₀) at each t, and W₂(P_Θ, δ₀)² = E|Θ|²).\n2. Square-integrable triples as three MemLp components (a.e.-strongly measurable) instead of one\n   F-measurable L² triple: equivalent up to null modification, which changes neither integrals\n   nor laws.\n3. The printed \"for P-a.s. ω\" before inequalities between expectations is omitted: it has no\n   content there.\n4. P a general measure here: the paper's P is a probability measure; for that P the statement is\n   the paper's.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:11:45Z",
+  "disagreements": "none. READINGS.md rows 15-16 give the same choices (a.s. prefix dropped, components quantified with MemLp, Bochner integrals harmless under (H.1)(2)-(3) and row 12)."
+ },
+ "submitted_at": "2026-11-12T12:12:17Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.MonotonicityH1: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:item:monotone_exp)",
+  "body": "Review unit `def:MVFBSDE.MonotonicityH1`, verdict **faithful with representation choices**.\n\n1. Bochner integrals for expectations (value 0 if not integrable): harmless in the paper's\n   context, since under (H.1)(2)-(3) all integrands are integrable (bound via the Lipschitz\n   constant, the integrability at (0, δ₀) at each t, and W₂(P_Θ, δ₀)² = E|Θ|²).\n2. Square-integrable triples as three MemLp components (a.e.-strongly measurable) instead of one\n   F-measurable L² triple: equivalent up to null modification, which changes neither integrals\n   nor laws.\n3. The printed \"for P-a.s. ω\" before inequalities between expectations is omitted: it has no\n   content there.\n4. P a general measure here: the paper's P is a probability measure; for that P the statement is\n   the paper's."
+ }
+}

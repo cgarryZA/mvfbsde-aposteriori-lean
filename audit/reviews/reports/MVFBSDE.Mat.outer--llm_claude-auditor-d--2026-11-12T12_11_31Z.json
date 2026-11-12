@@ -1,0 +1,70 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Mat.outer",
+  "kind": "def",
+  "name": "MVFBSDE.Mat.outer",
+  "lean": [
+   "MVFBSDE.Mat.outer"
+  ],
+  "claims": [
+   "RSZ:def:MV-fbsde",
+   "RSZ:sec2:driving-martingale",
+   "RSZ:sec2:solution-notion",
+   "RSZ:sec2:space-SN",
+   "RSZ:sec2:strong-orthogonality",
+   "RSZ:sec3:approximation"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "1f5ef097740ad66877a8f67e71cda1cc",
+  "fingerprint": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec2:driving-martingale": "1f8fdb98608b5c5d8e3e0fc0f4e90b8bdc558c49ed2aa00b1515c6f9bc71412c"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): outer product (def:MVFBSDE.Mat.outer)\n\nPassages: the condition E_i[Delta W_i (Delta W_i)^*] = tau_N I_d (l.871-873), and strong\northogonality: the process M_t W_t^* (footnote of Definition 2.1, l.1126-1130) is a martingale.\n- Object: for u in R^p, v in R^q, u v^* in R^{p x q}, (u v^*)_{kl} = u_k v_l. Here\n  (p,q) = (d,d) for Delta W (Delta W)^*, and (m,d) for M W^*.\n- Order matters: u v^* with u first (M W^* is m x d, not d x m). For the symmetric case d x d\n  it does not.\n",
+  "locked_at": "2026-11-12T12:08:15Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.Mat.outer\n\nVerdict: faithful.\n\nLean: `outer u w := ofMatrix (Matrix.vecMulVec u w)`, entries u_i w_j, in Mat k l: u w^* with\nu first. Matches Delta W (Delta W)^* (k = l = d) and M W^* (m x d).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:46Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:56Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.Mat.outer\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:31Z",
+ "issue_draft": null
+}

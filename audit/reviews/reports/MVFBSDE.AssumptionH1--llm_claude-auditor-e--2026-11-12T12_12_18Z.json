@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.AssumptionH1",
+  "kind": "def",
+  "name": "MVFBSDE.AssumptionH1",
+  "lean": [
+   "MVFBSDE.AssumptionH1"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "b0b30171c6f303390000000000000000",
+  "fingerprint": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:assum:fbsde_discrete_exp": "b7dd93e049ff67834d01438cf114d0fa2b8b1322f117c71b5bf41169abdeffcd"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-e",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-e",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: Assumption (H.1) as a whole (my interpretation)\n\nSetting: n, m, d >= 1, T > 0, complete probability space with complete right-continuous\nfiltration F = (F_t)_{t in [0,T]}; a generator (b, sigma, f, g) with the domains of the preamble;\nan initial condition xi_0 (named in (H.1)(3)).\n(H.1) is the conjunction:\n (0) b, sigma, f, g measurable (jointly; see measurability reading);\n (1) there exist G full rank m x n, alpha, beta_1, beta_2 >= 0 with alpha+beta_1 > 0,\n     beta_1+beta_2 > 0, beta_1 > 0 if m < n, alpha > 0 and beta_2 > 0 if m > n, such that the\n     monotonicity inequalities (M1) for all t in [0,T], Theta_1, Theta_2 in L^2(F), and (M2) hold;\n (2) there exists L >= 0 with the Lipschitz bounds for a.e. omega, all t, theta, mu, nu;\n (3) xi_0 in L^2(F_0;R^n); b, sigma, f at (0,delta_0) in M^2(0,T); g(.,0,delta_0) in L^2(F_T).\nNothing else is printed: no adaptedness of the generator at general arguments, no condition on\nW (W's properties are in the text before (2.1)). The constants G, alpha, beta_1, beta_2, L are\nexistential in the text, but later passages refer to \"G, beta_1, beta_2 given in (H.1)\", so a\nLean bundling them as data (a structure carrying the witnesses) is a harmless representation\nof the existential. Strengthenings to flag: inequality for every omega instead of a.s.; time\nrestricted to grid times (weaker); added adaptedness/progressive measurability (narrower);\ndifferent norm (changes L).\n",
+  "locked_at": "2026-11-12T12:08:11Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: AssumptionH1 (fields measurable, monotone, lipschitz, integrable)\n\nLean: AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L :≡ IsMeasurable T gen ∧ MonotonicityH1 P T gen G α β₁ β₂\n∧ LipschitzH1 P T gen L ∧ IntegrabilityH1 P 𝓕 T ξ₀ gen.\nPaper (H.1): measurability; (1) with ∃ G, α, β's; (2) with ∃ L; (3).\nMatches: the four parts, each compared in its own unit; the constants are parameters (the\nexistentials of (1), (2) are taken by whoever assumes the predicate, which fits the paper's\nlater \"G, β₁, β₂ given in (H.1)\"); no adaptedness of the generator is included (IsAdapted is not\na field), as printed; nothing about W.\nDiffers: (a) the measurability part is IsMeasurable, the section-wise weakening of the printed\njoint measurability (see that unit): the Lean assumption is weaker, so broader. (b) T > 0, P a\nprobability measure, the filtration complete and right-continuous, and n, m, d ≥ 1 are not part\nof the predicate; these are the paper's standing setting, not of (H.1) itself, and their absence\nonly lets the predicate be stated in more cases (results must assume them where needed).\n(c) Representation choices inherited: Bochner integrals in (1), pointwise-in-t reading of M² in (3).\nVerdict: broader. Instantiation: the paper's (H.1), with its witnesses G, α, β₁, β₂, L and\nP a probability measure, implies AssumptionH1 with those witnesses.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:11:35Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "broader",
+  "detail": "Broader: AssumptionH1 is implied by the printed (H.1). Instantiation: given the paper's setting\n(P a probability measure, T > 0) and (H.1) with witnesses G, α, β₁, β₂ (item 1) and L (item 2),\nAssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L holds: joint measurability implies IsMeasurable's sections;\n(1), (2) are matched literally (expectations exist under (2)-(3)); (3) gives CoeffIntegrability\nat every t under the pointwise reading of M² (see CoeffIntegrability's representation choice),\nand ξ₀ ∈ L²(F_0). The converse fails only in the measurability part (no measurability in t or in\nthe law is required). Representation choices inherited: Bochner integrals for the expectations\nof (1); pointwise-in-time reading of M²; δ₀ on R^n for g.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:11:47Z",
+  "disagreements": "none in substance. READINGS.md row 19 (constants as parameters) and row 1 (no completeness or right-continuity, IsProbabilityMeasure added by statements) agree with my comparison; the measurability part is the weaker IsMeasurable (row 12), hence my 'broader'."
+ },
+ "submitted_at": "2026-11-12T12:12:18Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.AssumptionH1: broader (RSZ:assum:fbsde_discrete_exp)",
+  "body": "Review unit `def:MVFBSDE.AssumptionH1`, verdict **broader**.\n\nBroader: AssumptionH1 is implied by the printed (H.1). Instantiation: given the paper's setting\n(P a probability measure, T > 0) and (H.1) with witnesses G, α, β₁, β₂ (item 1) and L (item 2),\nAssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L holds: joint measurability implies IsMeasurable's sections;\n(1), (2) are matched literally (expectations exist under (2)-(3)); (3) gives CoeffIntegrability\nat every t under the pointwise reading of M² (see CoeffIntegrability's representation choice),\nand ξ₀ ∈ L²(F_0). The converse fails only in the measurability part (no measurability in t or in\nthe law is required). Representation choices inherited: Bochner integrals for the expectations\nof (1); pointwise-in-time reading of M²; δ₀ on R^n for g."
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Mat.toMatrix",
+  "kind": "def",
+  "name": "MVFBSDE.Mat.toMatrix",
+  "lean": [
+   "MVFBSDE.Mat.toMatrix"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:eq:Theta_bar_exp",
+   "RSZ:eq:error_law_exp",
+   "RSZ:intro:notation-inner-product",
+   "RSZ:item:monotone_exp",
+   "RSZ:sec2:solution-notion"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "fbde5f0de48ed9df8718dbc366ea002e",
+  "fingerprint": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-inner-product": "368a4e44919464351943220c72c4a301ddd0fcce88d20acde9dc5a95ebc541bf"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): conversion to a plain matrix (def:MVFBSDE.Mat.toMatrix)\n\nNo counterpart in the paper (see the reading of Mat.ofMatrix). Expected: the inverse of\n`ofMatrix`, returning the entries (A_{kl}) of an element of R^{m x d}, so that matrix\noperations (product, transpose, trace) can be taken on ordinary matrices. Faithful iff it is\nentry-preserving, linear, inverse to ofMatrix, and tr(toMatrix(z1)^T toMatrix(z2)) equals the\ninner product of the type. Used where the paper writes G^*, sigma Delta W, Z Delta W.\n",
+  "locked_at": "2026-11-12T12:08:15Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.Mat.toMatrix\n\nVerdict: faithful.\n\nLean: `toMatrix z := fun i j => z (i, j)`: the entries of z as a `Matrix`. Inverse of\nofMatrix, entry-preserving, linear. Matches my reading.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:46Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:56Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.Mat.toMatrix\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:31Z",
+ "issue_draft": null
+}

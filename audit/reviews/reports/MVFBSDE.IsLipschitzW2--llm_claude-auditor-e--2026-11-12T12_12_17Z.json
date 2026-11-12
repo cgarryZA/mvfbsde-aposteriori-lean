@@ -1,0 +1,70 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.IsLipschitzW2",
+  "kind": "def",
+  "name": "MVFBSDE.IsLipschitzW2",
+  "lean": [
+   "MVFBSDE.IsLipschitzW2"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:item:lipschitz_exp"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "f976564f1d2d75470a6c7784d2cdbbdc",
+  "fingerprint": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:item:lipschitz_exp": "7dd4b7c74b8dca0df6fd45af8dff7049c0d222a1720a5b9268893bacaf08d404"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-e",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-e",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading: the Lipschitz-in-(state, law) property used in (H.1)(2) (my interpretation)\n\nPassage (H.1)(2), line 982-998. The unit is a helper predicate expressing, for a map\nphi(theta, mu) (or (x, nu)) and a constant L, the inequality\n  |phi(theta1, mu1) - phi(theta2, mu2)| <= L (|theta1 - theta2| + W_2(mu1, mu2))\nfor all theta1, theta2 in the Euclidean state space and all mu1, mu2 in P_2 of the state space.\nNorms: |theta| Euclidean on R^n x R^m x R^{m x d} (Frobenius on the matrix part), consistent with\n<theta1, theta2> = <x1,x2> + <y1,y2> + tr(z1^* z2); |.| on the codomain Euclidean/Frobenius.\nW_2 is the 2-Wasserstein distance on P_2 for that Euclidean metric. Sum (not max) of the two\ndistances, a single L. Measures outside P_2 are not quantified over (the paper restricts to P_2;\nfor such measures W_2 could be infinite).\nNote: since L is existential in (H.1)(2), a different equivalent norm would preserve the\nexistence of some L but change its value; L enters constants of later results, so the norm\nmatters for faithfulness of L, not for the truth of \"there exists L\".\n",
+  "locked_at": "2026-11-12T12:08:10Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: IsLipschitzW2\n\nLean: IsLipschitzW2 L φ :≡ ∀ θ₁ θ₂, ∀ μ₁ μ₂ ∈ P2 E, ‖φ θ₁ μ₁ − φ θ₂ μ₂‖ ≤ L (‖θ₁−θ₂‖ +\n(W₂(μ₁, μ₂)).toReal), with P2 E = probability measures with ∫‖x‖² < ∞ and W₂ the infimum over\ncouplings of (∫‖x−y‖² dπ)^{1/2} in [0,∞]. (The `show` text prints the exponent as `(1 / 2)`; the\nJSON's source text has `(1 / 2 : ℝ)`, so it is the real square root, not a natural-number power.)\nMatches: the sum |θ₁−θ₂| + W₂, one constant L, laws only in P_2, norm of the state space and of\nthe codomain the ambient norms (Euclidean / Frobenius for Triple, Vec, Mat), W₂ for the same norm.\nRepresentation choice: W₂ valued in [0,∞] and converted with toReal (⊤ ↦ 0). For μ₁, μ₂ ∈ P_2\n(with the Borel σ-algebra, as for the types used here) the product coupling gives a finite cost,\nso W₂ < ∞ and toReal is the paper's value.\nVerdict: faithful with representation choices.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:11:34Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "1. W₂ in [0,∞] with toReal: harmless, W₂(μ₁,μ₂) is finite for μ₁, μ₂ ∈ P_2 (product coupling,\n   ∫‖x−y‖² ≤ 2∫‖x‖² + 2∫‖y‖²), and the predicate only quantifies over P_2.\n2. Generic in the normed group E with its measurable-space instance: for the types the\n   assumption instantiates (Triple n m d, Vec n) the instance is Borel and the norm Euclidean.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:11:45Z",
+  "disagreements": "none. READINGS.md row 9 gives the same treatment of toReal (finite on P_2)."
+ },
+ "submitted_at": "2026-11-12T12:12:17Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.IsLipschitzW2: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:item:lipschitz_exp)",
+  "body": "Review unit `def:MVFBSDE.IsLipschitzW2`, verdict **faithful with representation choices**.\n\n1. W₂ in [0,∞] with toReal: harmless, W₂(μ₁,μ₂) is finite for μ₁, μ₂ ∈ P_2 (product coupling,\n   ∫‖x−y‖² ≤ 2∫‖x‖² + 2∫‖y‖²), and the predicate only quantifies over P_2.\n2. Generic in the normed group E with its measurable-space instance: for the types the\n   assumption instantiates (Triple n m d, Vec n) the instance is Borel and the norm Euclidean."
+ }
+}

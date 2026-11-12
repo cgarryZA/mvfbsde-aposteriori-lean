@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.IsDrivingMartingale",
+  "kind": "def",
+  "name": "MVFBSDE.IsDrivingMartingale",
+  "lean": [
+   "MVFBSDE.IsDrivingMartingale"
+  ],
+  "claims": [
+   "RSZ:sec2:driving-martingale"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "e517a0a31d6e261c0000000000000000",
+  "fingerprint": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec2:driving-martingale": "1f8fdb98608b5c5d8e3e0fc0f4e90b8bdc558c49ed2aa00b1515c6f9bc71412c"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): the driving martingale W (def:MVFBSDE.IsDrivingMartingale)\n\nPassage l.863-873: W = (W_t)_{t in [0,T]} in M^2(0,T;R^d) is a given (possibly\npiecewise-constant) martingale such that for all i in {0..N-1}, E_i[Delta W_i (Delta W_i)^*] =\ntau_N I_d.\n- Conditions: (a) W in M^2: each W_{t_i} F_{t_i}-measurable and in L^2 (on the grid); (b) W a\n  martingale w.r.t. F (on the grid: E[W_{i+1} | F_{t_i}] = W_i); (c) for each i < N,\n  E[Delta W_i (Delta W_i)^* | F_{t_i}] = tau_N I_d a.s. (matrix equation, componentwise a.s.,\n  l.742-746).\n- Not required: W_0 = 0, independent increments, Gaussianity (the commented-out \"with\n  independent increments\" is not part of the text).\n- Ambiguity (mine): W is a continuous-time process, \"possibly\" piecewise constant, so W need\n  not be constant between grid points; only its grid values enter the scheme and the\n  estimates. A definition on grid values only, with the grid filtration, is the natural\n  representation; the continuous-time martingale property between grid times is dropped\n  (it is never used). The condition depends on N (tau_N), so W is driving for a given N.\n",
+  "locked_at": "2026-11-12T12:08:17Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.IsDrivingMartingale\n\nVerdict: faithful with representation choices.\n\nLean structure (fields shown by `show`; source read for σ-algebras): adaptedL2 (GridAdaptedL2:\neach W_i in L^2(𝓕 t_i)), martingale (IsGridMartingale), condCov (for i : Fin N,\nP[ΔW_i ΔW_i^* | 𝓕 t_i] =ᵐ τ_N • I_d, with outer, increment, stepSize, identity as reviewed).\nMatches the three conditions of my reading; nothing added (no W_0 = 0, no independence).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:48Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices: def:MVFBSDE.IsDrivingMartingale\n\n- Grid values only: W is given by W_0..W_N, not as a process on [0,T]. Harmless, and in fact\n  exact at the level of what the paper uses (my argument): every paper W restricts on the grid\n  to a Lean driving martingale (the grid restriction of an F-martingale in M^2 is a grid\n  martingale in L^2 with the same conditional covariance); conversely, any Lean W is the grid\n  restriction of the F-martingale W'_t = E[W_{i+1} | F_t] on [t_i, t_{i+1}] (in M^2, equal to\n  W_i at t_i, a cadlag version exists under the usual conditions), which satisfies the paper's\n  condition. Only grid values of W enter the scheme and the estimator.\n- The martingale property is the grid one (see IsGridMartingale); adaptedness and L^2 through\n  GridAdaptedL2 (σ-algebra 𝓕 t_i, source read).\n- The covariance condition uses Lean's conditional expectation, which is 0 for a\n  non-integrable function; here W_i in L^2 makes the outer product integrable, so the\n  condition has its meaning. Equality of matrix-valued functions a.e. = componentwise a.s.\n  (l.742-746). No W_0 = 0 or independence is added, as in the paper.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:58Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.IsDrivingMartingale\n\nThe tool records no author review. With the author's account (row on (2.1)) I agree. It could be\nstrengthened by the argument I give in my detail: every Lean driving martingale is the grid\nrestriction of the paper's continuous-time W'_t = E[W_{i+1} | F_t] on [t_i, t_{i+1}], so the\ngrid representation loses nothing for W (unlike for M, where piecewise constancy is imposed).\nNo disagreement."
+ },
+ "submitted_at": "2026-11-12T12:11:34Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.IsDrivingMartingale: faithful with representation choices (RSZ:sec2:driving-martingale)",
+  "body": "Review unit `def:MVFBSDE.IsDrivingMartingale`, verdict **faithful with representation choices**.\n\n# Representation choices: def:MVFBSDE.IsDrivingMartingale\n\n- Grid values only: W is given by W_0..W_N, not as a process on [0,T]. Harmless, and in fact\n  exact at the level of what the paper uses (my argument): every paper W restricts on the grid\n  to a Lean driving martingale (the grid restriction of an F-martingale in M^2 is a grid\n  martingale in L^2 with the same conditional covariance); conversely, any Lean W is the grid\n  restriction of the F-martingale W'_t = E[W_{i+1} | F_t] on [t_i, t_{i+1}] (in M^2, equal to\n  W_i at t_i, a cadlag version exists under the usual conditions), which satisfies the paper's\n  condition. Only grid values of W enter the scheme and the estimator.\n- The martingale property is the grid one (see IsGridMartingale); adaptedness and L^2 through\n  GridAdaptedL2 (σ-algebra 𝓕 t_i, source read).\n- The covariance condition uses Lean's conditional expectation, which is 0 for a\n  non-integrable function; here W_i in L^2 makes the outer product integrable, so the\n  condition has its meaning. Equality of matrix-valued functions a.e. = componentwise a.s.\n  (l.742-746). No W_0 = 0 or independence is added, as in the paper."
+ }
+}

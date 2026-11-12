@@ -1,0 +1,75 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Mat.ofMatrix",
+  "kind": "def",
+  "name": "MVFBSDE.Mat.ofMatrix",
+  "lean": [
+   "MVFBSDE.Mat.ofMatrix"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:intro:notation-identity",
+   "RSZ:intro:notation-inner-product",
+   "RSZ:item:monotone_exp",
+   "RSZ:sec2:driving-martingale",
+   "RSZ:sec2:solution-notion",
+   "RSZ:sec2:space-SN",
+   "RSZ:sec2:strong-orthogonality",
+   "RSZ:sec3:approximation"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "42187f205dd74af2b1d3fe0a8c526ca5",
+  "fingerprint": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-inner-product": "368a4e44919464351943220c72c4a301ddd0fcce88d20acde9dc5a95ebc541bf"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): conversion from a plain matrix (def:MVFBSDE.Mat.ofMatrix)\n\nThe paper has no such map; it treats R^{m x d} as the space of matrices with the Frobenius inner\nproduct (l.782-795). If the formalisation represents R^{m x d} by a type carrying the\nFrobenius/Euclidean structure (a wrapper), then `ofMatrix` should be the identification of an\nordinary real m x d matrix (entries A_{kl}) with the element of that type having the same\nentries. Faithful iff: it is a bijection (inverse `toMatrix`), entry-preserving, linear, and\nthe inner product of the type pulled back through it is tr(A^* B). Used to write G (a matrix\nin R^{m x n}), I_d, and products in the passages listed.\n",
+  "locked_at": "2026-11-12T12:08:14Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.Mat.ofMatrix\n\nVerdict: faithful.\n\nLean: `ofMatrix A := WithLp.toLp 2 (fun q => A q.1 q.2)`: the element of Mat k l with\nentry A_{ij} at index (i, j). Entry-preserving, linear, inverse to toMatrix (toMatrix z i j =\nz (i, j)). With the Euclidean structure of Mat (unit Mat), the induced inner product is\ntr(A^* B). No paper counterpart is needed; it matches the criteria of my reading.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:46Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:55Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.Mat.ofMatrix\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:31Z",
+ "issue_draft": null
+}

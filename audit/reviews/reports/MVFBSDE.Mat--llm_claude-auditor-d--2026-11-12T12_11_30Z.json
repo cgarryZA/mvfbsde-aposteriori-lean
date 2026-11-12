@@ -1,0 +1,86 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Mat",
+  "kind": "def",
+  "name": "MVFBSDE.Mat",
+  "lean": [
+   "MVFBSDE.Mat"
+  ],
+  "claims": [
+   "RSZ:assum:fbsde_discrete_exp",
+   "RSZ:def:MV-fbsde",
+   "RSZ:eq:MV-fbsde_exp",
+   "RSZ:eq:MV-fbsde_exp_lambda",
+   "RSZ:eq:Theta_bar_exp",
+   "RSZ:eq:error_law_exp",
+   "RSZ:intro:notation-identity",
+   "RSZ:intro:notation-inner-product",
+   "RSZ:item:integrable_exp",
+   "RSZ:item:lipschitz_exp",
+   "RSZ:item:monotone_exp",
+   "RSZ:sec2:H1-measurable",
+   "RSZ:sec2:driving-martingale",
+   "RSZ:sec2:random-coefficients",
+   "RSZ:sec2:solution-notion",
+   "RSZ:sec2:space-SN",
+   "RSZ:sec2:strong-orthogonality",
+   "RSZ:sec3:approximation"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-b36a1f555772",
+  "project_commit": "0e7b15c8643cb54f8926872c12acf0091a3aaf49",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "d638f5253c6fa739e4157fbd82969d91",
+  "fingerprint": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:notation-inner-product": "368a4e44919464351943220c72c4a301ddd0fcce88d20acde9dc5a95ebc541bf"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-d",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-d",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (mine): R^{m x d}, the matrix type (def:MVFBSDE.Mat)\n\nPassages: l.782-795 (inner product), and every claim using R^{m x d}, R^{n x d}, R^{m x n},\nR^{d x d} (Z, sigma, G, Delta W (Delta W)^*, I_d, M W^*).\n\n- Object: real m x d matrices, m, d in N.\n- Inner product fixed by the paper: <z1, z2> = tr(z1^* z2) = sum_{k,l} z1_{kl} z2_{kl}\n  (Frobenius / Hilbert-Schmidt), and |z| = sqrt(tr(z^* z)) the Frobenius norm. NOT the operator\n  norm, NOT the entrywise sup norm (Mathlib's default on `Matrix` is the sup norm unless a\n  different instance is chosen).\n- This norm enters: the monotonicity condition (<sigma_1 - sigma_2, G^* dZ>, |G^* dZ|^2), the\n  Lipschitz condition for sigma, |theta| for the triple, E|Z|^2 in L^2 / M^2, W_2 on\n  P_2(R^{n+m+md}) where R^{m x d} is identified with R^{md} (Frobenius = Euclidean on R^{md}).\n- Also used: products with vectors (Z_i Delta W_i, G X, G^* Y), products of matrices\n  (G^* Z), transpose, identity I_d, outer products, and the equation\n  E_i[Delta W (Delta W)^*] = tau I_d, which is an equality of matrices (componentwise a.s.,\n  l.742-746).\n- Need: Borel structure, completeness (conditional expectation of matrix-valued variables).\n- Edge: dimensions 0 not used.\n",
+  "locked_at": "2026-11-12T12:08:14Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.Mat\n\nVerdict: faithful with representation choices.\n\nLean: `Mat k l := EuclideanSpace ℝ (Fin k × Fin l)`, not Mathlib's `Matrix` type (which\ncarries the sup norm by default). The norm is sqrt(sum_{kl} z_{kl}^2), the Frobenius norm, and\nthe inner product sum_{kl} z1_{kl} z2_{kl} = tr(z1^* z2), as l.789 requires. Matrix operations\nare taken through Mat.toMatrix / Mat.ofMatrix (reviewed as separate units). Under the\nidentification Fin k x Fin l = Fin (kl) this is also the Euclidean structure of R^{kl}, which\nis what the paper's P_2(R^{n+m+md}) uses.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-12T12:10:46Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "# Representation choices: def:MVFBSDE.Mat\n\n- Representation: R^{k x l} is the Euclidean space indexed by entry pairs (i, j) rather than the\n  `Matrix` type. Harmless: it is the same set of real arrays, and the norm and inner product\n  are exactly the Frobenius ones the paper fixes (l.789); products, transpose and identity are\n  defined on the entries through toMatrix/ofMatrix, which preserve every entry.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-12T12:10:55Z",
+  "disagreements": "# Disagreements with the author's account: def:MVFBSDE.Mat\n\nNone. The tool records no author review for this unit; the author's list of deviations\n(audit/READINGS.md) describes this definition as I found it."
+ },
+ "submitted_at": "2026-11-12T12:11:30Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.Mat: faithful with representation choices (RSZ:assum:fbsde_discrete_exp, RSZ:def:MV-fbsde, RSZ:eq:MV-fbsde_exp, RSZ:eq:MV-fbsde_exp_lambda, RSZ:eq:Theta_bar_exp, RSZ:eq:error_law_exp, RSZ:intro:notation-identity, RSZ:intro:notation-inner-product, RSZ:item:integrable_exp, RSZ:item:lipschitz_exp, RSZ:item:monotone_exp, RSZ:sec2:H1-measurable, RSZ:sec2:driving-martingale, RSZ:sec2:random-coefficients, RSZ:sec2:solution-notion, RSZ:sec2:space-SN, RSZ:sec2:strong-orthogonality, RSZ:sec3:approximation)",
+  "body": "Review unit `def:MVFBSDE.Mat`, verdict **faithful with representation choices**.\n\n# Representation choices: def:MVFBSDE.Mat\n\n- Representation: R^{k x l} is the Euclidean space indexed by entry pairs (i, j) rather than the\n  `Matrix` type. Harmless: it is the same set of real arrays, and the norm and inner product\n  are exactly the Frobenius ones the paper fixes (l.789); products, transpose and identity are\n  defined on the entries through toMatrix/ofMatrix, which preserve every entry."
+ }
+}
