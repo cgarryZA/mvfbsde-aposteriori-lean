@@ -70,11 +70,17 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    journal version keeps the inequality (its Theorem 4.3).
 4. **Section 5.2: the example with `β = 0` is said to satisfy (H.1)** (around line 3891). The
    monotonicity condition (H.1)(1) fails for every full-rank `G`: inputs that differ only in
-   `Z` force `β₁ = 0`, and deterministic inputs that differ only in the state force
-   `β₂ = 0` and `α = 0`. So no theorem of the paper covers the experiments of Section 5.2.
+   `Z` force `β₁ = 0`, and deterministic inputs with their own Dirac laws that differ only
+   in the state force `β₂ = 0`, contradicting `β₁ + β₂ > 0`.
    In Lean: refuted as printed (`MVFBSDEContinuous/Acceptance/Section5.lean`); (H.2) holds.
-   The corrected clause ("(H.2) holds, (H.1) fails") records the failure; it does not restore
-   the coverage the paper claims: no theorem of the paper, as stated, applies to this example.
+   The corrected clause ("(H.2) holds, (H.1) fails") records that failure; it does not restore
+   the H.1-based well-posedness, reliability or two-sided guarantees.
+
+   The earlier claim that no theorem applies was too strong. At `β = 0`, the coefficients
+   are affine, globally Lipschitz and deterministic. Theorem 3.1 requires only (H.1)(2),
+   conditional on a discrete solution, so its efficiency estimate remains applicable.
+   This does not establish reliability or extend the conclusion to the nonlinear `β > 0`
+   experiments. See `audit/reviews/paper-presumed-correct-2026-11-13.md`, section 4.
 5. **Section 5.1: the first example satisfies (H.1) only if the terminal-cost constant `c_g`
    is positive**, which is not among the stated conditions (line 3283). The experiments use
    `c_g = 0.3`. In Lean: refuted as printed at `c_g = 0`, and the corrected statement proved.
