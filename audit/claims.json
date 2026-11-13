@@ -7903,6 +7903,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform",
+     "refute": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_admissible",
      "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses"
     },
     {
