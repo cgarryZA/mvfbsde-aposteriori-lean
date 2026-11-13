@@ -39,6 +39,7 @@ import MVFBSDEContinuous.Examples.LevelSign
 import MVFBSDEContinuous.Examples.HiddenGrowth
 import MVFBSDEContinuous.Acceptance.PrintedRefutations
 import MVFBSDEContinuous.Acceptance.LemmaA2Printed
+import MVFBSDEContinuous.Acceptance.Section4Printed
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 

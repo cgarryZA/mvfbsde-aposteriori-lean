@@ -5020,6 +5020,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.efficient_T",
+     "refute": "MVFBSDE.Acceptance.efficient_T_admissible",
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
@@ -5104,6 +5105,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid",
+     "refute": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_admissible",
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
