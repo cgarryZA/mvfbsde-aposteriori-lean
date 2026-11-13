@@ -54,7 +54,9 @@ The README has the table.
   (5.5) (`lq_true_error_bounded_proper`; corrected: `lq_true_error_relative`, remainder
   `C(N^{-1} rhs^{1/2} + N^{-2})` for `c_g ≥ 0`). The mean of `Y`: proved where `η̄` has no pole
   and for `c_g ≥ 0`; beyond the pole the printed formula has no value (`lq_mean_Y_neg_cg`
-  refutes the Lean encoding only; no `refute` mark). Account: `audit/reviews/accounts/Section5.md`.
+  refutes the Lean encoding only; no `refute` mark). With its definedness made part of the
+  claim (`lq_mean_Y_defined`), the printed formula is refuted at `c_g = -4` by the
+  non-integrability of `η̄` across its pole (`lq_mean_Y_defined_neg_cg`, refute mark; issue #16). Account: `audit/reviews/accounts/Section5.md`.
 - **Reviews**: `machinechecked check` lists the reviews still owed (24 of statements and 46 of
   definitions on 13 November): all are of `Generator.IsAdapted` (and its constructor), the 22
   clauses that add it and the two restrictions of the mean of `Y`, whose verdict "narrower"
@@ -91,7 +93,7 @@ The README has the table.
    printed clauses of Lemmas A.2 and A.3, Proposition 4.1, Theorem 4.2 (both directions),
    Corollary 4.3 and Remark 4.3, neither proved nor refuted; Section 4 adds (H.2) and a
    Brownian driver, so the Sections 2–3 refutations do not transfer. Also open: the
-   mean-of-`Y` definedness (#16), the transfers of #9, #10, #13, #14. The omitted adaptedness is
+   transfers of #9, #10, #13, #14. The omitted adaptedness is
    one omission with several affected statements.
 8. **Smaller items.** Link the 16 definition entries "not yet stated" to their Lean definitions
    or scope them; a candidate corrected clause of Theorem 4.2 for approximations that follow

@@ -362,6 +362,56 @@ integrands. Generally (argued, not in Lean): when `η` has no pole and `η̄` ha
 `t* ∈ (0, T)`, `p` changes sign at `t*` and the printed formula is undefined for `t ∈ [t*, T]`
 (it holds on `[0, t*)`).
 
+**The definedness clause `lq_mean_Y_defined`** (clause "as printed, with its definedness";
+`MVFBSDEContinuous/PaperSpec/Section5.lean`). What the paper prints: for all `t ∈ [0, T]`,
+`𝔼[Y_t]` "can be expressed as" `x_0 η̄_t exp(-(1/c_α) ∫_0^t η̄)`, with no condition on `c_g`. The
+proposition: for every solution of (5.1) and every `t ∈ [0, T]`, (i) the denominator of `η̄_t`
+(`lqEtaBarDen`, the printed one) is nonzero, (ii) `η̄` is integrable on `[0, t]`
+(`IntervalIntegrable`, the Lebesgue integral), and (iii) the formula holds. Choices:
+
+- *Conjunction, not conditional.* "The formula holds for all `t`" is read as "the expression has a
+  value at every `t` and that value is `𝔼[Y_t]`". The conditional reading (for every `t` where
+  the expression is defined, it equals `𝔼[Y_t]`) adds a hypothesis the paper does not print and
+  would let the claim hold where its expression has no value. It is not stated.
+- *Two definedness obligations*, one for each operation that can fail: the division at `t` and
+  the integral over `[0, t]`. Lean's `x / 0 = 0` and its Bochner value `0` for a non-integrable
+  function are then never used to decide the claim. A zero of the denominator at `t > 0` is
+  always a genuine pole (numerator and denominator are affine in `E` and vanish together only
+  if `η̄` is a constant solution of its Riccati equation, `c_g = c_α δ^±`, whose denominator has
+  no zero), so (i) adds to (ii) only at `t = 0`.
+- *Lebesgue integrability.* An improper integral could in principle exist where the Lebesgue one
+  does not; at the counterexample it does not either (`tendsto_integral_lqnEtaBar`). A principal
+  value is neither printed nor used.
+
+**Its refutation** (`lq_mean_Y_defined_neg_cg : ¬ PaperSpec.lq_mean_Y_defined`, refute mark,
+`Acceptance/Section5Poles.lean`), at the solution `lqnSolution_solves` (`x_0 = T = c_α = 1`,
+`σ = 0.7`, `c_x = 16`, `h̄ = 6`, `c_g = -4`; complete space of `exists_complete_setting`), at
+`t = T`, by (ii) alone: there `η̄_t = (16E + 24)/(2E - 12)`, `E = e^{10(1-t)}`
+(`lqnEtaBarNum_eq`, `lqnEtaBarDen_eq`, `Examples5/LQEtaBarPole.lean`), so
+
+- `lqnEtaBar_pole`: `t* = 1 - (log 6)/10 ∈ (0, 1)`, the denominator vanishes at `t*` and only
+  there, the numerator is `120` there, and `|η̄_t| → ∞` as `t → t*`: a non-removable pole;
+- `not_intervalIntegrable_lqnEtaBar`: `η̄` is not integrable on `[0, t]` for every `t ≥ t*`
+  (`(t - t*)⁻¹ = O(η̄)` near `t*`, Mathlib's `not_intervalIntegrable_of_sub_inv_isBigO_punctured`);
+- `tendsto_integral_lqnEtaBar`: `∫_0^s η̄ = -2s - log(E_s - 6) + log(e^{10} - 6) → +∞` as `s ↑ t*`.
+
+The denominator at `t = T` is `-10 ≠ 0`, so the refutation rests on no junk value. Witness:
+`lq_mean_Y_defined_hypotheses` (the same solution, `c_g < 0`). This refutes the unrestricted
+printed claim; it is the clause the refute mark belongs to under the project's standard (a
+refutation in the paper's class at an admissible solution, not resting on Lean's values for an
+undefined expression). The totalised `lq_mean_Y` keeps no mark.
+
+**What it does not refute.** Before the pole the formula holds at this solution
+(`lqnEtaBar_formula_lt_pole`: `x_0 η̄_t exp(-∫_0^t η̄) = m_t` for `t ∈ [0, t*)`), so the failure
+is one of definedness, not of value. For `c_g ≥ 0`, and under the no-pole condition, the
+expression is defined at every `t ∈ [0, T]` (`lqEtaBar_defined_of_nonneg_cg`,
+`lqEtaBar_defined_of_noPole`), so the accepted clauses `lq_mean_Y_nonneg_cg` and
+`lq_mean_Y_etabar_no_pole` are free of junk and stand. Whether the paper's claim carries the
+restriction `c_g ≥ 0` is a reading: (5.1) prints `x_0, T, c_α, σ, c_x, h̄ > 0` and nothing on
+`c_g`, while the (H.1) constant `α = c_g` suggests `c_g ≥ 0` (indeed `c_g > 0`, FINDINGS item 4).
+On the literal reading the claim is refuted; on the restricted reading the counterexample lies
+outside it and the claim is proved.
+
 **The printed decoupling and control, outside the range** (in Lean: last section). If `η` has a
 pole at `t* ∈ [0, T)` (always simple, since numerator and denominator of the Möbius form do not
 vanish together), then for every solution the decoupling holds on `(t*, T]` (the proof uses `η`
@@ -372,7 +422,8 @@ as printed for every real `c_g` on this argument, and cannot be refuted. The no-
 therefore not corrections of a false claim but restrictions of a true one. Where `η` has a pole,
 `lq_mean_Y` holds
 vacuously by the same argument; it fails where `η` has none and `η̄` has one in `(0, T)`, in the
-sense above (the formula is undefined there; argued, not in Lean). If `η̄` vanishes at `t = 0`
+sense above (the formula is undefined there; in general argued, at `c_g = -4` in Lean:
+`lq_mean_Y_defined_neg_cg`). If `η̄` vanishes at `t = 0`
 exactly, the mean problem has no solution (`x_0 > 0`), so again none of (5.1).
 
 Status words: `machinechecked check` is the record; the reviewers are AI models of the author's
