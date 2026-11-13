@@ -369,6 +369,41 @@ theorem uniqueness_bwd_imp_literal_hypotheses :
   exact ⟨⟨h0, solvesLambda_one_of_solvesScheme 1 _ _ (zero_solvesScheme_coupling P p _)⟩,
     ⟨h1, solvesLambda_one_of_solvesScheme 1 _ _ (S.designTuple_solves_futureCoupling hp h64)⟩⟩
 
+/-- Theorem 2.5 of arXiv v3 (Theorem 2.8 of the journal version) as printed, read literally,
+fails on the completed Wiener space: for `futureDrift S` and the Brownian driver on `[0, 1]` for
+every grid, the scheme (2.1) has no solution in the literal `𝒮_N` for `N ≥ 2`, since the grid
+tuple of a literal solution would solve it in the Lean `𝒮_N` (`futureDrift_no_solvesLambda`). -/
+theorem wp_bwd_imp_literal_admissible : ¬ PaperSpec.wp_bwd_imp_literal := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨N₀, -, hall⟩ := h 1 1 1 one_pos one_pos one_pos 1 one_pos Ω _ P inferInstance
+    S.filtration unitInit S.futureDrift 1 1 (1 / 2) (1 / 2) 2 S.futureDrift_assumptionH1
+    (fun N => S.continuousDriver 1 N (S.gridW 1 N))
+    fun N hN =>
+      S.isContinuousDriver_continuousDriver one_pos hN (S.isDrivingMartingale_gridW one_pos N)
+  set N := max N₀ 2
+  have hN : 1 ≤ N := by omega
+  obtain ⟨⟨X, Y, Z, M, hlit, hsol⟩, -⟩ := hall N hN (le_max_left _ _)
+  have hD :=
+    S.isContinuousDriver_continuousDriver one_pos hN (S.isDrivingMartingale_gridW one_pos N)
+  exact S.futureDrift_no_solvesLambda (le_max_right _ _) (hD.isDrivingMartingale zero_le_one hN)
+    one_pos _ (hlit.inSN zero_le_one hN) (solvesLambda_one_of_solvesScheme 1 (1 / 2) (1 / 2) hsol)
+
+/-- The hypotheses of Theorem 2.5 read literally, `wp_bwd_imp_literal`, hold together on the
+completed Wiener space: `futureDrift S` satisfies (H.1) with the initial value `1`, and for every
+`N ≥ 1` the Brownian driver on `[0, 1]` is a driver for `π_N` with the Brownian grid values. -/
+theorem wp_bwd_imp_literal_hypotheses :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      AssumptionH1 P S.filtration 1 unitInit S.futureDrift 1 1 (1 / 2) (1 / 2) 2 ∧
+      ∀ N : ℕ, 1 ≤ N →
+        IsContinuousDriver P S.filtration 1 N (S.continuousDriver 1 N (S.gridW 1 N)) ∧
+        gridValues 1 N (S.continuousDriver 1 N (S.gridW 1 N)) = S.gridW 1 N := by
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  exact ⟨Ω, _, P, inferInstance, S, S.futureDrift_assumptionH1, fun N hN =>
+    ⟨S.isContinuousDriver_continuousDriver one_pos hN (S.isDrivingMartingale_gridW one_pos N),
+      S.gridValues_continuousDriver one_pos hN _⟩⟩
+
 end Acceptance
 
 end MVFBSDE

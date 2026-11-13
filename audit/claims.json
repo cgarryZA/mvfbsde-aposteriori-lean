@@ -2886,6 +2886,12 @@
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses"
     },
     {
+     "name": "as printed, read literally (driver per grid on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_literal",
+     "refute": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible",
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_literal_hypotheses"
+    },
+    {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_adapted",
      "corrects": "as printed",

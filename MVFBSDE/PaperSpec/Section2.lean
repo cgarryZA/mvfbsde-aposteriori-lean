@@ -545,4 +545,31 @@ def uniqueness_bwd_imp_literal : Prop :=
       (Bridges.literalTuple T N X' Y' Z' M') →
     (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M')
 
+/-- Theorem 2.5 of arXiv v3 (Theorem 2.8 of the journal version) as printed, read literally: the
+statement of `wp_bwd_imp` for the solution space of Definition 2.1 on `[0, T]` and a family
+`N ↦ W^N` of driving martingales on `[0, T]`, given before `N₀`; two solutions agree almost
+surely at every grid time. -/
+def wp_bwd_imp_literal : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+  ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+  ∀ (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+    AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
+  ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧
+  ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+    (∃ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+      Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M ∧
+      SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+        (Bridges.literalTuple T N X Y Z M)) ∧
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m)
+      (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d) (M' : ℝ → Ω → Vec m),
+      Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+      SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+        (Bridges.literalTuple T N X Y Z M) →
+      Bridges.LiteralInSN P 𝓕 T N (W N) X' Y' Z' M' →
+      SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+        (Bridges.literalTuple T N X' Y' Z' M') →
+      (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M')
+
 end MVFBSDE.PaperSpec
