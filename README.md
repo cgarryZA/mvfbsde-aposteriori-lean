@@ -12,8 +12,8 @@ A Lean 4 + Mathlib formalisation, in progress, of
 The paper's statements are stated in Lean as printed, under `MVFBSDE.PaperSpec`: the
 discrete part (Sections 2–3, Appendix A.1) on Mathlib alone, Sections 4–5 and Appendix A.2 in
 the library `MVFBSDEContinuous` on LevyStochCalc's Brownian motion and Itô integral. Where a
-printed statement is false it is refuted beside a corrected statement. The exceptions are
-Lemma A.3 and two claims of the Introduction, not yet stated. The claim inventory
+printed statement is false it is refuted beside a corrected statement. The exception is
+Lemma A.3, not yet stated. The claim inventory
 (`audit/claims.json`) lists 302 claims of arXiv v3: its numbered statements, definitions and
 standing settings, the claims of its running text, and 122 steps of its proofs.
 
@@ -36,10 +36,11 @@ citations of the literature, 14 empirical).
 Fourteen of the 16 "formal: open" claims are results that need the omitted adaptedness below.
 The clause with adaptedness added is proved, but it adds a hypothesis the paper does not print,
 so a faithful review of it (and of the definition of adaptedness) says "narrower", a verdict
-MachineChecked cannot promote yet (MachineChecked #639); the printed clause is refuted in
-Lean's formal class at most. The other two are the mean of `Y` in Section 5.1 (its formula has
-no value beyond a pole; the restricted clauses are proved) and the Cucker–Smale reduction (its
-converse is not proved). `PLAN.md` lists what remains.
+MachineChecked cannot promote yet (MachineChecked #639). Each printed clause is refuted in the
+paper's own class: a complete probability space carrying a Brownian motion, its augmented
+filtration, and jointly measurable coefficients that are not adapted. The other two are the mean of `Y` in Section 5.1 (its formula has
+no value beyond a pole of `η̄`; the restricted clauses are proved) and the Cucker–Smale
+example (Section 5.2), whose reduction is proved in both directions but which fails (H.1). `PLAN.md` lists what remains.
 
 **Who reviews.** Statements are written by an AI author and reviewed by AI reviewers of the same
 model family, each in a separate session that reads the paper and locks its reading before
@@ -106,7 +107,10 @@ each claim of the inventory:
 
 `machinechecked check` fails on a violation: a statement of the paper missing from the
 inventory, a passage that changed, a proof that is missing, uses `sorry` or a further axiom.
-CI (`.github/workflows/ci.yml`) builds the library and runs it.
+CI (`.github/workflows/ci.yml`) restores the last published build of `main`, rebuilds what
+changed (`lake build --rehash`) and runs it; it does not build from scratch. A build from
+scratch is `lake build` after `lake clean`, and `audit/axioms.md` records the axioms of every
+declaration the inventory names (`tools/axiom_report.py`).
 
 ## The paper is not in this repository
 

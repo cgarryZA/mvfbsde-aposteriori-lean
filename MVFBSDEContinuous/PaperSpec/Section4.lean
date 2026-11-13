@@ -343,7 +343,7 @@ def rmkR_rate_decoupling : Prop :=
 
 /-- Remark 4.3 (Remark 4.6 of the journal version), the stability of the Euler scheme, as
 printed: under (H.1) and (H.2), for trial families as in Corollary 4.3, there is `C > 0` such
-that for all large `N`, every `(y₀, z) ∈ 𝒞_N` and every solution `(X^π, Y^π, Z^π, M^π)` of (2.1)
+that for every `N ≥ 1`, every `(y₀, z) ∈ 𝒞_N` and every solution `(X^π, Y^π, Z^π, M^π)` of (2.1)
 on `π_N`, `max_{i ≤ N} (𝔼|X̂^{y,z}_i - X^π_i|² + 𝔼|Ŷ^{y,z}_i - Y^π_i|²)
 ≤ C (𝔼|Ŷ^{y,z}_0 - Y^π_0|² + ∑_{i<N} 𝔼|Ẑ^{y,z}_i - Z^π_i|² τ_N + 𝔼|M^π_N|²)`. -/
 def rmk43_euler : Prop :=
@@ -356,7 +356,7 @@ def rmk43_euler : Prop :=
     ∀ (𝒴 : ℕ → Set (Vec n → Vec m)) (𝒵 : ∀ N : ℕ, Fin N → Set (Vec n → Mat m d)),
       (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
       (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), LinearGrowth c.y₀ ∧ ∀ i, LinearGrowth (c.z i)) →
-      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N →
       ∀ c ∈ trialFamily (𝒴 N) (𝒵 N),
       ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
         (⨆ i : Fin (N + 1),
@@ -381,7 +381,7 @@ def rmk43_euler_adapted : Prop :=
     ∀ (𝒴 : ℕ → Set (Vec n → Vec m)) (𝒵 : ∀ N : ℕ, Fin N → Set (Vec n → Mat m d)),
       (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
       (∀ N, ∀ c ∈ trialFamily (𝒴 N) (𝒵 N), LinearGrowth c.y₀ ∧ ∀ i, LinearGrowth (c.z i)) →
-      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N →
       ∀ c ∈ trialFamily (𝒴 N) (𝒵 N),
       ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
         (⨆ i : Fin (N + 1),
@@ -394,7 +394,7 @@ def rmk43_euler_adapted : Prop :=
             + meanSq P (u.M (Fin.last N)))
 
 /-- Remark 4.3 (Remark 4.6 of the journal version), the bound of the terminal loss, as printed:
-under the hypotheses of Corollary 4.3 there is `C > 0` such that for all large `N`, the infimum
+under the hypotheses of Corollary 4.3 there is `C > 0` such that for every `N ≥ 1`, the infimum
 over `𝒞_N` of the terminal loss equals that of `ℰ_π(X̂^{y,z}, Ŷ^{y,z}, Ẑ^{y,z})`, and the latter
 is at most `C (ω̄(τ_N)² + R_π(X, Y, Z)
 + inf_{𝒞_N} (𝔼|Ŷ^{y,z}_0 - Y_0|² + ∑_{i<N} 𝔼|Ẑ^{y,z}_i - Z̄_i|² τ_N))`. -/

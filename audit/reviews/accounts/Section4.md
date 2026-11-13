@@ -100,10 +100,12 @@ and not stated.
 
 ### Remark 4.3 (`rmk43_euler`, `rmk43_loss`, each with `_adapted`)
 
-Taken with Corollary 4.3's hypotheses. Euler: for all large `N`, every trial in `𝒞_N` and every
+Taken with Corollary 4.3's hypotheses. Euler: for every `N ≥ 1`, every trial in `𝒞_N` and every
 solution `u` of (2.1), `max_{i ≤ N}(𝔼|X̂_i − X^π_i|² + 𝔼|Ŷ_i − Y^π_i|²) ≤ C(𝔼|Ŷ_0 − Y^π_0|² +
-∑ 𝔼|Ẑ_i − Z^π_i|² τ_N + 𝔼|M^π_N|²)`; the remark prints no threshold, and `∃ N₀` only weakens
-the claim (I expect it for every `N`, `C` from `T, L`). Loss: the equality of the two infima and
+∑ 𝔼|Ẑ_i − Z^π_i|² τ_N + 𝔼|M^π_N|²)`, one `C` for all `N`. The remark prints no threshold for
+this bound (its Gronwall argument holds on every grid), so the clause has none; an earlier
+encoding with `∃ N₀` weakened it. The loss bound below goes through Theorem 3.2 and
+Proposition 4.1, which hold for small steps, so it keeps `∃ N₀`. Loss: the equality of the two infima and
 the bound of the second by `C(ρ² + R_π + inf_𝒞(𝔼|Ŷ_0 − Y_0|² + ∑ 𝔼|Ẑ_i − Z̄_i|² τ_N))`, as one
 conjunction under one `C, N₀`; `Y_0` is the solution at time `0`, `Z̄_i` is `zBar` for
 `S.filtration`. The equality holds for every `N` (the scheme's residuals vanish identically).

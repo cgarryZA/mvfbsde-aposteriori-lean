@@ -536,7 +536,7 @@ theorem deep_bsde_adapted : PaperSpec.deep_bsde_adapted := by
 adapted coefficients. -/
 theorem rmk43_euler_adapted : PaperSpec.rmk43_euler_adapted := by
   intro n m d hn hm hd T hT Ω mΩ P hP S ξ₀ gen G α β₁ β₂ L hH had ρ hρ 𝒴 𝒵 hadm hlin
-  refine ⟨eulerConst T L, eulerConst_pos hT.le L, 0, fun N hN _ c hc u hu => ?_⟩
+  refine ⟨eulerConst T L, eulerConst_pos hT.le L, fun N hN c hc u hu => ?_⟩
   exact deep_euler_bound hT hN had hH.lipschitz hH.integrable.coeff hH.integrable.init
     (S.isDrivingMartingale_gridW hT N) (hadm N c hc) (hlin N c hc).1 (hlin N c hc).2 hu
 

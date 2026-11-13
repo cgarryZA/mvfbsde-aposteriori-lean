@@ -32,11 +32,11 @@ stated"; 200 out of scope (122 of them proof steps). The README has the table.
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
   every result that needs adaptedness is proved with it, each constant with the dependence the
   paper prints; proved as printed: Lemmas 2.3, A.1, the λ = 1 sentence, the estimator
-  identities, Remark 2.1's non-PRP claim and the coupling bound of the Introduction. Theorem
-  3.1 and the auxiliary processes' membership in `S_N` are refuted as printed in the paper's
-  class (`Examples/FiniteCoin.lean`, `Examples/TwoCoin.lean`); Remark 2.1's
-  Bernoulli example for `d = 2` likewise (`Examples/TwoCoins.lean`). Notes:
-  `audit/notes/*-proof.md`.
+  identities, Remark 2.1 (its PRP claim, its non-PRP claim and the Bernoulli example in
+  dimension one; `Acceptance/Remark21.lean`), the Introduction's coupling bound and its claim
+  that without the PRP there is in general no solution triple
+  (`Acceptance/IntroductionClaims.lean`). Every printed clause that omits adaptedness is refuted
+  in the paper's class (item 7 below). Notes: `audit/notes/*-proof.md`.
 - **Section 4 and Appendix A.2**: the Brownian setting on LevyStochCalc, its filtration
   identified with the paper's (`Filtration/Blumenthal.lean`). Proposition 4.1 (by the route
   through Theorem 3.2, FINDINGS item 6), Theorem 4.2 in its true forms, Corollary 4.3, Remark
@@ -46,8 +46,8 @@ stated"; 200 out of scope (122 of them proof steps). The README has the table.
 - **Section 5**: proved as printed: (H.2) for the first example, the decoupling field and
   `Z = ση` for every `c_g` (where `η` has a pole, (5.1) has no solution:
   `Examples5/LQPole.lean`), Euler = Milstein, the estimator (5.6), the parameters, the
-  Cucker–Smale claims at `β = 0` (`Y¹ = Z¹ = 0`, the Riccati form, the reduction, the terminal
-  losses). Refuted as printed with a corrected statement proved: (H.1) for the first example
+  Cucker–Smale claims at `β = 0` (`Y¹ = Z¹ = 0`, the Riccati form, the reduction and its
+  converse, the terminal losses). Refuted as printed with a corrected statement proved: (H.1) for the first example
   (needs `c_g > 0`), (H.1) for Cucker–Smale at `β = 0` ((H.2) holds, (H.1) fails), the rate of
   (5.5) (`lq_true_error_bounded_proper`; corrected: `lq_true_error_relative`, remainder
   `C(N^{-1} rhs^{1/2} + N^{-2})` for `c_g ≥ 0`). The mean of `Y`: proved where `η̄` has no pole
@@ -69,14 +69,14 @@ stated"; 200 out of scope (122 of them proof steps). The README has the table.
    MachineChecked blockers are in the epic cgarryZA/mvfbsde-aposteriori-lean#6.
 2. **Lemma A.3 as printed.** Proposition 4.1 does not settle it (its printed proof has gaps,
    FINDINGS item 6). State it, then prove or refute it.
-3. **Two claims of the Introduction** with no clause: that without the PRP the discrete
-   MV-FBSDE has in general no solution triple (`RSZ:intro:no-triple-solution`), and the footnote
-   on non-uniform grids (`RSZ:intro:footnote-nonuniform`).
-4. **The Cucker–Smale converse** (`cs_reduction_converse`): a solution of the reduced system
-   extends to one of (5.8). Started in `Examples5/CuckerSmaleConverse.lean`; the remaining steps
-   are in `audit/notes/sec5-proofs.md`.
-5. **Remark 2.1**: the PRP claim as printed and the Bernoulli example in dimension one are not
-   proved.
+3. **The footnote on non-uniform grids** (`RSZ:intro:footnote-nonuniform`), with no clause:
+   that the results extend to non-uniform grids. State Theorems 3.1 and 3.2 on a general grid
+   and prove them.
+4. **Translation bridges.** Each reading choice of `audit/READINGS.md` that can be proved
+   equivalent to the paper's wording is proved so in Lean.
+5. **Reviews of the statements added on 13 November** (Remark 2.1, the Introduction's
+   no-triple claim, the Cucker–Smale converse, the paper-class refutations of item 7, and
+   Remark 4.3's Euler clause after its threshold was dropped).
 6. **The 122 printed proof steps** (`step:` units): review whether each printed step holds; no
    Lean needed. The suspect steps are in `audit/FINDINGS.md` and the proof notes.
 7. **Printed clauses that omit adaptedness.** All of Sections 2–3 are refuted in the paper's
@@ -88,8 +88,7 @@ stated"; 200 out of scope (122 of them proof steps). The README has the table.
    Proposition 4.1, Theorem 4.2's `ERR_π` bounds, Corollary 4.3 and Remark 4.3 (neither proved
    nor refuted). The omitted adaptedness is one omission with several affected statements.
 8. **Smaller items.** Link the 16 definition entries "not yet stated" to their Lean definitions
-   or scope them; Remark 4.3's Euler bound for every `N ≥ 1` (the Lean proof gives it; the clause
-   has a threshold); a candidate corrected clause of Theorem 4.2 for approximations that follow
+   or scope them; a candidate corrected clause of Theorem 4.2 for approximations that follow
    the Euler recursions (below; not stated); scope reviews, the advisory warnings on passage
    bounds, Comparator replay, the release gate.
 
