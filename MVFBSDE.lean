@@ -71,6 +71,7 @@ import MVFBSDE.PartitionReliability
 import MVFBSDE.Examples.PartitionCoin
 import MVFBSDE.PaperSpec.NonUniform
 import MVFBSDE.Acceptance.NonUniform
+import MVFBSDE.Acceptance.LiteralCorrections
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs
