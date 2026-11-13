@@ -232,3 +232,10 @@ Each agent's feedback file is deleted once all its items are recorded here; git 
 - llm_claude-auditor-z.md, "show drops the sigma-algebra argument of StronglyMeasurable[m] / Measurable[m]" → skipped: duplicate of #607
 - llm_claude-auditor-z.md, "Corrected clause: help the reviewer judge an added hypothesis against what is necessary" → covered by #703 (folded into its body; related #631, #639)
 - llm_claude-auditor-z.md, "Totalised-operation finding hidden until the author stage" → created #702
+- cgall.md, "Mark a clause accepted only vacuously on part of its parameter range" → created #708 (related #684, #643, #641)
+- cgall.md, "Tell the author when the printed clause becomes accepted next to its restriction clauses" → commented on #684 (restriction implied by an accepted sibling)
+- bmrefute.md, "Record and check what a refutation's counterexample fixes before each threshold" → skipped: duplicate of #653 (class lemmas, quantifier order, owner decision)
+- bmrefute.md, "Show which refutations are kept in a weaker class beside a stronger one" → created #709
+- smallclaims.md, "Report which hypotheses of a proposition an accepted proof never uses" → skipped: duplicate of #654
+- smallclaims.md, "Existential claims: show that the extra conjuncts strengthen, not weaken" → created #710
+- smallclaims.md, "Long `check` runs block an agent's shell; offer a scoped check" → commented on #615 (assess only the named or changed claims)
