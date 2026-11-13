@@ -11,7 +11,7 @@ import MVFBSDEContinuous.PaperSpec.Section4
 Lemma A.3 of the paper (arXiv v3; the same number in the journal version), the a priori
 monotonicity estimate between the grid values of the solution of (1.1) and a solution of the
 scheme (2.1) on `π_N`. The inequality is `AprioriTimeErrorBound`; the statements are posed, as in
-Section 4, in a Brownian setting `S`, under (H.1) for `S.filtration` and (H.2), for every triple
+Section 4, in a Brownian setting, under (H.1) for its filtration and (H.2), for every triple
 that solves (1.1) and every solution of (2.1) driven by the grid values of the motion.
 -/
 
