@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import MVFBSDE.IntroEstimator
 import MVFBSDE.SpectralNorm
+import MVFBSDE.LiteralSpace
 
 /-!
 # Statements of Section 3
@@ -14,6 +15,12 @@ printed statement: the efficiency and the reliability of the estimator (3.1) (Th
 3.2), the dependence of the reliability constant (Remark 3.1), the equivalence of the estimator
 and the error, the auxiliary processes and the estimator written with them, and the reduction of
 (3.1) to the estimator (1.2) of the Introduction.
+
+A proposition with the suffix `_literal` is a printed claim read literally on `[0, T]`: the
+solution space of Definition 2.1 consists of step processes on `[0, T]` whose `M` and `M W^*` are
+martingales for the whole filtration (`Bridges.LiteralInSN`), and each grid `π_N` has its own
+driving martingale `W^N` on `[0, T]` (`Bridges.IsContinuousDriver`), the family `N ↦ W^N` being
+given with the space, the filtration and the generator, before the constants.
 
 A claim that needs adapted coefficients, which (H.1) does not state, has a proposition as printed
 and one with `Generator.IsAdapted` added (suffix `_adapted`). The dimensions `n, m, d` and `N`
@@ -207,5 +214,75 @@ def estimator_reduces_to_intro : Prop :=
         InSN0 P 𝓕 T N W (Tuple.ofTriple X Y Z) →
         estimator P T N ξ₀ gen W (Tuple.ofTriple X Y Z) =
           introEstimator P (fun k => gridTime T N k) ξ₀ gen W X Y Z
+
+/-- Theorem 3.2 (reliability of the estimator) as printed, read literally: the statement of
+`error_reliable_discrete_exp` for the solution space of Definition 2.1 on `[0, T]` and a family
+`N ↦ W^N` of driving martingales on `[0, T]`, one for each grid, given before `C` and `N₀`. -/
+def error_reliable_discrete_exp_literal : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
+      ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xa : ℝ → Ω → Vec n) (Ya : ℝ → Ω → Vec m) (Za : ℝ → Ω → Mat m d) (Ma : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) Xa Ya Za Ma →
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ≤
+          ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) as printed, read literally: the statement of
+`constant_dependence` for the solution space of Definition 2.1 on `[0, T]` and a family
+`N ↦ W^N` of driving martingales on `[0, T]`, given with the space and the generator, before
+`N₀`. -/
+def constant_dependence_literal : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
+      ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xa : ℝ → Ω → Vec n) (Ya : ℝ → Ω → Vec m) (Za : ℝ → Ω → Mat m d) (Ma : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) Xa Ya Za Ma →
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ≤
+          ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma)
+
+/-- The equivalence of the estimator and the error stated before Theorem 3.1, as printed, read
+literally: the statement of `estimator_equivalent_to_error` for the solution space of
+Definition 2.1 on `[0, T]` and a family `N ↦ W^N` of driving martingales on `[0, T]`, given
+before `C` and `N₀`. -/
+def estimator_equivalent_to_error_literal : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
+      ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xa : ℝ → Ω → Vec n) (Ya : ℝ → Ω → Vec m) (Za : ℝ → Ω → Mat m d) (Ma : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) Xa Ya Za Ma →
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma) / ENNReal.ofReal C ≤
+          errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ∧
+        errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ≤
+          ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma)
 
 end MVFBSDE.PaperSpec
