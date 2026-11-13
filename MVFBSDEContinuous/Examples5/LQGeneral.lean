@@ -9,8 +9,9 @@ import MVFBSDEContinuous.Examples5.LQGeneralTest
 /-!
 # The decoupling field and the mean of every solution of (5.1)
 
-For `c_g ≥ 0`, every solution `(X, Y, Z)` of the linear MV-FBSDE (5.1) (arXiv v3,
-lines 3264–3338) satisfies `Y_t = η_t X_t + ξ_t` almost surely, with `η`, `ξ` of (5.2), and
+Where `η` has no pole on `[0, T]` (for instance for `c_g ≥ 0`), every solution `(X, Y, Z)` of the
+linear MV-FBSDE (5.1) (arXiv v3, lines 3264–3338) satisfies `Y_t = η_t X_t + ξ_t` almost surely,
+with `η`, `ξ` of (5.2); where `η̄` has no pole on `[0, T]`,
 `𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α) ∫_0^t η̄}`.
 
 For an event `A ∈ 𝓕_t` the functions `x(u) = 𝔼[1_A X_u]`, `y(u) = 𝔼[1_A Y_u]` solve on `[t, T]`
@@ -20,7 +21,8 @@ decoupling (`linear_decouple`) gives `𝔼[1_A Y_t] = 𝔼[1_A (η_t X_t + ξ_t)
 `A ∈ 𝓕_t`. With `A = Ω` and `t = 0` the means solve the problem of `linear_mean`.
 
 * `lq_tested`: the tested equations.
-* `lq_decouple_of_nonneg`, `lq_mean_Y_of_nonneg`: the decoupling field (5.2) and the mean of `Y`.
+* `lq_decouple_of_den`, `lq_mean_Y_of_den`: the decoupling field (5.2) and the mean of `Y`, where
+  `η`, `η̄` have no pole on `[0, T]`; `lq_decouple_of_nonneg`, `lq_mean_Y_of_nonneg` for `c_g ≥ 0`.
 -/
 
 noncomputable section
@@ -154,10 +156,10 @@ theorem lq_tested {t : ℝ} (ht : t ∈ Icc 0 T) {A : Set Ω} (hA : MeasurableSe
       (Icc_subset_Icc ht.1 le_rfl)).integral_prod_right
     exact (intervalIntegrable_iff_integrableOn_Icc_of_le ht.2).2 this
 
-/-- For `c_g ≥ 0`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t` almost surely, for
-`t ∈ [0, T]`. -/
-theorem lq_decouple_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ}
-    (ht : t ∈ Icc 0 T) :
+/-- If `η` has no pole on `[0, T]`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t`
+almost surely, for `t ∈ [0, T]`. -/
+theorem lq_decouple_of_den (hcα : 0 < cα) (hcx : 0 < cx)
+    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) {t : ℝ} (ht : t ∈ Icc 0 T) :
     ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
       + lqXi cα cx h cg T (fun r => ∫ ω', Y r ω' 0 ∂P) t := by
   have hT : 0 ≤ T := ht.1.trans ht.2
@@ -181,7 +183,8 @@ theorem lq_decouple_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {
     have hk : ContinuousOn (fun v => h / cα * mY v * P.real A) (Icc t T) :=
       ((hmc.mono (Icc_subset_Icc ht.1 le_rfl)).const_smul (h / cα)).mul continuousOn_const
     have hd := linear_decouple (c := cα) (cx := cx) (cg := cg) ht.2
-      (fun r hr => lqEta_hasDerivAt hcα hcx hcg hr.2.le) (continuousOn_lqEta hcα hcx hcg t)
+      (fun r hr => lqEta_hasDerivAt_of_den hcα hcx (hη r ⟨ht.1.trans hr.1.le, hr.2.le⟩))
+      (continuousOn_lqEta_of_den hcα hcx fun r hr => hη r ⟨ht.1.trans hr.1, hr.2⟩)
       (lqEta_terminal hcα hcx) hk hI hF hB
     rw [hd, integral_add, integral_const_mul, setIntegral_const, smul_eq_mul]
     · simp only [lqXi]
@@ -201,6 +204,14 @@ theorem lq_decouple_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {
       (hsol.X_mem.adapted t ht)).const_mul _ |>.add stronglyMeasurable_const).aestronglyMeasurable
 
 /-- For `c_g ≥ 0`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t` almost surely, for
+`t ∈ [0, T]`. -/
+theorem lq_decouple_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ}
+    (ht : t ∈ Icc 0 T) :
+    ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
+      + lqXi cα cx h cg T (fun r => ∫ ω', Y r ω' 0 ∂P) t :=
+  lq_decouple_of_den hsol hcα hcx (fun _ hr => (lqEta_den_pos hcα hcx hcg hr.2).ne') ht
+
+/-- For `c_g ≥ 0`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t` almost surely, for
 every `t ∈ [0, T]`. -/
 theorem lq_decouple_of_cg_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) :
     ∀ t ∈ Set.Icc 0 T, ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
@@ -214,10 +225,10 @@ lemma lq_X_zero (hT : 0 ≤ T) : ∀ᵐ ω ∂P, X 0 ω 0 = x0 := by
   rw [h1, h2]
   simp [lqInit, Measure.restrict_singleton]
 
-/-- For `c_g ≥ 0`, every solution of (5.1) has `𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α) ∫_0^t η̄}` for
-`t ∈ [0, T]`. -/
-theorem lq_mean_Y_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ}
-    (ht : t ∈ Icc 0 T) :
+/-- If `η̄` has no pole on `[0, T]`, every solution of (5.1) has
+`𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α) ∫_0^t η̄}` for `t ∈ [0, T]`. -/
+theorem lq_mean_Y_of_den (hcα : 0 < cα) (hcx : 0 < cx)
+    (hη : ∀ r ∈ Icc 0 T, lqEtaBarDen cα cx h cg T r ≠ 0) {t : ℝ} (ht : t ∈ Icc 0 T) :
     ∫ ω, Y t ω 0 ∂P = x0 * lqEtaBar cα cx h cg T t
       * exp (-(1 / cα) * ∫ u in (0 : ℝ)..t, lqEtaBar cα cx h cg T u) := by
   have hT : 0 ≤ T := ht.1.trans ht.2
@@ -228,7 +239,16 @@ theorem lq_mean_Y_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t 
     rw [integral_congr_ae (lq_X_zero hsol hT)]
     simp
   rw [hp0] at hF0
-  exact linear_mean (c := cα) (h := h) hT (fun r hr => lqEtaBar_hasDerivAt hcα hcx hcg hr.2.le)
-    (continuousOn_lqEtaBar hcα hcx hcg 0) (lqEtaBar_terminal hcα hcx) hI0 hF0 hB0 t ht
+  exact linear_mean (c := cα) (h := h) hT
+    (fun r hr => lqEtaBar_hasDerivAt_of_den hcα hcx (hη r (Ioo_subset_Icc_self hr)))
+    (continuousOn_lqEtaBar_of_den hcα hcx hη) (lqEtaBar_terminal hcα hcx) hI0 hF0 hB0 t ht
+
+/-- For `c_g ≥ 0`, every solution of (5.1) has `𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α) ∫_0^t η̄}` for
+`t ∈ [0, T]`. -/
+theorem lq_mean_Y_of_nonneg (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ}
+    (ht : t ∈ Icc 0 T) :
+    ∫ ω, Y t ω 0 ∂P = x0 * lqEtaBar cα cx h cg T t
+      * exp (-(1 / cα) * ∫ u in (0 : ℝ)..t, lqEtaBar cα cx h cg T u) :=
+  lq_mean_Y_of_den hsol hcα hcx (fun _ hr => (lqEtaBar_den_neg hcα hcx hcg hr.2).ne) ht
 
 end MVFBSDE

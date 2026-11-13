@@ -11,17 +11,17 @@ import MVFBSDEContinuous.TimeError.Drift
 /-!
 # The control of every solution of (5.1)
 
-For `c_g ≥ 0`, every solution `(X, Y, Z)` of (5.1) (arXiv v3, lines 3264–3338) has `Z = σ η`
-`dt ⊗ dP`-almost everywhere on `[0, T] × Ω`.
+Where `η` has no pole on `[0, T]` (for instance for `c_g ≥ 0`), every solution `(X, Y, Z)` of
+(5.1) (arXiv v3, lines 3264–3338) has `Z = σ η` `dt ⊗ dP`-almost everywhere on `[0, T] × Ω`.
 
-With `M = ∫ Z dW`, the backward equation, the decoupling `Y = η X + ξ` (`lq_decouple_of_nonneg`)
+With `M = ∫ Z dW`, the backward equation, the decoupling `Y = η X + ξ` (`lq_decouple_of_den`)
 and the forward equation give, for `0 ≤ t ≤ u ≤ T`, almost surely
 `M_u - M_t - σ η_u (W_u - W_t) = -(η_u/c_α) ∫_t^u Y + (η_u - η_t) X_t + (ξ_u - ξ_t) + ∫_t^u f`,
 whose second moment is `O((u - t) 𝔼 ∫_t^u (|X|² + |Y|²) + (u - t)²)`, since `η` and `ξ` are
 Lipschitz on `[0, T]` and `𝔼|X_t|²` is bounded. `ae_eq_of_increment_bound` concludes.
 
 * `abs_sub_le_of_hasDerivAt`: a mean value bound.
-* `lq_Z_of_nonneg`: the control.
+* `lq_Z_of_den`, `lq_Z_of_nonneg`: the control.
 -/
 
 noncomputable section
@@ -204,9 +204,10 @@ lemma lq_Y_repr {t : ℝ} (ht : t ∈ Icc 0 T) :
   rw [e2]
   simp [lqGenerator]
 
-/-- For `c_g ≥ 0`, `η` is bounded and Lipschitz on `[0, T]`, the mean of `Y` is bounded there, and
-`ξ` (built from the mean of `Y`) is Lipschitz there. -/
-lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) :
+/-- If `η` has no pole on `[0, T]`, `η` is bounded and Lipschitz there, the mean of `Y` is
+bounded there, and `ξ` (built from the mean of `Y`) is Lipschitz there. -/
+lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx)
+    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) :
     ∃ A L L' Mm : ℝ, 0 ≤ A ∧ 0 ≤ L ∧ 0 ≤ L' ∧ 0 ≤ Mm ∧
       (∀ r ∈ Icc 0 T, |lqEta cα cx cg T r| ≤ A) ∧
       (∀ r ∈ Icc 0 T, |∫ ω, Y r ω 0 ∂P| ≤ Mm) ∧
@@ -219,7 +220,7 @@ lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg)
   set m : ℝ → ℝ := fun r => ∫ ω, Y r ω 0 ∂P
   set p : ℝ → ℝ := fun r => ∫ ω, X r ω 0 ∂P
   obtain ⟨hpc, hmc, hp', hm'⟩ := lq_means_deriv hsol hT
-  have hηc : ContinuousOn η (Icc 0 T) := continuousOn_lqEta hcα hcx hcg 0
+  have hηc : ContinuousOn η (Icc 0 T) := continuousOn_lqEta_of_den hcα hcx hη
   obtain ⟨A, hA0, hA⟩ := exists_abs_le_of_continuousOn hηc
   obtain ⟨Mm, hM0, hM⟩ := exists_abs_le_of_continuousOn hmc
   obtain ⟨L, hL0, hL⟩ := exists_abs_le_of_continuousOn (f := fun r => η r ^ 2 / cα - cx)
@@ -227,7 +228,7 @@ lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg)
   have hξeq : ∀ r ∈ Icc 0 T, lqXi cα cx h cg T m r = m r - η r * p r := by
     intro r hr
     obtain ⟨-, -, -, hXi, -⟩ := lq_tested hsol hr (A := univ) MeasurableSet.univ
-    have := integral_congr_ae (lq_decouple_of_nonneg hsol hcα hcx hcg hr)
+    have := integral_congr_ae (lq_decouple_of_den hsol hcα hcx hη hr)
     rw [integral_add ((hXi r hr).const_mul _) (integrable_const _), integral_const_mul,
       integral_const, probReal_univ, one_smul] at this
     simp only [m, p, η] at this ⊢
@@ -241,16 +242,20 @@ lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg)
   obtain ⟨L', hL'0, hL'⟩ := exists_abs_le_of_continuousOn hf'c
   refine ⟨A, L, L', Mm, hA0, hL0, hL'0, hM0, hA, hM, fun t u ht hu htu => ?_,
     fun t u ht hu htu => ?_⟩
-  · exact abs_sub_le_of_hasDerivAt hηc (fun x hx => lqEta_hasDerivAt hcα hcx hcg hx.2.le)
+  · exact abs_sub_le_of_hasDerivAt hηc
+      (fun x hx => lqEta_hasDerivAt_of_den hcα hcx (hη x (Ioo_subset_Icc_self hx)))
       (fun x hx => hL x (Ioo_subset_Icc_self hx)) ht hu htu
   · rw [hξeq u hu, hξeq t ht]
     refine abs_sub_le_of_hasDerivAt (f := fun r => m r - η r * p r) (f' := f')
       (hmc.sub (hηc.mul hpc)) (fun x hx => ?_) (fun x hx => hL' x (Ioo_subset_Icc_self hx))
       ht hu htu
-    exact (hm' x hx).sub ((lqEta_hasDerivAt hcα hcx hcg hx.2.le).mul (hp' x hx))
+    exact (hm' x hx).sub
+      ((lqEta_hasDerivAt_of_den hcα hcx (hη x (Ioo_subset_Icc_self hx))).mul (hp' x hx))
 
-/-- The increments of `M = ∫ Z dW` against `σ η_u (W_u - W_t)`, for `c_g ≥ 0`. -/
-theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) :
+/-- The increments of `M = ∫ Z dW` against `σ η_u (W_u - W_t)`, where `η` has no pole on
+`[0, T]`. -/
+theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
+    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) :
     ∃ K : ℝ, 0 ≤ K ∧ ∃ G : ℝ → ℝ, MonotoneOn G (Icc 0 T) ∧ ∀ t u, 0 ≤ t → t ≤ u → u ≤ T →
       ∫⁻ ω, (‖S.itoIntegral hsol.Z_mem u ω 0 - S.itoIntegral hsol.Z_mem t ω 0
         - ∑ l : Fin 1, (fun r (_ : Fin 1) => s * lqEta cα cx cg T r) u l
@@ -260,7 +265,7 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0
   set m : ℝ → ℝ := fun r => ∫ ω, Y r ω 0 ∂P
   set ξ := lqXi cα cx h cg T m
   obtain ⟨A, L, L', Mm, hA0, hL0, hL'0, hM0, hA, hM, hLη, hLξ⟩ :=
-    lq_regular hsol hT.le hcα hcx hcg
+    lq_regular hsol hT.le hcα hcx hη
   obtain ⟨B, hB0, hB⟩ := lq_X_sq_bound hsol hT.le hcα
   obtain ⟨-, hmc, -, -⟩ := lq_means_deriv hsol hT.le
   -- the energy
@@ -336,8 +341,8 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0
         + 4 * ENNReal.ofReal (a2 * δ ^ 2) * (‖X t ω 0‖₊ : ℝ≥0∞) ^ 2
         + 4 * (ENNReal.ofReal (a3 * δ ^ 2) + ENNReal.ofReal (2 * a5 * δ ^ 2)) := by
     filter_upwards [lq_X_repr hsol ht', lq_X_repr hsol hu', lq_Y_repr hsol ht',
-      lq_Y_repr hsol hu', lq_decouple_of_nonneg hsol hcα hcx hcg ht',
-      lq_decouple_of_nonneg hsol hcα hcx hcg hu', contW_ae_eq S t, contW_ae_eq S u, hYi, hXi]
+      lq_Y_repr hsol hu', lq_decouple_of_den hsol hcα hcx hη ht',
+      lq_decouple_of_den hsol hcα hcx hη hu', contW_ae_eq S t, contW_ae_eq S u, hYi, hXi]
       with ω hXt hXu hYt hYu hDt hDu hWt hWu hYω hXω
     set f : ℝ → ℝ := fun v => cx * X v ω 0 + h / cα * m v
     have hfω : IntegrableOn f (Icc 0 T) := (hXω.const_mul cx).add (hmi.const_mul _)
@@ -514,16 +519,17 @@ lemma measurable_lqEta : Measurable (lqEta cα cx cg T) := by
   unfold lqEta
   fun_prop
 
-/-- For `c_g ≥ 0`, every solution of (5.1) has `Z = σ η`, `dt ⊗ dP`-almost everywhere on
-`[0, T] × Ω`. -/
-theorem lq_Z_of_nonneg (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) :
+/-- If `η` has no pole on `[0, T]`, every solution of (5.1) has `Z = σ η`, `dt ⊗ dP`-almost
+everywhere on `[0, T] × Ω`. -/
+theorem lq_Z_of_den (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
+    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) :
     ∀ᵐ p ∂(P.prod (volume.restrict (Icc 0 T))),
       Z p.2 p.1 = oneMat (s * lqEta cα cx cg T p.2) := by
-  obtain ⟨K, hK, G, hG, hR⟩ := lq_increment_bound hsol hT hcα hcx hcg
+  obtain ⟨K, hK, G, hG, hR⟩ := lq_increment_bound hsol hT hcα hcx hη
   have hcm : Measurable fun r (_ : Fin 1) => s * lqEta cα cx cg T r :=
     measurable_pi_lambda _ fun _ => measurable_lqEta.const_mul s
   have hc : ContinuousOn (fun r (_ : Fin 1) => s * lqEta cα cx cg T r) (Icc 0 T) :=
-    continuousOn_pi.2 fun _ => (continuousOn_lqEta hcα hcx hcg 0).const_smul s
+    continuousOn_pi.2 fun _ => (continuousOn_lqEta_of_den hcα hcx hη).const_smul s
   filter_upwards [ItoStep.ae_eq_of_increment_bound S hT hsol.Z_mem 0 hcm hc hK hG hR]
     with p hp
   ext ⟨i, j⟩
@@ -531,4 +537,12 @@ theorem lq_Z_of_nonneg (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤
   obtain rfl := Subsingleton.elim j 0
   rw [hp 0]
   simp [oneMat, Mat.identity]
+
+/-- For `c_g ≥ 0`, every solution of (5.1) has `Z = σ η`, `dt ⊗ dP`-almost everywhere on
+`[0, T] × Ω`. -/
+theorem lq_Z_of_nonneg (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) :
+    ∀ᵐ p ∂(P.prod (volume.restrict (Icc 0 T))),
+      Z p.2 p.1 = oneMat (s * lqEta cα cx cg T p.2) :=
+  lq_Z_of_den hsol hT hcα hcx fun _ hr => (lqEta_den_pos hcα hcx hcg hr.2).ne'
+
 end MVFBSDE

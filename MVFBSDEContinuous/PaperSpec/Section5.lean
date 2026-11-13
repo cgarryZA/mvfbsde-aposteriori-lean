@@ -96,6 +96,19 @@ def lq_decouple_nonneg_cg : Prop :=
       ∀ t ∈ Set.Icc 0 T, ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
         + lqXi cα cx h cg T (fun r => ∫ ω', Y r ω' 0 ∂P) t
 
+/-- The affine decoupling field (5.2) (lines 3310–3322), where `η` has no pole: `lq_decouple`
+with the hypothesis `0 < c_α r cosh(rT) + c_g sinh(rT)`, `r = √(c_x/c_α)`, which says exactly
+that the denominator of `η` does not vanish on `[0, T]`. It holds for every `T > 0` exactly when
+`c_g ≥ -c_α r = -√(c_α c_x)`, so in particular when `c_g ≥ 0`. -/
+def lq_decouple_eta_no_pole : Prop :=
+  ∀ x0 T cα s cx h cg : ℝ, 0 < x0 → 0 < T → 0 < cα → 0 < s → 0 < cx → 0 < h →
+    0 < cα * √(cx / cα) * Real.cosh (√(cx / cα) * T) + cg * Real.sinh (√(cx / cα) * T) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P 1) (X Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1),
+      SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →
+      ∀ t ∈ Set.Icc 0 T, ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
+        + lqXi cα cx h cg T (fun r => ∫ ω', Y r ω' 0 ∂P) t
+
 /-- The mean of `Y` (lines 3323–3334): every solution of (5.1) satisfies, for all `t ∈ [0, T]`,
 `𝔼[Y_t] = x_0 η̄_t exp(-(1/c_α) ∫_0^t η̄_u du)` with `η̄ = lqEtaBar` (the printed `C = C_x`
 read as `c_x`). -/
@@ -117,6 +130,20 @@ def lq_mean_Y_nonneg_cg : Prop :=
       ∀ t ∈ Set.Icc 0 T, ∫ ω, Y t ω 0 ∂P = x0 * lqEtaBar cα cx h cg T t
         * Real.exp (-(1 / cα) * ∫ u in (0 : ℝ)..t, lqEtaBar cα cx h cg T u)
 
+/-- The mean of `Y` (lines 3323–3334), where `η̄` has no pole: `lq_mean_Y` with the hypothesis
+`0 < c_α ρ cosh(ρT) + (c_g - h̄/2) sinh(ρT)`, `ρ = √((h̄/(2c_α))² + c_x/c_α)`, which says exactly
+that the denominator of `η̄` does not vanish on `[0, T]`. It holds for every `T > 0` exactly when
+`c_g ≥ h̄/2 - c_α ρ = h̄/2 - √(h̄²/4 + c_α c_x)`, so in particular when `c_g ≥ 0`. -/
+def lq_mean_Y_etabar_no_pole : Prop :=
+  ∀ x0 T cα s cx h cg : ℝ, 0 < x0 → 0 < T → 0 < cα → 0 < s → 0 < cx → 0 < h →
+    0 < cα * √((h / (2 * cα)) ^ 2 + cx / cα) * Real.cosh (√((h / (2 * cα)) ^ 2 + cx / cα) * T)
+      + (cg - h / 2) * Real.sinh (√((h / (2 * cα)) ^ 2 + cx / cα) * T) →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P 1) (X Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1),
+      SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →
+      ∀ t ∈ Set.Icc 0 T, ∫ ω, Y t ω 0 ∂P = x0 * lqEtaBar cα cx h cg T t
+        * Real.exp (-(1 / cα) * ∫ u in (0 : ℝ)..t, lqEtaBar cα cx h cg T u)
+
 /-- The control of (5.1) (lines 3335–3338): for every solution of (5.1), `Z_t = σ η_t`, for
 `dt ⊗ dP`-almost every `(t, ω) ∈ [0, T] × Ω`. -/
 def lq_Z : Prop :=
@@ -131,6 +158,17 @@ def lq_Z : Prop :=
 `0 ≤ c_g`. -/
 def lq_Z_nonneg_cg : Prop :=
   ∀ x0 T cα s cx h cg : ℝ, 0 < x0 → 0 < T → 0 < cα → 0 < s → 0 < cx → 0 < h → 0 ≤ cg →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P 1) (X Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1),
+      SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →
+      ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc 0 T))),
+        Z p.2 p.1 = oneMat (s * lqEta cα cx cg T p.2)
+
+/-- The control of (5.1) (lines 3335–3338), where `η` has no pole: `lq_Z` with the hypothesis
+`0 < c_α r cosh(rT) + c_g sinh(rT)`, `r = √(c_x/c_α)`, of `lq_decouple_eta_no_pole`. -/
+def lq_Z_eta_no_pole : Prop :=
+  ∀ x0 T cα s cx h cg : ℝ, 0 < x0 → 0 < T → 0 < cα → 0 < s → 0 < cx → 0 < h →
+    0 < cα * √(cx / cα) * Real.cosh (√(cx / cα) * T) + cg * Real.sinh (√(cx / cα) * T) →
     ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
       (S : BrownianSetting P 1) (X Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1),
       SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →

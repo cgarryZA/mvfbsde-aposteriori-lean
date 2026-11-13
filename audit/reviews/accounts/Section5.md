@@ -320,3 +320,81 @@ implicitly by the paper: Section 5.1 says (5.1) satisfies (H.1) with `α = c_g`,
 of negative `c_g` where the printed formulas still make sense (the reviewer's calculation, not
 checked in Lean). The review report is kept under `audit/reviews/pending/` (a "narrower" verdict
 cannot be promoted, MachineChecked #639).
+
+## The range of `c_g`: where `η`, `η̄` have no pole
+
+Write `r = √(c_x/c_α)`, `a = c_α r = √(c_α c_x)`, `ρ = √((h̄/(2c_α))² + c_x/c_α)`, `τ = T - t`.
+The denominators of the printed `η` and `η̄` (`lqEtaDen`, `lqEtaBarDen`) are, in hyperbolic form
+(`lqEtaDen_eq`, `lqEtaBarDen_eq`),
+
+- `η`: `2 e^{rτ} (a cosh(rτ) + c_g sinh(rτ))`;
+- `η̄`: `-(2/c_α) e^{ρτ} (c_α ρ cosh(ρτ) + (c_g - h̄/2) sinh(ρτ))`.
+
+Both are affine in `e^{2rτ}` (resp. `e^{2ρτ}`), nonzero at `τ = 0`, so they vanish nowhere on
+`[0, T]` exactly when they do not vanish at `t = 0` (`lqEta_noPole_iff`, `lqEtaBar_noPole_iff`):
+
+- `η` has no pole on `[0, T]` iff `0 < a cosh(rT) + c_g sinh(rT)`, i.e. `c_g > -a coth(rT)`;
+- `η̄` has no pole on `[0, T]` iff `0 < c_α ρ cosh(ρT) + (c_g - h̄/2) sinh(ρT)`, i.e.
+  `c_g > h̄/2 - c_α ρ coth(ρT)`.
+
+Horizon-free (`lqEta_noPole_forall_iff`, `lqEtaBar_noPole_forall_iff`): `η` has no pole for any
+`T` iff `c_g ≥ -a`; `η̄` iff `c_g ≥ h̄/2 - c_α ρ = h̄/2 - √(h̄²/4 + c_α c_x)` (the smaller root of
+`e² - h̄ e - c_α c_x`; closer to zero than `-a` since `h̄ > 0`). This confirms the reviewer's
+calculation; for a fixed `T` the condition is strictly weaker (`coth > 1`).
+
+**Where the earlier proofs used `0 ≤ c_g`.** Only through the nonvanishing of these denominators:
+`lqEta_hasDerivAt`, `lqEtaBar_hasDerivAt` and the continuity lemmas (no sign of `η`, no bound on
+a kernel used `0 ≤ c_g`). The decoupling, the control and the mean now take the nonvanishing on
+`[0, T]` as their hypothesis (`lq_decouple_of_den`, `lq_Z_of_den`, `lq_mean_Y_of_den`); the
+`c_g ≥ 0` versions are corollaries. The decoupling and the control need `η` only, the mean `η̄`
+only.
+
+**New clauses** (each the printed claim plus the condition, `corrects: as printed`, accepted):
+`lq_decouple_eta_no_pole`, `lq_Z_eta_no_pole` (hypothesis on `η`), `lq_mean_Y_etabar_no_pole`
+(hypothesis on `η̄`). The hypothesis is stated in the hyperbolic form above, a closed condition
+on the parameters; `lqEta_noPole_iff` and `lqEtaBar_noPole_iff` show it says exactly that the
+printed formula has no pole on `[0, T]`, so the formulas take no junk value under it. The `c_g ≥ 0`
+clauses are kept. Witnesses: `lq_eta_no_pole_hypotheses` (`c_g = -4 < 0`: `x_0 = T = c_α = 1`,
+`σ = 0.7`, `c_x = 16`, `h̄ = 6`, where `η ≡ -4`, the horizon-free boundary `c_g = -a`; solution
+`lqnSolution_solves`, `Examples5/LQNegative.lean`, from the general constant-`η` solution
+`lqgSolution_solves`, `Examples5/LQSolutionRate.lean`) and `lq_mean_Y_etabar_no_pole_hypotheses`
+(the `c_g = 2` solution).
+
+**The printed mean formula is false** (`lq_mean_Y_neg_cg : ¬ PaperSpec.lq_mean_Y`, a `refute` on
+the "as printed" clause). At the witness parameters above (`c_g = -4`), (5.1) has a solution, and
+`η̄` has a pole in `(0, 1)` (`lq_neg_cg_etabar_pole`; explicitly at `t* = 1 - ln 6/10`). The means
+are `p_t = A e^{2t} + B e^{-8t}`, `m_t = -2A e^{2t} + 8B e^{-8t}`, `B = 1/(1 - 6e^{-10})`,
+`A = -6e^{-10}B`; so `𝔼[Y_1] = m_1 = 20Be^{-8} > 0`, while the printed right side at `t = T` is
+`x_0 η̄_T e^{…} = c_g e^{…} < 0`. The refutation uses only `η̄_T = c_g` and the positivity of the
+exponential: whatever value is given to the divergent `∫_0^1 η̄`, the sign is wrong, so it does
+not rest on Lean's `x/0 = 0`. It holds in every Brownian setting of dimension one, on the
+complete space of `exists_complete_setting`; the solution is built from the continuous version
+of `W` and constant integrands, so the remarks on the filtration made for `lq_true_error` apply
+unchanged. Generally: when `η` has no pole and `η̄` has one at `t* ∈ (0, T)`, `p` changes sign at
+`t*` and the printed formula fails for `t ∈ [t*, T]` (it holds on `[0, t*)`); this general
+statement is argued, not proved in Lean.
+
+**The printed decoupling and control, outside the range (argued, not in Lean).** If `η` has a
+pole at `t* ∈ [0, T)` (always simple, since numerator and denominator of the Möbius form do not
+vanish together), then for every solution the decoupling holds on `(t*, T]` (the proof uses `η`
+only on `[t, T]`), and the argument of `lq_Z_of_den` on `[t, T]`, `t > t*`, would give `Z = ση`
+a.e. there; `∫_{t*}^T η² = ∞` then contradicts `Z ∈ ℳ²` because `σ > 0`. So (5.1) has no solution
+of the paper's class, and the printed `lq_decouple`, `lq_Z` hold vacuously there: they are true
+as printed for every real `c_g` on this argument, and cannot be refuted. The no-pole clauses are
+therefore not corrections of a false claim but the part proved in Lean. Formalising the
+non-existence needs `ItoStep.ae_eq_of_increment_bound` on a subinterval `[t, T]` and the
+divergence of `∫ η²` at a simple pole; not done. Where `η` has a pole, `lq_mean_Y` holds
+vacuously by the same argument; it fails where `η` has none and `η̄` has one in `(0, T)`, as
+above. If `η̄` vanishes at `t = 0` exactly, the mean problem has no solution (`x_0 > 0`), so
+again none of (5.1).
+
+Status words: `machinechecked check` (below in the commit) is the record; the reviewers are AI
+models of the author's family, so any "accepted" is not a human review, and these new clauses
+have not been reviewed.
+
+**Maintainer's note on the clause kinds.** For the decoupling field and `Z = ση` the printed
+clauses are argued true for every `c_g` (where `η` has a pole in `[0, T)`, `Z = ση` would not be
+square integrable, so (5.1) has no solution and the claims hold vacuously; not yet in Lean). Their
+`c_g ≥ 0` and no-pole clauses are therefore restrictions of claims believed true, not
+corrections, and carry no `corrects` mark; they are named "restricted to …". For the mean of `Y`
+the printed clause is refuted (`lq_mean_Y_neg_cg`), so its two clauses remain corrections.

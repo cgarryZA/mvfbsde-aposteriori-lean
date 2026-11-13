@@ -192,3 +192,29 @@ Routes (the review on branch `review/section5-proofs-2026-11-12`, §3–4):
   Itô integral of a deterministic non-constant integrand; with `σ = 0` (allowed by the statements)
   and `𝓕_0`-measurable `v_0`, a witness is deterministic in time: `V = 𝔼v_0 + e^{-A(t)}(v_0 - 𝔼v_0)`,
   `Y² = a(t)(V - 𝔼V)`, `Z = 0`, `X = x_0 + ∫ V`.
+
+## The range of `c_g` (decoupling, mean, control)
+
+The `0 ≤ c_g` of the earlier proofs entered only through the nonvanishing of the denominators of
+`η` and `η̄` (`lqEta_den_pos`, `lqEtaBar_den_neg`). The proofs are now stated under that
+nonvanishing on `[0, T]` (`lq_decouple_of_den`, `lq_Z_of_den`, `lq_mean_Y_of_den`), and the
+condition is solved exactly (`Examples5/LQGeneralODE.lean`): with `r = √(c_x/c_α)`,
+`ρ = √((h̄/(2c_α))² + c_x/c_α)`,
+
+- `η` has no pole on `[0, T]` iff `0 < c_α r cosh(rT) + c_g sinh(rT)` (`lqEta_noPole_iff`); on
+  every horizon iff `c_g ≥ -c_α r = -√(c_α c_x)` (`lqEta_noPole_forall_iff`);
+- `η̄` has no pole on `[0, T]` iff `0 < c_α ρ cosh(ρT) + (c_g - h̄/2) sinh(ρT)`
+  (`lqEtaBar_noPole_iff`); on every horizon iff `c_g ≥ h̄/2 - c_α ρ` (`lqEtaBar_noPole_forall_iff`).
+
+Clauses `lq_decouple_eta_no_pole`, `lq_Z_eta_no_pole`, `lq_mean_Y_etabar_no_pole`
+(`Acceptance/Section5Poles.lean`) are proved; witness at `c_g = -4` for the first two
+(`Examples5/LQSolutionRate.lean`: (5.1) at `x_0 = T = c_α = 1`, `c_x = k²`, `c_g = k` is solved
+by `X = p + U`, `Y = m + kU`, `Z = kσ` for any real `k` and any solution `(p, m)` of the mean
+problem; `Examples5/LQNegative.lean`: `k = -4`, `h̄ = 6`). The printed mean formula is refuted
+there (`lq_mean_Y_neg_cg`): `𝔼[Y_1] > 0 > c_g e^{…}`, independent of the junk value of the
+divergent integral.
+
+Printed `lq_decouple`, `lq_Z` outside the range: no solution of (5.1) exists when `η` has a pole
+in `[0, T)` (`Z = ση` a.e. on `(t*, T]` is not square integrable), so they hold vacuously; argued
+in `accounts/Section5.md`, not formalised. What it needs: `ItoStep.ae_eq_of_increment_bound` and
+`lq_increment_bound` on a subinterval `[t, T]`, and `∫_{t*}^T η² = ∞` at the simple pole.
