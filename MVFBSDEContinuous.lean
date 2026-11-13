@@ -45,6 +45,7 @@ import MVFBSDEContinuous.Acceptance.Section4PrintedLoss
 import MVFBSDEContinuous.Examples.SignDriver
 import MVFBSDEContinuous.Acceptance.PrintedRefutationsLiteral
 import MVFBSDEContinuous.Bridges.LiteralBrownian
+import MVFBSDEContinuous.Acceptance.LiteralCorrectionWitnesses
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 

@@ -85,6 +85,24 @@ members, `u` solving (2.1) on the grid values of `W N`. Refutations: `futureGrow
 `N ↦ S.signDriver N`, the step extensions of the zero tuple and of `shiftTuple p`. Witness:
 `error_reliable_discrete_exp_literal_hypotheses` (and the two that reuse it).
 
+### The corrected clauses read literally (`*_literal_adapted`)
+
+For Corollary 2.2, Theorem 3.2, Remark 3.1 and the equivalence sentence, the literal clause with
+`Generator.IsAdapted` added after (H.1), named "with adapted coefficients, read literally" and
+correcting the literal clause. Each is proved from the grid clause with adapted coefficients
+(`MVFBSDE/Acceptance/LiteralCorrections.lean`): literal members are grid members and a driver on
+`[0, T]` restricts to a grid driver, and the grid constants serve every grid driver. Witnesses
+(`MVFBSDEContinuous/Acceptance/LiteralCorrectionWitnesses.lean`): the adapted generator
+`cGrowthGenerator 0` (`b = 0`, `σ = -z`, `f = x`, `g = x`) on the completed Wiener space, the
+drivers `N ↦ S.signDriver N`, and on every grid the deterministic literal solution `X = 1`,
+`Y_i = 1 + (N - i) τ_N`, `Z = 0`, `M = 0`.
+
+No such clause is stated for Theorem 2.5 or for Proposition 2.1: Theorem 2.5's existence half
+read literally does not follow from the grid one, and on the Brownian filtration the literal
+existence statements fail even with adapted data (`linear_existence_grid_not_literal`, for
+(2.3) at `λ = 0` with a source); Proposition 2.1's claim had no proved correction for its
+journal printing already.
+
 ### The drivers of the refutations
 
 `S.signDriver N` (`MVFBSDEContinuous/Examples/SignDriver.lean`) is defined for every `N` before

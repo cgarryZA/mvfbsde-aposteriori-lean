@@ -285,4 +285,69 @@ def estimator_equivalent_to_error_literal : Prop :=
           ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
             (Bridges.literalTuple T N Xa Ya Za Ma)
 
+/-- The statement of `error_reliable_discrete_exp_literal` for generators that are also adapted
+(`Generator.IsAdapted`): the correction of the literal reading. -/
+def error_reliable_discrete_exp_literal_adapted : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted 𝓕 T →
+      ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xa : ℝ → Ω → Vec n) (Ya : ℝ → Ω → Vec m) (Za : ℝ → Ω → Mat m d) (Ma : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) Xa Ya Za Ma →
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ≤
+          ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma)
+
+/-- The statement of `constant_dependence_literal` for generators that are also adapted
+(`Generator.IsAdapted`): the correction of the literal reading. -/
+def constant_dependence_literal_adapted : Prop :=
+  ∀ T : ℝ, 0 < T → ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ), ∃ C : ℝ, 0 < C ∧
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ G : Matrix (Fin m) (Fin n) ℝ,
+      specNorm G = κ → (n ≤ m → specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+      (m ≤ n → specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted 𝓕 T →
+      ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+      ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xa : ℝ → Ω → Vec n) (Ya : ℝ → Ω → Vec m) (Za : ℝ → Ω → Mat m d) (Ma : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) Xa Ya Za Ma →
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ≤
+          ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma)
+
+/-- The statement of `estimator_equivalent_to_error_literal` for generators that are also adapted
+(`Generator.IsAdapted`): the correction of the literal reading. -/
+def estimator_equivalent_to_error_literal_adapted : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted 𝓕 T →
+      ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xa : ℝ → Ω → Vec n) (Ya : ℝ → Ω → Vec m) (Za : ℝ → Ω → Mat m d) (Ma : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) Xa Ya Za Ma →
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesScheme P T N ξ₀ gen (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma) / ENNReal.ofReal C ≤
+          errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ∧
+        errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M) ≤
+          ENNReal.ofReal C * estimator P T N ξ₀ gen (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N Xa Ya Za Ma)
+
 end MVFBSDE.PaperSpec

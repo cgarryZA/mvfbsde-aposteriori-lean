@@ -572,4 +572,28 @@ def wp_bwd_imp_literal : Prop :=
         (Bridges.literalTuple T N X' Y' Z' M') →
       (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M')
 
+/-- The statement of `uniqueness_bwd_imp_literal` for generators that are also adapted
+(`Generator.IsAdapted`): the correction of the literal reading. -/
+def uniqueness_bwd_imp_literal_adapted : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+  ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+  ∀ (𝓕 : Filtration ℝ m0) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+    gen.IsMeasurable (m0 := m0) T → MonotonicityH1 P T gen G α β₁ β₂ →
+    LipschitzH1 P T gen L → CoeffIntegrability P 𝓕 T gen → gen.IsAdapted 𝓕 T →
+  ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧
+  ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+  ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ s : Sources Ω n m d N, s.Admissible P 𝓕 T N →
+  ∀ ξ₀ : Ω → Vec n, MemL2At P (𝓕 0) ξ₀ →
+  ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m)
+    (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d) (M' : ℝ → Ω → Vec m),
+    Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N (W N))
+      (Bridges.literalTuple T N X Y Z M) →
+    Bridges.LiteralInSN P 𝓕 T N (W N) X' Y' Z' M' →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N (W N))
+      (Bridges.literalTuple T N X' Y' Z' M') →
+    (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M')
+
 end MVFBSDE.PaperSpec
