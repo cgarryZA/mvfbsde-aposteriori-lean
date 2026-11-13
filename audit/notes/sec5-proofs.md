@@ -20,6 +20,12 @@ are by AI reviewers of the author's family, not human reviews.
 
 ## The rate of (5.5): refuted in Lean
 
+Second refutation, on a fixed family: `MVFBSDE.Acceptance.lq_true_error_bounded`
+(`MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`, `Examples5/LQEuler.lean`; axioms
+`propext`, `Classical.choice`, `Quot.sound`; not reviewed), `ŷ ≡ -5`, `ẑ ≡ 0` for every `N`, the
+margin at `t_N` at least `1/N`. The account in `audit/reviews/accounts/Section5.md` gives the
+steps. The first refutation, below, uses the growing family.
+
 `MVFBSDE.Acceptance.lq_true_error : ¬ PaperSpec.lq_true_error`
 (`MVFBSDEContinuous/Acceptance/Section5Rate.lean`; axioms `propext`, `Classical.choice`,
 `Quot.sound`; not reviewed), along the route below with the family `ŷ ≡ -N⁴`, `ẑ ≡ 0`,

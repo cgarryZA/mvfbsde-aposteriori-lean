@@ -116,8 +116,10 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   constants. Proved: (H.2) for the first example, Euler = Milstein, the estimator formula (5.6),
   the parameters, the terminal-loss formulas (5.10), (5.12). Stated, not proved (need Itô's
   formula and uniqueness): the decoupling field, the mean of `Y`, `Z`, the true-error formula,
-  `Y¹ = Z¹ = 0`, the Riccati form, the reduction. Candidate, not established: the true-error
-  formula's `O(N^{-2})` may be only `O(N^{-1})`. The reduced Cucker–Smale system is the author's
+  `Y¹ = Z¹ = 0`, the Riccati form, the reduction. The true-error formula's `O(N^{-2})`
+  is refuted in Lean (no `refute` mark, not reviewed; FINDINGS item 15): with a growing family
+  (`lq_true_error`) and with the fixed family `ŷ ≡ -5`, `ẑ ≡ 0`, the margin at least `1/N`
+  (`lq_true_error_bounded`). `lq_true_error_relative` is not proved. The reduced Cucker–Smale system is the author's
   derivation (the paper does not print it): a reviewer must check it. Equation numbers of
   Section 5 counted by hand; the inventory titles' (5.4) for the Cucker–Smale system is (5.8).
 - **Second reading of the ledger** (`audit/reviews/second-reading-2026-11-12.md`, a non-blind

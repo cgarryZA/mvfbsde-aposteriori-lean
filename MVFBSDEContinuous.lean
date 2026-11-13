@@ -23,6 +23,8 @@ import MVFBSDEContinuous.Acceptance.Section4Dependence
 import MVFBSDEContinuous.PaperSpec.Section5
 import MVFBSDEContinuous.Acceptance.Section5
 import MVFBSDEContinuous.Acceptance.Section5Rate
+import MVFBSDEContinuous.Examples5.LQEuler
+import MVFBSDEContinuous.Acceptance.Section5RateBounded
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

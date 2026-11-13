@@ -150,15 +150,29 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     numerical solution, `c_g ≥ 0`) says. A Lean refutation needs an explicit solution of (5.1)
     at these parameters (pathwise: an Ornstein–Uhlenbeck process, since `η` is constant) and a
     lower bound on the Euler weak error; `audit/notes/sec5-proofs.md` gives the route.
-    Status: refuted in Lean (`MVFBSDE.Acceptance.lq_true_error : ¬ PaperSpec.lq_true_error`,
-    `MVFBSDEContinuous/Acceptance/Section5Rate.lean`) at these parameters with the family
-    `ŷ_i ≡ -N⁴`, `ẑ_i ≡ 0` (a growing family, which keeps the Lean bounds crude: the right side
-    exceeds the left by at least `5 lqA (N² - 2) - 20κ`); the bounded family above is evidence
-    only. Axioms `propext`, `Classical.choice`, `Quot.sound`; not yet reviewed. The clause
-    carries no `refute` mark yet, for two reasons: the family grows with `N` (`ŷ ≡ -N⁴`), which
-    the encoding allows but a reviewer must judge against the paper's "a given numerical
-    solution" (the bounded family `ŷ ≡ -5` would settle it). The filtration is no longer an
-    obstacle: the Lean filtration is the paper's under either reading (item 3).
+    Status: refuted in Lean twice, at these parameters, with axioms `propext`,
+    `Classical.choice`, `Quot.sound`; neither proof is reviewed. (a) **On a fixed family**:
+    `MVFBSDE.Acceptance.lq_true_error_bounded : ¬ PaperSpec.lq_true_error`
+    (`MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`), with `ŷ_i ≡ -5`, `ẑ_i ≡ 0` (all
+    weights `-5`, resp. `0`, on `K_N = 3` indicators) for every `N`, so the counterexample does
+    not use a family that changes with `N`. For `N ≥ 8` the right side exceeds the left by at
+    least `1/N` at `t_N` (all other grid errors stay below `161`, the right side at `t_N` is
+    above `177`). The proof is sharp to order `1/N` in both parts of the difference at `t_N`:
+    the mean part is `5 d_N (12 - p_1 - P_N)` with the Euler lag `d_N = p_1 - 𝔼 X^MS_N ≥
+    3 B e^{-4}(1 - e^{-2})/N` (`lqPE_error_ge`; `B = 3e^5/(2 + 3e^5)`), multiplied by
+    `12 - p_1 - P_N ≥ 11.9`, the `O(1)` distance of `X^MS_N` and `X_1` from `X̂_N`; the centred
+    part compares `𝔼|V_N - σW_1|² = σ²((1 - ρ^{2N})/(4(1 - τ)) + ρ^N)`, `ρ = 1 - 2/N`, computed
+    exactly from the independent increments (`integral_ouD_sq`), with `𝔼|U_1 - σW_1|² ≤
+    σ²((1 - e^{-4})/4 + e^{-2})`, by Fatou's lemma along these Euler schemes, which converge
+    pathwise (`meanSq_lqU_sub_W_le`); the difference is at least `-4σ²e^{-2}/N`. The constant
+    proved for the mean part is about a tenth of the numerical one (`0.047` against `0.468` for
+    `N d_N`), because `e^{-4t} ≥ e^{-4}` is used throughout. (b) With the growing family
+    `ŷ_i ≡ -N⁴`, `ẑ_i ≡ 0`: `MVFBSDE.Acceptance.lq_true_error`
+    (`MVFBSDEContinuous/Acceptance/Section5Rate.lean`), with cruder bounds (the right side
+    exceeds the left by at least `5 lqA (N² - 2) - 20κ`); kept. The clause carries the `refute`
+    mark, pointing at (a): the space is complete and the Lean filtration is the paper's under
+    either reading (item 3, `Filtration/Blumenthal.lean`). The re-encoded statement of (5.5)
+    itself awaits a fresh review.
 
 ## Typographical
 

@@ -6540,7 +6540,8 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.lq_true_error"
+     "spec": "MVFBSDE.PaperSpec.lq_true_error",
+     "refute": "MVFBSDE.Acceptance.lq_true_error_bounded"
     },
     {
      "name": "corrected remainder, c_g >= 0",

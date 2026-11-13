@@ -243,8 +243,34 @@ adapted to the completion of `σ(W_s : s ≤ t)` as well as to `S.filtration`; a
 (5.5) involves the filtration. That `SolvesMVFBSDE` would also hold for the completed raw
 filtration is argued here, not proved in Lean (the predicate is tied to `S.filtration`). The
 family grows with `N`; the printed `O(N^{-2})` has its constant after the family, so a growing
-family is admissible. The bounded family of `audit/FINDINGS.md` item 15 is numerical evidence
-only.
+family is admissible. The second refutation below does not need that.
+
+**`lq_true_error`, on a fixed family** (`MVFBSDE.Acceptance.lq_true_error_bounded`,
+`MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`; deterministic lemmas in
+`Examples5/LQEuler.lean`). Same instance and solution; the family is `K_N = 3`,
+`x_min = x_max = 0`, all weights of `ŷ` equal to `-5` and all weights of `ẑ` equal to `0` for
+every `N`, so `ŷ_i ≡ -5`, `ẑ_i ≡ 0` do not depend on `N` (the encoding indexes the weights by
+`N`, but they are the same numbers at every `N`). Then `X̂_i = 1 + 5t_i + σ(W_{t_i} - W_0)` and
+`X^MS_i = P_i + V_i` (`lqXMS_eq_add`), with `P = lqPE` and `V` the centred Euler scheme of
+`dU = -2U dt + σ dW` (`ouV`). The control sums of the two sides are equal (`zsum_eq`,
+`zsum_eq_real`) and cancel. At `i < N` the left side is at most `36 + 4 + 81 + 40 = 161`
+(`errAt_castSucc_le_five`, with `κ ≤ 1`, `lqKappa_le_one`). At `i = N`: the left side is
+`5((p_1 - 6)² + 𝔼|U_1 - σW_1|²)` and `𝔼|U_1 - σW_1|² ≤ σ²((1 - e^{-4})/4 + e^{-2})`
+(`meanSq_lqU_sub_W_le`: the Euler schemes `V_M - σ(W_1 - W_0) = -2σ Q_M`, `Q` the Euler scheme of
+`J' = W - 2J`, converge pathwise to `U_1 - σ(W_1 - W_0) = -2σ J_1` (`tendsto_ouEuler`, by uniform
+continuity on `[0, 1]`), and Fatou's lemma bounds the limit's second moment by the limit
+`lim_M ouVar σ M` of theirs); the right side is `5((P_N - 6)² + ouVar σ N)` exactly
+(`rhsAt_last_ge_five`; `integral_ouD_sq` from the recursions of `𝔼V_k²` and `𝔼[V_k W_{t_k}]`,
+which use that increments are orthogonal to the past). With `d_N = p_1 - P_N ≥
+3 B e^{-4}(1 - e^{-2})/N` (`lqPE_error_ge`: the local error of the Euler step is at least
+`6 B e^{-4} τ²` for `τ ≤ 1/8`, by the third-order bound on `e^{-4τ}`, and the lags add up with
+the factors `(1 - 2τ)^k`) and `ouVar σ N ≥ σ²((1 - e^{-4})/4 + e^{-2}(1 - 4/N))`
+(`ouVar_ge`, from `e^{-2}(1 - 4/N) ≤ (1 - 2/N)^N ≤ e^{-2}`), the right side at `t_N` exceeds
+the left by at least `5(3 B e^{-4}(1 - e^{-2})(12 - 2p_1) - 4σ²e^{-2})/N ≥ 1/N` (`core_ineq`,
+with `p_1 ≤ 1/20`, `B ≥ 0.995`, `e^{-2} ∈ [0.135, 0.14]`), and exceeds `161` by more than `1`.
+For every `C`, `N = ⌈max(C, 0)⌉ + 8` violates `rhs ≤ lhs + C/N²`
+(`lq_true_error_counterexample_bounded`, in every Brownian setting of dimension one). The
+remarks above on the filtration apply unchanged.
 
 **Witnesses.** `lq_decouple_hypotheses`, `lq_mean_Y_hypotheses`, `lq_Z_hypotheses` and
 `lq_true_error_relative_hypotheses` are all `lq_solution_exists`: the parameters above with
