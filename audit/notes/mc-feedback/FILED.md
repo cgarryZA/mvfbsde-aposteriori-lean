@@ -200,3 +200,23 @@ One line per feedback item: file, item title → issue created or commented on, 
 - llm_claude-auditor-w.md, "Let a reviewer record "coverage partial" with the missing direction explicitly" → created #694 (related #652)
 - llm_claude-auditor-w.md, "Equation numbers: show the paper's display numbers in `review read`" → skipped: duplicate of #589 and its new comment
 - reviewer-s-section5.md, "Distinguish point evaluations from conditional time averages" → skipped: covered by #687 (folded into its body)
+- filtration.md, "Track a reading-dependency obligation and discharge it with a Lean equivalence" → commented on #597 (readings name an equivalence obligation; discharged once it builds)
+- filtration.md, "Show which definitions a claim's statement depends on through a given definition" → created #695
+- rate55b.md, "Record which objects a refutation fixes and which it lets vary with a parameter" → skipped: duplicate of #653 (covered readings, second refutation theorems)
+- rate55b.md, "Numerical evidence scripts as first-class audit artefacts" → skipped: duplicate of #601 and its comments
+- rate55c.md, "Record a conditional proof of a clause (clause proved from a named open obligation)" → commented on #658 (assumption not a clause; "reduced to H")
+- rate55c.md, "Check that a transferred counterexample really lies in the printed domain" → created #696
+- sec5sol.md, "Proved theorem whose type is a printed statement plus one hypothesis has no place in the inventory" → skipped: duplicate of #631 (declared-difference check) and #639/#656
+- sec5sol.md, "Show which conjuncts of a clause are proved" → created #697
+- sec5sol.md, "Hand-off of exposed lemma names between agents" → created #698 (related #588, #658)
+- lqstrong.md, "Track hypothesis-shaped dependencies between work streams" → commented on #658 (match hypothesis by type; report when provided)
+- lqstrong.md, "Check that an acceptance theorem's hypotheses are not stronger than the clause's scope" → skipped: already provided (`check` requires the accept type to be exactly the spec and records axioms per clause in `check --json`, 0.1.25 `assess.py`); per-claim text view is #615
+- llm_claude-auditor-x.md, "Say which part of a display a definition unit captures" → commented on #671 (definition units, sub-expression pointer)
+- llm_claude-auditor-x.md, "A compact text form of `review show --json` definitions" → skipped: duplicate of #625
+- llm_claude-auditor-y.md, "`review show` drops type ascriptions on numeric literals in exponents" → skipped: duplicate of #629
+- llm_claude-auditor-y.md, "No verdict for a correction clause that corrects exactly what is false" → skipped: duplicate of #639 (and #684)
+- llm_claude-auditor-y.md, "The straw-man check of a refutation needs its witness instance shown at step 2" → covered by #696 (filed with rate55c.md item)
+- llm_claude-auditor-y.md, "A restart left no in-tool note of what had been done" → created #699
+- rate-refutation-followup-2026-11-13.md, "#653: external transfer vs checked bridge declaration" → commented on #653 (point 1)
+- rate-refutation-followup-2026-11-13.md, "#656: headline count for one refuted and one open clause" → commented on #656
+- paper-presumed-correct-2026-11-13.md, "#653: external recovery proof for a restricted class; failed hypothesis not propagated" → commented on #653 (points 2 and 3)
