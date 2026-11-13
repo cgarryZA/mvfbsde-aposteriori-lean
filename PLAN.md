@@ -56,7 +56,10 @@ The README has the table.
   and for `c_g ≥ 0`; beyond the pole the printed formula has no value (`lq_mean_Y_neg_cg`
   refutes the Lean encoding only; no `refute` mark). With its definedness made part of the
   claim (`lq_mean_Y_defined`), the printed formula is refuted at `c_g = -4` by the
-  non-integrability of `η̄` across its pole (`lq_mean_Y_defined_neg_cg`, refute mark; issue #16). Account: `audit/reviews/accounts/Section5.md`.
+  non-integrability of `η̄` across its pole (`lq_mean_Y_defined_neg_cg`, refute mark; issue #16),
+  and the two restricted clauses carry `corrects`. The totalised clause `lq_mean_Y` is retired from
+  the inventory (owner's decision, 13 November); its Lean statement and `lq_mean_Y_neg_cg` stay as
+  evidence about the encoding. Account: `audit/reviews/accounts/Section5.md`.
 - **Reviews**: `machinechecked check` lists the reviews still owed (24 of statements and 46 of
   definitions on 13 November): all are of `Generator.IsAdapted` (and its constructor), the 22
   clauses that add it and the two restrictions of the mean of `Y`, whose verdict "narrower"

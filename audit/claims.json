@@ -6277,27 +6277,27 @@
    "scope_reviewed": false,
    "clauses": [
     {
-     "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.lq_mean_Y",
-     "witness": "MVFBSDE.Acceptance.lq_mean_Y_hypotheses"
-    },
-    {
      "name": "as printed, with its definedness",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_defined",
      "witness": "MVFBSDE.Acceptance.lq_mean_Y_defined_hypotheses",
-     "refute": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg"
+     "refute": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg",
+     "reason": "at c_g = -4 a solution exists and the integral of eta-bar diverges at its pole"
     },
     {
      "name": "restricted to c_g >= 0",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_nonneg_cg",
      "witness": "MVFBSDE.Acceptance.lq_mean_Y_hypotheses",
-     "accept": "MVFBSDE.Acceptance.lq_mean_Y_nonneg_cg"
+     "accept": "MVFBSDE.Acceptance.lq_mean_Y_nonneg_cg",
+     "corrects": "as printed, with its definedness",
+     "reason": "adds c_g >= 0, where eta-bar has no pole"
     },
     {
      "name": "restricted to etabar has no pole",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_etabar_no_pole",
      "witness": "MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole_hypotheses",
-     "accept": "MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole"
+     "accept": "MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole",
+     "corrects": "as printed, with its definedness",
+     "reason": "adds that the denominator of eta-bar does not vanish on [0, T]"
     }
    ],
    "source_hash_scheme": "tex-region-v1",

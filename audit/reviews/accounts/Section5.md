@@ -399,7 +399,10 @@ The denominator at `t = T` is `-10 ≠ 0`, so the refutation rests on no junk va
 `lq_mean_Y_defined_hypotheses` (the same solution, `c_g < 0`). This refutes the unrestricted
 printed claim; it is the clause the refute mark belongs to under the project's standard (a
 refutation in the paper's class at an admissible solution, not resting on Lean's values for an
-undefined expression). The totalised `lq_mean_Y` keeps no mark.
+undefined expression). The totalised `lq_mean_Y` keeps no mark and is no longer a clause of the
+claim: it measures Lean's value for an integral that does not exist, not anything the paper
+says. The restricted clauses (`c_g ≥ 0`, no pole of `η̄`) are recorded as corrections of the
+definedness clause.
 
 **What it does not refute.** Before the pole the formula holds at this solution
 (`lqnEtaBar_formula_lt_pole`: `x_0 η̄_t exp(-∫_0^t η̄) = m_t` for `t ∈ [0, t*)`), so the failure
