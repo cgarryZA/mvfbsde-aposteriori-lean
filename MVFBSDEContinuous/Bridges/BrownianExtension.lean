@@ -25,6 +25,8 @@ times, equal to `W` on `[0, T]`, and `𝓕₀` pulled back to `Ω × Ω'` is ind
 
 noncomputable section
 
+universe u
+
 open MeasureTheory ProbabilityTheory
 open LevyStochCalc.Brownian LevyStochCalc.Brownian.Multidim
 open scoped ENNReal NNReal
@@ -348,6 +350,95 @@ def extBrownian (hT : 0 ≤ T) {W : ℝ → Ω → ℝ} (hW : BrownianMotionOn P
         (measurable_prodSigma_snd (comap_measurable _))
 
 end Extension
+
+section Setting
+
+variable {Ω Ω' : Type*} {m0 : MeasurableSpace Ω} {m0' : MeasurableSpace Ω'}
+  {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
+  {T : ℝ} {d : ℕ}
+
+namespace BrownianSettingOn
+
+variable (S : BrownianSettingOn P T d)
+
+/-- The `d`-dimensional extension of the motion of `S` by an independent motion `B`. -/
+def extendMotion (hT : 0 ≤ T) (B : MultidimBrownianMotion P' d) :
+    MultidimBrownianMotion (P.prod P') d where
+  W k := extBrownian hT (S.isBrownian k) (B.W k)
+  components_independent := by
+    rw [iIndepFun_iff_iIndep]
+    have hA := (iIndepFun_iff_iIndep _ _ _).1 S.indep_components
+    have hB := (iIndepFun_iff_iIndep _ _ _).1 B.components_independent
+    refine iIndep_of_iIndep_of_le (iIndep_prodSigma (fun k => ?_) (fun k => ?_) hA hB)
+      fun k => Measurable.comap_le ?_
+    · exact (measurable_pi_lambda _ fun t => (S.isBrownian k).measurable _ t.2).comap_le
+    · exact (measurable_pi_lambda _ fun t => (B.W k).measurable_eval t).comap_le
+    · refine (@measurable_pi_iff (Ω × Ω') ℝ (fun _ => ℝ) (prodSigma _ _) _ _).2 fun t => ?_
+      have h1 : Measurable[MeasurableSpace.comap (fun ω (u : Set.Icc 0 T) => S.W k u ω)
+          inferInstance] (S.W k (clampT hT t)) :=
+        (measurable_pi_apply (⟨clampT hT t, clampT_mem hT t⟩ : Set.Icc 0 T)).comp
+          (comap_measurable (fun ω (u : Set.Icc 0 T) => S.W k u ω))
+      have h2 : ∀ v, Measurable[MeasurableSpace.comap (fun ω (u : ℝ) => (B.W k).W u ω)
+          inferInstance] ((B.W k).W v) := fun v =>
+        (measurable_pi_apply v).comp (comap_measurable (fun ω (u : ℝ) => (B.W k).W u ω))
+      exact (measurable_prodSigma_fst h1).add
+        ((measurable_prodSigma_snd (h2 _)).sub (measurable_prodSigma_snd (h2 0)))
+  joint_continuous_paths := by
+    have h := ae_all_iff.2 fun k => (extBrownian hT (S.isBrownian k) (B.W k)).continuous_paths
+    filter_upwards [h] with p hp
+    exact continuous_pi hp
+
+/-- **Every finite-horizon instance gives a `BrownianSetting`.** On `Ω × Ω'`, with `B` a
+Brownian motion under `P'`, the extended motion and `𝓕₀` pulled back to `Ω × Ω'`. -/
+def extend (hT : 0 ≤ T) (B : MultidimBrownianMotion P' d) : BrownianSetting (P.prod P') d where
+  motion := S.extendMotion hT B
+  initial := MeasurableSpace.comap Prod.fst S.initial
+  initial_le := (MeasurableSpace.comap_mono S.initial_le).trans measurable_fst.comap_le
+  indep_initial := by
+    have hσ : (⨆ k, ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (S.W k t) inferInstance) ≤ m0 :=
+      iSup_le fun k => iSup₂_le fun t ht => ((S.isBrownian k).measurable t ht).comap_le
+    have hind := indep_prodSigma (P := P) (P' := P') S.initial_le hσ bot_le le_rfl
+      S.indep_initial (indep_bot_left _)
+    refine indep_of_indep_of_le_right (indep_of_indep_of_le_left hind le_sup_left) ?_
+    refine iSup_le fun k => iSup_le fun t => Measurable.comap_le ?_
+    have h1 : Measurable[⨆ k, ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (S.W k t) inferInstance]
+        (S.W k (clampT hT t)) :=
+      Measurable.of_comap_le ((le_iSup₂ (f := fun t (_ : t ∈ Set.Icc 0 T) =>
+        MeasurableSpace.comap (S.W k t) inferInstance) _ (clampT_mem hT t)).trans
+        (le_iSup (fun k => ⨆ t ∈ Set.Icc 0 T,
+          MeasurableSpace.comap (S.W k t) inferInstance) k))
+    exact (measurable_prodSigma_fst h1).add
+      ((measurable_prodSigma_snd ((B.W k).measurable_eval _)).sub
+        (measurable_prodSigma_snd ((B.W k).measurable_eval 0)))
+
+/-- On `[0, T]` the motion of `S.extend hT B` is the motion of `S`, read on the first factor;
+so it has the same law there. -/
+theorem extend_W (hT : 0 ≤ T) (B : MultidimBrownianMotion P' d) (k : Fin d) {t : ℝ}
+    (ht : t ∈ Set.Icc 0 T) : ((S.extend hT B).motion.W k).W t = fun p => S.W k t p.1 := by
+  funext p
+  change extProc hT (S.W k) (B.W k).W t p = _
+  simp [extProc, clampT_of_mem hT ht, max_eq_right (by linarith [ht.2] : t - T ≤ 0)]
+
+/-- The initial σ-algebra of `S.extend hT B` is `𝓕₀` pulled back to `Ω × Ω'`. -/
+theorem extend_initial (hT : 0 ≤ T) (B : MultidimBrownianMotion P' d) :
+    (S.extend hT B).initial = MeasurableSpace.comap Prod.fst S.initial := rfl
+
+end BrownianSettingOn
+
+/-- **The extension exists.** For every finite-horizon setting on `Ω` there is a probability
+space `Ω'` (in the universe of `Ω`) and a `BrownianSetting` on `Ω × Ω'` whose motion is, on
+`[0, T]`, the given one read on the first factor, and whose initial σ-algebra is `𝓕₀` pulled
+back. -/
+theorem BrownianSettingOn.exists_extend {Ω : Type u} {m0 : MeasurableSpace Ω} {P : Measure Ω}
+    [IsProbabilityMeasure P] {T : ℝ} {d : ℕ} (S : BrownianSettingOn P T d) (hT : 0 ≤ T) :
+    ∃ (Ω' : Type u) (_ : MeasurableSpace Ω') (P' : Measure Ω') (_ : IsProbabilityMeasure P')
+      (S' : BrownianSetting (P.prod P') d),
+      (∀ k, ∀ t ∈ Set.Icc 0 T, (S'.motion.W k).W t = fun p => S.W k t p.1) ∧
+        S'.initial = MeasurableSpace.comap Prod.fst S.initial := by
+  obtain ⟨Ω', m', P', hP', ⟨B⟩⟩ := MultidimBrownianMotion.exists.{u} d
+  exact ⟨Ω', m', P', hP', S.extend hT B, fun k t ht => S.extend_W hT B k ht, rfl⟩
+
+end Setting
 
 end Bridges
 

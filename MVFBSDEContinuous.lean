@@ -37,6 +37,7 @@ import MVFBSDEContinuous.Acceptance.Section5Strong
 import MVFBSDEContinuous.Examples.FutureBrownian
 import MVFBSDEContinuous.Acceptance.PrintedRefutations
 import MVFBSDEContinuous.Bridges.SquareIntegrability
+import MVFBSDEContinuous.Bridges.BrownianExtension
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
