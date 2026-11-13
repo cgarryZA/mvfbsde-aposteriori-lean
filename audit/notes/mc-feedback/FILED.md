@@ -220,3 +220,13 @@ One line per feedback item: file, item title → issue created or commented on, 
 - rate-refutation-followup-2026-11-13.md, "#653: external transfer vs checked bridge declaration" → commented on #653 (point 1)
 - rate-refutation-followup-2026-11-13.md, "#656: headline count for one refuted and one open clause" → commented on #656
 - paper-presumed-correct-2026-11-13.md, "#653: external recovery proof for a restricted class; failed hypothesis not propagated" → commented on #653 (points 2 and 3)
+- cgrange.md, "Flag statements whose junk value comes from a parameter-dependent pole" → commented on #641 (set where the guard fails; refutations through a junk value)
+- cgrange.md, "Distinguish "vacuous outside a range" from "false outside a range" for corrected clauses" → commented on #684 (a `restricts` kind)
+- llm_claude-auditor-aa.md, "`review decide` with a problem verdict refuses without `--detail`, undocumented" → skipped: duplicate of #614
+- llm_claude-auditor-aa.md, "A check that an added hypothesis equals a stated domain condition" → created #703
+- llm_claude-auditor-aa.md, "`review show --json` is hard to read for a terminal reviewer" → skipped: duplicate of #625
+- llm_claude-auditor-aa.md, "`review show` after `submit` says "lock your reading first"" → created #701
+- llm_claude-auditor-z.md, "review show --json is too large to read; offer a compact text view" → skipped: duplicate of #625 (structure fields: #610)
+- llm_claude-auditor-z.md, "show drops the sigma-algebra argument of StronglyMeasurable[m] / Measurable[m]" → skipped: duplicate of #607
+- llm_claude-auditor-z.md, "Corrected clause: help the reviewer judge an added hypothesis against what is necessary" → covered by #703 (folded into its body; related #631, #639)
+- llm_claude-auditor-z.md, "Totalised-operation finding hidden until the author stage" → created #702
