@@ -360,19 +360,21 @@ clauses are kept. Witnesses: `lq_eta_no_pole_hypotheses` (`c_g = -4 < 0`: `x_0 =
 `lqgSolution_solves`, `Examples5/LQSolutionRate.lean`) and `lq_mean_Y_etabar_no_pole_hypotheses`
 (the `c_g = 2` solution).
 
-**The printed mean formula is false** (`lq_mean_Y_neg_cg : ¬ PaperSpec.lq_mean_Y`, a `refute` on
-the "as printed" clause). At the witness parameters above (`c_g = -4`), (5.1) has a solution, and
-`η̄` has a pole in `(0, 1)` (`lq_neg_cg_etabar_pole`; explicitly at `t* = 1 - ln 6/10`). The means
-are `p_t = A e^{2t} + B e^{-8t}`, `m_t = -2A e^{2t} + 8B e^{-8t}`, `B = 1/(1 - 6e^{-10})`,
-`A = -6e^{-10}B`; so `𝔼[Y_1] = m_1 = 20Be^{-8} > 0`, while the printed right side at `t = T` is
-`x_0 η̄_T e^{…} = c_g e^{…} < 0`. The refutation uses only `η̄_T = c_g` and the positivity of the
-exponential: whatever value is given to the divergent `∫_0^1 η̄`, the sign is wrong, so it does
-not rest on Lean's `x/0 = 0`. It holds in every Brownian setting of dimension one, on the
-complete space of `exists_complete_setting`; the solution is built from the continuous version
-of `W` and constant integrands, so the remarks on the filtration made for `lq_true_error` apply
-unchanged. Generally: when `η` has no pole and `η̄` has one at `t* ∈ (0, T)`, `p` changes sign at
-`t*` and the printed formula fails for `t ∈ [t*, T]` (it holds on `[0, t*)`); this general
-statement is argued, not proved in Lean.
+**The mean formula at negative `c_g`: an undefined representation.** `lq_mean_Y_neg_cg :
+¬ PaperSpec.lq_mean_Y` refutes the Lean encoding, not the printed formula (no `refute` mark). At
+the witness parameters above (`c_g = -4`), (5.1) has a solution, and `η̄` has a pole in `(0, 1)`
+(`lq_neg_cg_etabar_pole`; explicitly at `t* = 1 - ln 6/10`). The means are
+`p_t = A e^{2t} + B e^{-8t}`, `m_t = -2A e^{2t} + 8B e^{-8t}`, `B = 1/(1 - 6e^{-10})`,
+`A = -6e^{-10}B`; so `𝔼[Y_1] = m_1 = 20Be^{-8} > 0`, while the encoded right side at `t = T` is
+`x_0 η̄_T e^{…} = c_g e^{…} < 0` for every real value of the exponent. The integral `∫_0^1 η̄`
+diverges, so the printed formula has no value there; the encoding totalises it. The finding is
+that the paper's representation of the mean is not well-defined for some parameters that admit a
+solution (the mean of `X` crosses zero while that of `Y` stays finite, so the ratio develops a
+pole), outside the implicit restriction `c_g ≥ 0` of (H.1). The solution lies on the complete
+space of `exists_complete_setting`, built from the continuous version of `W` and constant
+integrands. Generally (argued, not in Lean): when `η` has no pole and `η̄` has one at
+`t* ∈ (0, T)`, `p` changes sign at `t*` and the printed formula is undefined for `t ∈ [t*, T]`
+(it holds on `[0, t*)`).
 
 **The printed decoupling and control, outside the range (argued, not in Lean).** If `η` has a
 pole at `t* ∈ [0, T)` (always simple, since numerator and denominator of the Möbius form do not
@@ -384,8 +386,8 @@ as printed for every real `c_g` on this argument, and cannot be refuted. The no-
 therefore not corrections of a false claim but the part proved in Lean. Formalising the
 non-existence needs `ItoStep.ae_eq_of_increment_bound` on a subinterval `[t, T]` and the
 divergence of `∫ η²` at a simple pole; not done. Where `η` has a pole, `lq_mean_Y` holds
-vacuously by the same argument; it fails where `η` has none and `η̄` has one in `(0, T)`, as
-above. If `η̄` vanishes at `t = 0` exactly, the mean problem has no solution (`x_0 > 0`), so
+vacuously by the same argument; it fails where `η` has none and `η̄` has one in `(0, T)`, in the
+sense above (the formula is undefined there). If `η̄` vanishes at `t = 0` exactly, the mean problem has no solution (`x_0 > 0`), so
 again none of (5.1).
 
 Status words: `machinechecked check` (below in the commit) is the record; the reviewers are AI
@@ -396,8 +398,8 @@ have not been reviewed.
 clauses are argued true for every `c_g` (where `η` has a pole in `[0, T)`, `Z = ση` would not be
 square integrable, so (5.1) has no solution and the claims hold vacuously; not yet in Lean). Their
 `c_g ≥ 0` and no-pole clauses are therefore restrictions of claims believed true, not
-corrections, and carry no `corrects` mark; they are named "restricted to …". For the mean of `Y`
-the printed clause is refuted (`lq_mean_Y_neg_cg`), so its two clauses remain corrections.
+corrections, and carry no `corrects` mark; they are named "restricted to …". For the mean of `Y`,
+see the note below: its printed formula is undefined, not false, beyond the pole.
 
 **Maintainer's note on `lq_mean_Y_neg_cg` (after a second reading).** The Lean theorem refutes
 the Lean statement: at `c_g = -4` (`x₀ = T = c_α = 1`, `σ = 0.7`, `c_x = 16`, `h̄ = 6`) an explicit

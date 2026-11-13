@@ -15,13 +15,15 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 Proofs of `lq_decouple_eta_no_pole`, `lq_Z_eta_no_pole` and `lq_mean_Y_etabar_no_pole` of
 `MVFBSDEContinuous.PaperSpec.Section5` (lines 3310–3338 of arXiv v3, under the conditions that
 the denominators of `η` and `η̄` do not vanish on `[0, T]`, `lqEta_noPole_iff`,
-`lqEtaBar_noPole_iff`), their witnesses, and the refutation of the printed `lq_mean_Y`.
+`lqEtaBar_noPole_iff`), their witnesses, and `lq_mean_Y_neg_cg`, which refutes the Lean
+encoding of the printed `lq_mean_Y`, not the printed formula itself.
 
-The refutation (`lq_mean_Y_neg_cg`): at `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 16`, `h̄ = 6`,
-`c_g = -4`, (5.1) has a solution (`lqnSolution_solves`) with `𝔼[Y_1] = m_1 > 0`, while the
-printed formula at `t = T` is `x_0 η̄_T e^{…} = c_g e^{…} < 0` whatever value the exponent takes
-(`lqEtaBar_terminal`). The divergent integral `∫_0^1 η̄` (`η̄` has a pole in `(0, 1)`) plays no
-role: the sign alone decides.
+At `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 16`, `h̄ = 6`, `c_g = -4`, (5.1) has a solution
+(`lqnSolution_solves`) with `𝔼[Y_1] = m_1 > 0`, while the encoded formula at `t = T` is
+`x_0 η̄_T e^{…} = c_g e^{…} < 0` for every real value of the exponent (`lqEtaBar_terminal`). There
+`η̄` has a pole in `(0, 1)` and `∫_0^1 η̄` diverges, so the printed formula has no value: the paper's
+representation of the mean is not well-defined at these parameters, which admit a solution and
+lie outside the implicit restriction `c_g ≥ 0`. The encoding totalises the divergent integral.
 -/
 
 noncomputable section
@@ -45,9 +47,10 @@ theorem lq_Z_eta_no_pole : PaperSpec.lq_Z_eta_no_pole := by
   intro x0 T cα s cx h cg _ hT hcα _ hcx _ hc Ω _ P _ S X Y Z hsol
   exact lq_Z_of_den hsol hT hcα hcx fun r hr => (lqEtaDen_pos_of hcα hcx hc hr).ne'
 
-/-- The mean formula of (5.1) as printed (lines 3323–3334) is false: at `x_0 = T = c_α = 1`,
-`σ = 0.7`, `c_x = 16`, `h̄ = 6`, `c_g = -4` a solution has `𝔼[Y_1] > 0`, while the formula gives
-`c_g e^{…} < 0` at `t = T`. -/
+/-- The Lean encoding of the mean formula of (5.1) (lines 3323–3334), which totalises a divergent
+integral, fails at `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 16`, `h̄ = 6`, `c_g = -4`: a solution
+has `𝔼[Y_1] > 0`, while the encoded formula gives `c_g e^{…} < 0` at `t = T`. At these parameters
+the printed formula itself is undefined (`η̄` has a pole in `(0, 1)`). -/
 theorem lq_mean_Y_neg_cg : ¬ PaperSpec.lq_mean_Y := by
   intro hmean
   obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
