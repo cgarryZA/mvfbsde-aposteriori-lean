@@ -1144,9 +1144,21 @@
     "end_line": 778
    },
    "scope": "formal",
-   "scope_note": "Doubt: an unproved, unspecific assertion ('similar results'); formal by the brief's rule because it is a mathematical claim. The paper gives no statement or proof; a formalisation can state it only by choosing what 'similar' means (e.g. constants depending on the mesh ratio max Delta_i / min Delta_i?). Recommend: record as out of scope, not formalised.",
+   "scope_note": "Read as the two a posteriori estimates of Section 3 (Theorems 3.1 and 3.2) on an arbitrary partition 0 = t_0 < ... < t_N = T, the steps Delta_i replacing tau_N in the scheme, the driver's covariance, the estimator and the error; constants independent of the partition (Theorem 3.1: C(T, L), any partition; Theorem 3.2: C and a mesh bound delta after the generator, as C and N_0 in the theorem). Stated with adapted coefficients only, since the uniform printed clauses without adaptedness are refuted and the uniform partition is a partition. The paper gives no statement or proof: the reading is ours (audit/READINGS.md).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "Theorem 3.1 on a partition, with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.nonuniform_error_efficient_adapted",
+     "accept": "MVFBSDE.Acceptance.nonuniform_error_efficient_adapted",
+     "witness": "MVFBSDE.Acceptance.nonuniform_error_efficient_adapted_hypotheses"
+    },
+    {
+     "name": "Theorem 3.2 on a partition, with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.nonuniform_error_reliable_adapted",
+     "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_adapted_hypotheses"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "72360c1f14d1a17133e194818ba7d0089aa709b9e58e4f88239d2410f054ecda",
