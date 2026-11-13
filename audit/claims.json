@@ -6211,18 +6211,6 @@
      "spec": "MVFBSDE.PaperSpec.lq_decouple",
      "witness": "MVFBSDE.Acceptance.lq_decouple_hypotheses",
      "accept": "MVFBSDE.Acceptance.lq_decouple"
-    },
-    {
-     "name": "restricted to c_g >= 0",
-     "spec": "MVFBSDE.PaperSpec.lq_decouple_nonneg_cg",
-     "witness": "MVFBSDE.Acceptance.lq_decouple_hypotheses",
-     "accept": "MVFBSDE.Acceptance.lq_decouple_nonneg_cg"
-    },
-    {
-     "name": "restricted to eta has no pole",
-     "spec": "MVFBSDE.PaperSpec.lq_decouple_eta_no_pole",
-     "witness": "MVFBSDE.Acceptance.lq_eta_no_pole_hypotheses",
-     "accept": "MVFBSDE.Acceptance.lq_decouple_eta_no_pole"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6311,18 +6299,6 @@
      "spec": "MVFBSDE.PaperSpec.lq_Z",
      "witness": "MVFBSDE.Acceptance.lq_Z_hypotheses",
      "accept": "MVFBSDE.Acceptance.lq_Z"
-    },
-    {
-     "name": "restricted to c_g >= 0",
-     "spec": "MVFBSDE.PaperSpec.lq_Z_nonneg_cg",
-     "witness": "MVFBSDE.Acceptance.lq_Z_hypotheses",
-     "accept": "MVFBSDE.Acceptance.lq_Z_nonneg_cg"
-    },
-    {
-     "name": "restricted to eta has no pole",
-     "spec": "MVFBSDE.PaperSpec.lq_Z_eta_no_pole",
-     "witness": "MVFBSDE.Acceptance.lq_eta_no_pole_hypotheses",
-     "accept": "MVFBSDE.Acceptance.lq_Z_eta_no_pole"
     }
    ],
    "source_hash_scheme": "tex-region-v1",

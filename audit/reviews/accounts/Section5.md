@@ -459,3 +459,9 @@ So the printed decoupling and control are true for every `c_g` in Lean's reading
 exists there. The clause names are unchanged: the `c_g ≥ 0` and no-pole clauses are restrictions
 of the printed clause, now itself accepted. The reviewers are AI models of the author's family;
 "accepted" is not a human review.
+
+**Inventory after the printed proofs.** With the printed decoupling field and `Z = ση` proved for
+every `c_g` (`Examples5/LQPole.lean`), their "restricted to `c_g ≥ 0`" and "restricted to `η` has no
+pole" clauses are implied by the printed ones and are removed from `audit/claims.json`; the
+propositions and theorems stay in Lean (`lq_decouple_nonneg_cg`, `lq_decouple_eta_no_pole`,
+`lq_Z_nonneg_cg`, `lq_Z_eta_no_pole`), as lemmas on the route. The mean of `Y` keeps its clauses.
