@@ -164,17 +164,20 @@ bound is `lq_increment_bound` (`Examples5/LQGeneralControl.lean`).
 
 Remaining:
 
-- `cs_3d`, second conjunct (`Z² = σ a`): apply `ItoStep.ae_eq_of_increment_bound` to the reduced
-  system (`cs_reduction_solves`), row `i`, `c_k(r) = σ_{ik} a(r)` (extend `a` off `[0, T]` by
-  `Set.IccExtend` to get a measurable `c`). Needed, as in `lq_increment_bound`: the Itô integral
-  of the constant matrix `σ` is `σ W` (coordinatewise version of `itoIntegral_oneMat_const`),
-  `𝔼[V] ≡ 𝔼[v_0]`, `𝔼[Y] ≡ 0` (shown inside `csReduced_decouple`; export them), `a` Lipschitz on
-  `[0, T]` (`IsCsRiccati` + `abs_sub_le_of_hasDerivAt`), `sup_t 𝔼|V_t|² < ∞`, and the identity
-  `R = a_u ∫_t^u b_i + (a_u - a_t)(V^i_t - 𝔼V^i) + ∫_t^u f_i`.
-- `cs_reduction_converse`: needs `X_t = x_0 + ∫_0^t V` to be adapted. `V` is only adapted and
-  jointly measurable (`InM2`), not progressive; `∫_0^t V` is a.s. equal to an `𝓕_t`-measurable
-  variable (test against bounded `ζ`: `𝔼[ζ ∫V] = ∫ 𝔼[𝔼[ζ|𝓕_t] V_s] ds`), and the augmented
-  filtration contains the null sets, which should close it. Not started.
+- Done since: `cs_3d` (both conjuncts, `Examples5/CuckerSmaleControl.lean`), the `c_g ≥ 0`
+  clauses (accepted), witnesses for `cs_reduction` and `cs_3d`.
+- `cs_reduction_converse`: started in `Examples5/CuckerSmaleConverse.lean`. Done: the key step,
+  `ae_eq_condExp_setIntegral` (for `U` square integrable on `Ω × [0, t]` with every `U_s`
+  `𝓜`-measurable, `∫_0^t U = 𝔼[∫_0^t U | 𝓜]` a.s.). Remaining, in order: (a) a function a.e.
+  equal to an `𝓕_t`-measurable one is `𝓕_t`-measurable (`measurableSet_augFiltration_of_null`
+  for `{f ≠ g}` and its measurable subsets, then `𝓕.mono`); (b) define
+  `X_t = pairVec (x_0 + toLp (j ↦ ∫_{[0,t]} V^j)) V_t`, `Y = pairVec 0 Y²`, `Z` = the block matrix
+  with zero upper block (continuous linear maps, so `InM2.map`/`IsItoIntegrand.map`); joint
+  measurability of `(ω, t) ↦ ∫_{[0,t]} V` from `StronglyMeasurable.integral_prod_right` on
+  `(Ω × ℝ) × ℝ`; (c) the upper rows of `∫ Z dW` and of `∫ csDiffusion σ dW` vanish a.s. (an
+  `fstHalf` version of `sndHalf_itoIntegral` and `itoIntegral_ae_zero`); (d) the equations by
+  halves, reusing `csGenerator_b_sndHalf`, `csGenerator_f_sndHalf` and the first-half lemmas of
+  `CuckerSmaleY1.lean`, as in `cs_reduction_solves` read backwards.
 - Witnesses for `cs_reduction`, `cs_3d`: a solution of (5.8) with `β = 0` (the review's §3, or
   `σ = 0` and deterministic `v_0`).
 

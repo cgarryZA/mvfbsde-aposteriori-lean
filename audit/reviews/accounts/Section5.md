@@ -42,22 +42,40 @@ Young's inequality" is a routine justification omitted, and correct once `c_g > 
 
 **`lq_H2`.** "(H.2) is clearly satisfied", proved with the modulus `0`.
 
-**`lq_decouple`, `lq_mean_Y`, `lq_Z`** (stated, not proved). For every solution of (5.1):
-`Y_t = η_t X_t + ξ_t` a.s. for each `t ∈ [0, T]`; `𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α)∫_0^t η̄}`;
-`Z = σ η` `dt ⊗ dP`-a.e. The functions are transcribed (`lqEta`, `lqXi`, `lqEtaBar`), with the
-undefined `C = C_x` read as `c_x` (a typo). Junk: the denominators of `η` and `η̄` can vanish at
-some `t` when `c_g` is negative (for `η` only if `c_g < -√(c_x c_α)` and `T` is large); there Lean's
-`x / 0 = 0` gives a value the paper never assigns. The statements do not exclude this case,
-because the paper puts no condition on `c_g`; a reviewer may prefer a clause with `c_g ≥ 0`, on
-which both denominators are nonzero. I checked the formulas only against the ODEs they should
-solve (the inventory's notes record a numerical check of the Riccati equation and of the mean
-ODE); I did not check the citation's derivation. A proof needs: Itô's formula for
-`η_t X_t + ξ_t` (to show that the affine process with `Z = σ η` solves (5.1) with the same
-`X`), uniqueness of the solution of (5.1) in `ℳ²` (cited by the paper under (H.1), so only for
-`c_g > 0`), the ODE for the mean `(𝔼X, 𝔼Y)` and the explicit solution of two Riccati equations.
-LevyStochCalc's Itô integral is available, but not an Itô formula for products with
-deterministic `C¹` functions. Classification of the printed derivation: routine justification
-omitted (cited to a textbook).
+**`lq_decouple`, `lq_mean_Y`, `lq_Z`** (as printed: stated, not proved, undecided;
+`..._nonneg_cg`: proved). For every solution of (5.1): `Y_t = η_t X_t + ξ_t` a.s. for each
+`t ∈ [0, T]`; `𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α)∫_0^t η̄}`; `Z = σ η` `dt ⊗ dP`-a.e. The functions are
+transcribed (`lqEta`, `lqXi`, `lqEtaBar`), with the undefined `C = C_x` read as `c_x` (a typo).
+
+Why the printed clauses are not proved. The paper puts no condition on `c_g`. With
+`a = √(c_α c_x)` and `E = e^{2√(c_x/c_α)(T-t)} ≥ 1`, the denominator of `η` is
+`a - c_g + (a + c_g) E`, which is at least `2a > 0` when `c_g ≥ -a` but vanishes at
+`E = (c_g - a)/(c_g + a)` when `c_g < -a`, i.e. inside `[0, T]` once `T` is large. Likewise the
+denominator `δ⁻E - δ⁺ - c_g (E - 1)/c_α` of `η̄` is negative for `c_g ≥ 0` and vanishes inside
+`[0, T]` for `c_g < c_α δ⁻` and large `T`. At such a point Lean's `x / 0 = 0` gives `η`, `η̄` a
+value the paper never assigns, and the Riccati equations fail there. Whether a solution of (5.1)
+exists at such parameters (for the linear FBSDE a blow-up of the Riccati function usually means
+none, which would make the printed clauses vacuously true there) is not settled here, so the
+printed clauses are left undecided rather than refuted: a refutation would need a solution at a
+`c_g` with a pole. The corrected clauses add `0 ≤ c_g` (the paper's experiments use
+`c_g = 0.3`); for `-a ≤ c_g < 0` with no pole of `η̄` the same proof would apply, but no clause
+covers that range.
+
+Proofs (`Acceptance/Section5Solutions.lean`; axioms `propext`, `Classical.choice`,
+`Quot.sound`). No Itô formula and no FBSDE uniqueness theorem is used. For `A ∈ 𝓕_t`,
+`x(u) = 𝔼[1_A X_u]` and `y(u) = 𝔼[1_A Y_u]` solve on `[t, T]` the equations of (5.1) with the Itô
+integrals removed (they are martingales and `A ∈ 𝓕_u`): `x' = -y/c_α`,
+`y' = -(c_x x + (h̄/c_α) ℙ(A) 𝔼[Y_u])`, `y_T = c_g x_T`. The integrating factor
+`e^{-(1/c_α)∫_t^· η}` and `η' = η²/c_α - c_x`, `η_T = c_g` give `y_t = η_t x_t + ℙ(A) ξ_t`, i.e.
+`𝔼[1_A Y_t] = 𝔼[1_A(η_t X_t + ξ_t)]` for all `A ∈ 𝓕_t`, hence the decoupling a.s. With `A = Ω`
+and `t = 0`, `m - η̄ p` solves a linear equation with zero terminal value and then `p` solves
+`p' = -(η̄/c_α) p`, giving the mean. For `Z`: `M_u - M_t - σ η_u (W_u - W_t)` (with
+`M = ∫ Z dW`) equals `-(η_u/c_α)∫_t^u Y + (η_u - η_t) X_t + (ξ_u - ξ_t) + ∫_t^u f`, whose second
+moment is `O((u - t) 𝔼∫_t^u (X² + Y²) + (u - t)²)`; on a grid, the Itô isometry against the Euler
+sum of the step process `σ η(t_{j+1})` and the orthogonality of martingale increments give
+`𝔼∫_0^T |Z - σ η|² = O(N^{-1}) + o(1)`, hence `0` (`ItoStep.ae_eq_of_increment_bound`).
+Classification of the printed derivation: routine justification omitted (cited to a textbook),
+and a missing hypothesis on `c_g` (gap) for the explicit formulas.
 
 **`lq_true_error`** (stated as printed, not proved, expected false). (5.5): the grid error of
 the hybrid output equals the same expression with `X` replaced by `X^MS` and `Y_{t_i}`, `Z_i` by
@@ -144,7 +162,7 @@ for `𝔽` (LevyStochCalc's martingale property for `𝔽₊`, and `𝔽` is rig
 `M_T = M_0 = 0` a.s., and the Itô isometry with the orthogonality of integrals against distinct
 coordinates gives `𝔼 ∫_0^T |Z¹|² = 0`. No witness: it needs a solution of (5.8).
 
-**`cs_3d`, `cs_reduction`** (stated, not proved). For `β = 0` and every solution
+**`cs_3d`, `cs_reduction`** (proved, with witnesses). For `β = 0` and every solution
 of (5.8): `Y¹ = 0` (a.s. at each `t`) and `Z¹ = 0` (`dt ⊗ dP`-a.e.); for every `a` solving
 `a' - 2a - a²/(2γ) + 2 = 0` on `[0, T]` with `a_T = 2`, `Y²_t = a_t(V_t - 𝔼V_t)` and `Z² = σ a`;
 `(V, Y², Z²)` solves `csReduced` from `v_0`. Typos in the passage: "`Y²_T = 0`" for `Y¹_T = 0`,
@@ -158,6 +176,21 @@ uniqueness of the solution, which the paper cannot cite from Section 4 since (H.
 `cs_reduction`, the block structure of the Itô integral of `Z`. Classification: routine
 justification omitted, except that the uniqueness `cs_3d` relies on is not covered by the
 paper's cited results (gap).
+
+Proofs (`Acceptance/Section5Solutions.lean`; axioms `propext`, `Classical.choice`, `Quot.sound`;
+not reviewed). `cs_reduction` (`Examples5/CuckerSmaleReduction.lean`): `Y¹ = 0` for a.e. `s` and
+a.e. `ω` (from `cs_Y1_zero` and Fubini), the velocity gradients of the kernel `v' - v` are `-y²`
+and `y²'`, the position gradients vanish, the law integrals are means, and the second half of
+`∫ H dW` is the integral of the lower block of `H`. `cs_3d`: neither uniqueness under (H.1) nor
+Itô's formula is used. Tested against `A ∈ 𝓕_t`, a coordinate of the reduced system is a linear
+two-point problem; with `A = Ω`, `𝔼[Y²] = 0` and `𝔼[V]` is constant; then `u = 𝔼[1_A V] - ℙ(A)𝔼V`,
+`y = 𝔼[1_A Y²]` satisfy `y = a u` by the Riccati equation and an integrating factor, for every
+`a` with `IsCsRiccati` (`Examples5/CuckerSmale3d.lean`). For `Z² = σ a`: the increments of
+`∫ Z² dW` against `σ a_u (W_u - W_t)` are `a_u ∫_t^u b + (a_u - a_t)(V_t - 𝔼V) + ∫_t^u f`, of second
+moment `O((u - t) 𝔼∫_t^u (|V|² + |Y²|² + 1) + (u - t)²)`, and `ItoStep.ae_eq_of_increment_bound`
+concludes (`Examples5/CuckerSmaleControl.lean`). Witnesses: `σ = 0`, `x_0 = v_0 = 0`, the zero
+solution, and for `cs_3d` with `γ = 1/3`, `T = 1` the explicit Riccati solution
+`a_t = (2/3 + 2q_t)/(1 - q_t)`, `q_t = e^{-4(1-t)}/3`.
 
 **`cs_reduction_converse`** (stated, not proved). The direction the paper also uses: a solution
 `(V, Y², Z²)` of `csReduced` from `v_0` extends to a solution of (5.8) with `Y¹ = 0`, `Z¹ = 0` and
