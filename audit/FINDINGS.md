@@ -63,6 +63,26 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
      with the same data (Corollary 2.2 at `λ₀ = 1`; so non-adapted coefficients break uniqueness,
      not only existence). The Lean counterexamples on the coin space (`Section2Refutations.lean`,
      `Acceptance/Section3.lean`) are kept, in the formal class only.
+
+   Section 4 adds (H.2), a deterministic modulus of continuity in time uniform in the state and
+   the law, and a Brownian driver, so a coefficient that jumps between grids is excluded. The
+   omission still breaks the printed clauses of Section 4, in the paper's class, on the completed
+   Wiener space with a genuine continuous solution (the zero triple). One continuous field `c`,
+   built from levels `k ≥ 1` on the windows `[1 − 2^{−k}, 1 − 2^{−k−1})` with amplitude `2^{−k}`
+   and profile `|sin(π 64^k t/2)|` times the sign of the Brownian increment of the current odd
+   step of the grid with `64^k` steps, has a deterministic modulus and reads the current increment
+   at the odd grid times of the window of level `K` on `π_{64^K}`; a coefficient `c(ω, t) κ(x)`
+   (`κ` the clip to `[−1, 1]`) then gains the drift `2^{−K} 𝔼|ΔB|` at `2^{5K−2}` steps,
+   `2^{K−2} 𝔼|G|` in all (`MVFBSDEContinuous/Examples/LevelSign.lean`). Placed in a forward
+   component that (H.1)(1) does not see (`n = 2`, `G = (1 0)`), or in the forward equation of a
+   one-dimensional generator with `f = g = x`, it refutes Theorem 4.2's bounds of `ERR` and of
+   `ERR_π` by the estimator, Corollary 4.3 and its constant clause, and both formal claims of
+   Remark 4.3 (`Acceptance/Section4Printed.lean`, `Section4PrintedLoss.lean`). Lemma A.2, a
+   discrete lemma whose constant comes before the grid, is refuted by the two solutions of
+   Corollary 2.2's refutation (`Acceptance/LemmaA2Printed.lean`). Proposition 4.1 and Lemma A.3,
+   which bound the error of solutions of (2.1) only, are neither proved nor refuted: an adapted
+   solution of (2.1) must vanish wherever such a field is not adapted, and no admissible kick was
+   found (`audit/reviews/accounts/PrintedSection4.md`).
 2. **Proposition 2.1, the drift term of the stability bound** (line 1268): a difference of
    typesetting between the two printings, not of mathematics. arXiv v3 leaves a
    parenthesis open; the journal (its Proposition 2.4) closes it so that the difference of the

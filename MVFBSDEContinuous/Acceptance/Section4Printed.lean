@@ -22,13 +22,23 @@ is bounded by `1/2`, continuous in time with a deterministic modulus, and on the
 `N = N_K = 64^K`, it reads the sign of the increment of the current step at the odd grid times of
 the window `[1 - 2^{-K}, 1 - 2^{-K-1})`, with the amplitude `2^{-K}`, and vanishes at the later
 grid times. So the second forward component, which (H.1)(1) does not see, gains the drift
-`2^{-K} 𝔼|ΔB_j| = 2^{-K} √τ_N 𝔼|G|` at each of `2^{5K-2}` steps, `2^{K-1} 𝔼|G|` in all, while
+`2^{-K} 𝔼|ΔB_j| = 2^{-K} √τ_N 𝔼|G|` at each of `2^{5K-2}` steps, `2^{K-2} 𝔼|G|` in all, while
 nothing on the right side of the printed bounds grows.
 
 * `efficient_T_admissible`: Theorem 4.2, `ERR ≤ C (ω̄(τ)² + R_π + ℰ_π)`, fails for the adapted
   triple that jumps to `1` at the start of the window and then follows the drift exactly: its
-  estimator is `1`, its error at least `(2^{K-1} 𝔼|G|)²`.
+  estimator is at most `1`, its error at least `(2^{K-2} 𝔼|G|)²`.
 * `a_posterior_conts_errGrid_admissible`: the same triple, with `ERR_π`.
+* `deep_bsde_admissible`, `deep_bsde_constant_dependence_admissible`: Corollary 4.3 and its
+  constant. The trial functions `y₀ = 0`, `z_i = √N 1{i = j₀}` kick the hidden component by
+  `√N ΔB_{j₀}` at the start of the window; the terminal loss is `1`, the error at least
+  `(2^{K-2} 𝔼 min(|G|, 1) 𝔼|G|)²`.
+* `rmk43_euler_admissible`: Remark 4.3's stability of the Euler scheme, for the same output
+  against the zero solution of (2.1), whose right side is `C ∑_i 𝔼|Ẑ_i|² τ_N = C`.
+* `section4_printed_setting`: the instance lies in the paper's class.
+
+Remark 4.3's bound of the terminal loss needs a forward component that `g` sees; it is refuted
+with a one-dimensional generator in `Section4PrintedLoss.lean`.
 -/
 
 noncomputable section
