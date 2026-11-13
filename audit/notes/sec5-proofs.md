@@ -135,7 +135,56 @@ is false for families that grow with `N` (the remainder is `2ε_N √rhs + ε_N�
 before the family it is false for unbounded families; the relative form is the one that holds
 uniformly, and it gives `O(N^{-1})` for every family with bounded `rhs`.
 
-## Remaining: the five solution claims
+## The solution claims: done and remaining
+
+Proved (axioms `propext`, `Classical.choice`, `Quot.sound`; not reviewed), in
+`MVFBSDEContinuous/Acceptance/Section5Solutions.lean`:
+
+- `lq_decouple_nonneg_cg`, `lq_mean_Y_nonneg_cg`, `lq_Z_nonneg_cg`: the types of `lq_decouple`,
+  `lq_mean_Y`, `lq_Z` with `0 ≤ c_g` inserted after the positivity hypotheses. The printed
+  clauses quantify over every real `c_g` and stay without `accept`: for `c_g < 0` the
+  denominators of `η`, `η̄` can vanish inside `[0, T]` and the claims are open there. A clause
+  `..._nonneg_cg` in `PaperSpec/Section5.lean` (the orchestrator's decision) would be accepted
+  by these theorems as they stand. `MVFBSDE.lq_decouple_of_cg_nonneg` (in
+  `Examples5/LQGeneral.lean`) is the same decoupling for one solution.
+- `cs_reduction` (accept set in `claims.json`).
+- `cs_3d_Y2`: the first conjunct of `cs_3d` (`Y² = a(V - 𝔼V)`); `cs_3d` itself is not accepted.
+
+Route used (no Itô formula, no FBSDE uniqueness theorem): for `A ∈ 𝓕_t` the functions
+`𝔼[1_A X_u]`, `𝔼[1_A Y_u]` on `[t, T]` solve the integral equations of (1.1) with the Itô
+integrals removed (`SolvesMVFBSDE.setIntegral_forward/backward`, `Examples5/LQGeneralTest.lean`;
+the Itô integrals are martingales); the decoupling of the resulting linear two-point problem
+(`linear_decouple`, `cs_linear_decouple`, `Examples5/LQGeneralODE.lean`) gives
+`𝔼[1_A Y_t] = 𝔼[1_A (η_t X_t + ξ_t)]` for all `A ∈ 𝓕_t`, hence a.s. equality. The means:
+`linear_mean`. The control: `ItoStep.ae_eq_of_increment_bound` (`Examples5/LQGeneralZ.lean`):
+if `𝔼|M_u - M_t - ∑_l c_l(u) ΔW^l|² ≤ K(u-t)(G_u - G_t) + K(u-t)²` for a continuous
+deterministic `c`, then `Z^{a·} = c` a.e. (Euler sums against the step process `c(t_{j+1})`,
+lower Itô isometry, orthogonality of martingale increments, uniform continuity). For (5.1) the
+bound is `lq_increment_bound` (`Examples5/LQGeneralControl.lean`).
+
+Remaining:
+
+- `cs_3d`, second conjunct (`Z² = σ a`): apply `ItoStep.ae_eq_of_increment_bound` to the reduced
+  system (`cs_reduction_solves`), row `i`, `c_k(r) = σ_{ik} a(r)` (extend `a` off `[0, T]` by
+  `Set.IccExtend` to get a measurable `c`). Needed, as in `lq_increment_bound`: the Itô integral
+  of the constant matrix `σ` is `σ W` (coordinatewise version of `itoIntegral_oneMat_const`),
+  `𝔼[V] ≡ 𝔼[v_0]`, `𝔼[Y] ≡ 0` (shown inside `csReduced_decouple`; export them), `a` Lipschitz on
+  `[0, T]` (`IsCsRiccati` + `abs_sub_le_of_hasDerivAt`), `sup_t 𝔼|V_t|² < ∞`, and the identity
+  `R = a_u ∫_t^u b_i + (a_u - a_t)(V^i_t - 𝔼V^i) + ∫_t^u f_i`.
+- `cs_reduction_converse`: needs `X_t = x_0 + ∫_0^t V` to be adapted. `V` is only adapted and
+  jointly measurable (`InM2`), not progressive; `∫_0^t V` is a.s. equal to an `𝓕_t`-measurable
+  variable (test against bounded `ζ`: `𝔼[ζ ∫V] = ∫ 𝔼[𝔼[ζ|𝓕_t] V_s] ds`), and the augmented
+  filtration contains the null sets, which should close it. Not started.
+- Witnesses for `cs_reduction`, `cs_3d`: a solution of (5.8) with `β = 0` (the review's §3, or
+  `σ = 0` and deterministic `v_0`).
+
+Classification of the printed arguments (lines 3308–3338, 3992–4013): the derivations are
+cited or omitted (routine justification omitted); they hold for `c_g ≥ 0`, where the
+denominators do not vanish; the paper states no condition on `c_g` (gap: missing hypothesis, or
+an implicit `c_g ≥ 0`, for the explicit formulas). The reduction is correct as stated once
+`Y¹_T = 0` is read for the printed `Y²_T = 0` (typo, READINGS row 72).
+
+## The solution claims: the earlier plan
 
 All need an Itô product rule for a deterministic `C¹` function times an Itô process (not in
 LevyStochCalc in this form; its `VectorItoTimeFormula`/`ItoFormula*` modules concern `C^{1,2}`

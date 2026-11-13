@@ -1,0 +1,394 @@
+/-
+Copyright (c) 2026 Christian Garry. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Garry
+-/
+import MVFBSDEContinuous.Examples5.LQ
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+/-!
+# Linear two-point problems and the Riccati functions of (5.1)
+
+Deterministic facts behind the explicit solution of (5.1) (arXiv v3, lines 3308–3338).
+
+* `continuousOn_primitive_left'`, `hasDerivAt_primitive_left'` and their `right` versions:
+  a function equal on `[a, b]` to a constant plus `∫_a^s g` (or `∫_s^b g`) is continuous there,
+  and differentiable inside when `g` is continuous.
+* `linear_decouple`: if `x' = -y/c`, `y' = -(c_x x + k)`, `y_T = c_g x_T` on `[t, T]` (in integral
+  form) and `η' = η²/c - c_x`, `η_T = c_g`, then `y_t = η_t x_t + ∫_t^T k_u e^{-(1/c)∫_t^u η} du`.
+* `linear_mean`: if `p' = -m/c`, `m' = -(c_x p + (h̄/c) m)`, `p_0 = x_0`, `m_T = c_g p_T` and
+  `η̄' = η̄²/c - (h̄/c) η̄ - c_x`, `η̄_T = c_g`, then `m_t = x_0 η̄_t e^{-(1/c)∫_0^t η̄}`.
+* `lqEta_hasDerivAt`, `lqEtaBar_hasDerivAt`: for `c_g ≥ 0` the functions `η`, `η̄` of (5.2) and
+  of the mean of `Y` solve their Riccati equations on `(-∞, T]`, with terminal value `c_g`.
+-/
+
+noncomputable section
+
+open MeasureTheory Set Filter Topology Real
+
+namespace MVFBSDE
+
+/-! ### Primitives -/
+
+lemma continuousOn_primitive_left' {g F : ℝ → ℝ} {a b C : ℝ} (hab : a ≤ b)
+    (hg : IntervalIntegrable g volume a b) (hF : ∀ s ∈ Icc a b, F s = C + ∫ u in a..s, g u) :
+    ContinuousOn F (Icc a b) := by
+  have hc : ContinuousOn (fun s => ∫ u in a..s, g u) (Icc a b) := by
+    have := intervalIntegral.continuousOn_primitive_interval (μ := volume) (a := a) (b := b)
+      (f := g) (by
+        rw [uIcc_of_le hab]
+        exact (intervalIntegrable_iff_integrableOn_Icc_of_le hab).1 hg)
+    rwa [uIcc_of_le hab] at this
+  exact (continuousOn_const.add hc).congr hF
+
+lemma continuousOn_primitive_right' {g F : ℝ → ℝ} {a b C : ℝ} (hab : a ≤ b)
+    (hg : IntervalIntegrable g volume a b) (hF : ∀ s ∈ Icc a b, F s = C + ∫ u in s..b, g u) :
+    ContinuousOn F (Icc a b) := by
+  refine continuousOn_primitive_left' (C := C + ∫ u in a..b, g u) (g := fun u => -g u) hab hg.neg
+    fun s hs => ?_
+  have hs' : IntervalIntegrable g volume a s := hg.mono_set (by
+    rw [uIcc_of_le hab, uIcc_of_le hs.1]; exact Icc_subset_Icc le_rfl hs.2)
+  rw [hF s hs, intervalIntegral.integral_neg, ← intervalIntegral.integral_add_adjacent_intervals
+    hs' (hg.mono_set (by rw [uIcc_of_le hab, uIcc_of_le hs.2]; exact Icc_subset_Icc hs.1 le_rfl))]
+  ring
+
+lemma hasDerivAt_primitive_left' {g F : ℝ → ℝ} {a b C : ℝ} (hg : ContinuousOn g (Icc a b))
+    (hF : ∀ s ∈ Icc a b, F s = C + ∫ u in a..s, g u) {s : ℝ} (hs : s ∈ Ioo a b) :
+    HasDerivAt F (g s) s := by
+  have hsub : Icc a s ⊆ Icc a b := Icc_subset_Icc le_rfl hs.2.le
+  have hint : IntervalIntegrable g volume a s :=
+    (hg.mono hsub).intervalIntegrable_of_Icc hs.1.le
+  have hmeas : StronglyMeasurableAtFilter g (𝓝 s) volume :=
+    (hg.mono Ioo_subset_Icc_self).stronglyMeasurableAtFilter isOpen_Ioo s hs
+  have hcont : ContinuousAt g s := hg.continuousAt (Icc_mem_nhds hs.1 hs.2)
+  have hd := (intervalIntegral.integral_hasDerivAt_right hint hmeas hcont).const_add C
+  refine hd.congr_of_eventuallyEq ?_
+  filter_upwards [Icc_mem_nhds hs.1 hs.2] with r hr
+  exact hF r hr
+
+lemma hasDerivAt_primitive_right' {g F : ℝ → ℝ} {a b C : ℝ} (hg : ContinuousOn g (Icc a b))
+    (hF : ∀ s ∈ Icc a b, F s = C + ∫ u in s..b, g u) {s : ℝ} (hs : s ∈ Ioo a b) :
+    HasDerivAt F (-g s) s := by
+  have hab : a ≤ b := hs.1.le.trans hs.2.le
+  have hgi : IntervalIntegrable g volume a b := hg.intervalIntegrable_of_Icc hab
+  refine hasDerivAt_primitive_left' (C := C + ∫ u in a..b, g u) (g := fun u => -g u) hg.neg
+    (fun r hr => ?_) hs
+  have hr' : IntervalIntegrable g volume a r := hgi.mono_set (by
+    rw [uIcc_of_le hab, uIcc_of_le hr.1]; exact Icc_subset_Icc le_rfl hr.2)
+  rw [hF r hr, intervalIntegral.integral_neg, ← intervalIntegral.integral_add_adjacent_intervals
+    hr' (hgi.mono_set (by rw [uIcc_of_le hab, uIcc_of_le hr.2]; exact Icc_subset_Icc hr.1 le_rfl))]
+  ring
+
+/-- The integrating factor `s ↦ e^{K ∫_t^s η}` has derivative `K η_s e^{K ∫_t^s η}` inside
+`[t, T]` when `η` is continuous on `[t, T]`. -/
+lemma hasDerivAt_exp_primitive {η : ℝ → ℝ} {t T K : ℝ} (hη : ContinuousOn η (Icc t T)) {s : ℝ}
+    (hs : s ∈ Ioo t T) :
+    HasDerivAt (fun r => exp (K * ∫ v in t..r, η v)) (exp (K * ∫ v in t..s, η v) * (K * η s))
+      s := by
+  have h := hasDerivAt_primitive_left' (C := 0) (F := fun r => ∫ v in t..r, η v) hη
+    (fun r _ => by ring) hs
+  exact (h.const_mul K).exp
+
+lemma continuousOn_exp_primitive {η : ℝ → ℝ} {t T K : ℝ} (htT : t ≤ T)
+    (hη : ContinuousOn η (Icc t T)) :
+    ContinuousOn (fun r => exp (K * ∫ v in t..r, η v)) (Icc t T) := by
+  have h := continuousOn_primitive_left' (C := 0) (F := fun r => ∫ v in t..r, η v) htT
+    (hη.intervalIntegrable_of_Icc htT) (fun r _ => by ring)
+  exact (continuous_exp.comp_continuousOn (h.const_smul K))
+
+/-- A function continuous on `[a, b]` with derivative zero inside takes the same value at the
+two ends. -/
+lemma eq_of_hasDerivAt_zero {G : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hG : ContinuousOn G (Icc a b))
+    (hd : ∀ s ∈ Ioo a b, HasDerivAt G 0 s) : G a = G b := by
+  have := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hG hd
+    intervalIntegrable_const
+  simp only [intervalIntegral.integral_zero] at this
+  linarith
+
+/-! ### The decoupling of a linear two-point problem -/
+
+/-- The affine decoupling of a linear two-point problem: if on `[t, T]`
+`x_s = x_t - (1/c) ∫_t^s y`, `y_s = c_g x_T + ∫_s^T (c_x x + k)`, with `y` integrable and `k`
+continuous, and `η` solves `η' = η²/c - c_x` with `η_T = c_g`, then
+`y_t = η_t x_t + ∫_t^T k_u e^{-(1/c)∫_t^u η} du`. -/
+theorem linear_decouple {c cx cg t T : ℝ} {η x y k : ℝ → ℝ} (htT : t ≤ T)
+    (hη : ∀ s ∈ Ioo t T, HasDerivAt η (η s ^ 2 / c - cx) s) (hηc : ContinuousOn η (Icc t T))
+    (hηT : η T = cg) (hk : ContinuousOn k (Icc t T)) (hy : IntervalIntegrable y volume t T)
+    (hF : ∀ s ∈ Icc t T, x s = x t - (1 / c) * ∫ u in t..s, y u)
+    (hB : ∀ s ∈ Icc t T, y s = cg * x T + ∫ u in s..T, (cx * x u + k u)) :
+    y t = η t * x t + ∫ u in t..T, k u * exp (-(1 / c) * ∫ v in t..u, η v) := by
+  have hF' : ∀ s ∈ Icc t T, x s = x t + ∫ u in t..s, (-(1 / c) * y u) := fun s hs => by
+    rw [hF s hs, intervalIntegral.integral_const_mul]; ring
+  have hxc : ContinuousOn x (Icc t T) := continuousOn_primitive_left' htT (hy.const_mul _) hF'
+  have hgc : ContinuousOn (fun u => cx * x u + k u) (Icc t T) := (hxc.const_smul cx).add hk
+  have hyc : ContinuousOn y (Icc t T) :=
+    continuousOn_primitive_right' htT (hgc.intervalIntegrable_of_Icc htT) hB
+  have hx' : ∀ s ∈ Ioo t T, HasDerivAt x (-(1 / c) * y s) s := fun s hs =>
+    hasDerivAt_primitive_left' (hyc.const_smul (-(1 / c))) hF' hs
+  have hy' : ∀ s ∈ Ioo t T, HasDerivAt y (-(cx * x s + k s)) s := fun s hs =>
+    hasDerivAt_primitive_right' hgc hB hs
+  set φ : ℝ → ℝ := fun r => exp (-(1 / c) * ∫ v in t..r, η v) with hφ
+  have hφc : ContinuousOn φ (Icc t T) := continuousOn_exp_primitive htT hηc
+  set G : ℝ → ℝ := fun r => φ r * (y r - η r * x r) with hG
+  have hGc : ContinuousOn G (Icc t T) := hφc.mul (hyc.sub (hηc.mul hxc))
+  have hGd : ∀ s ∈ Ioo t T, HasDerivAt G (-(k s * φ s)) s := fun s hs => by
+    have h := (hasDerivAt_exp_primitive (K := -(1 / c)) hηc hs).mul
+      ((hy' s hs).sub ((hη s hs).mul (hx' s hs)))
+    refine h.congr_deriv ?_
+    simp only [φ, Pi.sub_apply, Pi.mul_apply]
+    ring
+  have hint : IntervalIntegrable (fun s => -(k s * φ s)) volume t T :=
+    ((hk.mul hφc).neg).intervalIntegrable_of_Icc htT
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le htT hGc hGd hint
+  have hGT : G T = 0 := by
+    change φ T * (y T - η T * x T) = 0
+    rw [hB T ⟨htT, le_rfl⟩, intervalIntegral.integral_same, add_zero, hηT, sub_self, mul_zero]
+  have hGt : G t = y t - η t * x t := by simp [G, φ]
+  rw [intervalIntegral.integral_neg, hGT, hGt] at hftc
+  linarith
+
+/-- The mean of a linear two-point problem: if on `[0, T]` `p_s = x_0 - (1/c) ∫_0^s m`,
+`m_s = c_g p_T + ∫_s^T (c_x p + (h/c) m)`, with `m` integrable, and `e` solves
+`e' = e²/c - (h/c) e - c_x` with `e_T = c_g`, then `m_t = x_0 e_t e^{-(1/c) ∫_0^t e}`. -/
+theorem linear_mean {c cx h cg x0 T : ℝ} {e p m : ℝ → ℝ} (hT : 0 ≤ T)
+    (he : ∀ s ∈ Ioo 0 T, HasDerivAt e (e s ^ 2 / c - h / c * e s - cx) s)
+    (hec : ContinuousOn e (Icc 0 T)) (heT : e T = cg) (hm : IntervalIntegrable m volume 0 T)
+    (hF : ∀ s ∈ Icc 0 T, p s = x0 - (1 / c) * ∫ u in (0 : ℝ)..s, m u)
+    (hB : ∀ s ∈ Icc 0 T, m s = cg * p T + ∫ u in s..T, (cx * p u + h / c * m u)) :
+    ∀ t ∈ Icc 0 T, m t = x0 * e t * exp (-(1 / c) * ∫ u in (0 : ℝ)..t, e u) := by
+  have hF' : ∀ s ∈ Icc 0 T, p s = x0 + ∫ u in (0 : ℝ)..s, (-(1 / c) * m u) := fun s hs => by
+    rw [hF s hs, intervalIntegral.integral_const_mul]; ring
+  have hpc : ContinuousOn p (Icc 0 T) := continuousOn_primitive_left' hT (hm.const_mul _) hF'
+  have hmc : ContinuousOn m (Icc 0 T) := continuousOn_primitive_right' hT
+    (((hpc.intervalIntegrable_of_Icc hT).const_mul cx).add (hm.const_mul (h / c))) hB
+  have hgc : ContinuousOn (fun u => cx * p u + h / c * m u) (Icc 0 T) :=
+    (hpc.const_smul cx).add (hmc.const_smul (h / c))
+  have hp' : ∀ s ∈ Ioo 0 T, HasDerivAt p (-(1 / c) * m s) s := fun s hs =>
+    hasDerivAt_primitive_left' (hmc.const_smul (-(1 / c))) hF' hs
+  have hm' : ∀ s ∈ Ioo 0 T, HasDerivAt m (-(cx * p s + h / c * m s)) s := fun s hs =>
+    hasDerivAt_primitive_right' hgc hB hs
+  -- `m = e p`
+  have hmp : ∀ t ∈ Icc 0 T, m t = e t * p t := by
+    intro t ht
+    have hsub : Icc t T ⊆ Icc 0 T := Icc_subset_Icc ht.1 le_rfl
+    have hsubo : Ioo t T ⊆ Ioo 0 T := Ioo_subset_Ioo ht.1 le_rfl
+    have hec' : ContinuousOn (fun u => e u - h) (Icc t T) := (hec.mono hsub).sub continuousOn_const
+    set G : ℝ → ℝ := fun r => exp (-(1 / c) * ∫ v in t..r, (e v - h)) * (m r - e r * p r)
+    have hGc : ContinuousOn G (Icc t T) := (continuousOn_exp_primitive ht.2 hec').mul
+      ((hmc.mono hsub).sub ((hec.mono hsub).mul (hpc.mono hsub)))
+    have hGd : ∀ s ∈ Ioo t T, HasDerivAt G 0 s := fun s hs => by
+      have h1 := (hasDerivAt_exp_primitive (K := -(1 / c)) hec' hs).mul
+        ((hm' s (hsubo hs)).sub ((he s (hsubo hs)).mul (hp' s (hsubo hs))))
+      refine h1.congr_deriv ?_
+      simp only [Pi.sub_apply, Pi.mul_apply]
+      ring
+    have := eq_of_hasDerivAt_zero ht.2 hGc hGd
+    simp only [G, hB T ⟨hT, le_rfl⟩, intervalIntegral.integral_same, add_zero, heT, sub_self,
+      mul_zero] at this
+    rcases mul_eq_zero.1 this with h0 | h0
+    · exact absurd h0 (exp_pos _).ne'
+    · linarith
+  -- `p_t = x_0 e^{-(1/c) ∫_0^t e}`
+  intro t ht
+  have hsub : Icc 0 t ⊆ Icc 0 T := Icc_subset_Icc le_rfl ht.2
+  have hsubo : Ioo 0 t ⊆ Ioo 0 T := Ioo_subset_Ioo le_rfl ht.2
+  set H : ℝ → ℝ := fun r => exp ((1 / c) * ∫ v in (0 : ℝ)..r, e v) * p r
+  have hHc : ContinuousOn H (Icc 0 t) :=
+    (continuousOn_exp_primitive ht.1 (hec.mono hsub)).mul (hpc.mono hsub)
+  have hHd : ∀ s ∈ Ioo 0 t, HasDerivAt H 0 s := fun s hs => by
+    have h1 := (hasDerivAt_exp_primitive (K := 1 / c) (hec.mono hsub) hs).mul (hp' s (hsubo hs))
+    refine h1.congr_deriv ?_
+    rw [hmp s (Ioo_subset_Icc_self (hsubo hs))]
+    ring
+  have h0 := eq_of_hasDerivAt_zero ht.1 hHc hHd
+  have hp0 : p 0 = x0 := by
+    rw [hF 0 ⟨le_rfl, hT⟩, intervalIntegral.integral_same, mul_zero, sub_zero]
+  simp only [H, intervalIntegral.integral_same, mul_zero, exp_zero, one_mul, hp0] at h0
+  have hpt : p t = x0 * exp (-(1 / c) * ∫ u in (0 : ℝ)..t, e u) := by
+    have he1 : exp ((1 / c) * ∫ v in (0 : ℝ)..t, e v)
+        * exp (-(1 / c) * ∫ u in (0 : ℝ)..t, e u) = 1 := by
+      rw [← exp_add, show (1 / c) * (∫ v in (0 : ℝ)..t, e v)
+        + -(1 / c) * (∫ u in (0 : ℝ)..t, e u) = 0 by ring, exp_zero]
+    calc p t = (exp ((1 / c) * ∫ v in (0 : ℝ)..t, e v) * p t)
+          * exp (-(1 / c) * ∫ u in (0 : ℝ)..t, e u) := by
+            rw [mul_comm (exp _) (p t), mul_assoc, he1, mul_one]
+      _ = _ := by rw [← h0]
+  rw [hmp t ht, hpt]
+  ring
+
+/-- A solution of the linear equation `D' = λ D` on `[t, T]` with `D_T = 0` vanishes at `t`. -/
+theorem linear_zero {lam D : ℝ → ℝ} {t T : ℝ} (htT : t ≤ T) (hlam : ContinuousOn lam (Icc t T))
+    (hD : ContinuousOn D (Icc t T)) (hd : ∀ s ∈ Ioo t T, HasDerivAt D (lam s * D s) s)
+    (hT : D T = 0) : D t = 0 := by
+  set G : ℝ → ℝ := fun r => exp (-1 * ∫ v in t..r, lam v) * D r
+  have hGc : ContinuousOn G (Icc t T) := (continuousOn_exp_primitive htT hlam).mul hD
+  have hGd : ∀ s ∈ Ioo t T, HasDerivAt G 0 s := fun s hs => by
+    refine ((hasDerivAt_exp_primitive (K := -1) hlam hs).mul (hd s hs)).congr_deriv ?_
+    ring
+  have := eq_of_hasDerivAt_zero htT hGc hGd
+  simp only [G, hT, mul_zero, intervalIntegral.integral_same, exp_zero, one_mul] at this
+  exact this
+
+/-- The decoupling of the reduced linear two-point problem of (5.8): if on `[t, T]`
+`u_s = u_t + ∫_t^s (-u - y/(2γ))` and `y_s = 2 u_T + ∫_s^T (-y + 2u)`, with `y` integrable, and
+`a' = 2a + a²/(2γ) - 2`, `a_T = 2`, then `y_t = a_t u_t`. -/
+theorem cs_linear_decouple {γ t T : ℝ} {a u y : ℝ → ℝ} (htT : t ≤ T)
+    (ha : ∀ s ∈ Ioo t T, HasDerivAt a (2 * a s + a s ^ 2 / (2 * γ) - 2) s)
+    (hac : ContinuousOn a (Icc t T)) (haT : a T = 2) (hy : IntervalIntegrable y volume t T)
+    (hu : IntervalIntegrable u volume t T)
+    (hF : ∀ s ∈ Icc t T, u s = u t + ∫ v in t..s, (-u v - y v / (2 * γ)))
+    (hB : ∀ s ∈ Icc t T, y s = 2 * u T + ∫ v in s..T, (-y v + 2 * u v)) :
+    y t = a t * u t := by
+  have huc : ContinuousOn u (Icc t T) :=
+    continuousOn_primitive_left' htT (hu.neg.sub (hy.div_const _)) hF
+  have hyc : ContinuousOn y (Icc t T) :=
+    continuousOn_primitive_right' htT (hy.neg.add (hu.const_mul 2)) hB
+  have hu' : ∀ s ∈ Ioo t T, HasDerivAt u (-u s - y s / (2 * γ)) s := fun s hs =>
+    hasDerivAt_primitive_left' (huc.neg.sub (hyc.div_const _)) hF hs
+  have hy' : ∀ s ∈ Ioo t T, HasDerivAt y (-(-y s + 2 * u s)) s := fun s hs =>
+    hasDerivAt_primitive_right' (hyc.neg.add (huc.const_smul (2 : ℝ))) hB hs
+  have h0 := linear_zero (lam := fun s => 1 + a s / (2 * γ)) (D := fun s => y s - a s * u s) htT
+    (continuousOn_const.add (hac.div_const _)) (hyc.sub (hac.mul huc))
+    (fun s hs => by
+      refine ((hy' s hs).sub ((ha s hs).mul (hu' s hs))).congr_deriv ?_
+      ring)
+    (by simp only [hB T ⟨htT, le_rfl⟩, intervalIntegral.integral_same, haT]; ring)
+  linarith
+
+/-! ### The Riccati functions of (5.1) -/
+
+section Riccati
+
+variable {cα cx h cg T : ℝ}
+
+lemma lqEta_den_pos (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ} (ht : t ≤ T) :
+    0 < cα * √(cx / cα) - cg + (cα * √(cx / cα) + cg) * exp (2 * √(cx / cα) * (T - t)) := by
+  have hr : 0 < √(cx / cα) := Real.sqrt_pos.2 (div_pos hcx hcα)
+  have ha : 0 < cα * √(cx / cα) := mul_pos hcα hr
+  have hE : 1 ≤ exp (2 * √(cx / cα) * (T - t)) :=
+    one_le_exp (mul_nonneg (by positivity) (sub_nonneg.2 ht))
+  nlinarith
+
+/-- For `c_g ≥ 0`, `η` of (5.2) solves `η' = η²/c_α - c_x` at every `t ≤ T`. -/
+theorem lqEta_hasDerivAt (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ} (ht : t ≤ T) :
+    HasDerivAt (lqEta cα cx cg T) (lqEta cα cx cg T t ^ 2 / cα - cx) t := by
+  set r := √(cx / cα) with hr_def
+  have hr : 0 < r := Real.sqrt_pos.2 (div_pos hcx hcα)
+  have hr2 : r ^ 2 = cx / cα := Real.sq_sqrt (div_pos hcx hcα).le
+  have hr2' : cα * r ^ 2 = cx := by rw [hr2]; field_simp
+  set a := cα * r
+  have hE : HasDerivAt (fun t => exp (2 * r * (T - t))) (exp (2 * r * (T - t)) * (2 * r * (-1)))
+      t := by
+    have := ((hasDerivAt_id t).const_sub T).const_mul (2 * r)
+    simpa using this.exp
+  set E := exp (2 * r * (T - t))
+  have hD := lqEta_den_pos hcα hcx hcg ht
+  have hnum : HasDerivAt (fun t => a - cg - (a + cg) * exp (2 * r * (T - t)))
+      (-((a + cg) * (E * (2 * r * (-1))))) t := (hE.const_mul (a + cg)).const_sub (a - cg)
+  have hden : HasDerivAt (fun t => a - cg + (a + cg) * exp (2 * r * (T - t)))
+      ((a + cg) * (E * (2 * r * (-1)))) t := (hE.const_mul (a + cg)).const_add (a - cg)
+  have hq := (hnum.div hden hD.ne').const_mul (-a)
+  have e : lqEta cα cx cg T = fun y => -a * ((a - cg - (a + cg) * exp (2 * r * (T - y)))
+      / (a - cg + (a + cg) * exp (2 * r * (T - y)))) := by
+    funext y; simp only [lqEta, ← hr_def, a]; ring
+  rw [e]
+  refine hq.congr_deriv ?_
+  have hD' : a - cg + (a + cg) * E ≠ 0 := hD.ne'
+  have hEe : rexp (2 * r * (T - t)) = E := rfl
+  simp only [hEe]
+  simp only [← hr2', a]
+  simp only [a] at hD'
+  field_simp
+  ring
+
+lemma lqEta_terminal (hcα : 0 < cα) (hcx : 0 < cx) : lqEta cα cx cg T T = cg := by
+  have ha : 0 < cα * √(cx / cα) := mul_pos hcα (Real.sqrt_pos.2 (div_pos hcx hcα))
+  simp only [lqEta, sub_self, mul_zero, exp_zero, mul_one]
+  field_simp
+  ring
+
+lemma continuousOn_lqEta (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) (a : ℝ) :
+    ContinuousOn (lqEta cα cx cg T) (Icc a T) := fun _ ht =>
+  (lqEta_hasDerivAt hcα hcx hcg ht.2).continuousAt.continuousWithinAt
+
+/-- For `c_g ≥ 0`, `η̄` solves `η̄' = η̄²/c_α - (h̄/c_α) η̄ - c_x` at every `t ≤ T`. -/
+theorem lqEtaBar_hasDerivAt (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) {t : ℝ}
+    (ht : t ≤ T) :
+    HasDerivAt (lqEtaBar cα cx h cg T)
+      (lqEtaBar cα cx h cg T t ^ 2 / cα - h / cα * lqEtaBar cα cx h cg T t - cx) t := by
+  set D := -h / (2 * cα) with hD
+  set ρ := √(D ^ 2 + 1 / cα * cx) with hρ_def
+  have hBC : 0 < 1 / cα * cx := by positivity
+  have hρ2 : ρ ^ 2 = D ^ 2 + 1 / cα * cx := Real.sq_sqrt (by positivity)
+  have hρ0 : 0 ≤ ρ := Real.sqrt_nonneg _
+  have hρD : |D| < ρ := by
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith)
+  set δp := -D + ρ with hδp_def
+  set δm := -D - ρ with hδm_def
+  have hδp : 0 < δp := by have := le_abs_self D; linarith
+  have hδm : δm < 0 := by have := neg_le_abs D; linarith
+  have hC : cx = -(δp * δm) * cα := by
+    have : δp * δm = D ^ 2 - ρ ^ 2 := by ring
+    rw [this, hρ2]; field_simp; ring
+  have hH : h = cα * (δp + δm) := by
+    have : δp + δm = -2 * D := by ring
+    rw [this, hD]; field_simp
+  have hE : HasDerivAt (fun t => exp ((δp - δm) * (T - t)))
+      (exp ((δp - δm) * (T - t)) * ((δp - δm) * (-1))) t := by
+    have := ((hasDerivAt_id t).const_sub T).const_mul (δp - δm)
+    simpa using this.exp
+  set E := exp ((δp - δm) * (T - t)) with hE_def
+  have hE1 : 1 ≤ E := one_le_exp (mul_nonneg (by linarith) (sub_nonneg.2 ht))
+  have hden : (δm * E - δp) - cg * (1 / cα) * (E - 1) < 0 := by
+    have : 0 ≤ cg * (1 / cα) * (E - 1) := by
+      have : 0 ≤ E - 1 := by linarith
+      positivity
+    nlinarith
+  have hnum' : HasDerivAt (fun t => -cx * (exp ((δp - δm) * (T - t)) - 1)
+      - cg * (δp * exp ((δp - δm) * (T - t)) - δm))
+      (-cx * (E * ((δp - δm) * (-1))) - cg * (δp * (E * ((δp - δm) * (-1))))) t :=
+    ((hE.sub_const 1).const_mul (-cx)).sub ((hE.const_mul δp).sub_const δm |>.const_mul cg)
+  have hden' : HasDerivAt (fun t => (δm * exp ((δp - δm) * (T - t)) - δp)
+      - cg * (1 / cα) * (exp ((δp - δm) * (T - t)) - 1))
+      (δm * (E * ((δp - δm) * (-1))) - cg * (1 / cα) * (E * ((δp - δm) * (-1)))) t :=
+    ((hE.const_mul δm).sub_const δp).sub ((hE.sub_const 1).const_mul (cg * (1 / cα)))
+  have hq := hnum'.div hden' hden.ne
+  have e : lqEtaBar cα cx h cg T = fun y => (-cx * (exp ((δp - δm) * (T - y)) - 1)
+      - cg * (δp * exp ((δp - δm) * (T - y)) - δm))
+      / ((δm * exp ((δp - δm) * (T - y)) - δp)
+        - cg * (1 / cα) * (exp ((δp - δm) * (T - y)) - 1)) := rfl
+  rw [e]
+  refine hq.congr_deriv ?_
+  have hEe : exp ((δp - δm) * (T - t)) = E := rfl
+  simp only [hEe]
+  have hcα' := hcα.ne'
+  set Nn := -cx * (E - 1) - cg * (δp * E - δm) with hN
+  set Dd := (δm * E - δp) - cg * (1 / cα) * (E - 1) with hDd
+  have hden2 : Dd ≠ 0 := hden.ne
+  have key : (-cx * (E * ((δp - δm) * -1)) - cg * (δp * (E * ((δp - δm) * -1)))) * Dd
+      - Nn * (δm * (E * ((δp - δm) * -1)) - cg * (1 / cα) * (E * ((δp - δm) * -1)))
+      = Nn ^ 2 / cα - h / cα * Nn * Dd - cx * Dd ^ 2 := by
+    rw [hN, hDd, hC, hH]; field_simp; ring
+  rw [key]
+  field_simp
+
+lemma lqEtaBar_terminal (hcα : 0 < cα) (hcx : 0 < cx) : lqEtaBar cα cx h cg T T = cg := by
+  have hρ : 0 < √((-h / (2 * cα)) ^ 2 + 1 / cα * cx) := Real.sqrt_pos.2 (by positivity)
+  simp only [lqEtaBar, sub_self, mul_zero, exp_zero, sub_zero, mul_one]
+  generalize √((-h / (2 * cα)) ^ 2 + 1 / cα * cx) = q at hρ ⊢
+  have hne : -(-h / (2 * cα)) - q - (-(-h / (2 * cα)) + q) ≠ 0 := by
+    intro h0; linarith
+  field_simp [hρ.ne', hcα.ne']
+  have h4 : h - 2 * cα * q - (h + 2 * cα * q) ≠ 0 := by nlinarith [mul_pos hcα hρ]
+  rw [div_eq_iff h4]
+  ring
+
+lemma continuousOn_lqEtaBar (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 ≤ cg) (a : ℝ) :
+    ContinuousOn (lqEtaBar cα cx h cg T) (Icc a T) := fun _ ht =>
+  (lqEtaBar_hasDerivAt hcα hcx hcg ht.2).continuousAt.continuousWithinAt
+
+end Riccati
+
+end MVFBSDE
