@@ -96,12 +96,12 @@ lemma simpleIntegral_eq_elemIntegral {P : Measure Ω} [IsProbabilityMeasure P]
     (B : BrownianMotion P) {T₀ : ℝ} (G : SimplePredictable Ω T₀) (t : ℝ) :
     simpleIntegral B G t = elemIntegral B.W G t := rfl
 
-/-- `J` is the Itô integral `∫_0^t h_s dw_s` for the filtration `𝓕`: for every sequence of step
-integrands on `[0, T]`, adapted to `𝓕`, that converges to `h` in `L²(Ω × [0, t])`, the
-elementary integrals at `t` converge to `J` in `L²(Ω)`. -/
+/-- `J` is the Itô integral `∫_0^t h_s dw_s` for the filtration `𝓕`: a random variable such
+that for every sequence of step integrands on `[0, T]`, adapted to `𝓕`, that converges to `h` in
+`L²(Ω × [0, t])`, the elementary integrals at `t` converge to `J` in `L²(Ω)`. -/
 def IsItoIntegralAt (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (w : ℝ → Ω → ℝ)
     (h : Ω → ℝ → ℝ) (t : ℝ) (J : Ω → ℝ) : Prop :=
-  ∀ G : ℕ → SimplePredictable Ω T,
+  AEStronglyMeasurable J P ∧ ∀ G : ℕ → SimplePredictable Ω T,
     (∀ n i, StronglyMeasurable[𝓕 ((G n).partition (Fin.castSucc i))] ((G n).ξ i)) →
     Tendsto (fun n => ∫⁻ ω, ∫⁻ s in Set.Icc 0 t, (‖(G n).eval s ω - h ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P)
       atTop (𝓝 0) →
