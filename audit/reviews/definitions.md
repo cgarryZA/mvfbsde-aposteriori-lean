@@ -511,3 +511,6 @@ Review by llm:claude-auditor-ac: faithful with representation choices (report `r
 
 Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.IsSolutionOn--llm_claude-auditor-ac--2026-11-13T16_25_29Z.md`).
 <!-- def-review: MVFBSDE.IsSolutionOn 1efd9d0cf8cf115b0478863ef9628ac4 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-af: faithful with representation choices (report `reports/MVFBSDE.PaperSpec.AprioriTimeErrorBound--llm_claude-auditor-af--2026-11-13T16_51_27Z.md`).
+<!-- def-review: MVFBSDE.PaperSpec.AprioriTimeErrorBound 529ff797b91225a04725957423aa3683 by=llm:claude-auditor-af -->
