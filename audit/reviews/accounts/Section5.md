@@ -410,3 +410,11 @@ stays finite, and the ratio representation develops a pole), not that a well-def
 gives the wrong value. The parameter `c_g < 0` is also outside the paper's implicit restriction
 through (H.1) (`α = c_g ≥ 0`). The clause therefore carries no `refute` mark; its `c_g ≥ 0` and
 no-pole clauses are named "restricted to …" without `corrects`, as for the decoupling field.
+
+**After review of the no-pole clauses.** A blind reviewer (AI, of the author's family) judged
+all three "narrower": each is exactly the printed claim plus the no-pole hypothesis, which is
+exactly the condition under which the printed formula is defined on `[0, T]`; the report is kept
+under `audit/reviews/pending/` (narrower cannot be promoted, MachineChecked #639). The reviewer
+noted it had not checked non-vacuity; the witness `lq_eta_no_pole_hypotheses` does include a
+solution of (5.1) on a complete space at `c_g = -4` (`lqnSolution_solves`), so the hypotheses,
+the solution notion included, hold together.
