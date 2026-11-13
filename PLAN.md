@@ -86,18 +86,15 @@ The README has the table.
    Remark 4.3's Euler clause after its threshold was dropped).
 6. **The 122 printed proof steps** (`step:` units): each read once, non-blind
    (`audit/reviews/proof-steps/`); blind reviews through `machinechecked review` are running.
-7. **Printed clauses that omit adaptedness.** All of Sections 2–3 are refuted in the paper's
-   class: Theorem 3.1 on finitely many coins, the auxiliary processes on two coins, and
-   Propositions 2.1, 2.4, Corollary 2.2, Theorems 2.5, 3.2, Remark 3.1 and the equivalence
-   sentence on one Brownian setting serving every `N`, via prime grids
-   (`MVFBSDEContinuous/Acceptance/PrintedRefutations.lean`, FINDINGS item 1). The six that use
-   a sign walk chosen per grid still need the driver bridge of issue #8 (admissibility for the
-   full filtration, and the fixed-process against per-grid reading). Left (issue #15): the
-   printed clauses of Lemmas A.2 and A.3, Proposition 4.1, Theorem 4.2 (both directions),
-   Corollary 4.3 and Remark 4.3, neither proved nor refuted; Section 4 adds (H.2) and a
-   Brownian driver, so the Sections 2–3 refutations do not transfer. Also open: the
-   transfers of #9, #10, #13, #14. The omitted adaptedness is
-   one omission with several affected statements.
+7. **Printed clauses that omit adaptedness.** All refuted in the paper's class except
+   Proposition 4.1 and Lemma A.3 (issue #15): Sections 2–3 with one driver per grid, a
+   martingale on `[0, T]` (`PrintedRefutationsLiteral.lean`, issue #8; a single process driving
+   every grid is not covered), Section 4 and Lemma A.2 with a generator that reads the current
+   increment on shrinking windows (`Section4Printed*.lean`, `LemmaA2Printed.lean`; verified in
+   `audit/verify/`). The literal continuous-time solution space (issue #9) is refuted for
+   Lemma 2.3 and the λ = 0 solvability, which justifies the grid reading; Theorem 2.5's literal
+   clause is refuted with no correction. Also open: #10, #13, #14 (transfers). The omitted
+   adaptedness is one omission with several affected statements.
 8. **Smaller items.** Link the 16 definition entries "not yet stated" to their Lean definitions
    or scope them; a candidate corrected clause of Theorem 4.2 for approximations that follow
    the Euler recursions (below; not stated); scope reviews, the advisory warnings on passage

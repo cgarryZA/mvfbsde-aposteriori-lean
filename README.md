@@ -22,12 +22,12 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
 | formal: accepted | 20 |
-| refuted as printed; corrected statement proved | 13 |
+| refuted as printed; corrected statement proved | 18 |
 | a printed variant refuted; corrected statement proved | 1 |
 | refuted as printed; corrected statement proved; other clauses open | 1 |
-| refuted as printed | 1 |
-| formal: open as printed; corrected statement proved, review pending | 8 |
+| refuted as printed | 2 |
 | formal: proved, review pending | 2 |
+| formal: open as printed; corrected statement proved, review pending | 2 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
 | definition: not yet stated | 16 |
@@ -35,20 +35,23 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
 citations of the literature, 14 empirical).
 
-The 8 claims "open as printed; corrected statement proved" are results that need the omitted
-adaptedness below (Lemmas A.2 and A.3, Proposition 4.1, Theorem 4.2's bound of `ERR` by the
-estimator and its estimates with `ERR_π`, Corollary 4.3, and the two bounds of Remark 4.3): the
-clause with adaptedness added is proved, the printed clause is neither proved nor refuted (issue
-#15), and a faithful review of the correction says "narrower", a verdict MachineChecked cannot
-promote yet (MachineChecked #639). The one "refuted as printed" is Proposition 2.1, whose two
-printings (arXiv's and the journal's drift term) are both refuted; its correction is recorded
-against arXiv's only. The mean of `Y` in Section 5.1 is refuted with its definedness made
-explicit (the integral of `η̄` diverges at a pole) and proved for `c_g ≥ 0` and where `η̄` has no
-pole. In Sections 2–3 every printed clause that omits adaptedness is refuted on a complete
-probability space carrying a Brownian motion, its augmented filtration, and jointly measurable
-coefficients that are not adapted. Six of these refutations use a driving walk chosen for each
-grid, defined at grid times only; that they meet the paper's driver convention and quantifier
-order is not yet established (issue #8). The two claims "proved, review pending" are the Introduction's no-triple claim (its
+Every printed claim but two is proved or refuted as printed. The two left, Proposition 4.1 and
+Lemma A.3, bound exact solutions of the scheme: their clauses with adaptedness added are proved,
+the printed ones neither proved nor refuted (issue #15). The printed clauses that omit
+adaptedness are refuted on a complete probability space carrying a Brownian motion, its augmented
+filtration, and jointly measurable coefficients that are not adapted: in Sections 2–3 with one
+driver per grid, a martingale on `[0, T]` (READINGS row 78, issue #8); in Section 4 and Appendix
+A.2 with one generator fixed before the constants, satisfying (H.1) and (H.2), and the Brownian
+driver (`audit/verify/section4-printed-refutations.md`, an adversarial check with a Monte Carlo).
+They refute the printed text read literally: (H.1) never states adaptedness, and read with
+adaptedness as a standing convention the paper's results are the proved corrections. A faithful
+review of a correction says "narrower", a verdict MachineChecked cannot promote yet
+(MachineChecked #639). The two "refuted as printed" are Proposition 2.1 (both printings, arXiv's
+and the journal's, are refuted; its correction is recorded against arXiv's only) and Theorem 2.5,
+whose literal clause (solutions in the continuous-time solution space) is refuted with no
+correction, because existence there is in doubt even with adapted coefficients (issue #9). The
+mean of `Y` in Section 5.1 is refuted with its definedness made explicit (the integral of `η̄`
+diverges at a pole) and proved for `c_g ≥ 0` and where `η̄` has no pole. The two claims "proved, review pending" are the Introduction's no-triple claim (its
 statement uses the definition of adaptedness, whose review waits on MachineChecked #639) and the
 footnote on non-uniform grids (Theorems 3.1 and 3.2 on any partition, with adapted
 coefficients). Every printed proof step has a verdict promoted through MachineChecked's review
