@@ -24,10 +24,12 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 
 ## Current state (13 November 2026)
 
-`machinechecked check` on `main`: 19 claims "formal: accepted", 7 "refuted as printed;
-corrected statement proved", 1 "refuted as printed; other clauses open", 16 "formal: open",
-3 "formal: unspecified"; 39 definitions "definition: reviewed", 1 "review pending", 16 "not yet
-stated"; 200 out of scope (122 of them proof steps). The README has the table.
+`machinechecked check` on `main` (`af8e76f`): 20 claims "formal: accepted", 13 "refuted as
+printed; corrected statement proved", 1 "refuted as printed; corrected statement proved; other
+clauses open", 1 "refuted as printed", 1 "formal: proved, review pending", 9 "formal: open",
+1 "formal: unspecified"; 39 definitions "definition: reviewed", 1 "review pending", 16 "not yet
+stated"; 200 out of scope (122 of them proof steps, each read in `audit/reviews/proof-steps/`).
+The README has the table.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
   every result that needs adaptedness is proved with it, each constant with the dependence the
@@ -67,8 +69,8 @@ stated"; 200 out of scope (122 of them proof steps). The README has the table.
    as a correction must be, and cannot be promoted (MachineChecked #639): this keeps 15 claims
    "formal: open". The reports not promoted are kept under `audit/reviews/pending/`. The other
    MachineChecked blockers are in the epic cgarryZA/mvfbsde-aposteriori-lean#6.
-2. **Lemma A.3 as printed.** Proposition 4.1 does not settle it (its printed proof has gaps,
-   FINDINGS item 6). State it, then prove or refute it.
+2. **Lemma A.3 as printed.** Stated; proved with adapted coefficients
+   (`Acceptance/AppendixA3.lean`); the printed clause is neither proved nor refuted.
 3. **The footnote on non-uniform grids** (`RSZ:intro:footnote-nonuniform`), with no clause:
    that the results extend to non-uniform grids. State Theorems 3.1 and 3.2 on a general grid
    and prove them.

@@ -13,7 +13,7 @@ The paper's statements are stated in Lean as printed, under `MVFBSDE.PaperSpec`:
 discrete part (Sections 2–3, Appendix A.1) on Mathlib alone, Sections 4–5 and Appendix A.2 in
 the library `MVFBSDEContinuous` on LevyStochCalc's Brownian motion and Itô integral. Where a
 printed statement is false it is refuted beside a corrected statement. The exception is
-Lemma A.3, not yet stated. The claim inventory
+the footnote on non-uniform grids, not yet stated. The claim inventory
 (`audit/claims.json`) lists 302 claims of arXiv v3: its numbered statements, definitions and
 standing settings, the claims of its running text, and 122 steps of its proofs.
 
@@ -21,11 +21,13 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
-| formal: accepted | 19 |
-| refuted as printed; corrected statement proved | 7 |
-| refuted as printed; other clauses open | 1 |
-| formal: open | 16 |
-| formal: unspecified | 3 |
+| formal: accepted | 20 |
+| refuted as printed; corrected statement proved | 13 |
+| refuted as printed; corrected statement proved; other clauses open | 1 |
+| refuted as printed | 1 |
+| formal: proved, review pending | 1 |
+| formal: open | 9 |
+| formal: unspecified | 1 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
 | definition: not yet stated | 16 |
@@ -33,14 +35,21 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
 citations of the literature, 14 empirical).
 
-Fourteen of the 16 "formal: open" claims are results that need the omitted adaptedness below.
-The clause with adaptedness added is proved, but it adds a hypothesis the paper does not print,
-so a faithful review of it (and of the definition of adaptedness) says "narrower", a verdict
-MachineChecked cannot promote yet (MachineChecked #639). Each printed clause is refuted in the
-paper's own class: a complete probability space carrying a Brownian motion, its augmented
-filtration, and jointly measurable coefficients that are not adapted. The other two are the mean of `Y` in Section 5.1 (its formula has
-no value beyond a pole of `η̄`; the restricted clauses are proved) and the Cucker–Smale
-example (Section 5.2), whose reduction is proved in both directions but which fails (H.1). `PLAN.md` lists what remains.
+Eight of the 9 "formal: open" claims are results that need the omitted adaptedness below
+(Lemmas A.2 and A.3, Proposition 4.1, Theorem 4.2's bound of `ERR` by the estimator and its
+estimates with `ERR_π`, Corollary 4.3, and the two bounds of Remark 4.3). Each clause with adaptedness added is proved, but
+it adds a hypothesis the paper does not print, so a faithful review of it (and of the definition
+of adaptedness) says "narrower", a verdict MachineChecked cannot promote yet (MachineChecked
+#639); their printed clauses are neither proved nor refuted. The ninth is the mean of `Y` in
+Section 5.1 (its formula has no value beyond a pole of `η̄`; the restricted clauses are
+proved). In Sections 2–3 every printed clause that omits adaptedness is refuted in the paper's
+own class: a complete probability space carrying a Brownian motion, its augmented filtration,
+and jointly measurable coefficients that are not adapted. The claim "proved, review pending" is
+the Introduction's no-triple claim; "unspecified" is the footnote on non-uniform grids, being
+stated now. The 122 printed proof steps have each been read, out of the audit, by AI readers of
+the author's family (`audit/reviews/proof-steps/`): 87 hold, 9 hold with a gap, 21 hold only
+with adapted coefficients, 5 are false (`audit/FINDINGS.md` items 3, 6 and 7).
+`PLAN.md` lists what remains.
 
 **Who reviews.** Statements are written by an AI author and reviewed by AI reviewers of the same
 model family, each in a separate session that reads the paper and locks its reading before
