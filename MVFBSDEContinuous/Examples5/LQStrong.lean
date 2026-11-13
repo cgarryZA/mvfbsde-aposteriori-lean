@@ -468,19 +468,23 @@ variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
 `Ω × ℝ`. -/
 def ext1 (T : ℝ) (U : ℝ → Ω → Vec 1) (p : Ω × ℝ) : ℝ := extendByZero T U p.2 p.1 0
 
+omit [IsProbabilityMeasure P] in
 lemma measurable_ext1 {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›} {U : ℝ → Ω → Vec 1}
     (hU : InM2 P 𝓕 T U) : Measurable (ext1 T U) :=
   (PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0).measurable.comp hU.measurable
 
+omit [MeasurableSpace Ω] in
 lemma ext1_of_mem {U : ℝ → Ω → Vec 1} {ω : Ω} {r : ℝ} (hr : r ∈ Set.Icc 0 T) :
     ext1 T U (ω, r) = U r ω 0 := by
   simp [ext1, extendByZero, Set.indicator_of_mem hr]
 
+omit [IsProbabilityMeasure P] in
 lemma measurable_coord_of_inM2 {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›}
     {U : ℝ → Ω → Vec 1} (hU : InM2 P 𝓕 T U) {r : ℝ} (hr : r ∈ Set.Icc 0 T) :
     StronglyMeasurable[𝓕 r] fun ω => U r ω 0 :=
   (PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0).comp_stronglyMeasurable (hU.adapted r hr)
 
+omit [IsProbabilityMeasure P] in
 lemma measurable_coord_of_inM2' {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›}
     {U : ℝ → Ω → Vec 1} (hU : InM2 P 𝓕 T U) {r : ℝ} (hr : r ∈ Set.Icc 0 T) :
     Measurable fun ω => U r ω 0 :=
@@ -523,6 +527,7 @@ lemma lq_integrableOn_Y
 def lqQY (P : Measure Ω) (T : ℝ) (Y : ℝ → Ω → Vec 1) : ℝ≥0∞ :=
   ∫⁻ ω, ∫⁻ v in Set.Icc 0 T, ‖ext1 T Y (ω, v)‖ₑ ^ 2 ∂volume ∂P
 
+omit [IsProbabilityMeasure P] in
 lemma lqQY_lt_top {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›} (hY : InM2 P 𝓕 T Y) :
     lqQY P T Y < ∞ := by
   refine lt_of_eq_of_lt ?_ hY.sq_integrable
@@ -537,6 +542,7 @@ lemma lqQY_eq_swap {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›
 def lqBX (P : Measure Ω) (x0 T cα s : ℝ) (Y : ℝ → Ω → Vec 1) : ℝ≥0∞ :=
   4 * (‖x0‖ₑ ^ 2 + ‖1 / cα‖ₑ ^ 2 * (ENNReal.ofReal T * lqQY P T Y) + ‖s‖ₑ ^ 2 * ENNReal.ofReal T)
 
+omit [IsProbabilityMeasure P] in
 lemma lqBX_lt_top {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›} (hY : InM2 P 𝓕 T Y) :
     lqBX P x0 T cα s Y < ∞ := by
   have := lqQY_lt_top hY
@@ -592,6 +598,7 @@ lemma lq_meanSq_X_le
           rwa [Measure.restrict_apply_univ, Real.volume_Icc, sub_zero] at h
         · exact hr.2
 
+omit [IsProbabilityMeasure P] in
 lemma lqBX_ofReal_toReal {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›}
     (hY : InM2 P 𝓕 T Y) :
     ENNReal.ofReal (lqBX P x0 T cα s Y).toReal = lqBX P x0 T cα s Y :=
@@ -606,6 +613,7 @@ lemma lq_mean_sq_le
         lintegral_sq_le P (measurable_coord_of_inM2' hsol.Y_mem hr).enorm.aemeasurable
     _ = meanSq P (fun ω => Y r ω 0) := by simp [meanSq]
 
+omit [IsProbabilityMeasure P] in
 lemma meanSq_coord_eq_ext1 {r : ℝ} (hr : r ∈ Set.Icc 0 T) :
     meanSq P (fun ω => Y r ω 0) = ∫⁻ ω, ‖ext1 T Y (ω, r)‖ₑ ^ 2 ∂P := by
   simp only [meanSq, ext1_of_mem hr]
@@ -646,6 +654,7 @@ def lqBY (P : Measure Ω) (x0 T cα s cx h cg : ℝ) (Y : ℝ → Ω → Vec 1) 
   2 * (ENNReal.ofReal (lqEtaMax cα cx cg ^ 2) * lqBX P x0 T cα s Y
     + ENNReal.ofReal (lqBXi cα cx h cg T (fun r => ∫ ω, Y r ω 0 ∂P) ^ 2))
 
+omit [IsProbabilityMeasure P] in
 lemma lqBY_lt_top {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpace Ω›} (hY : InM2 P 𝓕 T Y) :
     lqBY P x0 T cα s cx h cg Y < ∞ := by
   unfold lqBY
@@ -770,9 +779,8 @@ open LevyStochCalc.Brownian
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (S : BrownianSetting P 1) {x0 T cα s cx h cg : ℝ} {X Y : ℝ → Ω → Vec 1} {Z : ℝ → Ω → Mat 1 1}
 
-omit [IsProbabilityMeasure P] in
 /-- The grid values `W_{t_j}` of the scalar Brownian motion. -/
-def lqGridW [IsProbabilityMeasure P] (S : BrownianSetting P 1) (T : ℝ) (N : ℕ)
+def lqGridW (S : BrownianSetting P 1) (T : ℝ) (N : ℕ)
     (j : Fin (N + 1)) (ω : Ω) : ℝ :=
   S.gridW T N j ω 0
 
@@ -855,7 +863,7 @@ lemma lqErr_memLp
 /-! #### The Brownian local term -/
 
 /-- The increment `W_r - W_t` of the continuous version, as a function on `Ω × ℝ`. -/
-def lqIncr [IsProbabilityMeasure P] (S : BrownianSetting P 1) (t : ℝ) (p : Ω × ℝ) : ℝ :=
+def lqIncr (S : BrownianSetting P 1) (t : ℝ) (p : Ω × ℝ) : ℝ :=
   contW S p.2 p.1 - contW S t p.1
 
 lemma measurable_lqIncr (t : ℝ) : Measurable (lqIncr S t) :=
@@ -873,7 +881,7 @@ lemma lintegral_lqIncr_sq {t r : ℝ} (ht : 0 ≤ t) (htr : t ≤ r) :
     S.integral_increment_sq 0 ht hlt]
 
 /-- The Brownian local term `J_i = -(σ η_{t_i}/c_α) ∫_{t_i}^{t_{i+1}} (W_r - W_{t_i}) dr`. -/
-def lqNoise [IsProbabilityMeasure P] (S : BrownianSetting P 1) (T cα s cx cg : ℝ) (N : ℕ)
+def lqNoise (S : BrownianSetting P 1) (T cα s cx cg : ℝ) (N : ℕ)
     (i : Fin N) (ω : Ω) : ℝ :=
   -(s * lqEta cα cx cg T (gridTime T N i.castSucc) / cα)
     * ∫ r in Set.Ioc (gridTime T N i.castSucc) (gridTime T N i.succ),
@@ -920,7 +928,7 @@ lemma meanSq_lqNoise_le (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hcg : 0 
           lintegral_const_mul _ (hm.enorm.pow_const 2).lintegral_prod_right',
           lintegral_lintegral_swap (hm.enorm.pow_const 2).aemeasurable]
     _ ≤ ‖c0‖ₑ ^ 2 * (ENNReal.ofReal τ * ∫⁻ _ in Set.Ioc t t', ENNReal.ofReal τ) := by
-        refine mul_le_mul_left' (mul_le_mul_left'
+        refine mul_le_mul_right (mul_le_mul_right
           (setLIntegral_mono measurable_const fun r hr => ?_) _) _
         rw [lintegral_lqIncr_sq S ht0 hr.1.le]
         exact ENNReal.ofReal_le_ofReal (by linarith [hr.2])
@@ -952,7 +960,7 @@ lemma integral_lqErr_mul_lqNoise
   have hDm := measurable_lqIncr S t
   have hD2 : Integrable (fun p => D p ^ 2) (P.prod (volume.restrict (Set.Ioc t t'))) := by
     refine ⟨(hDm.pow_const 2).aestronglyMeasurable, ?_⟩
-    show ∫⁻ p, ‖D p ^ 2‖ₑ ∂(P.prod (volume.restrict (Set.Ioc t t'))) < ∞
+    change ∫⁻ p, ‖D p ^ 2‖ₑ ∂(P.prod (volume.restrict (Set.Ioc t t'))) < ∞
     simp_rw [enorm_pow]
     rw [lintegral_prod_symm _ (hDm.enorm.pow_const 2).aemeasurable]
     refine (setLIntegral_mono measurable_const (fun r hr => (lintegral_lqIncr_sq S ht0
@@ -1016,7 +1024,7 @@ lemma lintegral_sq_cell_le {𝓕 : MeasureTheory.Filtration ℝ ‹MeasurableSpa
         rw [lintegral_const_mul _ (hm.enorm.pow_const 2).lintegral_prod_right',
           lintegral_lintegral_swap (hm.enorm.pow_const 2).aemeasurable]
     _ ≤ ENNReal.ofReal (b - a) * ∫⁻ _ in Set.Icc a b, B := by
-        refine mul_le_mul_left' (setLIntegral_mono measurable_const fun r hr => ?_) _
+        refine mul_le_mul_right (setLIntegral_mono measurable_const fun r hr => ?_) _
         have hr' : r ∈ Set.Icc 0 T := ⟨ha.trans hr.1, hr.2.trans hb⟩
         simpa only [meanSq, ext1_of_mem hr'] using hB r hr'
     _ = _ := by rw [setLIntegral_const, Real.volume_Icc, mul_comm B]
@@ -1094,7 +1102,7 @@ lemma lqRes_enorm_le (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hh : 0 ≤ 
     field_simp
     ring
   rw [hres, enorm_mul, enorm_neg]
-  refine mul_le_mul_left' ((enorm_integral_le_lintegral_enorm _).trans
+  refine mul_le_mul_right ((enorm_integral_le_lintegral_enorm _).trans
     ((lintegral_mono_set Set.Ioc_subset_Icc_self).trans (lintegral_mono_ae ?_))) _
   have hdd' := ae_restrict_of_ae_restrict_of_subset hsub hdd
   have hff' := ae_restrict_of_ae_restrict_of_subset hsub hff
@@ -1112,7 +1120,7 @@ lemma lqRes_enorm_le (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hh : 0 ≤ 
   refine enorm_sub_le.trans (add_le_add ((enorm_add_le _ _).trans (add_le_add ?_ le_rfl)) ?_)
   · rw [enorm_mul]
   · rw [enorm_mul]
-    exact mul_le_mul_left' (enorm_setIntegral_Ioc_le le_rfl hr.2) _
+    exact mul_le_mul_right (enorm_setIntegral_Ioc_le le_rfl hr.2) _
 
 /-- The constant `D` of the bound `𝔼|S_i|² ≤ D τ⁴` of the drift local term. -/
 def lqDS (P : Measure Ω) (x0 T cα s cx h cg : ℝ) (Y : ℝ → Ω → Vec 1) (Lη Lξ : ℝ) : ℝ≥0∞ :=
@@ -1154,7 +1162,7 @@ lemma meanSq_lqRes_le (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) (hh : 0 ≤
   have hpt : ∀ᵐ ω ∂P, ‖lqRes P S x0 T cα s cx h cg X Y N i ω‖ₑ
       ≤ ‖1 / cα‖ₑ * (a * X1 ω + b * ENNReal.ofReal τ + c * Y1 ω * ENNReal.ofReal τ) := by
     filter_upwards [lqRes_enorm_le S hsol hdec hT hcα hcx hh hcg hN i] with ω hω
-    refine hω.trans (mul_le_mul_left' ?_ _)
+    refine hω.trans (mul_le_mul_right ?_ _)
     have hg : Measurable fun r => a * ‖ext1 T X (ω, r)‖ₑ + b + c * Y1 ω :=
       (((hXm.comp measurable_prodMk_left).enorm.const_mul a).add measurable_const).add
         measurable_const
@@ -1290,6 +1298,7 @@ lemma meanSq_lqErr_succ_le (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hh : 0 
         linarith
     _ = _ := by ring
 
+omit hdec in
 lemma meanSq_lqErr_zero (hT : 0 ≤ T) (N : ℕ) :
     meanSq P (lqErr P S x0 T cα s cx h cg X Y N 0) = 0 := by
   have h0 : (0 : ℝ) ∈ Set.Icc 0 T := ⟨le_rfl, hT⟩
@@ -1352,7 +1361,7 @@ theorem lq_strong_euler (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) (hh : 0 ≤
       ≤ (k : ℕ) * ENNReal.ofReal (ρ ^ (k : ℕ)) * (F * ENNReal.ofReal τ ^ 3) := by
     intro k
     induction k using Fin.induction with
-    | zero => rw [meanSq_lqErr_zero S hsol hdec hT.le N]; exact bot_le
+    | zero => rw [meanSq_lqErr_zero S hsol hT.le N]; exact bot_le
     | succ i ih =>
       refine (meanSq_lqErr_succ_le S hsol hdec hT hcα hcx hh hcg hLη0 hLξ0 hLη hLξ hN i).trans ?_
       have h1 : ENNReal.ofReal ρ * ((i.castSucc : ℕ) * ENNReal.ofReal (ρ ^ (i.castSucc : ℕ))

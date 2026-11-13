@@ -180,7 +180,7 @@ theorem lq_true_error_relative_of_strongBound {x0 T cα s cx h cg : ℝ} (hT : 0
       = oneMat (s * lqEta cα cx cg T (gridTime T N i) - Zh i ω) by simp [oneMat, sub_smul],
       enorm_oneMat]
   have hlhs : lhs = (⨆ i, A i) + Sz := by
-    show errGridAt P T N X Y _ _ _ _ = _
+    change errGridAt P T N X Y _ _ _ _ = _
     unfold errGridAt
     rw [hZ]
   have hrhs : rhs = (⨆ i, B i) + Sz := rfl
