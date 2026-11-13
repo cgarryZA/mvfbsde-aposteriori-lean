@@ -56,6 +56,8 @@ import MVFBSDEContinuous.Horizon.ItoTransfer
 import MVFBSDEContinuous.Horizon.Quantities
 import MVFBSDEContinuous.PaperSpec.Section4Horizon
 import MVFBSDEContinuous.Acceptance.Section4Horizon
+import MVFBSDEContinuous.Bridges.IntegrabilityReading
+import MVFBSDEContinuous.Bridges.IntegrabilityWitnesses
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
