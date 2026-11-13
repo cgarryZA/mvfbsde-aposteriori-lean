@@ -36,6 +36,7 @@ import MVFBSDEContinuous.Examples5.LQStrong
 import MVFBSDEContinuous.Acceptance.Section5Strong
 import MVFBSDEContinuous.Examples.FutureBrownian
 import MVFBSDEContinuous.Acceptance.PrintedRefutations
+import MVFBSDEContinuous.Bridges.SquareIntegrability
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
