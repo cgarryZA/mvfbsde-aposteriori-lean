@@ -167,18 +167,17 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
 
     *Status.* The re-encoded statement (`PaperSpec.lq_true_error`) and the corrected clause are
     reviewed and promoted (AI reviewers of the author's family, accepted with
-    `--accept-same-family`; not a human review). The printed rate is refuted in Lean three ways,
+    `--accept-same-family`; not a human review). The printed rate is refuted in Lean,
     with axioms `propext`, `Classical.choice`, `Quot.sound`; the proofs have no blind review (a
     non-blind supplemental AI review checked the bounded counterexample and its mechanism).
-    (a) **On a fixed family on a proper interval**:
+    **On a fixed family on a proper interval**:
     `MVFBSDE.Acceptance.lq_true_error_bounded_proper : ¬ PaperSpec.lq_true_error`
     (`MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`), with `K_N = 3` indicator
     functions on `[0, 2]`, all weights `-5` for `ŷ_i` and `0` for `ẑ_i`, for every `N`. The three
     indicators of `(-∞, x_min)`, `[x_min, x_max)`, `[x_max, ∞)` sum to one for every
     `x_min ≤ x_max` (`sum_indicatorBasis_three`), so these weights give `ŷ_i ≡ -5`, `ẑ_i ≡ 0` on
     every such interval, and the counterexample is proved for all of them at once
-    (`lq_true_error_counterexample_bounded_on`). The same theorem on the degenerate interval
-    `[0, 0]` is `lq_true_error_bounded`, kept. For `N ≥ 8` the right side exceeds the left by at
+    (`lq_true_error_counterexample_bounded_on`). For `N ≥ 8` the right side exceeds the left by at
     least `1/N` at `t_N` (all other grid errors stay below `161`, the right side at `t_N` is
     above `177`). The proof is sharp to order `1/N` in both parts of the difference at `t_N`:
     the mean part is `5 d_N (12 - p_1 - P_N)` with the Euler lag `d_N = p_1 - 𝔼 X^MS_N ≥
@@ -189,11 +188,10 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     σ²((1 - e^{-4})/4 + e^{-2})`, by Fatou's lemma along these Euler schemes, which converge
     pathwise (`meanSq_lqU_sub_W_le`); the difference is at least `-4σ²e^{-2}/N`. The constant
     proved for the mean part is about a tenth of the numerical one (`0.047` against `0.468` for
-    `N d_N`), because `e^{-4t} ≥ e^{-4}` is used throughout. (b) With the growing family
-    `ŷ_i ≡ -N⁴`, `ẑ_i ≡ 0`: `MVFBSDE.Acceptance.lq_true_error`
-    (`MVFBSDEContinuous/Acceptance/Section5Rate.lean`), with cruder bounds (the right side
-    exceeds the left by at least `5 lqA (N² - 2) - 20κ`); kept. The clause carries the `refute`
-    mark, pointing at `lq_true_error_bounded`: the space is complete and the Lean filtration is
+    `N d_N`), because `e^{-4t} ≥ e^{-4}` is used throughout. Earlier refutations, on the
+    degenerate interval `[0, 0]` and with the growing family `ŷ_i ≡ -N⁴`, were removed as
+    superseded (git keeps them). The clause carries the `refute` mark, pointing at
+    `lq_true_error_bounded_proper`: the space is complete and the Lean filtration is
     the paper's under either reading (item 3, `Filtration/Blumenthal.lean`).
 
     The corrected clause is reduced in Lean to a strong error bound

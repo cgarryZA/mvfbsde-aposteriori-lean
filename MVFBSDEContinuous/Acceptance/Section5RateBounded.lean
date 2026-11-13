@@ -9,11 +9,11 @@ import MVFBSDEContinuous.Examples5.LQEuler
 /-!
 # The remainder of (5.5) is not `O(N^{-2})`, for a family that does not depend on `N`
 
-A second refutation of the printed rate of (5.5) (arXiv v3, lines 3478–3492). The parameters
-and the solution are those of `Section5Rate` (`x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`,
-`h̄ = 3`, `c_g = 2`, so `η ≡ 2`); the numerical solutions are given for every `N` by `K_N = 3`
-indicator functions on `[0, 0]` with all weights of `ŷ_i` equal to `-5` and all weights of `ẑ_i`
-equal to `0` (so `ŷ_i ≡ -5`, `ẑ_i ≡ 0` for every `N`). For `N ≥ 8` the right side of (5.5)
+A refutation of the printed rate of (5.5) (arXiv v3, lines 3478–3492). The parameters and the
+solution are those of `Section5Rate` (`x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`, `h̄ = 3`,
+`c_g = 2`, so `η ≡ 2`); the numerical solutions are given for every `N` by `K_N = 3` indicator
+functions on `[0, 2]` with all weights of `ŷ_i` equal to `-5` and all weights of `ẑ_i` equal to
+`0` (so `ŷ_i ≡ -5`, `ẑ_i ≡ 0` for every `N`). For `N ≥ 8` the right side of (5.5)
 exceeds the left side by at least `γ/N` with
 `γ = 5(3 B e^{-4}(1 - e^{-2})(12 - 2p_1) - 4σ² e^{-2}) > 0`.
 
@@ -29,8 +29,8 @@ along these Euler schemes bounds by their limit `σ²((1 - e^{-4})/4 + e^{-2})`.
 * `meanSq_lqU_sub_W_le`: `𝔼|U_1 - σ(W_1 - W_0)|² ≤ σ²((1 - e^{-4})/4 + e^{-2})`.
 * `sum_indicatorBasis_three`: for `x_min ≤ x_max` the three indicator functions sum to one, so
   equal weights give the same constant function on every such interval.
-* `lq_true_error_counterexample_bounded_on`, `lq_true_error_counterexample_bounded`,
-  `lq_true_error_bounded` (on `[0, 0]`), `lq_true_error_bounded_proper` (on `[0, 2]`).
+* `lq_true_error_counterexample_bounded_on` (on every `[x_min, x_max]`),
+  `lq_true_error_bounded_proper` (on `[0, 2]`).
 -/
 
 noncomputable section
@@ -776,46 +776,6 @@ theorem lq_true_error_counterexample_bounded_on {xmin xmax : ℝ} (hx : xmin ≤
   · refine ENNReal.ofReal_le_ofReal ?_
     gcongr
     exact le_max_left _ _
-
-/-- For every constant `C` there is an `N` at which the right side of (5.5) exceeds the left
-side plus `C/N²`, for the solution `lqSolution_solves` and the numerical solutions given for
-every `N` by the weights `-5` for `ŷ` and `0` for `ẑ` on three indicator functions on `[0, 0]`. -/
-theorem lq_true_error_counterexample_bounded (C : ℝ) :
-    ∃ N : ℕ, 1 ≤ N ∧ ¬ (
-      let w : Fin (N + 1) → Ω → ℝ := fun i ω => S.gridW 1 N i ω 0
-      let yh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis 0 0 3) fun _ => -5
-      let zh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis 0 0 3) fun _ => 0
-      let Xh := hybridX 1 (7 / 10) 1 1 N yh w
-      let Yh := hybridY 1 (7 / 10) 1 2 1 N yh w
-      let Zh := hybridZ 1 (7 / 10) 1 1 N yh zh w
-      let m : ℝ → ℝ := fun r => ∫ ω, lqY S (7 / 10) r ω 0 ∂P
-      let XMS := lqXMS 1 (7 / 10) 1 4 3 2 1 m N w
-      let lhs := errGridAt P 1 N (lqX S (7 / 10)) (lqY S (7 / 10))
-        (fun i _ => oneMat (7 / 10 * lqEta 1 4 2 1 (gridTime 1 N i)))
-        (fun i ω => oneVec (Xh i ω)) (fun i ω => oneVec (Yh i ω)) (fun i ω => oneMat (Zh i ω))
-      let rhs := (⨆ i : Fin (N + 1), meanSq P (fun ω => XMS i ω - Xh i ω)
-          + meanSq P (fun ω => lqEta 1 4 2 1 (gridTime 1 N i) * XMS i ω
-            + lqXi 1 4 3 2 1 m (gridTime 1 N i) - Yh i ω))
-        + ∑ i : Fin N, meanSq P (fun ω => 7 / 10 * lqEta 1 4 2 1 (gridTime 1 N i) - Zh i ω)
-          * ENNReal.ofReal (stepSize 1 N)
-      rhs ≤ lhs + ENNReal.ofReal (C / (N : ℝ) ^ 2)) :=
-  lq_true_error_counterexample_bounded_on S le_rfl C
-
-/-- The rate `O(N^{-2})` of the true error (5.5) (lines 3478–3492) as printed is false, already
-for numerical solutions that do not depend on `N`: at `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`,
-`h̄ = 3`, `c_g = 2`, on a complete space with a Brownian setting in dimension one, for the
-solution `(p + U, q + 2U, 2σ)` of (5.1) and the numerical solutions with `K_N = 3` indicator
-functions on `[0, 0]`, weights `-5` for `ŷ` and `0` for `ẑ` at every `N`, no constant `C`
-bounds the difference of the two sides by `C/N²`. -/
-theorem lq_true_error_bounded : ¬ PaperSpec.lq_true_error := by
-  intro h
-  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
-  obtain ⟨C, hC⟩ := h 1 1 1 (7 / 10) 4 3 2 one_pos one_pos one_pos (by norm_num) (by norm_num)
-    (by norm_num) Ω P S (lqX S (7 / 10)) (lqY S (7 / 10)) (lqZ (7 / 10))
-    (lqSolution_solves S (by norm_num) (by norm_num)) (fun _ => 3) (fun _ => le_rfl) 0 0
-    (fun _ _ _ => -5) (fun _ _ _ => 0)
-  obtain ⟨N, hN, hfail⟩ := lq_true_error_counterexample_bounded S C
-  exact hfail (hC N hN).2
 
 /-- The rate `O(N^{-2})` of the true error (5.5) (lines 3478–3492) as printed is false on a fixed
 family on a proper computational interval: at `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`,

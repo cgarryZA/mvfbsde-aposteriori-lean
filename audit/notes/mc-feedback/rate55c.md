@@ -12,4 +12,4 @@ what: A refutation instantiated at a degenerate parameter (an interval of length
 why: Reviewers flag such counterexamples as weaker than they are; a tool prompt "list the instantiated parameters of the refutation and confirm each satisfies the source's side conditions" would catch it at writing time.
 done when: `check` or `review show` lists the concrete arguments a refutation theorem passes to the negated spec, so a reviewer sees them without reading the proof.
 example: `¬ spec_bar` proved with `spec_bar 0 0 ...` where the paper takes `a < b`.
-context (private, will not be published): `lq_true_error_bounded` on [0,0] versus `lq_true_error_bounded_proper` on [0,2] (overlaps #653).
+context (private, will not be published): a refutation on [0,0] (since removed) versus `lq_true_error_bounded_proper` on [0,2] (overlaps #653).

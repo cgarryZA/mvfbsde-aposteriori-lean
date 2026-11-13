@@ -55,7 +55,7 @@ adaptedness, `S_N^0`, `ERR`, `ERR_π`, `R_π`, the conditional expectations such
 estimator, all unchanged. In particular:
 
 - FINDINGS item 3 (Theorem 4.2's bound by `ERR`, `Acceptance/Section4Refutations.lean`) and
-- FINDINGS item 15 ((5.5)'s rate, `Acceptance/Section5Rate.lean`)
+- FINDINGS item 15 ((5.5)'s rate, `Acceptance/Section5RateBounded.lean`)
 
 no longer depend on the choice between the two readings (READINGS row 59): the refutation of the
 printed statement under the usual augmentation is a refutation under the completion-only reading.
