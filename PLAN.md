@@ -204,6 +204,11 @@ is still missing, clones MachineChecked's sources to `/home/user/machinechecked`
 its docs there), and restores Mathlib's cache and the saved build once per set of Lean inputs.
 A session then needs only `lake build --rehash`.
 
+`audit/axioms.md` lists the axioms of every `accept`, `refute` and `witness` declaration of the
+inventory. Regenerate it after `tools/orchestration/lrun lake build` with
+`tools/orchestration/lrun python3 tools/axiom_report.py`, which exits non-zero when a declaration
+depends on an axiom outside `propext`, `Classical.choice` and `Quot.sound` or is not found.
+
 ## MachineChecked feedback
 
 The MachineChecked issues that block or slow this audit, ranked:
