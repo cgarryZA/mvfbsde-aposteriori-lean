@@ -10916,7 +10916,20 @@
    "scope": "formal",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error",
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_adapted",
+     "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted",
+     "corrects": "as printed",
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses"
+    }
+   ]
   },
   {
    "id": "RSZ:appA2:grid-tuple",
