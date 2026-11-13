@@ -6,6 +6,7 @@ Authors: Christian Garry
 import MVFBSDE.PaperSpec.NonUniform
 import MVFBSDE.PaperSpec.Section3
 import MVFBSDE.PartitionEfficiency
+import MVFBSDE.PartitionReliability
 import MVFBSDE.Examples.PartitionCoin
 
 /-!
@@ -39,6 +40,10 @@ theorem nonuniform_error_efficient_adapted : PaperSpec.nonuniform_error_efficien
   refine ENNReal.div_le_of_le_mul ?_
   rw [mul_comm]
   exact estimatorOn_le_errorSqOn hadapt hlip π hW hû hu
+
+theorem nonuniform_error_reliable_adapted : PaperSpec.nonuniform_error_reliable_adapted := by
+  intro n m d _ _ _ T hT Ω m0 P _ 𝓕 ξ₀ gen G α β₁ β₂ L hH had
+  exact Reliability.errorSqOn_le_estimatorOn hT hH had
 
 /-- The statement of Theorem 3.1 on partitions implies Theorem 3.1 with adapted coefficients on
 the uniform grid. -/
