@@ -308,3 +308,15 @@ remarks above on the filtration apply unchanged.
 **Witnesses.** `lq_decouple_hypotheses`, `lq_mean_Y_hypotheses`, `lq_Z_hypotheses` and
 `lq_true_error_relative_hypotheses` are all `lq_solution_exists`: the parameters above with
 `c_g = 2 ≥ 0` and the explicit solution on a complete space (and `K_N = 3` for the last).
+
+## The `c_g ≥ 0` corrections: justification and scope (maintainer's note after review)
+
+A blind reviewer judged `lq_decouple_nonneg_cg`, `lq_mean_Y_nonneg_cg` and `lq_Z_nonneg_cg`
+"narrower", as a correction must be: each is the printed claim plus `0 ≤ c_g`, and nothing else
+differs (the mean formula reads the printed `C = C_x` as `c_x`). The condition is justified only
+implicitly by the paper: Section 5.1 says (5.1) satisfies (H.1) with `α = c_g`, and (H.1) asks
+`α ≥ 0`; the experiments use `c_g = 0.3`. It is not minimal: `η` stays defined for
+`c_g ≥ −√(c_x c_α)` and `η̄` down to a further negative bound, so the corrections leave out a band
+of negative `c_g` where the printed formulas still make sense (the reviewer's calculation, not
+checked in Lean). The review report is kept under `audit/reviews/pending/` (a "narrower" verdict
+cannot be promoted, MachineChecked #639).
