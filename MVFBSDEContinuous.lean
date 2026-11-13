@@ -37,9 +37,11 @@ import MVFBSDEContinuous.Acceptance.Section5Strong
 import MVFBSDEContinuous.Examples.FutureBrownian
 import MVFBSDEContinuous.Examples.LevelSign
 import MVFBSDEContinuous.Examples.HiddenGrowth
+import MVFBSDEContinuous.Examples.ClipGrowth
 import MVFBSDEContinuous.Acceptance.PrintedRefutations
 import MVFBSDEContinuous.Acceptance.LemmaA2Printed
 import MVFBSDEContinuous.Acceptance.Section4Printed
+import MVFBSDEContinuous.Acceptance.Section4PrintedLoss
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 

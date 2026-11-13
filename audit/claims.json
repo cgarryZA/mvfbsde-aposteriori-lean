@@ -5970,6 +5970,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmk43_loss",
+     "refute": "MVFBSDE.Acceptance.rmk43_loss_admissible",
      "witness": "MVFBSDE.Acceptance.rmk43_loss_hypotheses"
     },
     {
