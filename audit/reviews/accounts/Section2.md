@@ -294,3 +294,23 @@ the same with unique solvability at every `λ₀ ∈ [0, 1)`; `moc_bwd_imp_adapt
 adaptedness of the linear generator. Each holds for all large `N`, so for every threshold the
 statements may choose; the unique solvability comes from the proof of Theorem 2.5 with adapted
 coefficients at this instance (`coin_uniquelySolvable`), not from a hand-made solution.
+
+### Proofs of Remark 2.1's representation claims (`MVFBSDE/Acceptance/Remark21.lean`)
+
+- `rmk21_prp_M_zero` is proved as printed. With `ΔM_i = Z_i ΔW_i` from the representation
+  property, the one-step identity (`integral_inner_step`, with `𝔼_i[ΔM_i] = 0` and strong
+  orthogonality `𝔼_i[ΔM_i ΔW_i^*] = 0`) gives `𝔼|ΔM_i|² = 𝔼⟨Z_i ΔW_i, ΔM_i⟩ = 0`, and `M_0 = 0`
+  closes the induction. The remark justifies `M = 0` by the uniqueness of the Kunita–Watanabe
+  decomposition; the formal argument is that uniqueness in its one-step form. The filtration
+  hypothesis and the independence of `𝓖` are not used: the printed claim holds without them.
+  Classification of the printed argument: a correct sketch, routine steps omitted.
+- `rmk21_bernoulli_prp_dim_one` is proved as stated. The remark gives no argument for the
+  example. The formal proof: `Z_i = τ_N⁻¹ 𝔼_i[ΔU_i ΔW_i]` (`zPart`), and the remainder
+  `R = ΔU_i − Z_i ΔW_i` has `𝔼_i[R] = 0`, `𝔼_i[R ΔW_i] = 0`. The filtration hypothesis gives
+  `𝓕_{t_{i+1}} ≤ 𝓕_{t_i} ∨ σ(ΔW_i)` (`W_{i+1} = W_i + ΔW_i`); on the π-system of sets
+  `A ∩ {ΔW_i ∈ B}`, `A ∈ 𝓕_{t_i}`, the indicator of `{ΔW_i ∈ B}` is almost surely affine in
+  `ΔW_i` (two values), so `∫_S R = 0` for each such `S`, then for all of `𝓕_{t_{i+1}}` (Dynkin),
+  and `R = 0` since `R` is `𝓕_{t_{i+1}}`-measurable. Not used: the independence of the
+  increments from the past and of `𝓖` from `W` (hypotheses of the statement as printed, kept).
+  So the scalar example holds under weaker hypotheses than printed; nothing in the statement
+  is changed.

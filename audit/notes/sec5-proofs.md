@@ -108,18 +108,11 @@ deterministic `c`, then `Z^{a·} = c` a.e. (Euler sums against the step process 
 lower Itô isometry, orthogonality of martingale increments, uniform continuity). For (5.1) the
 bound is `lq_increment_bound` (`Examples5/LQGeneralControl.lean`).
 
-Remaining: `cs_reduction_converse`, started in `Examples5/CuckerSmaleConverse.lean`. Done: the
-key step, `ae_eq_condExp_setIntegral` (for `U` square integrable on `Ω × [0, t]` with every `U_s`
-`𝓜`-measurable, `∫_0^t U = 𝔼[∫_0^t U | 𝓜]` a.s.). Remaining, in order: (a) a function a.e.
-equal to an `𝓕_t`-measurable one is `𝓕_t`-measurable (`measurableSet_augFiltration_of_null`
-for `{f ≠ g}` and its measurable subsets, then `𝓕.mono`); (b) define
-`X_t = pairVec (x_0 + toLp (j ↦ ∫_{[0,t]} V^j)) V_t`, `Y = pairVec 0 Y²`, `Z` = the block matrix
-with zero upper block (continuous linear maps, so `InM2.map`/`IsItoIntegrand.map`); joint
-measurability of `(ω, t) ↦ ∫_{[0,t]} V` from `StronglyMeasurable.integral_prod_right` on
-`(Ω × ℝ) × ℝ`; (c) the upper rows of `∫ Z dW` and of `∫ csDiffusion σ dW` vanish a.s. (an
-`fstHalf` version of `sndHalf_itoIntegral` and `itoIntegral_ae_zero`); (d) the equations by
-halves, reusing `csGenerator_b_sndHalf`, `csGenerator_f_sndHalf` and the first-half lemmas of
-`CuckerSmaleY1.lean`, as in `cs_reduction_solves` read backwards.
+`cs_reduction_converse`: proved (`Acceptance/Section5Converse.lean`): (a) a function a.e.
+equal to an `𝓕_t`-measurable one is `𝓕_t`-measurable (`BrownianSetting.stronglyMeasurable_of_ae_eq`,
+the filtration being augmented); (b) positions `x_0 + ∫_0^t V` (`csPositions`, `csState_inM2`,
+`lowerEmbed`, `pairZeroL`), using `ae_eq_condExp_setIntegral`; (c) the upper rows of the Itô
+integrals vanish (`fstHalf_itoIntegral`, `itoIntegral_ae_zero`); (d) the equations by halves.
 
 Classification of the printed arguments (lines 3308–3338, 3992–4013): the derivations are
 cited or omitted (routine justification omitted); the explicit formulas of Section 5.1 hold

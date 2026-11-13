@@ -192,7 +192,7 @@ concludes (`Examples5/CuckerSmaleControl.lean`). Witnesses: `σ = 0`, `x_0 = v_0
 solution, and for `cs_3d` with `γ = 1/3`, `T = 1` the explicit Riccati solution
 `a_t = (2/3 + 2q_t)/(1 - q_t)`, `q_t = e^{-4(1-t)}/3`.
 
-**`cs_reduction_converse`** (stated, not proved). The direction the paper also uses: a solution
+**`cs_reduction_converse`** (proved, `Acceptance/Section5Converse.lean`; see below). The direction the paper also uses: a solution
 `(V, Y², Z²)` of `csReduced` from `v_0` extends to a solution of (5.8) with `Y¹ = 0`, `Z¹ = 0` and
 the given second halves. It is stated with `∃ X Y Z` rather than with the explicit positions
 `x_0 + ∫_0^t V_s ds`: `ℳ²` asks `V` to be adapted and jointly measurable, not progressively
@@ -449,3 +449,32 @@ every `c_g` (`Examples5/LQPole.lean`), their "restricted to `c_g ≥ 0`" and "re
 pole" clauses are implied by the printed ones and are removed from `audit/claims.json`; the
 propositions and theorems stay in Lean (`lq_decouple_nonneg_cg`, `lq_decouple_eta_no_pole`,
 `lq_Z_nonneg_cg`, `lq_Z_eta_no_pole`), as lemmas on the route. The mean of `Y` keeps its clauses.
+
+### Proof of `cs_reduction_converse` (`MVFBSDEContinuous/Acceptance/Section5Converse.lean`)
+
+The witness of the existential: `X_t = (x_0 + ∫_0^t V_s ds, V_t)` (the integrand extended by zero
+outside `[0, T]`, so the formula is defined for every `t`), `Y = (0, Y²)`, `Z` with upper block
+`0` and lower block `Z²`; the second halves are the given processes at every `(t, ω)`, as the
+statement asks. The steps:
+
+- *Adaptedness of the positions.* `∫_0^t V_s ds` is measurable in `ω` (Fubini on the jointly
+  measurable extension) and almost surely equal to its conditional expectation given `𝓕_t`
+  (`ae_eq_condExp_setIntegral`, coordinatewise, using only that each `V_s`, `s ≤ t`, is
+  `𝓕_t`-measurable and `V ∈ L²(Ω × [0, t])`); the filtration of the Brownian setting contains
+  every measurable null set (it is augmented), so a measurable function a.s. equal to an
+  `𝓕_t`-measurable one is `𝓕_t`-measurable (`BrownianSetting.stronglyMeasurable_of_ae_eq`). This
+  is the version question the account above raised; the explicit positions serve.
+- *`ℳ²`.* `|x_0 + ∫_0^t V|² ≤ 2|x_0|² + 2T ∫_0^T |V|²` (Cauchy–Schwarz on `[0, T]`).
+- *Equations by halves.* For `β = 0` the first half of the drift is the velocity, the first half
+  of the driver and of `g` vanish (`csGenerator_f_castAdd`, `csGenerator_g_castAdd`), and the
+  second halves of drift, driver and `g` are those of `csReduced` once the laws are evaluated
+  (`integral_law_tripleProcess`; the drift where `V_s` is integrable, for almost every `s`); the
+  first half of each Itô integral is the integral of the zero upper block, zero almost surely
+  (`fstHalf_itoIntegral`, `itoIntegral_ae_zero`), and the second half is the integral of the lower
+  block (`sndHalf_itoIntegral`).
+
+Classification of the printed argument: the paper asserts the reduction (l. 4006–4013) and uses
+it in both directions without argument; the converse is a routine verification (routine
+justification omitted), with one measure-theoretic point (the adaptedness of `∫_0^t V`), settled
+by the augmentation of the filtration. No hypothesis was added; the statement is unchanged.
+

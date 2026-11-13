@@ -918,7 +918,13 @@
    "scope": "formal",
    "scope_note": "Doubt: stated informally ('in general'), as motivation. Formal because it is a checkable existence-of-counterexample claim (e.g. W with a three-point increment distribution and terminal value g(X_N) a non-affine function of Delta W_{N-1}). The paper gives no example; Remark 2.1 (lines 888-896) restates it for martingales.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.intro_no_triple_solution",
+     "accept": "MVFBSDE.Acceptance.intro_no_triple_solution"
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "7ec4196d208fb85c6e36653ac0c504588789877f9e5279f51d3262916a75edad",
@@ -1628,6 +1634,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmk21_prp_M_zero",
+     "accept": "MVFBSDE.Acceptance.rmk21_prp_M_zero",
      "witness": "MVFBSDE.Acceptance.rmk21_prp_M_zero_hypotheses"
     },
     {
@@ -1640,6 +1647,7 @@
      "name": "the Bernoulli example in dimension one",
      "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp_dim_one",
      "corrects": "the Bernoulli example, as printed",
+     "accept": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_dim_one",
      "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_dim_one_hypotheses"
     }
    ],
@@ -7680,7 +7688,9 @@
     },
     {
      "name": "converse",
-     "spec": "MVFBSDE.PaperSpec.cs_reduction_converse"
+     "spec": "MVFBSDE.PaperSpec.cs_reduction_converse",
+     "accept": "MVFBSDE.Acceptance.cs_reduction_converse",
+     "witness": "MVFBSDE.Acceptance.cs_reduction_converse_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
