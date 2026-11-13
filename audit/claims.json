@@ -1156,6 +1156,7 @@
     {
      "name": "Theorem 3.2 on a partition, with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.nonuniform_error_reliable_adapted",
+     "accept": "MVFBSDE.Acceptance.nonuniform_error_reliable_adapted",
      "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_adapted_hypotheses"
     }
    ],
