@@ -6,6 +6,7 @@ Authors: Christian Garry
 import MVFBSDEContinuous.PaperSpec.Section5
 import MVFBSDEContinuous.Examples5.LQGeneralControl
 import MVFBSDEContinuous.Examples5.LQNegative
+import MVFBSDEContinuous.Examples5.LQPole
 import MVFBSDEContinuous.Acceptance.Section5Rate
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
@@ -36,6 +37,24 @@ namespace MVFBSDE.Acceptance
 theorem lq_decouple_eta_no_pole : PaperSpec.lq_decouple_eta_no_pole := by
   intro x0 T cα s cx h cg _ hT hcα _ hcx _ hc Ω _ P _ S X Y Z hsol t ht
   exact lq_decouple_of_den hsol hcα hcx (fun r hr => (lqEtaDen_pos_of hcα hcx hc hr).ne') ht
+
+/-- The affine decoupling field (5.2) (lines 3310–3322), for every `c_g`: where `η` has a pole
+in `[0, T)`, (5.1) has no solution (`lq_not_solves_of_pole`). -/
+theorem lq_decouple : PaperSpec.lq_decouple := by
+  intro x0 T cα s cx h cg _ hT hcα hs hcx _ Ω _ P _ S X Y Z hsol t ht
+  by_cases hc : 0 < cα * √(cx / cα) * Real.cosh (√(cx / cα) * T)
+      + cg * Real.sinh (√(cx / cα) * T)
+  · exact lq_decouple_of_den hsol hcα hcx (fun r hr => (lqEtaDen_pos_of hcα hcx hc hr).ne') ht
+  · exact absurd hsol (lq_not_solves_of_pole hT hcα hs hcx hc)
+
+/-- The control of (5.1) (lines 3335–3338), for every `c_g`: where `η` has a pole in `[0, T)`,
+(5.1) has no solution (`lq_not_solves_of_pole`). -/
+theorem lq_Z : PaperSpec.lq_Z := by
+  intro x0 T cα s cx h cg _ hT hcα hs hcx _ Ω _ P _ S X Y Z hsol
+  by_cases hc : 0 < cα * √(cx / cα) * Real.cosh (√(cx / cα) * T)
+      + cg * Real.sinh (√(cx / cα) * T)
+  · exact lq_Z_of_den hsol hT hcα hcx fun r hr => (lqEtaDen_pos_of hcα hcx hc hr).ne'
+  · exact absurd hsol (lq_not_solves_of_pole hT hcα hs hcx hc)
 
 /-- The mean of `Y` (lines 3323–3334), where `η̄` has no pole on `[0, T]`. -/
 theorem lq_mean_Y_etabar_no_pole : PaperSpec.lq_mean_Y_etabar_no_pole := by

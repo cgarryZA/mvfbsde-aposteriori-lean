@@ -204,41 +204,46 @@ lemma lq_Y_repr {t : ℝ} (ht : t ∈ Icc 0 T) :
   rw [e2]
   simp [lqGenerator]
 
-/-- If `η` has no pole on `[0, T]`, `η` is bounded and Lipschitz there, the mean of `Y` is
-bounded there, and `ξ` (built from the mean of `Y`) is Lipschitz there. -/
-lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx)
-    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) :
+/-- If `η` has no pole on `[t₀, T]`, `t₀ ≥ 0`, then `η` is bounded and Lipschitz there, the
+mean of `Y` is bounded on `[0, T]`, and `ξ` (built from the mean of `Y`) is Lipschitz on
+`[t₀, T]`. -/
+lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx) {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
+    (hη : ∀ r ∈ Icc t₀ T, lqEtaDen cα cx cg T r ≠ 0) :
     ∃ A L L' Mm : ℝ, 0 ≤ A ∧ 0 ≤ L ∧ 0 ≤ L' ∧ 0 ≤ Mm ∧
-      (∀ r ∈ Icc 0 T, |lqEta cα cx cg T r| ≤ A) ∧
+      (∀ r ∈ Icc t₀ T, |lqEta cα cx cg T r| ≤ A) ∧
       (∀ r ∈ Icc 0 T, |∫ ω, Y r ω 0 ∂P| ≤ Mm) ∧
-      (∀ t u, t ∈ Icc 0 T → u ∈ Icc 0 T → t ≤ u →
+      (∀ t u, t ∈ Icc t₀ T → u ∈ Icc t₀ T → t ≤ u →
         |lqEta cα cx cg T u - lqEta cα cx cg T t| ≤ L * (u - t)) ∧
-      (∀ t u, t ∈ Icc 0 T → u ∈ Icc 0 T → t ≤ u →
+      (∀ t u, t ∈ Icc t₀ T → u ∈ Icc t₀ T → t ≤ u →
         |lqXi cα cx h cg T (fun r => ∫ ω, Y r ω 0 ∂P) u
           - lqXi cα cx h cg T (fun r => ∫ ω, Y r ω 0 ∂P) t| ≤ L' * (u - t)) := by
   set η := lqEta cα cx cg T
   set m : ℝ → ℝ := fun r => ∫ ω, Y r ω 0 ∂P
   set p : ℝ → ℝ := fun r => ∫ ω, X r ω 0 ∂P
   obtain ⟨hpc, hmc, hp', hm'⟩ := lq_means_deriv hsol hT
-  have hηc : ContinuousOn η (Icc 0 T) := continuousOn_lqEta_of_den hcα hcx hη
+  have hηc : ContinuousOn η (Icc t₀ T) := continuousOn_lqEta_of_den hcα hcx hη
+  have hsub : Icc t₀ T ⊆ Icc 0 T := Icc_subset_Icc ht₀ le_rfl
+  have hsub' : Ioo t₀ T ⊆ Ioo 0 T := Ioo_subset_Ioo ht₀ le_rfl
   obtain ⟨A, hA0, hA⟩ := exists_abs_le_of_continuousOn hηc
   obtain ⟨Mm, hM0, hM⟩ := exists_abs_le_of_continuousOn hmc
   obtain ⟨L, hL0, hL⟩ := exists_abs_le_of_continuousOn (f := fun r => η r ^ 2 / cα - cx)
     ((hηc.pow 2).div_const _ |>.sub continuousOn_const)
-  have hξeq : ∀ r ∈ Icc 0 T, lqXi cα cx h cg T m r = m r - η r * p r := by
+  have hξeq : ∀ r ∈ Icc t₀ T, lqXi cα cx h cg T m r = m r - η r * p r := by
     intro r hr
-    obtain ⟨-, -, -, hXi, -⟩ := lq_tested hsol hr (A := univ) MeasurableSet.univ
-    have := integral_congr_ae (lq_decouple_of_den hsol hcα hcx hη hr)
-    rw [integral_add ((hXi r hr).const_mul _) (integrable_const _), integral_const_mul,
+    have hr0 := hsub hr
+    obtain ⟨-, -, -, hXi, -⟩ := lq_tested hsol hr0 (A := univ) MeasurableSet.univ
+    have := integral_congr_ae (lq_decouple_of_den_Icc hsol hcα hcx hr0
+      fun q hq => hη q ⟨hr.1.trans hq.1, hq.2⟩)
+    rw [integral_add ((hXi r hr0).const_mul _) (integrable_const _), integral_const_mul,
       integral_const, probReal_univ, one_smul] at this
     simp only [m, p, η] at this ⊢
     linarith
   set f' : ℝ → ℝ := fun r => -(cx * p r + h / cα * m r)
     - ((η r ^ 2 / cα - cx) * p r + η r * (-(1 / cα) * m r))
-  have hf'c : ContinuousOn f' (Icc 0 T) :=
-    (((hpc.const_smul cx).add (hmc.const_smul (h / cα))).neg).sub
-      (((((hηc.pow 2).div_const _).sub continuousOn_const).mul hpc).add
-        (hηc.mul (hmc.const_smul (-(1 / cα)))))
+  have hf'c : ContinuousOn f' (Icc t₀ T) :=
+    ((((hpc.mono hsub).const_smul cx).add ((hmc.mono hsub).const_smul (h / cα))).neg).sub
+      (((((hηc.pow 2).div_const _).sub continuousOn_const).mul (hpc.mono hsub)).add
+        (hηc.mul ((hmc.mono hsub).const_smul (-(1 / cα)))))
   obtain ⟨L', hL'0, hL'⟩ := exists_abs_le_of_continuousOn hf'c
   refine ⟨A, L, L', Mm, hA0, hL0, hL'0, hM0, hA, hM, fun t u ht hu htu => ?_,
     fun t u ht hu htu => ?_⟩
@@ -247,16 +252,18 @@ lemma lq_regular (hT : 0 ≤ T) (hcα : 0 < cα) (hcx : 0 < cx)
       (fun x hx => hL x (Ioo_subset_Icc_self hx)) ht hu htu
   · rw [hξeq u hu, hξeq t ht]
     refine abs_sub_le_of_hasDerivAt (f := fun r => m r - η r * p r) (f' := f')
-      (hmc.sub (hηc.mul hpc)) (fun x hx => ?_) (fun x hx => hL' x (Ioo_subset_Icc_self hx))
-      ht hu htu
-    exact (hm' x hx).sub
-      ((lqEta_hasDerivAt_of_den hcα hcx (hη x (Ioo_subset_Icc_self hx))).mul (hp' x hx))
+      ((hmc.mono hsub).sub (hηc.mul (hpc.mono hsub))) (fun x hx => ?_)
+      (fun x hx => hL' x (Ioo_subset_Icc_self hx)) ht hu htu
+    exact (hm' x (hsub' hx)).sub
+      ((lqEta_hasDerivAt_of_den hcα hcx (hη x (Ioo_subset_Icc_self hx))).mul (hp' x (hsub' hx)))
 
-/-- The increments of `M = ∫ Z dW` against `σ η_u (W_u - W_t)`, where `η` has no pole on
-`[0, T]`. -/
-theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
-    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∃ G : ℝ → ℝ, MonotoneOn G (Icc 0 T) ∧ ∀ t u, 0 ≤ t → t ≤ u → u ≤ T →
+set_option maxHeartbeats 400000 in
+-- The bound is one long chain of estimates in `ℝ≥0∞`.
+/-- The increments of `M = ∫ Z dW` against `σ η_u (W_u - W_t)` for `t₀ ≤ t ≤ u ≤ T`, where `η`
+has no pole on `[t₀, T]`, `t₀ ≥ 0`. -/
+theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx) {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
+    (hη : ∀ r ∈ Icc t₀ T, lqEtaDen cα cx cg T r ≠ 0) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∃ G : ℝ → ℝ, MonotoneOn G (Icc 0 T) ∧ ∀ t u, t₀ ≤ t → t ≤ u → u ≤ T →
       ∫⁻ ω, (‖S.itoIntegral hsol.Z_mem u ω 0 - S.itoIntegral hsol.Z_mem t ω 0
         - ∑ l : Fin 1, (fun r (_ : Fin 1) => s * lqEta cα cx cg T r) u l
           * ((S.motion.W l).W u ω - (S.motion.W l).W t ω)‖₊ : ℝ≥0∞) ^ 2 ∂P
@@ -265,7 +272,7 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
   set m : ℝ → ℝ := fun r => ∫ ω, Y r ω 0 ∂P
   set ξ := lqXi cα cx h cg T m
   obtain ⟨A, L, L', Mm, hA0, hL0, hL'0, hM0, hA, hM, hLη, hLξ⟩ :=
-    lq_regular hsol hT.le hcα hcx hη
+    lq_regular hsol hT.le hcα hcx ht₀ hη
   obtain ⟨B, hB0, hB⟩ := lq_X_sq_bound hsol hT.le hcα
   obtain ⟨-, hmc, -, -⟩ := lq_means_deriv hsol hT.le
   -- the energy
@@ -324,9 +331,12 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
   set a4 := cx ^ 2
   set a5 := (h / cα * Mm) ^ 2
   refine ⟨4 * (a1 + 2 * a4) + 4 * (a2 * B + a3 + 2 * a5), by positivity, G, hGm,
-    fun t u ht htu hu => ?_⟩
+    fun t u ht₀t htu hu => ?_⟩
+  have ht : 0 ≤ t := ht₀.trans ht₀t
   have ht' : t ∈ Icc 0 T := ⟨ht, htu.trans hu⟩
   have hu' : u ∈ Icc 0 T := ⟨ht.trans htu, hu⟩
+  have ht'' : t ∈ Icc t₀ T := ⟨ht₀t, htu.trans hu⟩
+  have hu'' : u ∈ Icc t₀ T := ⟨ht₀t.trans htu, hu⟩
   set δ := u - t
   have hδ : 0 ≤ δ := sub_nonneg.2 htu
   set M := fun r ω => S.itoIntegral hsol.Z_mem r ω 0
@@ -341,8 +351,10 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
         + 4 * ENNReal.ofReal (a2 * δ ^ 2) * (‖X t ω 0‖₊ : ℝ≥0∞) ^ 2
         + 4 * (ENNReal.ofReal (a3 * δ ^ 2) + ENNReal.ofReal (2 * a5 * δ ^ 2)) := by
     filter_upwards [lq_X_repr hsol ht', lq_X_repr hsol hu', lq_Y_repr hsol ht',
-      lq_Y_repr hsol hu', lq_decouple_of_den hsol hcα hcx hη ht',
-      lq_decouple_of_den hsol hcα hcx hη hu', contW_ae_eq S t, contW_ae_eq S u, hYi, hXi]
+      lq_Y_repr hsol hu',
+      lq_decouple_of_den_Icc hsol hcα hcx ht' fun r hr => hη r ⟨ht₀t.trans hr.1, hr.2⟩,
+      lq_decouple_of_den_Icc hsol hcα hcx hu' fun r hr => hη r ⟨hu''.1.trans hr.1, hr.2⟩,
+      contW_ae_eq S t, contW_ae_eq S u, hYi, hXi]
       with ω hXt hXu hYt hYu hDt hDu hWt hWu hYω hXω
     set f : ℝ → ℝ := fun v => cx * X v ω 0 + h / cα * m v
     have hfω : IntegrableOn f (Icc 0 T) := (hXω.const_mul cx).add (hmi.const_mul _)
@@ -385,7 +397,7 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
         ≤ ENNReal.ofReal (a1 * δ) * (∫⁻ v in Ioc t u, q (ω, v)) := by
       rw [nnnorm_mul, ENNReal.coe_mul, mul_pow, LevyStochCalc.Brownian.Ito.sq_nnnorm_eq_ofReal_sq]
       have hη : (-(η u / cα)) ^ 2 ≤ a1 := by
-        have := abs_le.1 (hA u hu')
+        have := abs_le.1 (hA u hu'')
         rw [neg_sq, div_pow]
         simp only [a1, div_pow]
         exact div_le_div_of_nonneg_right (sq_le_sq' this.1 this.2) (by positivity)
@@ -402,7 +414,7 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
         ≤ ENNReal.ofReal (a2 * δ ^ 2) * (‖X t ω 0‖₊ : ℝ≥0∞) ^ 2 := by
       rw [nnnorm_mul, ENNReal.coe_mul, mul_pow, LevyStochCalc.Brownian.Ito.sq_nnnorm_eq_ofReal_sq]
       gcongr
-      have := hLη t u ht' hu' htu
+      have := hLη t u ht'' hu'' htu
       have h0 : 0 ≤ L * δ := by positivity
       calc (η u - η t) ^ 2 = |η u - η t| ^ 2 := (sq_abs _).symm
         _ ≤ (L * δ) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) this 2
@@ -410,7 +422,7 @@ theorem lq_increment_bound (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
     have hT3 : (‖ξ u - ξ t‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal (a3 * δ ^ 2) := by
       rw [LevyStochCalc.Brownian.Ito.sq_nnnorm_eq_ofReal_sq]
       refine ENNReal.ofReal_le_ofReal ?_
-      have := hLξ t u ht' hu' htu
+      have := hLξ t u ht'' hu'' htu
       calc (ξ u - ξ t) ^ 2 = |ξ u - ξ t| ^ 2 := (sq_abs _).symm
         _ ≤ (L' * δ) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) this 2
         _ = a3 * δ ^ 2 := by ring
@@ -525,7 +537,7 @@ theorem lq_Z_of_den (hT : 0 < T) (hcα : 0 < cα) (hcx : 0 < cx)
     (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) :
     ∀ᵐ p ∂(P.prod (volume.restrict (Icc 0 T))),
       Z p.2 p.1 = oneMat (s * lqEta cα cx cg T p.2) := by
-  obtain ⟨K, hK, G, hG, hR⟩ := lq_increment_bound hsol hT hcα hcx hη
+  obtain ⟨K, hK, G, hG, hR⟩ := lq_increment_bound hsol hT hcα hcx le_rfl hη
   have hcm : Measurable fun r (_ : Fin 1) => s * lqEta cα cx cg T r :=
     measurable_pi_lambda _ fun _ => measurable_lqEta.const_mul s
   have hc : ContinuousOn (fun r (_ : Fin 1) => s * lqEta cα cx cg T r) (Icc 0 T) :=

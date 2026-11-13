@@ -6209,7 +6209,8 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_decouple",
-     "witness": "MVFBSDE.Acceptance.lq_decouple_hypotheses"
+     "witness": "MVFBSDE.Acceptance.lq_decouple_hypotheses",
+     "accept": "MVFBSDE.Acceptance.lq_decouple"
     },
     {
      "name": "restricted to c_g >= 0",
@@ -6308,7 +6309,8 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_Z",
-     "witness": "MVFBSDE.Acceptance.lq_Z_hypotheses"
+     "witness": "MVFBSDE.Acceptance.lq_Z_hypotheses",
+     "accept": "MVFBSDE.Acceptance.lq_Z"
     },
     {
      "name": "restricted to c_g >= 0",

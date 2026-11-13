@@ -214,7 +214,10 @@ problem; `Examples5/LQNegative.lean`: `k = -4`, `h̄ = 6`). The printed mean for
 there (`lq_mean_Y_neg_cg`): `𝔼[Y_1] > 0 > c_g e^{…}`, independent of the junk value of the
 divergent integral.
 
-Printed `lq_decouple`, `lq_Z` outside the range: no solution of (5.1) exists when `η` has a pole
-in `[0, T)` (`Z = ση` a.e. on `(t*, T]` is not square integrable), so they hold vacuously; argued
-in `accounts/Section5.md`, not formalised. What it needs: `ItoStep.ae_eq_of_increment_bound` and
-`lq_increment_bound` on a subinterval `[t, T]`, and `∫_{t*}^T η² = ∞` at the simple pole.
+Printed `lq_decouple`, `lq_Z` (every `c_g`): proved (`Acceptance/Section5Poles.lean`,
+`lq_decouple`, `lq_Z`; axioms `propext`, `Classical.choice`, `Quot.sound`; not reviewed), `accept`
+set on the "as printed" clauses. Where `η` has a pole in `[0, T)`, (5.1) has no solution
+(`lq_not_solves_of_pole`, `Examples5/LQPole.lean`): `Z = ση` a.e. on `[t₁, T]` for every `t₁`
+past the pole (`ItoStep.ae_eq_of_increment_bound_Icc`, with `lq_increment_bound` from a left end
+`t₀`), and `η² ≥ κ/(t - t*)²` (`lqEta_pole`) makes `𝔼∫|Z|²` exceed any bound. The account is in
+`accounts/Section5.md`, last section.

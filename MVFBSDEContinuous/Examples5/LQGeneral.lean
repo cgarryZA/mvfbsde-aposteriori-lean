@@ -156,10 +156,10 @@ theorem lq_tested {t : ℝ} (ht : t ∈ Icc 0 T) {A : Set Ω} (hA : MeasurableSe
       (Icc_subset_Icc ht.1 le_rfl)).integral_prod_right
     exact (intervalIntegrable_iff_integrableOn_Icc_of_le ht.2).2 this
 
-/-- If `η` has no pole on `[0, T]`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t`
-almost surely, for `t ∈ [0, T]`. -/
-theorem lq_decouple_of_den (hcα : 0 < cα) (hcx : 0 < cx)
-    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) {t : ℝ} (ht : t ∈ Icc 0 T) :
+/-- If `η` has no pole on `[t, T]`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t`
+almost surely. -/
+theorem lq_decouple_of_den_Icc (hcα : 0 < cα) (hcx : 0 < cx) {t : ℝ} (ht : t ∈ Icc 0 T)
+    (hη : ∀ r ∈ Icc t T, lqEtaDen cα cx cg T r ≠ 0) :
     ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
       + lqXi cα cx h cg T (fun r => ∫ ω', Y r ω' 0 ∂P) t := by
   have hT : 0 ≤ T := ht.1.trans ht.2
@@ -183,8 +183,8 @@ theorem lq_decouple_of_den (hcα : 0 < cα) (hcx : 0 < cx)
     have hk : ContinuousOn (fun v => h / cα * mY v * P.real A) (Icc t T) :=
       ((hmc.mono (Icc_subset_Icc ht.1 le_rfl)).const_smul (h / cα)).mul continuousOn_const
     have hd := linear_decouple (c := cα) (cx := cx) (cg := cg) ht.2
-      (fun r hr => lqEta_hasDerivAt_of_den hcα hcx (hη r ⟨ht.1.trans hr.1.le, hr.2.le⟩))
-      (continuousOn_lqEta_of_den hcα hcx fun r hr => hη r ⟨ht.1.trans hr.1, hr.2⟩)
+      (fun r hr => lqEta_hasDerivAt_of_den hcα hcx (hη r ⟨hr.1.le, hr.2.le⟩))
+      (continuousOn_lqEta_of_den hcα hcx hη)
       (lqEta_terminal hcα hcx) hk hI hF hB
     rw [hd, integral_add, integral_const_mul, setIntegral_const, smul_eq_mul]
     · simp only [lqXi]
@@ -202,6 +202,14 @@ theorem lq_decouple_of_den (hcα : 0 < cα) (hcx : 0 < cx)
       (hsol.Y_mem.adapted t ht)).aestronglyMeasurable
   · exact (((EuclideanSpace.proj (0 : Fin 1) : Vec 1 →L[ℝ] ℝ).continuous.comp_stronglyMeasurable
       (hsol.X_mem.adapted t ht)).const_mul _ |>.add stronglyMeasurable_const).aestronglyMeasurable
+
+/-- If `η` has no pole on `[0, T]`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t`
+almost surely, for `t ∈ [0, T]`. -/
+theorem lq_decouple_of_den (hcα : 0 < cα) (hcx : 0 < cx)
+    (hη : ∀ r ∈ Icc 0 T, lqEtaDen cα cx cg T r ≠ 0) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    ∀ᵐ ω ∂P, Y t ω 0 = lqEta cα cx cg T t * X t ω 0
+      + lqXi cα cx h cg T (fun r => ∫ ω', Y r ω' 0 ∂P) t :=
+  lq_decouple_of_den_Icc hsol hcα hcx ht fun r hr => hη r ⟨ht.1.trans hr.1, hr.2⟩
 
 /-- For `c_g ≥ 0`, every solution of (5.1) satisfies `Y_t = η_t X_t + ξ_t` almost surely, for
 `t ∈ [0, T]`. -/

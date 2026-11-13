@@ -420,3 +420,42 @@ under `audit/reviews/pending/` (narrower cannot be promoted, MachineChecked #639
 noted it had not checked non-vacuity; the witness `lq_eta_no_pole_hypotheses` does include a
 solution of (5.1) on a complete space at `c_g = -4` (`lqnSolution_solves`), so the hypotheses,
 the solution notion included, hold together.
+
+## The printed decoupling and control, for every `c_g`
+
+`lq_decouple : PaperSpec.lq_decouple` and `lq_Z : PaperSpec.lq_Z`
+(`MVFBSDEContinuous/Acceptance/Section5Poles.lean`; axioms `propext`, `Classical.choice`,
+`Quot.sound`; not reviewed) are the printed clauses, every real `c_g`. The proof splits on the
+pole condition `0 < a cosh(rT) + c_g sinh(rT)` (`r = √(c_x/c_α)`, `a = c_α r`): where it holds,
+the no-pole theorems; where it fails, (5.1) has no solution (`lq_not_solves_of_pole`,
+`Examples5/LQPole.lean`), so the claims hold vacuously. The argument formalised:
+
+- **The pole** (`lqEta_pole`). The denominator `D(t) = a - c_g + (a + c_g) e^{2r(T-t)}` has
+  `D(T) = 2a > 0` and `D(0) ≤ 0` (the condition fails, `lqEtaDen_eq`), so `a + c_g < 0` and, by
+  the intermediate value theorem, `D(t*) = 0` for some `t* ∈ [0, T)`. The boundary case
+  `a cosh(rT) + c_g sinh(rT) = 0` is the pole `t* = 0`, included; a pole at `T` is impossible
+  (`D(T) = 2a`). On `(t*, T]`, `0 < D(t) ≤ Λ (t - t*)` with `Λ = -(a + c_g) e^{2r(T-t*)} 2r`, and the
+  numerator is at least `2a`, so `η_t² ≥ κ/(t - t*)²`, `κ = (2a²/Λ)²`.
+- **Step 1: `Z = ση` on each `[t₁, T]`, `t₁ > t*`** (`lq_Z_eq_of_den_Icc`). The decoupling at
+  `t` needs `η` only on `[t, T]` (`lq_decouple_of_den_Icc`), and `lq_regular`,
+  `lq_increment_bound` take a left end `t₀ ≥ 0` with `η` pole-free on `[t₀, T]` (the old
+  statements are `t₀ = 0`). The identification `ItoStep.ae_eq_of_increment_bound_Icc` gives
+  `Z = σ η` a.e. on `[t₁, T] × Ω` for `t₀ < t₁`: on the grid `π_N` of `[0, T]` with
+  `τ_N ≤ t₁ - t₀`, the cells starting at or after `t₀` cover `[t₁, T]` and get the weights
+  `σ η(t_{j+1})`; the earlier cells get weight `0`, and there both sides of the Euler bound are
+  equal by the Itô isometry for an increment (`ItoStep.lintegral_sq_itoIntegral_sub`), so they
+  cancel.
+- **Step 2: over a sequence `t₁ ↓ t*`** (`lq_Z_eq_of_den_Ioc`). With
+  `t_n = t* + (T - t*)/(n + 2)`, `(t*, T] = ⋃_n [t_n, T]`, so for almost every `ω`,
+  `Z_r(ω) = σ η_r` for almost every `r ∈ (t*, T]`.
+- **Step 3: `∫_{(t*, T]} η² = ∞`** (`lintegral_lqEta_sq_eq_top`), from `η² ≥ κ/(t - t*)²`: the
+  integral over `[t* + ε, t* + 2ε]` is at least `κ/(4ε)`.
+- **Step 4: the contradiction** (`lq_not_solves_of_pole`). For almost every `ω`,
+  `∫_0^T |Z_r(ω)|² dr ≥ σ² ∫_{(t*, T]} η² = ∞` (`σ > 0`, `|Z^{00}| ≤ ‖Z‖`), so
+  `𝔼 ∫_0^T |Z|² = ∞`, against `IsItoIntegrand.sq_integrable`.
+
+So the printed decoupling and control are true for every `c_g` in Lean's reading of (5.1)
+(`SolvesMVFBSDE`, `Z ∈ ℳ²`); the junk value of `η` at the pole plays no role, since no solution
+exists there. The clause names are unchanged: the `c_g ≥ 0` and no-pole clauses are restrictions
+of the printed clause, now itself accepted. The reviewers are AI models of the author's family;
+"accepted" is not a human review.
