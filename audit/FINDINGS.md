@@ -139,29 +139,46 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
 
 ## Expected false as printed; not yet refuted in Lean
 
-15. **Section 5.1, the remainder `O(N^{-2})` in (5.5)** (lines 3478–3492). Read with `Z_{t_i}`
-    the explicit version `σ η_{t_i}` (READINGS rows 69 and 75), the two control sums agree exactly and,
-    with `e_i = X_{t_i} - X^MS_i`, the difference of the two sides comes from
+15. **Section 5.1, the remainder `O(N^{-2})` in (5.5) is false; refuted on a fixed bounded
+    family on a proper interval** (lines 3478–3492). Read with `Z_{t_i}` the explicit version
+    `σ η_{t_i}` (READINGS rows 69 and 75), the two control sums agree exactly and, with
+    `e_i = X_{t_i} - X^MS_i`, the difference of the two sides comes from
     `2𝔼[e_i (X^MS_i - X̂_i)] + 𝔼|e_i|²` and the corresponding `Y` terms, `Y_{t_i} = η_{t_i} X_{t_i}
     + ξ_{t_i}`. Strong order one gives `𝔼|e_i|² = O(N^{-2})`, but the cross term is only
     `O(N^{-1})` times the error of the numerical solution: the mean `𝔼 e_i` is the weak error of
     the Euler scheme of the mean equation, of exact order `N^{-1}`. Numerically (exact Gaussian
     second moments on a fine grid; `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`, `h̄ = 3`,
-    `c_g = 2`, so that `η ≡ 2`; `K = 3`, `ŷ_i ≡ -5`, `ẑ_i ≡ 0` for every `N`, a fixed bounded
-    family) the left side minus the right side is `-28.0/N` to three digits for
-    `N = 4, …, 128`, so no `C` gives `O(N^{-2})`. With the constants `ŷ_i ≡ 𝔼 Y_{t_i}`, close to
-    the true field, the difference is about `9/N²`: the printed rate holds when the
-    numerical error is itself small, which is what the corrected clause
+    `c_g = 2`, so that `η ≡ 2`; `K = 3`, `ŷ_i ≡ -5`, `ẑ_i ≡ 0` for every `N`) the left side
+    minus the right side is `-28.0/N` to three digits for `N = 4, …, 128`; a reviewer's
+    independent expansion gives the coefficient `≈ 27.915` of `1/N` in closed form
+    (`audit/reviews/rate-refutation-followup-2026-11-13.md`). With the constants
+    `ŷ_i ≡ 𝔼 Y_{t_i}`, close to the true field, the difference is about `9/N²`: the printed rate
+    holds when the numerical error is itself small (squared error `O(N^{-2})`), or when a further
+    cancellation controls the mixed term, which is what the corrected clause
     (`lq_true_error_relative`: remainder `C(N^{-1} rhs^{1/2} + N^{-2})`, `C` independent of the
-    numerical solution, `c_g ≥ 0`) says. A Lean refutation needs an explicit solution of (5.1)
-    at these parameters (pathwise: an Ornstein–Uhlenbeck process, since `η` is constant) and a
-    lower bound on the Euler weak error; `audit/notes/sec5-proofs.md` gives the route.
-    Status: refuted in Lean twice, at these parameters, with axioms `propext`,
-    `Classical.choice`, `Quot.sound`; neither proof is reviewed. (a) **On a fixed family**:
-    `MVFBSDE.Acceptance.lq_true_error_bounded : ¬ PaperSpec.lq_true_error`
-    (`MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`), with `ŷ_i ≡ -5`, `ẑ_i ≡ 0` (all
-    weights `-5`, resp. `0`, on `K_N = 3` indicators) for every `N`, so the counterexample does
-    not use a family that changes with `N`. For `N ≥ 8` the right side exceeds the left by at
+    numerical solution, `c_g ≥ 0`) says.
+
+    *Scope.* The counterexample's weights define an approximation of the displayed form (5.3);
+    they are not shown to be an output of the paper's Picard/regression algorithm. The
+    refutation therefore concerns the general comparison (5.5) over that approximation class,
+    not the outputs of the algorithm, and it says nothing about the accuracy of the reported
+    experiments. The surrounding text also describes that algorithm, so the narrower reading is
+    a real qualification (`audit/reviews/paper-presumed-correct-2026-11-13.md`, section 3).
+
+    *Status.* The re-encoded statement (`PaperSpec.lq_true_error`) and the corrected clause are
+    reviewed and promoted (AI reviewers of the author's family, accepted with
+    `--accept-same-family`; not a human review). The printed rate is refuted in Lean three ways,
+    with axioms `propext`, `Classical.choice`, `Quot.sound`; the proofs have no blind review (a
+    non-blind supplemental AI review checked the bounded counterexample and its mechanism).
+    (a) **On a fixed family on a proper interval**:
+    `MVFBSDE.Acceptance.lq_true_error_bounded_proper : ¬ PaperSpec.lq_true_error`
+    (`MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`), with `K_N = 3` indicator
+    functions on `[0, 2]`, all weights `-5` for `ŷ_i` and `0` for `ẑ_i`, for every `N`. The three
+    indicators of `(-∞, x_min)`, `[x_min, x_max)`, `[x_max, ∞)` sum to one for every
+    `x_min ≤ x_max` (`sum_indicatorBasis_three`), so these weights give `ŷ_i ≡ -5`, `ẑ_i ≡ 0` on
+    every such interval, and the counterexample is proved for all of them at once
+    (`lq_true_error_counterexample_bounded_on`). The same theorem on the degenerate interval
+    `[0, 0]` is `lq_true_error_bounded`, kept. For `N ≥ 8` the right side exceeds the left by at
     least `1/N` at `t_N` (all other grid errors stay below `161`, the right side at `t_N` is
     above `177`). The proof is sharp to order `1/N` in both parts of the difference at `t_N`:
     the mean part is `5 d_N (12 - p_1 - P_N)` with the Euler lag `d_N = p_1 - 𝔼 X^MS_N ≥
@@ -176,9 +193,18 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     `ŷ_i ≡ -N⁴`, `ẑ_i ≡ 0`: `MVFBSDE.Acceptance.lq_true_error`
     (`MVFBSDEContinuous/Acceptance/Section5Rate.lean`), with cruder bounds (the right side
     exceeds the left by at least `5 lqA (N² - 2) - 20κ`); kept. The clause carries the `refute`
-    mark, pointing at (a): the space is complete and the Lean filtration is the paper's under
-    either reading (item 3, `Filtration/Blumenthal.lean`). The re-encoded statement of (5.5)
-    itself awaits a fresh review.
+    mark, pointing at `lq_true_error_bounded`: the space is complete and the Lean filtration is
+    the paper's under either reading (item 3, `Filtration/Blumenthal.lean`).
+
+    The corrected clause is reduced in Lean to a strong error bound
+    (`MVFBSDEContinuous/Acceptance/Section5Relative.lean`): if
+    `𝔼|X_{t_i} - X^MS_i|² + 𝔼|Y_{t_i} - η_{t_i} X^MS_i - ξ_{t_i}|² ≤ (K/N)²` for every grid
+    (`LqStrongBound`), then `|lhs - rhs| ≤ 2(K/N) rhs^{1/2} + 8(K/N)²` for every numerical
+    solution (`lq_true_error_relative_of_strongBound`; the triangle inequality in `L²`, written
+    so that no measurability of the numerical solution is needed). The strong bound itself, which
+    needs the decoupling field (5.2) for every solution with `c_g ≥ 0` and the strong order one of
+    the Euler scheme for the forward equation with additive noise, is open
+    (`audit/notes/sec5-proofs.md`), so the corrected clause is not yet established.
 
 ## Typographical
 

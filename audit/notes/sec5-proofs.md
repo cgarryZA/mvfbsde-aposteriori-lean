@@ -83,23 +83,45 @@ parameters above:
 
 ### Remaining: `lq_true_error_relative`
 
-Not proved. It quantifies over every solution of (5.1) for every `c_g ≥ 0`, so it needs the
-general facts first: `lq_decouple` (`Y_{t_i} = η_{t_i} X_{t_i} + ξ_{t_i}` a.s.), `𝔼 Y = m`
-(`lq_mean_Y` or directly from the decoupling), and a strong bound
-`max_i 𝔼|X_{t_i} - X^MS_i|² ≤ K/N²` for `dX = -(1/c_α)(η_t X + ξ_t) dt + σ dW` with `C¹`
-coefficients (`X - X^MS` satisfies a linear recursion with local errors
-`∫_{t_i}^{t_{i+1}} (a_s X_s - a_{t_i} X_{t_i}) ds + ...`; additive noise, so no Itô formula is
-needed for the strong rate, only `𝔼|X_s - X_{t_i}|² ≤ K|s - t_i|`). The exact remaining goals:
-(a) `lq_decouple` for all parameters with `c_g ≥ 0` (needs the product rule `d(η_t X_t)`;
-LevyStochCalc has no product rule for a deterministic `C¹` function and an Itô process in the
-form of `SolvesMVFBSDE`); (b) the strong Euler bound above for a solution in the sense of
-`SolvesMVFBSDE`; (c) the elementary step `|max L - max R| ≤ 2ε √(max R) + ε²` in `ℝ≥0∞`. At the
-parameters `c_g = c_α √(c_x/c_α)` of the refutation (a) is immediate for the explicit solution
-but not for every solution: uniqueness is not available.
+Not proved. Done: the transfer to a proper interval (`sum_indicatorBasis_three`,
+`lq_true_error_bounded_proper` on `[0, 2]`), and the reduction of the corrected clause to a strong
+error bound, `Acceptance/Section5Relative.lean` (`LqStrongBound`,
+`lq_true_error_relative_of_strongBound`, `lq_true_error_relative_of_forall_strongBound`;
+generic inequalities in `Examples5/LQRelative.lean`): with
+`ε_N² ≥ 𝔼|X_{t_i} - X^MS_i|² + 𝔼|Y_{t_i} - η_{t_i} X^MS_i - ξ_{t_i}|²` for all `i`, both
+`lhs ≤ rhs + r` and `rhs ≤ lhs + r` with `r = 2ε_N rhs^{1/2} + 8ε_N²`; so `ε_N = K/N` gives the
+clause with `C = 2K + 8K²`. The weighted inequality `(u + v)² ≤ (1 + λ)u² + (1 + 1/λ)v²` is used
+instead of Minkowski, so the numerical solution (arbitrary weights) needs no measurability.
 
-Route for `lq_true_error_relative`: the triangle inequality in `L²(Ω; ℝ²)` at each `i`, the
-cancellation of the control sums, `lq_decouple` (for `Y_{t_i} = η X_{t_i} + ξ_{t_i}`) and a
-strong error bound `max_i 𝔼|X_{t_i} - X^MS_i|² ≤ K/N²` for the linear additive-noise SDE.
+What remains is `LqStrongBound` for every solution of (5.1) with `c_g ≥ 0`. It quantifies over
+every solution and every `c_g ≥ 0`, so it needs, in this order:
+
+(a) `lq_decouple` for `c_g ≥ 0` (`Y_t = η_t X_t + ξ_t` a.s. for each `t`; another work stream).
+With it the `Y` part of the bound is `η_{t_i}² 𝔼|e_i|²`, `e_i = X_{t_i} - X^MS_i`, and
+`|η| ≤ c_α√(c_x/c_α) + c_g` on `[0, T]` (denominator `≥ 2c_α√(c_x/c_α)`).
+
+(b) Deterministic regularity on `[0, T]`: `η` is Lipschitz (a Möbius map of
+`E_t = e^{2k(T-t)}`, `k = √(c_x/c_α)`; `|η(E) - η(E')| ≤ |c_α²k² - c_g²| |E - E'| / (2 c_α k)`);
+`ξ_t = (h̄/c_α) e^{G_t/c_α} ∫_t^T m_s e^{-G_s/c_α} ds`, `G_t = ∫_0^t η`, is Lipschitz once `m` is
+bounded and measurable on `[0, T]`. `m` is measurable from `InM2.measurable` (Fubini) and bounded
+by `(sup_r 𝔼 Y_r²)^{1/2}`.
+
+(c) Moments: `InM2` gives only `∫_0^T 𝔼|Y_r|² dr < ∞`, not a supremum. The forward equation
+(with `∫ σ dW = σ W_t`, `itoIntegral_oneMat_const`) gives
+`𝔼 X_r² ≤ 3(x_0² + (T/c_α²) ∫_0^T 𝔼 Y² + σ² T)` for all `r`, then (a) bounds `sup_r 𝔼 Y_r²`.
+
+(d) The error recursion, pathwise for a.e. `ω` (Fubini on the set where (a) or the forward
+equation fails at `r`, from joint measurability of `X`, `Y`, `contW`): with
+`D_r = x_0 - (1/c_α)∫_0^r Y`, `X̃ = D + σ W`, `a_i = 1 - τ η_{t_i}/c_α`,
+`e_{i+1} = a_i e_i + s_i + n_i`,
+`s_i = -(1/c_α)∫_{t_i}^{t_{i+1}} ((η_r - η_{t_i}) X̃_r + η_{t_i}(D_r - D_{t_i}) + ξ_r - ξ_{t_i}) dr`,
+`n_i = -(σ η_{t_i}/c_α) ∫_{t_i}^{t_{i+1}} (W_r - W_{t_i}) dr`.
+Then `𝔼 s_i² ≤ K τ⁴` (Cauchy–Schwarz in `r`, Tonelli, (b), (c)), `𝔼 n_i² ≤ K τ³`, and
+`𝔼[e_i n_i] = 0` (`e_i` is `𝓕_{t_i}`-measurable; Fubini and
+`integral_mul_increment_eq_zero`). This orthogonality is what gives order one: without it the
+sum of the `n_i` is only `O(N^{-1/2})`. So
+`𝔼 e_{i+1}² ≤ a_i²(1 + τ) 𝔼 e_i² + K' τ³`, and the discrete Gronwall inequality gives
+`𝔼 e_i² ≤ K'' τ²`.
 
 The orchestrator suggested an `O(N^{-1})` corrected clause. With `C` after the family that clause
 is false for families that grow with `N` (the remainder is `2ε_N √rhs + ε_N²`), and with `C`

@@ -25,6 +25,8 @@ import MVFBSDEContinuous.Acceptance.Section5
 import MVFBSDEContinuous.Acceptance.Section5Rate
 import MVFBSDEContinuous.Examples5.LQEuler
 import MVFBSDEContinuous.Acceptance.Section5RateBounded
+import MVFBSDEContinuous.Examples5.LQRelative
+import MVFBSDEContinuous.Acceptance.Section5Relative
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

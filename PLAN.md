@@ -119,7 +119,9 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   `Y¹ = Z¹ = 0`, the Riccati form, the reduction. The true-error formula's `O(N^{-2})`
   is refuted in Lean (no `refute` mark, not reviewed; FINDINGS item 15): with a growing family
   (`lq_true_error`) and with the fixed family `ŷ ≡ -5`, `ẑ ≡ 0`, the margin at least `1/N`
-  (`lq_true_error_bounded`). `lq_true_error_relative` is not proved. The reduced Cucker–Smale system is the author's
+  (`lq_true_error_bounded`; on the proper interval `[0, 2]`, `lq_true_error_bounded_proper`).
+  `lq_true_error_relative` is reduced to a strong Euler bound (`Acceptance/Section5Relative.lean`),
+  not proved: it needs the decoupling field for every solution (`audit/notes/sec5-proofs.md`). The reduced Cucker–Smale system is the author's
   derivation (the paper does not print it): a reviewer must check it. Equation numbers of
   Section 5 counted by hand; the inventory titles' (5.4) for the Cucker–Smale system is (5.8).
 - **Second reading of the ledger** (`audit/reviews/second-reading-2026-11-12.md`, a non-blind

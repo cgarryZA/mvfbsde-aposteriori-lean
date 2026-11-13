@@ -6541,7 +6541,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_true_error",
-     "refute": "MVFBSDE.Acceptance.lq_true_error_bounded"
+     "refute": "MVFBSDE.Acceptance.lq_true_error_bounded_proper"
     },
     {
      "name": "corrected remainder, c_g >= 0",

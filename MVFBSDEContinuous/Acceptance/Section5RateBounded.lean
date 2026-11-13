@@ -27,7 +27,10 @@ along these Euler schemes bounds by their limit `σ²((1 - e^{-4})/4 + e^{-2})`.
 * `ouV`: the centred Euler scheme; `lqXMS_eq_add`: `X^MS_k = P_k + V_k`.
 * `integral_ouD_sq`: `𝔼|V_N - σ(W_1 - W_0)|² = ouVar σ N`.
 * `meanSq_lqU_sub_W_le`: `𝔼|U_1 - σ(W_1 - W_0)|² ≤ σ²((1 - e^{-4})/4 + e^{-2})`.
-* `lq_true_error_counterexample_bounded`, `lq_true_error_bounded`.
+* `sum_indicatorBasis_three`: for `x_min ≤ x_max` the three indicator functions sum to one, so
+  equal weights give the same constant function on every such interval.
+* `lq_true_error_counterexample_bounded_on`, `lq_true_error_counterexample_bounded`,
+  `lq_true_error_bounded` (on `[0, 0]`), `lq_true_error_bounded_proper` (on `[0, 2]`).
 -/
 
 noncomputable section
@@ -688,14 +691,42 @@ lemma not_le_of_bounds_cancel {n : ℕ} {L R : Fin (n + 1) → ℝ≥0∞} {ZL Z
   rw [ENNReal.ofReal_le_ofReal_iff (by linarith)] at h3
   linarith
 
-/-- For every constant `C` there is an `N` at which the right side of (5.5) exceeds the left
-side plus `C/N²`, for the solution `lqSolution_solves` and the numerical solutions given for
-every `N` by the weights `-5` for `ŷ` and `0` for `ẑ` on three indicator functions. -/
-theorem lq_true_error_counterexample_bounded (C : ℝ) :
+/-! ### Three indicator functions on any interval -/
+
+/-- For `x_min ≤ x_max`, the three indicator functions of `(-∞, x_min)`, `[x_min, x_max)` and
+`[x_max, ∞)` sum to one at every point. -/
+lemma sum_indicatorBasis_three {xmin xmax : ℝ} (hx : xmin ≤ xmax) (x : ℝ) :
+    ∑ j, indicatorBasis xmin xmax 3 j x = 1 := by
+  simp only [Fin.sum_univ_three, indicatorBasis]
+  norm_num
+  rcases lt_or_ge x xmin with h1 | h1
+  · simp [Set.indicator_of_mem (Set.mem_Iio.2 h1),
+      Set.indicator_of_notMem (show x ∉ Set.Ico xmin xmax from fun h => absurd h.1 (not_le.2 h1)),
+      Set.indicator_of_notMem (show x ∉ Set.Ici xmax from fun h => absurd (h1.trans_le hx)
+        (not_lt.2 h))]
+  · rcases lt_or_ge x xmax with h2 | h2
+    · simp [Set.indicator_of_notMem (show x ∉ Set.Iio xmin from not_lt.2 h1),
+        Set.indicator_of_mem (show x ∈ Set.Ico xmin xmax from ⟨h1, h2⟩),
+        Set.indicator_of_notMem (show x ∉ Set.Ici xmax from not_le.2 h2)]
+    · simp [Set.indicator_of_notMem (show x ∉ Set.Iio xmin from not_lt.2 h1),
+        Set.indicator_of_notMem (show x ∉ Set.Ico xmin xmax from fun h => absurd h.2 (not_lt.2 h2)),
+        Set.indicator_of_mem (show x ∈ Set.Ici xmax from h2)]
+
+/-- For `x_min ≤ x_max`, three indicator functions with the weights `(c, c, c)` give the
+constant `c`. -/
+lemma weightField_indicatorBasis_three_const {xmin xmax : ℝ} (hx : xmin ≤ xmax) (c x : ℝ) :
+    weightField (indicatorBasis xmin xmax 3) (fun _ => c) x = c := by
+  rw [weightField, ← Finset.mul_sum, sum_indicatorBasis_three hx, mul_one]
+
+/-- For every constant `C` and every interval `[x_min, x_max]`, there is an `N` at which the
+right side of (5.5) exceeds the left side plus `C/N²`, for the solution `lqSolution_solves` and
+the numerical solutions given for every `N` by the weights `-5` for `ŷ` and `0` for `ẑ` on three
+indicator functions on `[x_min, x_max]`. -/
+theorem lq_true_error_counterexample_bounded_on {xmin xmax : ℝ} (hx : xmin ≤ xmax) (C : ℝ) :
     ∃ N : ℕ, 1 ≤ N ∧ ¬ (
       let w : Fin (N + 1) → Ω → ℝ := fun i ω => S.gridW 1 N i ω 0
-      let yh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis 0 0 3) fun _ => -5
-      let zh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis 0 0 3) fun _ => 0
+      let yh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis xmin xmax 3) fun _ => -5
+      let zh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis xmin xmax 3) fun _ => 0
       let Xh := hybridX 1 (7 / 10) 1 1 N yh w
       let Yh := hybridY 1 (7 / 10) 1 2 1 N yh w
       let Zh := hybridZ 1 (7 / 10) 1 1 N yh zh w
@@ -721,11 +752,11 @@ theorem lq_true_error_counterexample_bounded (C : ℝ) :
   intro h
   dsimp only [errGridAt] at h
   have hy : ∀ (i : Fin N) (x : ℝ), (fun (_ : Fin N) =>
-      weightField (indicatorBasis 0 0 3) fun (_ : Fin 3) => (-5 : ℝ)) i x = -5 :=
-    fun i x => weightField_indicatorBasis_const _ x
+      weightField (indicatorBasis xmin xmax 3) fun (_ : Fin 3) => (-5 : ℝ)) i x = -5 :=
+    fun i x => weightField_indicatorBasis_three_const hx _ x
   have hz : ∀ (i : Fin N) (x : ℝ), (fun (_ : Fin N) =>
-      weightField (indicatorBasis 0 0 3) fun (_ : Fin 3) => (0 : ℝ)) i x = 0 :=
-    fun i x => weightField_indicatorBasis_const _ x
+      weightField (indicatorBasis xmin xmax 3) fun (_ : Fin 3) => (0 : ℝ)) i x = 0 :=
+    fun i x => weightField_indicatorBasis_three_const hx _ x
   have hcore := core_ineq hN8 hCN
   clear_value N
   have hν : 0 ≤ ouVarLim (7 / 10) := by
@@ -746,6 +777,30 @@ theorem lq_true_error_counterexample_bounded (C : ℝ) :
     gcongr
     exact le_max_left _ _
 
+/-- For every constant `C` there is an `N` at which the right side of (5.5) exceeds the left
+side plus `C/N²`, for the solution `lqSolution_solves` and the numerical solutions given for
+every `N` by the weights `-5` for `ŷ` and `0` for `ẑ` on three indicator functions on `[0, 0]`. -/
+theorem lq_true_error_counterexample_bounded (C : ℝ) :
+    ∃ N : ℕ, 1 ≤ N ∧ ¬ (
+      let w : Fin (N + 1) → Ω → ℝ := fun i ω => S.gridW 1 N i ω 0
+      let yh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis 0 0 3) fun _ => -5
+      let zh : Fin N → ℝ → ℝ := fun _ => weightField (indicatorBasis 0 0 3) fun _ => 0
+      let Xh := hybridX 1 (7 / 10) 1 1 N yh w
+      let Yh := hybridY 1 (7 / 10) 1 2 1 N yh w
+      let Zh := hybridZ 1 (7 / 10) 1 1 N yh zh w
+      let m : ℝ → ℝ := fun r => ∫ ω, lqY S (7 / 10) r ω 0 ∂P
+      let XMS := lqXMS 1 (7 / 10) 1 4 3 2 1 m N w
+      let lhs := errGridAt P 1 N (lqX S (7 / 10)) (lqY S (7 / 10))
+        (fun i _ => oneMat (7 / 10 * lqEta 1 4 2 1 (gridTime 1 N i)))
+        (fun i ω => oneVec (Xh i ω)) (fun i ω => oneVec (Yh i ω)) (fun i ω => oneMat (Zh i ω))
+      let rhs := (⨆ i : Fin (N + 1), meanSq P (fun ω => XMS i ω - Xh i ω)
+          + meanSq P (fun ω => lqEta 1 4 2 1 (gridTime 1 N i) * XMS i ω
+            + lqXi 1 4 3 2 1 m (gridTime 1 N i) - Yh i ω))
+        + ∑ i : Fin N, meanSq P (fun ω => 7 / 10 * lqEta 1 4 2 1 (gridTime 1 N i) - Zh i ω)
+          * ENNReal.ofReal (stepSize 1 N)
+      rhs ≤ lhs + ENNReal.ofReal (C / (N : ℝ) ^ 2)) :=
+  lq_true_error_counterexample_bounded_on S le_rfl C
+
 /-- The rate `O(N^{-2})` of the true error (5.5) (lines 3478–3492) as printed is false, already
 for numerical solutions that do not depend on `N`: at `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`,
 `h̄ = 3`, `c_g = 2`, on a complete space with a Brownian setting in dimension one, for the
@@ -760,6 +815,22 @@ theorem lq_true_error_bounded : ¬ PaperSpec.lq_true_error := by
     (lqSolution_solves S (by norm_num) (by norm_num)) (fun _ => 3) (fun _ => le_rfl) 0 0
     (fun _ _ _ => -5) (fun _ _ _ => 0)
   obtain ⟨N, hN, hfail⟩ := lq_true_error_counterexample_bounded S C
+  exact hfail (hC N hN).2
+
+/-- The rate `O(N^{-2})` of the true error (5.5) (lines 3478–3492) as printed is false on a fixed
+family on a proper computational interval: at `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`,
+`h̄ = 3`, `c_g = 2`, on a complete space with a Brownian setting in dimension one, for the
+solution `(p + U, q + 2U, 2σ)` of (5.1) and the numerical solutions with `K_N = 3` indicator
+functions on `[0, 2]`, weights `-5` for `ŷ` and `0` for `ẑ` at every `N`, no constant `C`
+bounds the difference of the two sides by `C/N²`. -/
+theorem lq_true_error_bounded_proper : ¬ PaperSpec.lq_true_error := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨C, hC⟩ := h 1 1 1 (7 / 10) 4 3 2 one_pos one_pos one_pos (by norm_num) (by norm_num)
+    (by norm_num) Ω P S (lqX S (7 / 10)) (lqY S (7 / 10)) (lqZ (7 / 10))
+    (lqSolution_solves S (by norm_num) (by norm_num)) (fun _ => 3) (fun _ => le_rfl) 0 2
+    (fun _ _ _ => -5) (fun _ _ _ => 0)
+  obtain ⟨N, hN, hfail⟩ := lq_true_error_counterexample_bounded_on S (by norm_num : (0 : ℝ) ≤ 2) C
   exact hfail (hC N hN).2
 
 end MVFBSDE.Acceptance
