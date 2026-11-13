@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import MVFBSDEContinuous.Examples5.Hybrid
+import MVFBSDEContinuous.Examples5.LQGeneralODE
 import MVFBSDEContinuous.Examples5.CuckerSmale
 import MVFBSDEContinuous.Examples5.GridError
 import MVFBSDEContinuous.Setting
@@ -143,6 +144,19 @@ def lq_mean_Y_etabar_no_pole : Prop :=
       SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →
       ∀ t ∈ Set.Icc 0 T, ∫ ω, Y t ω 0 ∂P = x0 * lqEtaBar cα cx h cg T t
         * Real.exp (-(1 / cα) * ∫ u in (0 : ℝ)..t, lqEtaBar cα cx h cg T u)
+
+/-- The mean of `Y` (lines 3323–3334), with the definedness of the printed expression part of
+the claim: for every solution of (5.1) and every `t ∈ [0, T]`, the denominator of `η̄_t` does not
+vanish, `η̄` is integrable on `[0, t]`, and `𝔼[Y_t] = x_0 η̄_t exp(-(1/c_α) ∫_0^t η̄_u du)`. -/
+def lq_mean_Y_defined : Prop :=
+  ∀ x0 T cα s cx h cg : ℝ, 0 < x0 → 0 < T → 0 < cα → 0 < s → 0 < cx → 0 < h →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P 1) (X Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1),
+      SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z →
+      ∀ t ∈ Set.Icc 0 T, lqEtaBarDen cα cx h cg T t ≠ 0 ∧
+        IntervalIntegrable (lqEtaBar cα cx h cg T) volume 0 t ∧
+        ∫ ω, Y t ω 0 ∂P = x0 * lqEtaBar cα cx h cg T t
+          * Real.exp (-(1 / cα) * ∫ u in (0 : ℝ)..t, lqEtaBar cα cx h cg T u)
 
 /-- The control of (5.1) (lines 3335–3338): for every solution of (5.1), `Z_t = σ η_t`, for
 `dt ⊗ dP`-almost every `(t, ω) ∈ [0, T] × Ω`. -/
