@@ -3,7 +3,7 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import MVFBSDE.SolutionSpace
+import MVFBSDE.LiteralSpace
 import MVFBSDE.CondExp
 import MVFBSDE.Examples.Coin
 
@@ -14,21 +14,22 @@ Definition 2.1 of the paper (arXiv v3, lines 1091–1136) asks of `M` that it be
 strongly orthogonal to `W`, the processes being constant between grid times. Read literally,
 `M` is a process on `[0, T]`, constant on every cell `[t_i, t_{i+1})`, and a martingale for the
 whole filtration `(𝓕_t)_{t ∈ [0,T]}`. The Lean space `𝒮_N` (`InSN`) asks only that the grid
-values be a martingale for the grid σ-algebras (`IsGridMartingale`). This file relates the two.
+values be a martingale for the grid σ-algebras (`IsGridMartingale`). This file relates the two;
+the literal objects (`IsMartingaleOn`, `IsStepProcess`, `gridValues`, `LiteralInSN`) are defined
+in `MVFBSDE.LiteralSpace`.
 
-* `IsMartingaleOn P 𝓕 T M`: `M` is a martingale for `𝓕` on `[0, T]`.
-* `IsStepProcess T N U`: `U` is constant on every cell `[t_i, t_{i+1})`, and `gridValues T N U`
-  its values at `t_0, …, t_N`; `stepExtension T N U` is the step process with grid values `U`.
+* `stepExtension T N U` is the step process with grid values `U`.
 * `IsMartingaleOn.isGridMartingale`: the grid values of a martingale on `[0, T]` form a grid
   martingale.
 * `isMartingaleOn_iff`: a step process is a martingale on `[0, T]` exactly when its grid
   values form a grid martingale and, within each cell, `𝔼[M_{t_{i+1}} | 𝓕_t] = M_{t_i}` for every
   `t ∈ [t_i, t_{i+1})`. `isMartingaleOn_of_isGridMartingale`: the second condition holds when
   the filtration is constant on the cells.
-* `LiteralInSN`: membership in `𝒮_N` read literally; `LiteralInSN.inSN`: the grid values of a
-  literal member lie in the Lean `𝒮_N`; `literal_unique_of_unique`: uniqueness over the Lean
-  `𝒮_N` implies uniqueness over the literal one; `LiteralInSN.of_inSN`: on a filtration
-  constant on the cells, the step extension of a member of the Lean `𝒮_N` is a literal member.
+* `LiteralInSN.inSN`: the grid values of a literal member lie in the Lean `𝒮_N`;
+  `literal_unique_of_unique`: uniqueness over the Lean `𝒮_N` implies uniqueness over the literal
+  one; `LiteralInSN.of_inSN`: on a filtration constant on the cells, the step extension of a
+  member of the Lean `𝒮_N` is a literal member; `LiteralInSN.of_inSN_of_M_eq_zero`: the same on
+  every filtration and for every driver when `M = 0`.
 * `not_isMartingaleOn_stepExtension`: on a complete space with a right-continuous filtration,
   a grid martingale whose step extension is not a martingale on `[0, T]`, so that the inclusion
   of the literal space in the Lean one is strict.
@@ -127,15 +128,6 @@ section Processes
 
 variable {F : Type*} {T : ℝ} {N : ℕ}
 
-/-- A process on `[0, T]` constant on every cell `[t_i, t_{i+1})`, `i < N`. -/
-def IsStepProcess (T : ℝ) (N : ℕ) (U : ℝ → Ω → F) : Prop :=
-  ∀ i : Fin N, ∀ t ∈ Set.Ico (gridTime T N i) (gridTime T N ((i : ℕ) + 1)),
-    U t = U (gridTime T N i)
-
-/-- The values `U_{t_0}, …, U_{t_N}` of a process at the grid times. -/
-def gridValues (T : ℝ) (N : ℕ) (U : ℝ → Ω → F) : Fin (N + 1) → Ω → F :=
-  fun i => U (gridTime T N i)
-
 /-- The step process with grid values `U`: `U_i` on `[t_i, t_{i+1})`, and `U_N` from `t_N` on. -/
 def stepExtension (T : ℝ) (N : ℕ) (U : Fin (N + 1) → Ω → F) : ℝ → Ω → F :=
   fun t => U (cellIndex T N t)
@@ -172,14 +164,6 @@ section Martingale
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {P : Measure Ω} {𝓕 : Filtration ℝ m0} {T : ℝ} {N : ℕ}
-
-/-- A martingale for the filtration `𝓕` on `[0, T]`: adapted and integrable at every
-`t ∈ [0, T]`, with `𝔼[M_t | 𝓕_s] = M_s` almost surely for `0 ≤ s ≤ t ≤ T`. -/
-structure IsMartingaleOn (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (M : ℝ → Ω → E) :
-    Prop where
-  adapted : ∀ t ∈ Set.Icc 0 T, StronglyMeasurable[𝓕 t] (M t)
-  integrable : ∀ t ∈ Set.Icc 0 T, Integrable (M t) P
-  condExp : ∀ s t, 0 ≤ s → s ≤ t → t ≤ T → P[M t | 𝓕 s] =ᵐ[P] M s
 
 /-- A grid martingale is the conditional expectation of each later value:
 `𝔼[U_k | 𝓕_{t_j}] = U_j` for `j ≤ k`. -/
@@ -266,30 +250,6 @@ end Martingale
 section SolutionSpace
 
 variable {P : Measure Ω} {𝓕 : Filtration ℝ m0} {T : ℝ} {N n m d : ℕ}
-
-/-- Membership in `𝒮_N` (Definition 2.1) read literally: `X, Y, Z, M` are processes on
-`[0, T]`, constant on every cell `[t_i, t_{i+1})`, with every value `U_t ∈ L²(𝓕_t)`,
-`M_0 = 0` almost surely, and `M` and `M W^*` martingales for `𝓕` on `[0, T]`. -/
-structure LiteralInSN (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ)
-    (W : ℝ → Ω → Vec d) (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d)
-    (M : ℝ → Ω → Vec m) : Prop where
-  step_X : IsStepProcess T N X
-  step_Y : IsStepProcess T N Y
-  step_Z : IsStepProcess T N Z
-  step_M : IsStepProcess T N M
-  X_L2 : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) (X t)
-  Y_L2 : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) (Y t)
-  Z_L2 : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) (Z t)
-  M_L2 : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) (M t)
-  M_zero : M 0 =ᵐ[P] 0
-  martingale : IsMartingaleOn P 𝓕 T M
-  orthogonal : IsMartingaleOn P 𝓕 T fun t ω => Mat.outer (M t ω) (W t ω)
-
-/-- The grid tuple of four processes on `[0, T]`: their values at the grid times, `Z` at
-`t_0, …, t_{N-1}`. -/
-def literalTuple (T : ℝ) (N : ℕ) (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m)
-    (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m) : Tuple Ω n m d N :=
-  ⟨gridValues T N X, gridValues T N Y, fun i => Z (gridTime T N i), gridValues T N M⟩
 
 /-- **The grid reading contains the literal one.** The grid values of a member of the literal
 `𝒮_N` lie in the Lean `𝒮_N` for the grid values of `W`. -/
@@ -381,6 +341,61 @@ theorem LiteralInSN.of_inSN [IsFiniteMeasure P] (hT : 0 < T) (hN : 1 ≤ N)
     cases u
     simp only [literalTuple, hgv]
     rw [hZv]
+
+/-- The grid tuple of the step extension of a tuple, with `Z_N := 0`, is the tuple. -/
+lemma literalTuple_stepExtension (hT : 0 < T) (hN : 1 ≤ N) (u : Tuple Ω n m d N) :
+    literalTuple T N (stepExtension T N u.X) (stepExtension T N u.Y)
+      (stepExtension T N (Fin.snoc u.Z 0)) (stepExtension T N u.M) = u := by
+  have hgv : ∀ {F : Type} (U : Fin (N + 1) → Ω → F), gridValues T N (stepExtension T N U) = U :=
+    fun U => gridValues_stepExtension hT hN U
+  have hZv : (fun i : Fin N => stepExtension T N (Fin.snoc u.Z 0 : Fin (N + 1) → Ω → Mat m d)
+      (gridTime T N i)) = u.Z := by
+    funext i
+    have h1 := congrFun (hgv (Fin.snoc u.Z 0 : Fin (N + 1) → Ω → Mat m d)) i.castSucc
+    simp only [gridValues, Fin.val_castSucc, Fin.snoc_castSucc] at h1
+    exact h1
+  cases u
+  simp only [literalTuple, hgv]
+  rw [hZv]
+
+/-- The zero process is a martingale on `[0, T]` for every filtration. -/
+lemma isMartingaleOn_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] :
+    IsMartingaleOn P 𝓕 T fun (_ : ℝ) (_ : Ω) => (0 : E) :=
+  ⟨fun _ _ => stronglyMeasurable_const, fun _ _ => integrable_zero _ _ _,
+    fun _ _ _ _ _ => by simp⟩
+
+/-- **Existence goes the other way when `M = 0`.** On every filtration and for every driver `W`
+on `[0, T]`, the step extension of a member `u` of the Lean `𝒮_N` with `M = 0` (and `Z_N := 0`)
+is a member of the literal `𝒮_N`, with grid tuple `u`. -/
+theorem LiteralInSN.of_inSN_of_M_eq_zero (hT : 0 < T) (hN : 1 ≤ N)
+    {w : Fin (N + 1) → Ω → Vec d} {u : Tuple Ω n m d N} (hu : InSN P 𝓕 T N w u)
+    (hM : u.M = fun _ _ => 0) (W : ℝ → Ω → Vec d) :
+    LiteralInSN P 𝓕 T N W (stepExtension T N u.X) (stepExtension T N u.Y)
+        (stepExtension T N (Fin.snoc u.Z 0)) (stepExtension T N u.M) ∧
+      literalTuple T N (stepExtension T N u.X) (stepExtension T N u.Y)
+        (stepExtension T N (Fin.snoc u.Z 0)) (stepExtension T N u.M) = u := by
+  have hL2 : ∀ {E : Type} [NormedAddCommGroup E] (U : Fin (N + 1) → Ω → E),
+      GridAdaptedL2 P 𝓕 T N U → ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) (stepExtension T N U t) :=
+    fun U hU t ht => ⟨((hU _).1.mono (𝓕.mono (gridTime_cellIndex_le hT hN ht.1))), (hU _).2⟩
+  have hZ : GridAdaptedL2 P 𝓕 T N (Fin.snoc u.Z 0 : Fin (N + 1) → Ω → Mat m d) := by
+    intro i
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp only [Fin.snoc_last]
+      exact ⟨stronglyMeasurable_const, MemLp.zero'⟩
+    · simp only [Fin.snoc_castSucc, Fin.val_castSucc]
+      exact hu.Z j
+  have hM0 : stepExtension T N u.M = fun _ _ => 0 := by
+    funext t ω; simp [stepExtension, hM]
+  refine ⟨⟨isStepProcess_stepExtension hT hN _, isStepProcess_stepExtension hT hN _,
+    isStepProcess_stepExtension hT hN _, isStepProcess_stepExtension hT hN _,
+    hL2 _ hu.X, hL2 _ hu.Y, hL2 _ hZ, hL2 _ hu.M, ?_, ?_, ?_⟩,
+    literalTuple_stepExtension hT hN u⟩
+  · rw [hM0]; exact ae_of_all _ fun _ => rfl
+  · rw [hM0]; exact isMartingaleOn_zero
+  · have h0 : (fun t ω => Mat.outer (stepExtension T N u.M t ω) (W t ω)) =
+        fun (_ : ℝ) (_ : Ω) => (0 : Mat m d) := by
+      rw [hM0]; funext t ω; exact Mat.outer_zero_left _
+    rw [h0]; exact isMartingaleOn_zero
 
 end SolutionSpace
 
