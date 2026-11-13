@@ -36,6 +36,7 @@ import MVFBSDEContinuous.Examples5.LQStrong
 import MVFBSDEContinuous.Acceptance.Section5Strong
 import MVFBSDEContinuous.Examples.FutureBrownian
 import MVFBSDEContinuous.Acceptance.PrintedRefutations
+import MVFBSDEContinuous.Acceptance.LemmaA2Printed
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 
