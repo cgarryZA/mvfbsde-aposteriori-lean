@@ -38,7 +38,8 @@ variable {Ω Ω' : Type*} {m0 : MeasurableSpace Ω} {m0' : MeasurableSpace Ω'}
 local notation "PP" => @Measure.prod Ω Ω' m0 m0' P P'
 
 /-- A step integrand on `Ω`, read on the first factor of `Ω × Ω'`. -/
-def _root_.LevyStochCalc.Brownian.Ito.SimplePredictable.compFst {T₀ : ℝ} (G : SimplePredictable Ω T₀) (Ω' : Type*)
+def _root_.LevyStochCalc.Brownian.Ito.SimplePredictable.compFst {T₀ : ℝ}
+    (G : SimplePredictable Ω T₀) (Ω' : Type*)
     [MeasurableSpace Ω'] : SimplePredictable (Ω × Ω') T₀ where
   N := G.N
   partition := G.partition
@@ -49,7 +50,8 @@ def _root_.LevyStochCalc.Brownian.Ito.SimplePredictable.compFst {T₀ : ℝ} (G 
   ξ_bounded i := let ⟨M, hM⟩ := G.ξ_bounded i; ⟨M, fun p => hM p.1⟩
   ξ_measurable i := (G.ξ_measurable i).comp measurable_fst
 
-lemma _root_.LevyStochCalc.Brownian.Ito.SimplePredictable.partition_mem {T₀ : ℝ} (G : SimplePredictable Ω T₀) (i : Fin (G.N + 1)) :
+lemma _root_.LevyStochCalc.Brownian.Ito.SimplePredictable.partition_mem {T₀ : ℝ}
+    (G : SimplePredictable Ω T₀) (i : Fin (G.N + 1)) :
     G.partition i ∈ Set.Icc 0 T₀ := by
   refine ⟨?_, ?_⟩
   · rw [← G.partition_zero]; exact G.partition_strictMono.monotone (Fin.zero_le i)

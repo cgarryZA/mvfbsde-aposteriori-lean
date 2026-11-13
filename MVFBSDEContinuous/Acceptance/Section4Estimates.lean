@@ -51,49 +51,51 @@ lemma tripleErrorSq_comm' (P : Measure Ω) (T : ℝ) (u v : Tuple Ω n m d N) :
 Theorem 3.2 and `C₃` of Theorem 3.1. -/
 def thm42Const (C₁ C₂ C₃ : ℝ) : ℝ := 2 * C₁ + 2 * C₂ + 2 * C₃ + 2 * C₃ * C₁ + 4 * C₁ + 4 * C₂ + 2
 
-/-- The three bounds of Theorem 4.2 that hold with adapted coefficients, from the bounds of
-Proposition 4.1 (constant `C₁`, threshold `N₁`), Theorem 3.2 (`C₂`, `N₂`), Theorem 3.1 (`C₃`)
+/-- The three bounds of Theorem 4.2 that hold with adapted coefficients, for a filtration `𝓕` and
+grid drivers `Wg N` that are driving martingales, from the bounds of Proposition 4.1 (constant `C₁`, threshold `N₁`), Theorem 3.2 (`C₂`, `N₂`), Theorem 3.1 (`C₃`)
 and the existence of the discrete solution (`N₃`): for `N ≥ max N₁ (max N₂ N₃)`, with the
 constant `thm42Const C₁ C₂ C₃`. -/
-theorem thm42_bounds_of {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type} [mΩ : MeasurableSpace Ω]
-    {P : Measure Ω} [hP : IsProbabilityMeasure P]
-    {S : BrownianSetting P d} {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d}
+theorem thm42_bounds_of_filtration {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type}
+    [mΩ : MeasurableSpace Ω] {P : Measure Ω} [hP : IsProbabilityMeasure P]
+    {𝓕 : Filtration ℝ mΩ} {Wg : ∀ N : ℕ, Fin (N + 1) → Ω → Vec d}
+    (hWg : ∀ N : ℕ, 1 ≤ N → IsDrivingMartingale P 𝓕 T N (Wg N))
+    {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d}
     {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d}
-    (hsol : SolvesMVFBSDE S T ξ₀ gen X Y Z) (ρ : ℝ≥0∞ → ℝ≥0∞)
+    (hX : InM2 P 𝓕 T X) (hY : InM2 P 𝓕 T Y) (hZ : IsItoIntegrand P 𝓕 T Z) (ρ : ℝ≥0∞ → ℝ≥0∞)
     {C₁ C₂ C₃ : ℝ} (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) (hC₃ : 0 < C₃) {N₁ N₂ N₃ : ℕ}
     (h41 : ∀ N : ℕ, 1 ≤ N → N₁ ≤ N →
-      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
-        errGrid P S.filtration T N X Y Z u.X u.Y u.Z + meanSq P (u.M (Fin.last N))
+      ∀ u : Tuple Ω n m d N, IsSolution P 𝓕 T N ξ₀ gen (Wg N) u →
+        errGrid P 𝓕 T N X Y Z u.X u.Y u.Z + meanSq P (u.M (Fin.last N))
           ≤ ENNReal.ofReal C₁ * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
-            + pathRegularity P S.filtration T N X Y Z))
+            + pathRegularity P 𝓕 T N X Y Z))
     (h32 : ∀ N : ℕ, 1 ≤ N → N₂ ≤ N →
-      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P S.filtration T N W →
-      ∀ û : Tuple Ω n m d N, InSN P S.filtration T N W û →
-      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen W u →
+      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P 𝓕 T N W →
+      ∀ û : Tuple Ω n m d N, InSN P 𝓕 T N W û →
+      ∀ u : Tuple Ω n m d N, IsSolution P 𝓕 T N ξ₀ gen W u →
         errorSq P T N û u ≤ ENNReal.ofReal C₂ * estimator P T N ξ₀ gen W û)
     (h31 : ∀ N : ℕ, 1 ≤ N →
-      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P S.filtration T N W →
-      ∀ û : Tuple Ω n m d N, InSN P S.filtration T N W û →
-      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen W u →
+      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P 𝓕 T N W →
+      ∀ û : Tuple Ω n m d N, InSN P 𝓕 T N W û →
+      ∀ u : Tuple Ω n m d N, IsSolution P 𝓕 T N ξ₀ gen W u →
         estimator P T N ξ₀ gen W û / ENNReal.ofReal C₃ ≤ errorSq P T N û u)
     (hwp : ∀ N : ℕ, 1 ≤ N → N₃ ≤ N →
-      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P S.filtration T N W →
-        ∃ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen W u) :
+      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P 𝓕 T N W →
+        ∃ u : Tuple Ω n m d N, IsSolution P 𝓕 T N ξ₀ gen W u) :
     ∀ N : ℕ, 1 ≤ N → max N₁ (max N₂ N₃) ≤ N →
       ∀ (Xh : Fin (N + 1) → Ω → Vec n) (Yh : Fin (N + 1) → Ω → Vec m) (Zh : Fin N → Ω → Mat m d),
-        InSN0 P S.filtration T N (S.gridW T N) (Tuple.ofTriple Xh Yh Zh) →
-        errGrid P S.filtration T N X Y Z Xh Yh Zh
+        InSN0 P 𝓕 T N (Wg N) (Tuple.ofTriple Xh Yh Zh) →
+        errGrid P 𝓕 T N X Y Z Xh Yh Zh
           ≤ ENNReal.ofReal (thm42Const C₁ C₂ C₃) * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
-            + pathRegularity P S.filtration T N X Y Z
-            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
-        estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)
+            + pathRegularity P 𝓕 T N X Y Z
+            + estimator P T N ξ₀ gen (Wg N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        estimator P T N ξ₀ gen (Wg N) (Tuple.ofTriple Xh Yh Zh)
           ≤ ENNReal.ofReal (thm42Const C₁ C₂ C₃) * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
-            + pathRegularity P S.filtration T N X Y Z
-            + errGrid P S.filtration T N X Y Z Xh Yh Zh) ∧
+            + pathRegularity P 𝓕 T N X Y Z
+            + errGrid P 𝓕 T N X Y Z Xh Yh Zh) ∧
         errCont P T N X Y Z Xh Yh Zh
           ≤ ENNReal.ofReal (thm42Const C₁ C₂ C₃) * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
-            + pathRegularity P S.filtration T N X Y Z
-            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) := by
+            + pathRegularity P 𝓕 T N X Y Z
+            + estimator P T N ξ₀ gen (Wg N) (Tuple.ofTriple Xh Yh Zh)) := by
   -- the constant
   set K : ℝ := thm42Const C₁ C₂ C₃ with hK_def
   have hK : 0 < K := by rw [hK_def, thm42Const]; positivity
@@ -101,13 +103,13 @@ theorem thm42_bounds_of {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type} [mΩ : 
   have hN1 : N₁ ≤ N := le_of_max_le_left hNN
   have hN2 : N₂ ≤ N := le_of_max_le_left (le_of_max_le_right hNN)
   have hN3 : N₃ ≤ N := le_of_max_le_right (le_of_max_le_right hNN)
-  set W := S.gridW T N
-  have hW : IsDrivingMartingale P S.filtration T N W := S.isDrivingMartingale_gridW hT N
+  set W := Wg N
+  have hW : IsDrivingMartingale P 𝓕 T N W := hWg N hN
   set û := Tuple.ofTriple Xh Yh Zh with hû_def
   set ρ2 := ρ (ENNReal.ofReal (stepSize T N)) ^ 2
-  set R := pathRegularity P S.filtration T N X Y Z
+  set R := pathRegularity P 𝓕 T N X Y Z
   set E := estimator P T N ξ₀ gen W û
-  set Eπ := errGrid P S.filtration T N X Y Z Xh Yh Zh
+  set Eπ := errGrid P 𝓕 T N X Y Z Xh Yh Zh
   set Ec := errCont P T N X Y Z Xh Yh Zh
   have hKofReal : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ≤ K → ∀ x : ℝ≥0∞,
       ENNReal.ofReal a * x ≤ ENNReal.ofReal K * x := fun a _ _ _ hab x =>
@@ -117,11 +119,11 @@ theorem thm42_bounds_of {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type} [mΩ : 
       rw [hR, add_top, top_add, ENNReal.mul_top (ENNReal.ofReal_pos.2 hK).ne']
     exact ⟨(htop _ _).symm ▸ le_top, (htop _ _).symm ▸ le_top, (htop _ _).symm ▸ le_top⟩
   have hR' : R < ⊤ := lt_top_iff_ne_top.2 hR
-  obtain ⟨-, -, hg⟩ := ItoStep.inSN_gridTuple hT hN hsol.X_mem hsol.Y_mem hsol.Z_mem hR' W
-  set g := ItoStep.gridTuple P S.filtration T N X Y Z
-  have hû : InSN P S.filtration T N W û := hin.1
+  obtain ⟨-, -, hg⟩ := ItoStep.inSN_gridTuple hT hN hX hY hZ hR' W
+  set g := ItoStep.gridTuple P 𝓕 T N X Y Z
+  have hû : InSN P 𝓕 T N W û := hin.1
   obtain ⟨u, hu⟩ := hwp N hN hN3 W hW
-  have hu' : InSN P S.filtration T N W u := hu.1
+  have hu' : InSN P 𝓕 T N W u := hu.1
   -- the pieces
   have hEπ : Eπ = tripleErrorSq P T N g û := rfl
   have hgu : tripleErrorSq P T N g u + meanSq P (u.M (Fin.last N)) ≤ ENNReal.ofReal C₁ * (ρ2 + R) :=
@@ -189,7 +191,7 @@ theorem thm42_bounds_of {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type} [mΩ : 
             _ = _ := by ring
   -- `ERR ≤ C (ω̄² + R_π + ℰ_π)`
   have hC : Ec ≤ ENNReal.ofReal (4 * C₁ + 4 * C₂ + 2) * (ρ2 + R + E) := by
-    have htri : Ec ≤ 2 * R + 2 * Eπ := errCont_le_two_mul P S.filtration T N X Y Z Xh Yh Zh
+    have htri : Ec ≤ 2 * R + 2 * Eπ := errCont_le_two_mul P 𝓕 T N X Y Z Xh Yh Zh
       (fun i => (hg.aesm_X i).sub (hû.aesm_X i)) (fun i => (hg.aesm_Y i).sub (hû.aesm_Y i))
       (fun i => (hg.aesm_Z i).sub (hû.aesm_Z i))
     calc Ec ≤ 2 * R + 2 * Eπ := htri
@@ -210,6 +212,52 @@ theorem thm42_bounds_of {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type} [mΩ : 
   refine ⟨hA.trans (hKofReal _ _ (by positivity) hK.le (by rw [hK_def, thm42Const]; nlinarith) _),
     hB.trans (hKofReal _ _ (by positivity) hK.le (by rw [hK_def, thm42Const]; nlinarith) _),
     hC.trans (hKofReal _ _ (by positivity) hK.le (by rw [hK_def, thm42Const]; nlinarith) _)⟩
+
+/-- The three bounds of Theorem 4.2 that hold with adapted coefficients, from the bounds of
+Proposition 4.1 (constant `C₁`, threshold `N₁`), Theorem 3.2 (`C₂`, `N₂`), Theorem 3.1 (`C₃`)
+and the existence of the discrete solution (`N₃`): for `N ≥ max N₁ (max N₂ N₃)`, with the
+constant `thm42Const C₁ C₂ C₃`. -/
+theorem thm42_bounds_of {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type} [mΩ : MeasurableSpace Ω]
+    {P : Measure Ω} [hP : IsProbabilityMeasure P]
+    {S : BrownianSetting P d} {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d}
+    {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d}
+    (hsol : SolvesMVFBSDE S T ξ₀ gen X Y Z) (ρ : ℝ≥0∞ → ℝ≥0∞)
+    {C₁ C₂ C₃ : ℝ} (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) (hC₃ : 0 < C₃) {N₁ N₂ N₃ : ℕ}
+    (h41 : ∀ N : ℕ, 1 ≤ N → N₁ ≤ N →
+      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+        errGrid P S.filtration T N X Y Z u.X u.Y u.Z + meanSq P (u.M (Fin.last N))
+          ≤ ENNReal.ofReal C₁ * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z))
+    (h32 : ∀ N : ℕ, 1 ≤ N → N₂ ≤ N →
+      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P S.filtration T N W →
+      ∀ û : Tuple Ω n m d N, InSN P S.filtration T N W û →
+      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen W u →
+        errorSq P T N û u ≤ ENNReal.ofReal C₂ * estimator P T N ξ₀ gen W û)
+    (h31 : ∀ N : ℕ, 1 ≤ N →
+      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P S.filtration T N W →
+      ∀ û : Tuple Ω n m d N, InSN P S.filtration T N W û →
+      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen W u →
+        estimator P T N ξ₀ gen W û / ENNReal.ofReal C₃ ≤ errorSq P T N û u)
+    (hwp : ∀ N : ℕ, 1 ≤ N → N₃ ≤ N →
+      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P S.filtration T N W →
+        ∃ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen W u) :
+    ∀ N : ℕ, 1 ≤ N → max N₁ (max N₂ N₃) ≤ N →
+      ∀ (Xh : Fin (N + 1) → Ω → Vec n) (Yh : Fin (N + 1) → Ω → Vec m) (Zh : Fin N → Ω → Mat m d),
+        InSN0 P S.filtration T N (S.gridW T N) (Tuple.ofTriple Xh Yh Zh) →
+        errGrid P S.filtration T N X Y Z Xh Yh Zh
+          ≤ ENNReal.ofReal (thm42Const C₁ C₂ C₃) * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)
+          ≤ ENNReal.ofReal (thm42Const C₁ C₂ C₃) * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + errGrid P S.filtration T N X Y Z Xh Yh Zh) ∧
+        errCont P T N X Y Z Xh Yh Zh
+          ≤ ENNReal.ofReal (thm42Const C₁ C₂ C₃) * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) :=
+  thm42_bounds_of_filtration hT (fun N _ => S.isDrivingMartingale_gridW hT N) hsol.X_mem
+    hsol.Y_mem hsol.Z_mem ρ hC₁ hC₂ hC₃ h41 h32 h31 hwp
 
 /-- The three bounds of Theorem 4.2 that hold with adapted coefficients, under one constant and
 one threshold: `ERR_π ≤ C (ω̄(τ_N)² + R_π + ℰ_π)`, `ℰ_π ≤ C (ω̄(τ_N)² + R_π + ERR_π)` and

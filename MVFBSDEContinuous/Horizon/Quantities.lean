@@ -63,9 +63,7 @@ lemma estimator_congr_ae {μ : Measure Ω} {T : ℝ} {ξ₀ : Ω → Vec n} {gen
     exact ⟨h1, h2, h3, h4⟩
   unfold estimator
   simp only [hlX, hlΘ]
-  congr 1
-  congr 1
-  congr 1
+  refine congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_) ?_
   · exact meanSq_congr_ae (hall.mono fun ω h => by simp [h.1])
   · exact meanSq_congr_ae (hall.mono fun ω h => by simp [h.1, h.2.1])
   · exact iSup_congr fun i => meanSq_congr_ae (hall.mono fun ω h => by
@@ -89,9 +87,7 @@ lemma estimator_compFst {T : ℝ} {ξ₀ : Ω → Vec n} {gen : Generator Ω n m
     Bridges.law_comp_fst (hΘm j)
   unfold estimator
   simp only [hlX, hlΘ]
-  congr 1
-  congr 1
-  congr 1
+  refine congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_) ?_
   · exact meanSq_comp_fst (fun ω => u.X 0 ω - ξ₀ ω)
   · exact meanSq_comp_fst (fun ω => u.Y (Fin.last N) ω
       - gen.g ω (u.X (Fin.last N) ω) (law P (u.X (Fin.last N))))
@@ -178,9 +174,10 @@ theorem BrownianSettingOn.estimator_gridTuple_le {Ω : Type*} {m0 : MeasurableSp
   set E := S.extend hT.le B with hE
   have hZm := hsol.Z_mem.measurable
   have hRe := S.pathRegularity_extend hT B hN (X := X) (Y := Y) hZm
-  have key := ItoStep.estimator_gridTuple_le_of_lipschitz E hT hN (LipschitzH1.compFst (P' := P') hLip)
-    (S.integrabilityH1_extend hT.le B hInt) (S.isAdapted_extend hT.le B had)
-    (TimeRegularity.compFst (P' := P') hρ) (BrownianSettingOn.SolvesMVFBSDEOn.extend S hT B hsol) (hRe ▸ hR) 1
+  have key := ItoStep.estimator_gridTuple_le_of_lipschitz E hT hN
+    (LipschitzH1.compFst (P' := P') hLip) (S.integrabilityH1_extend hT.le B hInt)
+    (S.isAdapted_extend hT.le B had) (TimeRegularity.compFst (P' := P') hρ)
+    (BrownianSettingOn.SolvesMVFBSDEOn.extend S hT B hsol) (hRe ▸ hR) 1
     fun hH V hV hV2 i => by
       rw [Nat.cast_one, one_mul]
       exact ItoStep.meanSq_ito_sub_euler_le_iso E hT hN hH V hV hV2 i

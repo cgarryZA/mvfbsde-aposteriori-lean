@@ -48,6 +48,14 @@ import MVFBSDEContinuous.Bridges.LiteralBrownian
 import MVFBSDEContinuous.Acceptance.LiteralCorrectionWitnesses
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
+import MVFBSDEContinuous.Horizon.Setting
+import MVFBSDEContinuous.Horizon.Pullback
+import MVFBSDEContinuous.Horizon.Transfer
+import MVFBSDEContinuous.Horizon.Solution
+import MVFBSDEContinuous.Horizon.ItoTransfer
+import MVFBSDEContinuous.Horizon.Quantities
+import MVFBSDEContinuous.PaperSpec.Section4Horizon
+import MVFBSDEContinuous.Acceptance.Section4Horizon
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
