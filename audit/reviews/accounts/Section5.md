@@ -398,3 +398,15 @@ square integrable, so (5.1) has no solution and the claims hold vacuously; not y
 `c_g ≥ 0` and no-pole clauses are therefore restrictions of claims believed true, not
 corrections, and carry no `corrects` mark; they are named "restricted to …". For the mean of `Y`
 the printed clause is refuted (`lq_mean_Y_neg_cg`), so its two clauses remain corrections.
+
+**Maintainer's note on `lq_mean_Y_neg_cg` (after a second reading).** The Lean theorem refutes
+the Lean statement: at `c_g = -4` (`x₀ = T = c_α = 1`, `σ = 0.7`, `c_x = 16`, `h̄ = 6`) an explicit
+solution of (5.1) exists (`lqnSolution_solves`) with `𝔼 Y₁ > 0`, while the printed formula at
+`t = T` is `x₀ c_g exp(−c_α⁻¹ ∫₀¹ η̄) < 0` for every real value of the integral. But at these
+parameters `η̄` has a pole in `(0, 1)` and the integral diverges, so the printed formula has no
+value there: the finding is that **the displayed representation of the mean is not well-defined
+for some parameters that admit a solution** (the mean of `X` crosses zero while the mean of `Y`
+stays finite, and the ratio representation develops a pole), not that a well-defined equality
+gives the wrong value. The parameter `c_g < 0` is also outside the paper's implicit restriction
+through (H.1) (`α = c_g ≥ 0`). The clause therefore carries no `refute` mark; its `c_g ≥ 0` and
+no-pole clauses are named "restricted to …" without `corrects`, as for the decoupling field.

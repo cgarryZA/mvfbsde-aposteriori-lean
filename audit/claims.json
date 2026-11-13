@@ -6259,20 +6259,17 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y",
-     "witness": "MVFBSDE.Acceptance.lq_mean_Y_hypotheses",
-     "refute": "MVFBSDE.Acceptance.lq_mean_Y_neg_cg"
+     "witness": "MVFBSDE.Acceptance.lq_mean_Y_hypotheses"
     },
     {
-     "name": "c_g >= 0",
+     "name": "restricted to c_g >= 0",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_nonneg_cg",
-     "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.lq_mean_Y_hypotheses",
      "accept": "MVFBSDE.Acceptance.lq_mean_Y_nonneg_cg"
     },
     {
-     "name": "etabar has no pole",
+     "name": "restricted to etabar has no pole",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_etabar_no_pole",
-     "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole_hypotheses",
      "accept": "MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole"
     }

@@ -128,6 +128,13 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   AI review; PR cgarryZA/mvfbsde-aposteriori-lean#1): all 64 rows assessed; its amendments and
   qualifications are applied to READINGS and FINDINGS. Left open: expose Remark 4.3's Euler bound
   for every `N ≥ 1` (the Lean proof gives it; the inventory clause has a threshold).
+- **Section 5.1, negative `c_g`**: the decoupling field, `Z = ση` and the mean of `Y` are proved
+  wherever `η` (resp. `η̄`) has no pole on `[0, T]` (`Acceptance/Section5Poles.lean`). Beyond the
+  poles, the displayed mean formula is not well-defined at parameters that admit a solution
+  (`lq_mean_Y_neg_cg` refutes the Lean encoding, whose integral takes a value the paper's does
+  not); recorded in the account, no `refute` mark. A refutation involving a pole must show an
+  admissible solution, not rest on Lean's values for undefined expressions, and respect the
+  paper's implicit parameter restrictions.
 - **Every "with adapted coefficients" clause** (12) is reviewed "narrower", as a correction
   must be, and cannot be promoted (MachineChecked 0.1.25).
 - **Findings**, **notes**: `audit/FINDINGS.md`, `audit/notes/`. Agents' MachineChecked feedback:
