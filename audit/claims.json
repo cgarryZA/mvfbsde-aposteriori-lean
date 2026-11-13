@@ -6567,6 +6567,7 @@
     {
      "name": "corrected remainder, c_g >= 0",
      "spec": "MVFBSDE.PaperSpec.lq_true_error_relative",
+     "accept": "MVFBSDE.Acceptance.lq_true_error_relative",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.lq_true_error_relative_hypotheses"
     }

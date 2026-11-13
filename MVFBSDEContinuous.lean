@@ -28,6 +28,8 @@ import MVFBSDEContinuous.Acceptance.Section5RateBounded
 import MVFBSDEContinuous.Examples5.LQRelative
 import MVFBSDEContinuous.Acceptance.Section5Relative
 import MVFBSDEContinuous.Acceptance.Section5Solutions
+import MVFBSDEContinuous.Examples5.LQStrong
+import MVFBSDEContinuous.Acceptance.Section5Strong
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

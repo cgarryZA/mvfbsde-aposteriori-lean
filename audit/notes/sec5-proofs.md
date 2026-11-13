@@ -11,7 +11,7 @@ are by AI reviewers of the author's family, not human reviews.
   (READINGS rows 69, 75). The two control sums of (5.5) are then identical.
 - `lq_true_error_relative` stated (clause "corrected remainder, c_g >= 0", `corrects` the printed
   clause): `|lhs - rhs| ≤ C (N^{-1} rhs^{1/2} + N^{-2})`, `C` chosen before the numerical solution.
-  Not proved.
+  Proved (see below).
 - `cs_Y1_zero` proved (`Examples5/CuckerSmaleY1.lean`, `Acceptance.cs_Y1_zero`; axioms
   `propext`, `Classical.choice`, `Quot.sound`). No witness.
 - New general lemmas: each coordinate of `S.itoIntegral` is an `𝔽`-martingale
@@ -81,54 +81,33 @@ parameters above:
    and makes `i = N` the maximum of both sides by a margin of order `N⁴`. Then for each `C`,
    `rhs > lhs + C/N²` for large `N`.
 
-### Remaining: `lq_true_error_relative`
+### `lq_true_error_relative`: proved
 
-Not proved. Done: the transfer to a proper interval (`sum_indicatorBasis_three`,
-`lq_true_error_bounded_proper` on `[0, 2]`), and the reduction of the corrected clause to a strong
-error bound, `Acceptance/Section5Relative.lean` (`LqStrongBound`,
-`lq_true_error_relative_of_strongBound`, `lq_true_error_relative_of_forall_strongBound`;
-generic inequalities in `Examples5/LQRelative.lean`): with
-`ε_N² ≥ 𝔼|X_{t_i} - X^MS_i|² + 𝔼|Y_{t_i} - η_{t_i} X^MS_i - ξ_{t_i}|²` for all `i`, both
-`lhs ≤ rhs + r` and `rhs ≤ lhs + r` with `r = 2ε_N rhs^{1/2} + 8ε_N²`; so `ε_N = K/N` gives the
-clause with `C = 2K + 8K²`. The weighted inequality `(u + v)² ≤ (1 + λ)u² + (1 + 1/λ)v²` is used
-instead of Minkowski, so the numerical solution (arbitrary weights) needs no measurability.
+`MVFBSDE.Acceptance.lq_true_error_relative : PaperSpec.lq_true_error_relative`
+(`MVFBSDEContinuous/Acceptance/Section5Strong.lean`; axioms `propext`, `Classical.choice`,
+`Quot.sound`; not reviewed). It combines `lq_true_error_relative_of_forall_strongBound`
+(`Acceptance/Section5Relative.lean`), the decoupling field for `c_g ≥ 0`
+(`lq_decouple_nonneg_cg`), and `lqStrongBound_of_decouple`, which proves `LqStrongBound` from the
+decoupling identity taken as a hypothesis (`Examples5/LQStrong.lean`, `lq_strong_euler`).
 
-A supplemental mathematical derivation is in
-[`lq-strong-bound-handoff-2026-11-13.md`](../reviews/lq-strong-bound-handoff-2026-11-13.md)
-(non-blind AI review; not a Lean proof). It supplies the non-circular moment bootstrap, the
-orthogonal Brownian local-error split, and an explicit constant valid for every `N ≥ 1`.
-It also gives the direct decoupling argument without the closed formula for the mean, and a
-lemma-by-lemma Lean handoff. The strong-bound theorem remains to be implemented and checked.
+The proof follows the supplemental derivation
+[`lq-strong-bound-handoff-2026-11-13.md`](../reviews/lq-strong-bound-handoff-2026-11-13.md) with
+these differences of detail (mine):
 
-What remains is `LqStrongBound` for every solution of (5.1) with `c_g ≥ 0`. It quantifies over
-every solution and every `c_g ≥ 0`, so it needs, in this order:
-
-(a) `lq_decouple` for `c_g ≥ 0` (`Y_t = η_t X_t + ξ_t` a.s. for each `t`; another work stream).
-With it the `Y` part of the bound is `η_{t_i}² 𝔼|e_i|²`, `e_i = X_{t_i} - X^MS_i`, and
-`|η| ≤ c_α√(c_x/c_α) + c_g` on `[0, T]` (denominator `≥ 2c_α√(c_x/c_α)`).
-
-(b) Deterministic regularity on `[0, T]`: `η` is Lipschitz (a Möbius map of
-`E_t = e^{2k(T-t)}`, `k = √(c_x/c_α)`; `|η(E) - η(E')| ≤ |c_α²k² - c_g²| |E - E'| / (2 c_α k)`);
-`ξ_t = (h̄/c_α) e^{G_t/c_α} ∫_t^T m_s e^{-G_s/c_α} ds`, `G_t = ∫_0^t η`, is Lipschitz once `m` is
-bounded and measurable on `[0, T]`. `m` is measurable from `InM2.measurable` (Fubini) and bounded
-by `(sup_r 𝔼 Y_r²)^{1/2}`.
-
-(c) Moments: `InM2` gives only `∫_0^T 𝔼|Y_r|² dr < ∞`, not a supremum. The forward equation
-(with `∫ σ dW = σ W_t`, `itoIntegral_oneMat_const`) gives
-`𝔼 X_r² ≤ 3(x_0² + (T/c_α²) ∫_0^T 𝔼 Y² + σ² T)` for all `r`, then (a) bounds `sup_r 𝔼 Y_r²`.
-
-(d) The error recursion, pathwise for a.e. `ω` (Fubini on the set where (a) or the forward
-equation fails at `r`, from joint measurability of `X`, `Y`, `contW`): with
-`D_r = x_0 - (1/c_α)∫_0^r Y`, `X̃ = D + σ W`, `a_i = 1 - τ η_{t_i}/c_α`,
-`e_{i+1} = a_i e_i + s_i + n_i`,
-`s_i = -(1/c_α)∫_{t_i}^{t_{i+1}} ((η_r - η_{t_i}) X̃_r + η_{t_i}(D_r - D_{t_i}) + ξ_r - ξ_{t_i}) dr`,
-`n_i = -(σ η_{t_i}/c_α) ∫_{t_i}^{t_{i+1}} (W_r - W_{t_i}) dr`.
-Then `𝔼 s_i² ≤ K τ⁴` (Cauchy–Schwarz in `r`, Tonelli, (b), (c)), `𝔼 n_i² ≤ K τ³`, and
-`𝔼[e_i n_i] = 0` (`e_i` is `𝓕_{t_i}`-measurable; Fubini and
-`integral_mul_increment_eq_zero`). This orthogonality is what gives order one: without it the
-sum of the `n_i` is only `O(N^{-1/2})`. So
-`𝔼 e_{i+1}² ≤ a_i²(1 + τ) 𝔼 e_i² + K' τ³`, and the discrete Gronwall inequality gives
-`𝔼 e_i² ≤ K'' τ²`.
+- The local error `S_i` is defined as the residual `e_{i+1} - q_i e_i - J_i`, and only a pathwise
+  upper bound of `|S_i|` is proved (for almost every `ω`, from the forward equation at the two grid
+  times and, at almost every `r` of the cell, the decoupling identity and the forward equation at
+  `r`; these come from the `∀ t, ∀ᵐ ω` forms by Tonelli on a measurable disagreement set,
+  `ae_ae_restrict_of_forall`). The nested integral `∫_{t_i}^r Y` is bounded by `∫_{cell} |Y|`, so
+  its joint measurability is used only for the running integral `∫_0^r Y` of the forward equation.
+- The moment bounds are `𝔼|X_r|² ≤ 4(x_0² + c_α⁻² T 𝔼∫_0^T|Y|² + σ²T)` (constant 4 instead of 3)
+  and `|ξ_t| ≤ (h̄/c_α) e^{HT/c_α} ∫_0^T |m|` (the handoff's bound without the factor
+  `e^{HT/c_α}`; the representation `ξ_t = (h̄/c_α) e^{G_t/c_α} ∫_t^T m e^{-G/c_α}`,
+  `G = ∫_0^· η`, is used). The Lipschitz constant of `η` is from its Möbius form, not from the
+  Riccati equation. Constants are otherwise as in the handoff up to such factors; `K` is
+  `1 + √((1 + H²) e^{(1+2H/c_α)T} F T³)`.
+- `W` enters through the continuous version `contW`, replaced by the grid values of `W` almost
+  surely at the two grid times; `𝔼[e_i J_i] = 0` by Fubini on `Ω × (t_i, t_{i+1}]`.
 
 The orchestrator suggested an `O(N^{-1})` corrected clause. With `C` after the family that clause
 is false for families that grow with `N` (the remainder is `2ε_N √rhs + ε_N²`), and with `C`
