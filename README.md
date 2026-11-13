@@ -100,7 +100,8 @@ an audit of both. The remote branch `arxiv-v3` is obsolete.
 
 ```sh
 lake exe cache get && lake build
-pipx install machinechecked==0.1.25             # needs TeX Live with latexmk
+pipx install 'git+https://github.com/cgarryZA/MachineChecked@62eed6dcf2a363498e91bbf24e3da184e2ac1612'
+# MachineChecked at the commit CI uses; needs TeX Live with latexmk
 machinechecked check                            # every claim's status, for CI
 machinechecked view                             # the paper beside the Lean, in a browser
 ```

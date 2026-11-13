@@ -16,8 +16,12 @@ export PATH="$HOME/.elan/bin:$PATH"
 if ! command -v zstd >/dev/null; then
   apt-get update -q && apt-get install -y -q zstd
 fi
-if ! command -v machinechecked >/dev/null; then
-  python3 -m pip install -q machinechecked==0.1.25
+# MachineChecked at the commit CI uses (newer than its last release, 0.1.25).
+MC_COMMIT=62eed6dcf2a363498e91bbf24e3da184e2ac1612
+if ! command -v machinechecked >/dev/null \
+    || [ "$(cat "$HOME/.machinechecked-commit" 2>/dev/null)" != "$MC_COMMIT" ]; then
+  python3 -m pip install -q "git+https://github.com/cgarryZA/MachineChecked@$MC_COMMIT" \
+    && echo "$MC_COMMIT" > "$HOME/.machinechecked-commit"
 fi
 # The agents' briefs read MachineChecked's documentation from this path.
 if [ ! -d /home/user/machinechecked/docs ]; then

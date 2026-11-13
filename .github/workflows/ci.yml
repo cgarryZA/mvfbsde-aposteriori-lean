@@ -70,7 +70,7 @@ jobs:
           exit 1
 
       - name: Install MachineChecked
-        run: pipx install machinechecked==0.1.25
+        run: pipx install 'git+https://github.com/cgarryZA/MachineChecked@62eed6dcf2a363498e91bbf24e3da184e2ac1612'
 
       # The build cache: archives of the Lean build output attached to the `build-cache` release
       # of this repository by `machinechecked cache`. They hold the build of this library and of
