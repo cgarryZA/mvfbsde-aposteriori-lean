@@ -58,10 +58,10 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    In Lean: refuted for every Brownian setting of the formal class, with deterministic data
    (`MVFBSDEContinuous/Acceptance/Section4Refutations.lean`). The Lean filtration is the
    usual augmentation, our reading of the paper's "augmented filtration" (`audit/READINGS.md`,
-   rows 45, 59). If the phrase is read as completion of the raw filtration alone, the
-   identification needs a Blumenthal-type theorem not yet in Lean, or a transfer lemma for this
-   counterexample. Until the reading is settled or the transfer supplied, the clause carries no
-   `refute` mark.
+   rows 45, 59). The completion of the raw filtration alone is the same filtration, by a
+   Blumenthal-type theorem now proved in Lean (`BrownianSetting.filtration_eq_completedFiltration`,
+   `MVFBSDEContinuous/Filtration/Blumenthal.lean`), so the refutation holds under either reading,
+   on a complete space, and the clause carries the `refute` mark.
    A second reader's example strengthens this (`audit/reviews/second-reading-2026-11-12.md`,
    R1): with the generator `b = −y`, `σ = −z`, `f = x`, `g = x`, which satisfies all of
    (H.1)–(H.2) with adapted coefficients, the exact solution `0` and an approximation that is
@@ -157,8 +157,8 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     only. Axioms `propext`, `Classical.choice`, `Quot.sound`; not yet reviewed. The clause
     carries no `refute` mark yet, for two reasons: the family grows with `N` (`ŷ ≡ -N⁴`), which
     the encoding allows but a reviewer must judge against the paper's "a given numerical
-    solution" (the bounded family `ŷ ≡ -5` would settle it); and that the solution also solves
-    under the paper's filtration is argued in prose, not in Lean (READINGS row 59).
+    solution" (the bounded family `ŷ ≡ -5` would settle it). The filtration is no longer an
+    obstacle: the Lean filtration is the paper's under either reading (item 3).
 
 ## Typographical
 

@@ -13,4 +13,6 @@ embody.
 - `versions.md`: the journal version against arXiv v3, statement by statement.
 - `verification-section4.md`: the second reading of the findings on Theorem 4.2 and on the
   proof of Proposition 4.1.
+- `filtration.md`: the usual augmentation of the Brownian filtration equals the completion of the
+  raw filtration, in Lean, and what that settles.
 - `substrate.md`: what Mathlib and LevyStochCalc provide for this paper, and what is missing.

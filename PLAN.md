@@ -104,8 +104,9 @@ promoted with `--accept-same-family`, so "accepted" is not a human review):
   earlier Lean constant of Proposition 4.1 (Cauchy–Schwarz across Brownian coordinates) is
   replaced by the matrix Itô isometry (`TimeError/ItoIso.lean`). Corollary 4.3 and Remark 4.3 are
   proved with adapted coefficients. The printed Theorem 4.2 clause implies the refuted
-  `a_posterior_conts` (no `refute` mark, as above). Besides reviews, Section 4 still owes: the
-  identification of the filtration (row 59); Lemma A.3 as printed (not settled by the
+  `a_posterior_conts` (no `refute` mark, as above). The identification of the filtration is
+  proved (`Filtration/Blumenthal.lean`), and Theorem 4.2's bound by `ERR` carries its `refute`
+  mark. Besides reviews, Section 4 still owes: Lemma A.3 as printed (not settled by the
   alternative route to Proposition 4.1); the printed clauses of Corollary 4.3 and Remark 4.3
   without adaptedness (undecided).
 - **Section 5** (`MVFBSDEContinuous/Examples5/`, `PaperSpec/Section5.lean`,

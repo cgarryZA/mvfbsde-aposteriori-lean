@@ -4959,6 +4959,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts",
+     "refute": "MVFBSDE.Acceptance.a_posterior_conts",
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {
@@ -5029,6 +5030,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.reliable_T",
+     "refute": "MVFBSDE.Acceptance.reliable_T",
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
     },
     {

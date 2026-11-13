@@ -7,6 +7,7 @@ import LevyStochCalc.Brownian.Multidim
 import LevyStochCalc.Brownian.MultidimIto
 import LevyStochCalc.Brownian.AugmentedFiltration
 import MVFBSDEContinuous.Setting
+import MVFBSDEContinuous.Filtration.Blumenthal
 import MVFBSDEContinuous.Ito
 import MVFBSDEContinuous.Equation
 import MVFBSDEContinuous.Error
