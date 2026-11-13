@@ -134,6 +134,16 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    route: Lemma A.2 between the scheme's solution and the auxiliary processes of the grid values
    of the exact solution, so that no cross term with `ΔM^π` arises
    (`audit/reviews/accounts/AppendixA3.md`). The printed proof's dropped product remains a gap.
+
+   A reading of the printed proof steps (`audit/reviews/proof-steps/appendix.md`) gives a
+   concrete instance on actual solutions: `d = n = m = 1`, `b = 0`, `σ = 1`, `f = x`,
+   `g(x) = x + ½ sin x`, deterministic coefficients satisfying (H.1) and (H.2). On the last grid
+   step the cross term between the stochastic integral and `ΔM^π` is strictly positive
+   (computed by quadrature for `N = 1, 4, 16, 64`; not in Lean). So the step at line 5707 is
+   false as an equality (a valid bound with a factor 2), and the step at line 5926 is false as
+   printed: besides the dropped cross term, one coefficient is 1 where the expansion gives 2.
+   The conclusions they serve survive with other constants, as above. The instance has
+   constant `σ`, so it does not decide the product dropped in (A.20).
 7. **Proof of Proposition 2.4** (line 1425): the perturbed source `γ^c` is printed with `z_i`
    where `x_i` is needed; as printed the term is ill-typed unless `n = m` and `d = 1`. With
    `x_i` the proof works.
