@@ -60,15 +60,33 @@ derives the uniform adapted clause from it.
 
 ### `nonuniform_error_reliable_adapted` (Theorem 3.2 on a partition)
 
-Stated; not proved. The uniform proof goes through Proposition 2.1 (the stability estimate)
-at `λ₀ = 1`, whose Lean proof (`MVFBSDE/Stability*.lean`) uses the uniform step throughout:
-the one-step forward and backward estimates, the discrete Grönwall recursions with a constant
-ratio `1 + κτ` and `(1 + κτ)^N ≤ e^{κT}`, and the scalar algebra in which `τ` multiplies
-aggregated sums. On a partition each one-step estimate holds with `Δ_i`, the recursions with
-ratios `1 + κΔ_i` and `∏(1 + κΔ_i) ≤ e^{κT}`, and every leftover factor `Δ_i` is bounded by
-`δ`; the scalar lemmas `stab_case_one`, `stab_case_two` apply with `τ := δ`. That proof is not
-written. `reliable_uniform_of_nonuniform` shows the statement implies the uniform adapted
-Theorem 3.2.
+Proved (`MVFBSDE/PartitionReliability.lean`, `Reliability.errorSqOn_le_estimatorOn`), with
+`C = relConst (2 C₀) T L` and `δ = τ₀`, where `τ₀` and `C₀` are the step and the constant of
+Proposition 2.1 on a partition (`StabOn.exists_step_const`, `MVFBSDE/PartitionStability*.lean`):
+the same functions `c1Step`/`c2Step` and `c1Const`/`c2Const` of `T, G, α, β₁, β₂, L` as in the
+uniform proof, so `C` and `δ` do not depend on the partition, its mesh ratio or `N`. The
+argument is the uniform one with these changes:
+
+- the one-step identities (orthogonal decompositions, the duality step of Lemma A.2) hold with
+  `Δ_i` in place of `τ_N` (`MVFBSDE/PartitionStep.lean`);
+- the forward and backward Grönwall recursions run with the varying ratios `1 + κΔ_j`, and
+  `∏_j (1 + κΔ_j) ≤ e^{κ ∑Δ_j} = e^{κT}`, so the forward and backward constants `K_F`, `K_B` are
+  those of the uniform grid;
+- Lemma A.2 is proved directly as a real inequality in the setting with finite data terms;
+  every factor `Δ_i` that the uniform statement aggregates as `τ_N` (in `(4ε₂)⁻¹ + τ_N`,
+  `(4ε₃)⁻¹ + τ_N ‖G‖²` and `C τ_N² ∑ …`) is bounded by `δ`, so the scalar cores `stab_case_one`,
+  `stab_case_two` of the uniform proof apply with `τ := δ`;
+- `∑_i a_i τ_N ≤ T max a_i` becomes `∑_i a_i Δ_i ≤ T max a_i` since `∑ Δ_i = T`;
+- the auxiliary processes, their sources and the passage from Proposition 2.1 to the estimator
+  are the uniform ones with `Δ_i` (`Tuple.auxiliaryOn`, `Reliability.auxSourcesOn`,
+  `Reliability.estimatorOn_eq_auxEstimatorOn`, `Reliability.errorSqOn_le_of_stab`).
+
+Only the λ₀ = 1 comparison is used, but Proposition 2.1 on a partition is proved for every
+`λ₀ ∈ [0, 1]` inside the proof (it is not stated as a PaperSpec claim: the footnote is read as
+claiming Theorems 3.1 and 3.2 only). The uniform proofs are left as they are; the partition
+proof is a parallel one (about 3,100 lines), not a generalisation from which the uniform
+theorems are derived. `reliable_uniform_of_nonuniform` shows the statement implies the uniform
+adapted Theorem 3.2.
 
 ### Witnesses
 
