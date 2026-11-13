@@ -6284,7 +6284,8 @@
     {
      "name": "as printed, with its definedness",
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_defined",
-     "witness": "MVFBSDE.Acceptance.lq_mean_Y_defined_hypotheses"
+     "witness": "MVFBSDE.Acceptance.lq_mean_Y_defined_hypotheses",
+     "refute": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg"
     },
     {
      "name": "restricted to c_g >= 0",
