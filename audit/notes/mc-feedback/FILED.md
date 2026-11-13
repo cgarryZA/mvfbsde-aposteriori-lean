@@ -239,3 +239,18 @@ Each agent's feedback file is deleted once all its items are recorded here; git 
 - smallclaims.md, "Report which hypotheses of a proposition an accepted proof never uses" → skipped: duplicate of #654
 - smallclaims.md, "Existential claims: show that the extra conjuncts strengthen, not weaken" → created #710
 - smallclaims.md, "Long `check` runs block an agent's shell; offer a scoped check" → commented on #615 (assess only the named or changed claims)
+- lemA3.md, "Record that a claim is established by a route other than its printed proof" → skipped: duplicate of #677
+- lemA3.md, "Warn when "a constant depending only on X" is quantified after objects it may not depend on" → commented on #634 (text-side trigger: ask for a recorded reading of the dependence sentence; related #594, #633, #660)
+- lemA3.md, "Reuse of a long proof's internal bounds needs extraction by hand" → skipped: already provided (`inspect proof-facts NAME` lists each `have` with its type and assumptions, #145/#504)
+- steps-app.md, "Record a verdict on a printed proof step, with its reason and the Lean that carries it" → commented on #678 (reader's own verdict, fixed vocabulary, digest staleness, counts per proof)
+- steps-main.md, "Record a verdict for each printed proof step" → covered by the #678 comment (same request as the steps-app.md item)
+- steps-app.md, "Show a proof step's passage together with its enclosing proof and the definitions it uses" → skipped: duplicate of #125 (context and cited assumptions; related #600, #595)
+- steps-app.md, "Attach a numerical check to a step verdict" → commented on #601 (attached to a step verdict; rerun command)
+- steps-main.md, "Link each proof step to the statement whose proof it belongs to" → created #713
+- steps-main.md, "Propagate a false step to the steps and statements that use it" → created #714
+- steps-main.md, "Check a step against the repaired argument in a formalisation" → commented on #679 (relation follows / repairs / bypassed; related #677)
+- bridges.md, "Link reading-ledger rows to the Lean theorems that justify them" → commented on #686 (resolve names, axioms, bridged vs argued)
+- bridges.md, "Mark a bridge's direction (which side is broader) and scope" → created #715
+- nonuniform.md, "A clause that generalises other claims cannot say so" → created #716
+- nonuniform.md, "New definitions that specialise reviewed ones have no recorded bridge" → created #717 (related #691)
+- nonuniform.md, "No guidance for claims the paper asserts without any statement" → created #718
