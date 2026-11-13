@@ -409,6 +409,23 @@ lemma window_index (K' i : ℕ) (hi : i < 8 * 32 ^ K') :
   unfold levelWeight
   rw [e64, e32, if_pos ⟨by omega, ⟨32 * 64 ^ K' - 16 * 32 ^ K' + i, by omega⟩⟩]
 
+lemma window_sum_le_gen (K' : ℕ) (g : ℕ → ℝ) (hg : ∀ l, 0 ≤ g l) :
+    ∑ i ∈ Finset.range (8 * 32 ^ K'), lvlAmp (K' + 1) * g (j0 (K' + 1) + 2 * i + 1)
+      ≤ ∑ l ∈ Finset.Ico (j0 (K' + 1) + 1) (64 ^ (K' + 1) - 1), levelWeight (K' + 1) l * g l := by
+  have hinj : Set.InjOn (fun i => j0 (K' + 1) + 2 * i + 1) (Finset.range (8 * 32 ^ K')) :=
+    fun a _ b _ h => by simp only at h; omega
+  have hsub : (Finset.range (8 * 32 ^ K')).image (fun i => j0 (K' + 1) + 2 * i + 1)
+      ⊆ Finset.Ico (j0 (K' + 1) + 1) (64 ^ (K' + 1) - 1) := by
+    intro l hl
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hl
+    have := window_index K' i (Finset.mem_range.1 hi)
+    exact Finset.mem_Ico.2 ⟨this.1, this.2.1⟩
+  have h1 := Finset.sum_le_sum_of_subset_of_nonneg hsub (f := fun l => levelWeight (K' + 1) l * g l)
+    (fun l _ _ => mul_nonneg (levelWeight_nonneg _ _) (hg l))
+  rw [Finset.sum_image hinj] at h1
+  refine le_trans (le_of_eq (Finset.sum_congr rfl fun i hi => ?_)) h1
+  rw [(window_index K' i (Finset.mem_range.1 hi)).2.2]
+
 lemma window_sum_le_hx (K' : ℕ) (ω : Ω) :
     ∑ i ∈ Finset.range (8 * 32 ^ K'),
         lvlAmp (K' + 1) * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|
@@ -560,12 +577,12 @@ lemma meanSq_tripX_ge (K' : ℕ) :
   rw [enorm_smul_e2, abs_of_nonneg (hx_nonneg S K _ ω)]
   rfl
 
-/-- For every `C` and `N₀` there is a level `K = K' + 1` with `N₀ ≤ N_K` and
-`17 C < (2^{K'-1} 𝔼|G|)²`. -/
-lemma exists_level (C : ℝ) (N₀ : ℕ) :
+/-- For every `g > 0`, `C` and `N₀` there is a level `K = K' + 1` with `N₀ ≤ N_K` and
+`17 C < (2^{K'-1} g)²`. -/
+lemma exists_level {g : ℝ≥0∞} (hg : 0 < g) (C : ℝ) (N₀ : ℕ) :
     ∃ K' : ℕ, N₀ ≤ 64 ^ (K' + 1) ∧
-      ENNReal.ofReal (17 * C) < (ENNReal.ofReal (2 ^ K' / 2) * gaussAbs) ^ 2 := by
-  obtain ⟨r, -, hr0, hr⟩ := ENNReal.lt_iff_exists_real_btwn.1 gaussAbs_pos
+      ENNReal.ofReal (17 * C) < (ENNReal.ofReal (2 ^ K' / 2) * g) ^ 2 := by
+  obtain ⟨r, -, hr0, hr⟩ := ENNReal.lt_iff_exists_real_btwn.1 hg
   have hr : 0 < r := ENNReal.ofReal_pos.1 hr0
   obtain ⟨n₁, hn₁⟩ := pow_unbounded_of_one_lt (4 * (17 * |C| + 1) / r ^ 2)
     (by norm_num : (1 : ℝ) < 4)
@@ -585,7 +602,7 @@ lemma exists_level (C : ℝ) (N₀ : ℕ) :
           (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hreal
       _ = (ENNReal.ofReal (2 ^ K' / 2) * ENNReal.ofReal r) ^ 2 := by
           rw [← ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by positivity)]
-      _ ≤ (ENNReal.ofReal (2 ^ K' / 2) * gaussAbs) ^ 2 := by gcongr
+      _ ≤ (ENNReal.ofReal (2 ^ K' / 2) * g) ^ 2 := by gcongr
 
 lemma rhs_le (C : ℝ) (R E : ℝ≥0∞) (hR : R = 0) (hE : E ≤ 1) (τ : ℝ≥0∞) :
     ENNReal.ofReal C * (levelModulus τ ^ 2 + R + E) ≤ ENNReal.ofReal (17 * C) := by
@@ -611,7 +628,7 @@ theorem efficient_T_admissible : ¬ PaperSpec.efficient_T := by
   obtain ⟨C, -, N₀, hall⟩ := h 2 1 1 (by norm_num) one_pos one_pos 1 one_pos Ω P S 0
     (levelGen S) hgG 0 1 0 3 (levelGen_assumptionH1 S) levelModulus (levelGen_timeRegularity S)
     _ _ _ (levelGen_solves S)
-  obtain ⟨K', hN₀, hbig⟩ := exists_level C N₀
+  obtain ⟨K', hN₀, hbig⟩ := exists_level gaussAbs_pos C N₀
   have key := hall (64 ^ (K' + 1)) (Nat.one_le_pow _ _ (by norm_num)) hN₀ (tripX S (K' + 1))
     (fun _ _ => 0) (fun _ _ => 0) (tripX_inSN0 S (K' + 1))
   have hlow := (meanSq_tripX_ge S K').trans (meanSq_le_errCont (K' + 1) (tripX S (K' + 1))
@@ -629,7 +646,7 @@ theorem a_posterior_conts_errGrid_admissible : ¬ PaperSpec.a_posterior_conts_er
   obtain ⟨C, -, N₀, hall⟩ := h 2 1 1 (by norm_num) one_pos one_pos 1 one_pos Ω P S 0
     (levelGen S) hgG 0 1 0 3 (levelGen_assumptionH1 S) levelModulus (levelGen_timeRegularity S)
     _ _ _ (levelGen_solves S)
-  obtain ⟨K', hN₀, hbig⟩ := exists_level C N₀
+  obtain ⟨K', hN₀, hbig⟩ := exists_level gaussAbs_pos C N₀
   have key := (hall (64 ^ (K' + 1)) (Nat.one_le_pow _ _ (by norm_num)) hN₀ (tripX S (K' + 1))
     (fun _ _ => 0) (fun _ _ => 0) (tripX_inSN0 S (K' + 1))).1
   have hlow := (meanSq_tripX_ge S K').trans (meanSq_le_errGrid S (K' + 1) (tripX S (K' + 1))
@@ -637,6 +654,459 @@ theorem a_posterior_conts_errGrid_admissible : ¬ PaperSpec.a_posterior_conts_er
   have hup := key.trans (rhs_le C _ _ (pathRegularity_zero' S _) (estimator_tripX_le S
     (by omega)) _)
   exact absurd (hbig.trans_le (hlow.trans hup)) (lt_irrefl _)
+
+/-! ### The trial family of the Deep BSDE refutations -/
+
+/-- The kick index `N - 32^{⌊log_64 N⌋}`, which is `j₀ = 64^K - 32^K` on `π_{N_K}`. -/
+def kick (N : ℕ) : ℕ := N - 32 ^ Nat.log 64 N
+
+lemma kick_lvl (K : ℕ) : kick (64 ^ K) = j0 K := by
+  simp [kick, j0, Nat.log_pow (by norm_num : 1 < 64)]
+
+/-- The unit matrix of `ℝ^{1×1}`. -/
+def E00 : Mat 1 1 := EuclideanSpace.single ((0 : Fin 1), (0 : Fin 1)) 1
+
+/-- The trial control: `√N` times the unit at the kick index, `0` elsewhere. -/
+def kickZ (N : ℕ) (i : Fin N) : Mat 1 1 := if (i : ℕ) = kick N then Real.sqrt N • E00 else 0
+
+/-- The trial functions `y₀ = 0` and `z_i = kickZ N i`, constant in the state. -/
+def kickTrial (N : ℕ) : Trial 2 1 1 N := ⟨fun _ => 0, fun i _ => kickZ N i⟩
+
+/-- The family `𝒴_N = {0}`. -/
+def kickY : ℕ → Set (Vec 2 → Vec 1) := fun _ => {fun _ => 0}
+
+/-- The families `𝒵_{N,i} = {kickZ N i}`. -/
+def kickZs : ∀ N : ℕ, Fin N → Set (Vec 2 → Mat 1 1) := fun N i => {fun _ => kickZ N i}
+
+lemma kickTrial_mem (N : ℕ) : kickTrial N ∈ trialFamily (kickY N) (kickZs N) :=
+  ⟨rfl, fun _ => rfl⟩
+
+lemma kickFamily_admissible :
+    ∀ N, ∀ c ∈ trialFamily (kickY N) (kickZs N), c.Admissible := by
+  intro N c hc
+  refine ⟨?_, fun i => ?_⟩
+  · rw [show c.y₀ = fun _ => 0 from hc.1]; exact measurable_const
+  · rw [show c.z i = fun _ => kickZ N i from hc.2 i]; exact measurable_const
+
+lemma kickFamily_linearGrowth : ∀ N, ∀ c ∈ trialFamily (kickY N) (kickZs N),
+    LinearGrowth c.y₀ ∧ ∀ i, LinearGrowth (c.z i) := by
+  intro N c hc
+  refine ⟨⟨0, fun x => ?_⟩, fun i => ⟨‖kickZ N i‖, fun x => ?_⟩⟩
+  · rw [show c.y₀ = fun _ => 0 from hc.1]; simp
+  · rw [show c.z i = fun _ => kickZ N i from hc.2 i]
+    nlinarith [norm_nonneg x, norm_nonneg (kickZ N i)]
+
+lemma norm_E00 : ‖E00‖ = 1 := by rw [E00, PiLp.norm_single, norm_one]
+
+lemma mulVec_smul_E00 (a : ℝ) (w : Vec 1) :
+    Mat.mulVec (a • E00) w = (a * w 0) • EuclideanSpace.single 0 1 := by
+  ext k; fin_cases k; simp [Mat.mulVec_apply, E00]
+
+section Deep
+
+variable (S : BrownianSetting P 1) (K : ℕ)
+
+/-- The forward output `X̂` of the Deep BSDE scheme for `levelGen S` on `π_{N_K}` from the trial
+functions `kickTrial`. -/
+abbrev deepXk : Fin (64 ^ K + 1) → Ω → Vec 2 :=
+  deepX P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K))
+
+/-- The backward output `Ŷ` of the Deep BSDE scheme. -/
+abbrev deepYk : Fin (64 ^ K + 1) → Ω → Vec 1 :=
+  deepY P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K))
+
+lemma deepZk_eq (i : Fin (64 ^ K)) (ω : Ω) :
+    deepZ P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω
+      = kickZ (64 ^ K) i := rfl
+
+lemma kickZ_lvl (i : Fin (64 ^ K)) :
+    kickZ (64 ^ K) i = if (i : ℕ) = j0 K then Real.sqrt ((64 ^ K : ℕ) : ℝ) • E00 else 0 := by
+  simp only [kickZ, kick_lvl]
+
+/-- `Ŷ_j = √N ΔB_{j₀}` after the kick and `0` before. -/
+lemma deepYk_eq (j : Fin (64 ^ K + 1)) (ω : Ω) :
+    deepYk S K j ω = (if j0 K < (j : ℕ) then Real.sqrt ((64 ^ K : ℕ) : ℝ) * dB S K (j0 K) ω
+      else 0) • EuclideanSpace.single 0 1 := by
+  induction j using Fin.induction with
+  | zero => simp [deepYk, kickTrial]
+  | succ i ih =>
+    have h := increment_deepY P 1 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω
+    rw [increment_apply, deepZk_eq, kickZ_lvl] at h
+    simp only [hiddenGrowth, smul_zero, neg_zero, zero_add] at h
+    have h2 : deepYk S K i.succ ω = Mat.mulVec (if (i : ℕ) = j0 K then
+        Real.sqrt ((64 ^ K : ℕ) : ℝ) • E00 else 0) (increment (S.gridW 1 (64 ^ K)) i ω)
+        + deepYk S K i.castSucc ω := sub_eq_iff_eq_add.1 h
+    rw [h2, ih, Fin.val_succ, Fin.val_castSucc]
+    rcases lt_trichotomy (i : ℕ) (j0 K) with hi | hi | hi
+    · rw [if_neg (show ¬ ((i : ℕ) = j0 K) from hi.ne),
+        if_neg (show ¬ (j0 K < (i : ℕ)) by omega), if_neg (show ¬ (j0 K < (i : ℕ) + 1) by omega)]
+      ext k; simp
+    · rw [if_pos hi, if_neg (show ¬ (j0 K < (i : ℕ)) by omega),
+        if_pos (show j0 K < (i : ℕ) + 1 by omega), mulVec_smul_E00, increment_gridW_lvl, hi]
+      simp
+    · rw [if_neg (show ¬ ((i : ℕ) = j0 K) from hi.ne'), if_pos hi,
+        if_pos (show j0 K < (i : ℕ) + 1 by omega)]
+      ext k; simp
+
+lemma hgGt_apply_one (y : Vec 1) : Matrix.toEuclideanLin hgG.transpose y 1 = 0 := by
+  simp [hgG, Matrix.toLpLin_apply, Matrix.mulVec, dotProduct]
+
+lemma hgE_apply (i : Fin 2) (j : Fin 1) : hgE (i, j) = if i = 1 then 1 else 0 := by
+  fin_cases i <;> fin_cases j <;> simp [hgE]
+
+lemma kickZ_apply (i : Fin (64 ^ K)) :
+    kickZ (64 ^ K) i (0, 0) = if (i : ℕ) = j0 K then Real.sqrt ((64 ^ K : ℕ) : ℝ) else 0 := by
+  rw [kickZ_lvl]; split_ifs <;> simp [E00]
+
+/-- The second forward component of the Deep BSDE scheme:
+`v_{i+1} = v_i + (c(t_i) κ(v_i) + [i = j₀] √N) ΔB_i`. -/
+lemma deepXk_succ_one (i : Fin (64 ^ K)) (ω : Ω) :
+    deepXk S K i.succ ω 1 = deepXk S K i.castSucc ω 1
+      + (S.levelSign ω (i / lvlN K) * clip (deepXk S K i.castSucc ω 1)
+        + (if (i : ℕ) = j0 K then Real.sqrt ((64 ^ K : ℕ) : ℝ) else 0)) * dB S K i ω := by
+  have h := congrArg (fun v : Vec 2 => v 1)
+    (increment_deepX P 1 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω)
+  simp only [increment_apply, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul,
+    Mat.mulVec_apply, Fin.sum_univ_one] at h
+  have hb : ∀ θ μ, (levelGen S).b ω (gridTime 1 (64 ^ K) i) θ μ 1 = 0 := fun θ μ => by
+    simp only [hiddenGrowth, PiLp.neg_apply, hgGt_apply_one, neg_zero]
+  rw [hb, mul_zero, zero_add] at h
+  simp only [hiddenGrowth, PiLp.add_apply, PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul,
+    leftMul_hgGt_apply, hgE_apply, if_true, mul_one, one_ne_zero, if_false, neg_zero,
+    zero_add, Tuple.Θ, deepTuple, Tuple.ofTriple, Triple.x_mk, Triple.z_mk, gridTime_lvl] at h
+  have hz : (deepZ P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω)
+      (0, 0) = if (i : ℕ) = j0 K then Real.sqrt ((64 ^ K : ℕ) : ℝ) else 0 := kickZ_apply K i
+  have hw : (S.gridW 1 (64 ^ K) i.succ ω) 0 - (S.gridW 1 (64 ^ K) i.castSucc ω) 0
+      = dB S K i ω := increment_gridW_lvl S K i ω
+  have h2 : deepXk S K i.succ ω 1 = (S.levelSign ω ((i : ℕ) / lvlN K)
+      * clip (deepXk S K i.castSucc ω 1)
+      + (deepZ P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω) (0, 0))
+      * ((S.gridW 1 (64 ^ K) i.succ ω) 0 - (S.gridW 1 (64 ^ K) i.castSucc ω) 0)
+      + deepXk S K i.castSucc ω 1 := sub_eq_iff_eq_add.1 h
+  rw [h2, hz, hw]
+  ring
+
+/-- The second forward component of the Deep BSDE scheme, indexed by `ℕ`. -/
+def vK (n : ℕ) (ω : Ω) : ℝ := if h : n < 64 ^ K + 1 then deepXk S K ⟨n, h⟩ ω 1 else 0
+
+lemma vK_succ {n : ℕ} (hn : n < 64 ^ K) (ω : Ω) :
+    vK S K (n + 1) ω = vK S K n ω + (S.levelSign ω (n / lvlN K) * clip (vK S K n ω)
+      + (if n = j0 K then Real.sqrt ((64 ^ K : ℕ) : ℝ) else 0)) * dB S K n ω := by
+  have h := deepXk_succ_one S K ⟨n, hn⟩ ω
+  simp only [vK, dif_pos (show n + 1 < 64 ^ K + 1 by omega), dif_pos (show n < 64 ^ K + 1 by omega)]
+  exact h
+
+lemma j0_lt (K : ℕ) : j0 K < 64 ^ K := by
+  unfold j0
+  have := Nat.one_le_pow K 32 (by norm_num)
+  have : 32 ^ K ≤ 64 ^ K := Nat.pow_le_pow_left (by norm_num) K
+  omega
+
+lemma vK_eq_zero {n : ℕ} (hn : n ≤ j0 K) (ω : Ω) : vK S K n ω = 0 := by
+  induction n with
+  | zero => simp [vK, deepXk]
+  | succ n ih =>
+    rw [vK_succ S K (by have := j0_lt K; omega), ih (by omega), clip_zero,
+      if_neg (by omega)]
+    ring
+
+lemma vK_kick (ω : Ω) : vK S K (j0 K + 1) ω = Real.sqrt ((64 ^ K : ℕ) : ℝ) * dB S K (j0 K) ω := by
+  rw [vK_succ S K (j0_lt K), vK_eq_zero S K le_rfl, clip_zero, if_pos rfl]
+  ring
+
+lemma abs_add_clip {x e a : ℝ} (he : 0 ≤ e) (ha : 0 ≤ a) :
+    |x + e * clip x * a| = |x| + e * |clip x| * a := by
+  unfold clip
+  rcases le_total 0 x with hx | hx
+  · have h1 : 0 ≤ max (-1) (min 1 x) := le_max_of_le_right (le_min zero_le_one hx)
+    rw [abs_of_nonneg hx, abs_of_nonneg h1, abs_of_nonneg (by positivity)]
+  · have h1 : max (-1) (min 1 x) ≤ 0 := max_le (by norm_num) (min_le_of_right_le hx)
+    rw [abs_of_nonpos hx, abs_of_nonpos h1, abs_of_nonpos]
+    · ring
+    · have := mul_nonpos_of_nonneg_of_nonpos he h1
+      nlinarith [mul_nonpos_of_nonpos_of_nonneg this ha]
+
+lemma abs_clip (x : ℝ) : |clip x| = min |x| 1 := by
+  unfold clip
+  rcases le_total 0 x with hx | hx
+  · rw [abs_of_nonneg hx, abs_of_nonneg (le_max_of_le_right (le_min zero_le_one hx))]
+    rcases le_total x 1 with h | h
+    · rw [min_eq_right h, min_eq_left h, max_eq_right (by linarith)]
+    · rw [min_eq_left h, min_eq_right h]; norm_num
+  · rw [abs_of_nonpos hx, abs_of_nonpos (max_le (by norm_num) (min_le_of_right_le hx))]
+    rcases le_total (-1) x with h | h
+    · rw [min_eq_right (by linarith), max_eq_right h, min_eq_left (by linarith)]
+    · rw [max_eq_left (le_trans (min_le_right _ _) h), min_eq_right (by linarith)]
+      norm_num
+
+/-- After the kick, `|v|` gains `e_l min(|v_{j₀+1}|, 1) |ΔB_l|` at each step. -/
+lemma abs_vK_ge {n : ℕ} (h1 : j0 K + 1 ≤ n) (h2 : n ≤ 64 ^ K) (hK : 1 ≤ K) (ω : Ω) :
+    |vK S K (j0 K + 1) ω| + ∑ l ∈ Finset.Ico (j0 K + 1) n,
+        levelWeight K l * min |vK S K (j0 K + 1) ω| 1 * |dB S K l ω| ≤ |vK S K n ω| := by
+  induction n, h1 using Nat.le_induction with
+  | base => simp
+  | succ n hn ih =>
+    have hn' : n < 64 ^ K := by omega
+    have ih := ih (by omega)
+    have hstep : vK S K (n + 1) ω
+        = vK S K n ω + levelWeight K n * clip (vK S K n ω) * |dB S K n ω| := by
+      rw [vK_succ S K hn', if_neg (by omega), add_zero]
+      have hm := S.levelSign_mul_increment hK (j := n) (by unfold j0 at *; omega) ω
+      unfold dB
+      rw [mul_comm (S.levelSign ω _) (clip _), mul_assoc, hm]
+      ring
+    have hsum0 : 0 ≤ ∑ l ∈ Finset.Ico (j0 K + 1) n,
+        levelWeight K l * min |vK S K (j0 K + 1) ω| 1 * |dB S K l ω| :=
+      Finset.sum_nonneg fun l _ => by
+        have := levelWeight_nonneg K l
+        have : 0 ≤ min |vK S K (j0 K + 1) ω| 1 := le_min (abs_nonneg _) zero_le_one
+        positivity
+    have hmin : min |vK S K (j0 K + 1) ω| 1 ≤ |clip (vK S K n ω)| := by
+      rw [abs_clip]; exact min_le_min_right _ (by linarith)
+    rw [hstep, abs_add_clip (levelWeight_nonneg K n) (abs_nonneg _),
+      Finset.sum_Ico_succ_top (by omega)]
+    have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hmin (levelWeight_nonneg K n))
+      (abs_nonneg (dB S K n ω))
+    linarith
+
+lemma sqrt_lvlN_mul (K : ℕ) (x : ℝ) :
+    |Real.sqrt ((64 ^ K : ℕ) : ℝ) * x| = |x| / Real.sqrt (1 / lvlN K) := by
+  rw [lvlN_cast, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _), Real.sqrt_div' _ (lvlN_pos K).le,
+    Real.sqrt_one, div_div_eq_mul_div, div_one, mul_comm]
+
+/-- `𝔼|X̂_{N-1}|² ≥ (2^{K'-1} 𝔼 min(|G|, 1) 𝔼|G|)²` for the Deep BSDE output of level
+`K = K' + 1`. -/
+lemma meanSq_deepXk_ge (K' : ℕ) :
+    (ENNReal.ofReal (2 ^ K' / 2) * gaussMin * gaussAbs) ^ 2
+      ≤ meanSq P (deepXk S (K' + 1) (lastStep (K' + 1)).castSucc) := by
+  have hK : 1 ≤ K' + 1 := by omega
+  have hidx := (window_index K' 0 (by positivity)).2.1
+  have hpt : ∀ ω, ∑ i ∈ Finset.range (8 * 32 ^ K'),
+      ENNReal.ofReal (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1)
+      * ENNReal.ofReal (lvlAmp (K' + 1) * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|)
+      ≤ ENNReal.ofReal |vK S (K' + 1) (64 ^ (K' + 1) - 1) ω| := fun ω => by
+    have hm : 0 ≤ min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1 := le_min (abs_nonneg _) zero_le_one
+    have hw := window_sum_le_gen K'
+      (fun l => min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1 * |dB S (K' + 1) l ω|)
+      fun l => mul_nonneg hm (abs_nonneg _)
+    have hv := abs_vK_ge S (K' + 1) (n := 64 ^ (K' + 1) - 1) (by omega) (by omega) hK ω
+    have hA := (lvlAmp_pos (K' + 1)).le
+    calc _ = ∑ i ∈ Finset.range (8 * 32 ^ K'), ENNReal.ofReal
+          (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1
+            * (lvlAmp (K' + 1) * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|)) :=
+          Finset.sum_congr rfl fun i _ => (ENNReal.ofReal_mul hm).symm
+      _ = ENNReal.ofReal (∑ i ∈ Finset.range (8 * 32 ^ K'),
+          min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1
+            * (lvlAmp (K' + 1) * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|)) :=
+          (ENNReal.ofReal_sum_of_nonneg fun i _ => by positivity).symm
+      _ ≤ _ := by
+          refine ENNReal.ofReal_le_ofReal ?_
+          have e1 : ∑ i ∈ Finset.range (8 * 32 ^ K'),
+              min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1
+                * (lvlAmp (K' + 1) * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|)
+              = ∑ i ∈ Finset.range (8 * 32 ^ K'), lvlAmp (K' + 1)
+                * (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1
+                  * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|) :=
+            Finset.sum_congr rfl fun i _ => by ring
+          have e2 : ∑ l ∈ Finset.Ico (j0 (K' + 1) + 1) (64 ^ (K' + 1) - 1),
+              levelWeight (K' + 1) l * (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1
+                * |dB S (K' + 1) l ω|)
+              = ∑ l ∈ Finset.Ico (j0 (K' + 1) + 1) (64 ^ (K' + 1) - 1),
+                levelWeight (K' + 1) l * min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1
+                  * |dB S (K' + 1) l ω| :=
+            Finset.sum_congr rfl fun l _ => by ring
+          rw [e1]
+          rw [e2] at hw
+          linarith [abs_nonneg (vK S (K' + 1) (j0 (K' + 1) + 1) ω)]
+  have hN := lvlN_pos (K' + 1)
+  have hs : (0 : ℝ) ≤ (j0 (K' + 1) : ℝ) / lvlN (K' + 1) := by positivity
+  have hst : (j0 (K' + 1) : ℝ) / lvlN (K' + 1) < (j0 (K' + 1) + 1) / lvlN (K' + 1) := by
+    rw [div_lt_div_iff_of_pos_right hN]; linarith
+  have hFeq : (fun ω => ENNReal.ofReal (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1))
+      = fun ω => ENNReal.ofReal (min (|S.B ((j0 (K' + 1) + 1) / lvlN (K' + 1)) ω
+        - S.B (j0 (K' + 1) / lvlN (K' + 1)) ω|
+          / Real.sqrt ((j0 (K' + 1) + 1) / lvlN (K' + 1) - j0 (K' + 1) / lvlN (K' + 1))) 1) := by
+    funext ω
+    rw [vK_kick, sqrt_lvlN_mul, show ((j0 (K' + 1) : ℝ) + 1) / lvlN (K' + 1)
+      - j0 (K' + 1) / lvlN (K' + 1) = 1 / lvlN (K' + 1) by ring]
+    rfl
+  have hF : Measurable[S.filtration ((j0 (K' + 1) + 1 : ℕ) / lvlN (K' + 1))]
+      (fun ω => ENNReal.ofReal (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1)) := by
+    have hcast : ((j0 (K' + 1) + 1 : ℕ) : ℝ) = (j0 (K' + 1) : ℝ) + 1 := by push_cast; ring
+    rw [hFeq, hcast]
+    exact ENNReal.measurable_ofReal.comp (((measurable_abs.comp
+      ((measurable_B_filtration S le_rfl).sub (measurable_B_filtration S hst.le))).div_const
+        _).min measurable_const)
+  have hFint : ∫⁻ ω, ENNReal.ofReal (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1) ∂P = gaussMin := by
+    rw [hFeq]; exact S.lintegral_min_increment hs hst
+  have hg : Measurable fun ω => ∑ i ∈ Finset.range (8 * 32 ^ K'),
+      ENNReal.ofReal (min |vK S (K' + 1) (j0 (K' + 1) + 1) ω| 1)
+      * ENNReal.ofReal (lvlAmp (K' + 1) * |dB S (K' + 1) (j0 (K' + 1) + 2 * i + 1) ω|) :=
+    Finset.measurable_sum _ fun i _ => (hF.mono (S.filtration.le _) le_rfl).mul
+      (ENNReal.measurable_ofReal.comp ((measurable_abs.comp ((S.measurable_B _).sub
+        (S.measurable_B _))).const_mul _))
+  have hwin := lintegral_window S K' hF
+  rw [hFint] at hwin
+  have h2 := lintegral_sq_le P hg.aemeasurable
+  rw [measure_univ, one_mul, hwin] at h2
+  refine h2.trans (lintegral_mono fun ω => ?_)
+  refine pow_le_pow_left₀ bot_le ((hpt ω).trans ?_) 2
+  have := abs_coord_two_le (deepXk S (K' + 1) (lastStep (K' + 1)).castSucc ω) 1
+  rw [← ofReal_norm]
+  refine ENNReal.ofReal_le_ofReal (le_trans (le_of_eq ?_) this)
+  simp [vK, lastStep]
+
+lemma lintegral_dB_sq (K l : ℕ) :
+    ∫⁻ ω, ENNReal.ofReal (dB S K l ω ^ 2) ∂P = ENNReal.ofReal (1 / lvlN K) := by
+  have hN := lvlN_pos K
+  have hs : (0 : ℝ) ≤ (l : ℝ) / lvlN K := by positivity
+  have hst : (l : ℝ) / lvlN K < (l + 1) / lvlN K := by
+    rw [div_lt_div_iff_of_pos_right hN]; linarith
+  rw [← ofReal_integral_eq_lintegral_ofReal (memLp_dB S K l).integrable_sq
+    (ae_of_all _ fun ω => sq_nonneg _)]
+  unfold dB BrownianSetting.B
+  rw [S.integral_increment_sq 0 hs hst]
+  congr 1; ring
+
+lemma enorm_smul_single1 (a : ℝ) : ‖a • EuclideanSpace.single (0 : Fin 1) (1 : ℝ)‖ₑ
+    = ENNReal.ofReal |a| := by
+  rw [enorm_smul, ← ofReal_norm (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)), PiLp.norm_single,
+    norm_one, ENNReal.ofReal_one, mul_one, Real.enorm_eq_ofReal_abs]
+
+/-- The terminal loss of the Deep BSDE output is `𝔼|√N ΔB_{j₀}|² = 1`. -/
+lemma terminalLoss_kick (K : ℕ) :
+    terminalLoss P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) = 1 := by
+  unfold terminalLoss meanSq
+  have hlast : j0 K < ((Fin.last (64 ^ K) : Fin (64 ^ K + 1)) : ℕ) := by
+    simp only [Fin.val_last]; exact j0_lt K
+  have hpt : ∀ ω, ‖deepY P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K))
+      (Fin.last (64 ^ K)) ω - (levelGen S).g ω (deepX P 1 (64 ^ K) 0 (levelGen S)
+        (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) (Fin.last (64 ^ K)) ω)
+        (law P (deepX P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K))
+          (Fin.last (64 ^ K))))‖ₑ ^ 2
+      = ENNReal.ofReal (lvlN K) * ENNReal.ofReal (dB S K (j0 K) ω ^ 2) := fun ω => by
+    have := deepYk_eq S K (Fin.last (64 ^ K)) ω
+    rw [if_pos hlast] at this
+    change ‖deepYk S K (Fin.last (64 ^ K)) ω - 0‖ₑ ^ 2 = _
+    rw [sub_zero, this, enorm_smul_single1, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs, mul_pow,
+      Real.sq_sqrt (Nat.cast_nonneg _), lvlN_cast, ENNReal.ofReal_mul (lvlN_pos K).le]
+  rw [lintegral_congr hpt, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_dB_sq,
+    ← ENNReal.ofReal_mul (lvlN_pos K).le, mul_one_div_cancel (lvlN_pos K).ne', ENNReal.ofReal_one]
+
+/-- The right side of Remark 4.3's Euler stability bound for the Deep BSDE output against the zero
+solution is `∑_i 𝔼|Ẑ_i|² τ_N = N τ_N = 1`. -/
+lemma euler_rhs_kick (K : ℕ) :
+    meanSq P (fun ω => deepY P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K))
+          (kickTrial (64 ^ K)) 0 ω - (0 : Tuple Ω 2 1 1 (64 ^ K)).Y 0 ω)
+      + ∑ i : Fin (64 ^ K), meanSq P (fun ω => deepZ P 1 (64 ^ K) 0 (levelGen S)
+          (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω - (0 : Tuple Ω 2 1 1 (64 ^ K)).Z i ω)
+          * ENNReal.ofReal (stepSize 1 (64 ^ K))
+      + meanSq P ((0 : Tuple Ω 2 1 1 (64 ^ K)).M (Fin.last (64 ^ K))) = 1 := by
+  have h0 : meanSq P (fun ω => deepY P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K))
+      (kickTrial (64 ^ K)) 0 ω - (0 : Tuple Ω 2 1 1 (64 ^ K)).Y 0 ω) = 0 := by
+    simp [meanSq, kickTrial]
+  have hM : meanSq P ((0 : Tuple Ω 2 1 1 (64 ^ K)).M (Fin.last (64 ^ K))) = 0 := by
+    simp [meanSq]
+  set j : Fin (64 ^ K) := ⟨j0 K, j0_lt K⟩
+  have hsum : ∑ i : Fin (64 ^ K), meanSq P (fun ω => deepZ P 1 (64 ^ K) 0 (levelGen S)
+      (S.gridW 1 (64 ^ K)) (kickTrial (64 ^ K)) i ω - (0 : Tuple Ω 2 1 1 (64 ^ K)).Z i ω)
+      * ENNReal.ofReal (stepSize 1 (64 ^ K))
+      = ‖kickZ (64 ^ K) j‖ₑ ^ 2 * ENNReal.ofReal (stepSize 1 (64 ^ K)) := by
+    rw [Finset.sum_eq_single j]
+    · simp [meanSq, deepZk_eq]
+    · intro i _ hi
+      have : kickZ (64 ^ K) i = 0 := by
+        rw [kickZ_lvl, if_neg fun h => hi (Fin.ext h)]
+      simp [meanSq, deepZk_eq, this]
+    · intro h; exact absurd (Finset.mem_univ j) h
+  rw [h0, hM, hsum, zero_add, add_zero, kickZ_lvl, if_pos rfl, enorm_smul, ← ofReal_norm E00,
+    norm_E00, ENNReal.ofReal_one, mul_one, ← ofReal_norm, Real.norm_eq_abs,
+    abs_of_nonneg (Real.sqrt_nonneg _), ← ENNReal.ofReal_pow (Real.sqrt_nonneg _),
+    Real.sq_sqrt (Nat.cast_nonneg _), ← ENNReal.ofReal_mul (Nat.cast_nonneg _), stepSize]
+  rw [mul_one_div_cancel (by positivity), ENNReal.ofReal_one]
+
+end Deep
+
+lemma gaussMin_mul_gaussAbs_pos : 0 < gaussMin * gaussAbs :=
+  ENNReal.mul_pos gaussMin_pos.ne' gaussAbs_pos.ne'
+
+/-- Corollary 4.3 (Corollary 4.5 of the journal version) as printed fails on the completed
+Wiener space with its augmented filtration. For `levelGen S` (with (H.1), (H.2) and the zero
+solution of (1.1)) and the trial families `y₀ = 0`, `z_i = √N 1{i = j₀}` (measurable, of linear
+growth), the Deep BSDE output on `π_{N_K}` kicks the hidden component by `√N ΔB_{j₀}` and then
+grows by the drift of the field: its terminal loss is `1`, its error at least
+`(2^{K-2} 𝔼 min(|G|, 1) 𝔼|G|)²`. -/
+theorem deep_bsde_admissible : ¬ PaperSpec.deep_bsde := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨C, -, N₀, hall⟩ := h 2 1 1 (by norm_num) one_pos one_pos 1 one_pos Ω P S 0
+    (levelGen S) hgG 0 1 0 3 (levelGen_assumptionH1 S) levelModulus (levelGen_timeRegularity S)
+    kickY kickZs kickFamily_admissible kickFamily_linearGrowth _ _ _ (levelGen_solves S)
+  obtain ⟨K', hN₀, hbig⟩ := exists_level gaussMin_mul_gaussAbs_pos C N₀
+  have key := hall (64 ^ (K' + 1)) (Nat.one_le_pow _ _ (by norm_num)) hN₀ _
+    (kickTrial_mem (64 ^ (K' + 1)))
+  have hlow := (meanSq_deepXk_ge S K').trans (meanSq_le_errCont (K' + 1) (deepXk S (K' + 1))
+    (deepYk S (K' + 1))
+    (deepZ P 1 (64 ^ (K' + 1)) 0 (levelGen S) (S.gridW 1 (64 ^ (K' + 1)))
+      (kickTrial (64 ^ (K' + 1)))))
+  have hup := key.trans (rhs_le C _ _ (pathRegularity_zero' S _)
+    (terminalLoss_kick S (K' + 1)).le _)
+  rw [← mul_assoc] at hbig
+  exact absurd (hbig.trans_le (hlow.trans hup)) (lt_irrefl _)
+
+/-- Remark 3.1 (Remark 3.3 of the journal version) for Corollary 4.3 as printed fails: for the
+constants of `deep_bsde_admissible` no `C` serves its instance. -/
+theorem deep_bsde_constant_dependence_admissible : ¬ PaperSpec.deep_bsde_constant_dependence := by
+  intro h
+  obtain ⟨C, -, hall⟩ := h 1 one_pos 0 1 0 3 (specNorm hgG) 0
+    (specNorm ((hgG * hgG.transpose)⁻¹ * hgG))
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨N₀, hall⟩ := hall 2 1 1 (by norm_num) one_pos one_pos hgG rfl
+    (fun h => absurd h (by norm_num)) (fun _ => rfl) Ω P S 0 (levelGen S)
+    (levelGen_assumptionH1 S) levelModulus (levelGen_timeRegularity S) kickY kickZs
+    kickFamily_admissible kickFamily_linearGrowth _ _ _ (levelGen_solves S)
+  obtain ⟨K', hN₀, hbig⟩ := exists_level gaussMin_mul_gaussAbs_pos C N₀
+  have key := hall (64 ^ (K' + 1)) (Nat.one_le_pow _ _ (by norm_num)) hN₀ _
+    (kickTrial_mem (64 ^ (K' + 1)))
+  have hlow := (meanSq_deepXk_ge S K').trans (meanSq_le_errCont (K' + 1) (deepXk S (K' + 1))
+    (deepYk S (K' + 1))
+    (deepZ P 1 (64 ^ (K' + 1)) 0 (levelGen S) (S.gridW 1 (64 ^ (K' + 1)))
+      (kickTrial (64 ^ (K' + 1)))))
+  have hup := key.trans (rhs_le C _ _ (pathRegularity_zero' S _)
+    (terminalLoss_kick S (K' + 1)).le _)
+  rw [← mul_assoc] at hbig
+  exact absurd (hbig.trans_le (hlow.trans hup)) (lt_irrefl _)
+
+/-- Remark 4.3 (Remark 4.6 of the journal version), the stability of the Euler scheme, as printed
+fails on the completed Wiener space. At the instance of `deep_bsde_admissible`, against the zero
+solution of (2.1), the right side is `C ∑_i 𝔼|Ẑ_i|² τ_N = C`, while `𝔼|X̂_{N-1}|²` exceeds every
+bound on the grids `π_{N_K}`. -/
+theorem rmk43_euler_admissible : ¬ PaperSpec.rmk43_euler := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨C, -, hall⟩ := h 2 1 1 (by norm_num) one_pos one_pos 1 one_pos Ω P S 0
+    (levelGen S) hgG 0 1 0 3 (levelGen_assumptionH1 S) levelModulus (levelGen_timeRegularity S)
+    kickY kickZs kickFamily_admissible kickFamily_linearGrowth
+  obtain ⟨K', -, hbig⟩ := exists_level gaussMin_mul_gaussAbs_pos C 0
+  have hsol : IsSolution P S.filtration 1 (64 ^ (K' + 1)) 0 (levelGen S)
+      (S.gridW 1 (64 ^ (K' + 1))) 0 :=
+    ⟨zero_inSN _ _ _ _ _, zero_solvesScheme_of_vanish 1 _ _ (levelGen_b_zero S)
+      (levelGen_σ_zero S) (fun _ _ _ => rfl) (fun _ _ => rfl)⟩
+  have key := hall (64 ^ (K' + 1)) (Nat.one_le_pow _ _ (by norm_num)) _
+    (kickTrial_mem (64 ^ (K' + 1))) 0 hsol
+  rw [euler_rhs_kick S (K' + 1), mul_one] at key
+  have hlow : meanSq P (deepXk S (K' + 1) (lastStep (K' + 1)).castSucc)
+      ≤ ⨆ i : Fin (64 ^ (K' + 1) + 1),
+          meanSq P (fun ω => deepXk S (K' + 1) i ω - (0 : Tuple Ω 2 1 1 _).X i ω)
+            + meanSq P (fun ω => deepYk S (K' + 1) i ω - (0 : Tuple Ω 2 1 1 _).Y i ω) :=
+    le_iSup_of_le (lastStep (K' + 1)).castSucc (le_add_right (le_of_eq (by simp [meanSq])))
+  have h17 : ENNReal.ofReal C ≤ ENNReal.ofReal (17 * C) := by
+    rcases le_or_gt C 0 with hC | hC
+    · rw [ENNReal.ofReal_of_nonpos hC]; exact bot_le
+    · exact ENNReal.ofReal_le_ofReal (by linarith)
+  rw [← mul_assoc] at hbig
+  exact absurd (hbig.trans_le ((meanSq_deepXk_ge S K').trans (hlow.trans (key.trans h17))))
+    (lt_irrefl _)
 
 end Refutations
 

@@ -4075,6 +4075,7 @@
     {
      "name": "Corollary 4.3, as printed",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence",
+     "refute": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_admissible",
      "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses"
     },
     {
@@ -5772,6 +5773,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.deep_bsde",
+     "refute": "MVFBSDE.Acceptance.deep_bsde_admissible",
      "witness": "MVFBSDE.Acceptance.deep_bsde_hypotheses"
     },
     {
@@ -5898,6 +5900,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmk43_euler",
+     "refute": "MVFBSDE.Acceptance.rmk43_euler_admissible",
      "witness": "MVFBSDE.Acceptance.rmk43_euler_hypotheses"
     },
     {
