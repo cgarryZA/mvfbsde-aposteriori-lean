@@ -50,6 +50,8 @@ import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 import MVFBSDEContinuous.Bridges.ProgressiveVersion
 import MVFBSDEContinuous.Bridges.ProgressiveTransfer
+import MVFBSDEContinuous.Bridges.ProgressiveSolution
+import MVFBSDEContinuous.Examples.ProgressiveTerminal
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
