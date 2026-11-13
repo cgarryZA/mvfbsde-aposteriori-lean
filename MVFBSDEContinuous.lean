@@ -49,6 +49,7 @@ import MVFBSDEContinuous.Acceptance.LiteralCorrectionWitnesses
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 import MVFBSDEContinuous.Bridges.ProgressiveVersion
+import MVFBSDEContinuous.Bridges.ProgressiveTransfer
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
