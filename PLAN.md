@@ -180,6 +180,15 @@ Things that bit, and how to avoid them:
 - **Pull requests from the owner's reviewers** (documentation, review reports) are merged by the
   session without asking (owner's instruction, 12 November).
 
+- **Framing of the findings** (`audit/reviews/paper-presumed-correct-2026-11-13.md`): each finding
+  is stated as one of a formula false under its literal quantifiers, an intended result
+  recoverable by a convention, or a claim about an algorithm's outputs. Theorem 4.2's endpoint
+  finding is a mismatch between the displayed error `ERR` and the theorem's generality (every
+  triple of `S_N^0`); for approximations that follow the forward Euler step with an exact
+  terminal condition, or both Euler recursions (the hybrid scheme (5.3), the deep BSDE
+  recursion (4.7)), `ERR_π ≤ C(ERR + ω̄(τ)²)` and the bound by `ERR` holds. A candidate
+  corrected clause of Theorem 4.2 for that class; not yet stated in Lean.
+
 ## Settled decisions
 
 - **One audit, of arXiv v3's text.** The journal version is arXiv v3 after copy-editing
