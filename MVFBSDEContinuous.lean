@@ -38,6 +38,7 @@ import MVFBSDEContinuous.Examples.FutureBrownian
 import MVFBSDEContinuous.Acceptance.PrintedRefutations
 import MVFBSDEContinuous.Examples.SignDriver
 import MVFBSDEContinuous.Acceptance.PrintedRefutationsLiteral
+import MVFBSDEContinuous.Bridges.LiteralBrownian
 import MVFBSDEContinuous.Bridges.SquareIntegrability
 import MVFBSDEContinuous.Bridges.BrownianExtension
 
