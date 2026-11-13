@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:MV-fbsde_tilde_m>n",
+  "kind": "step",
+  "name": "RSZ:eq:MV-fbsde_tilde_m>n",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:MV-fbsde_tilde_m>n"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "cf6ff083368eff5033c67a04d0a2acdc4f73d859c93c73adff837e3e817f8db2"
+  },
+  "source_sha256": {
+   "RSZ:eq:MV-fbsde_tilde_m>n": "cf6ff083368eff5033c67a04d0a2acdc4f73d859c93c73adff837e3e817f8db2"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Lemma 2.4, case m >= n: with Pi' = I - G(G^*G)^{-1}G^*, (barY,barZ,barM) (barM strongly orthogonal to W) solves Delta barY = -Pi' gamma tau + barZ dW + Delta barM, barY_N = Pi' eta; if tilde solves the reduced system, then X = tildeX, (Y,Z,M) = G(G^*G)^{-1}(tildeY,tildeZ,tildeM) + (barY,barZ,barM) solves (2.4), lambda=0, 'note G^*barY = G^*barZ = G^*barM = 0'. My check: the algebra is right given G^*bar(.) = 0. That fact is not immediate from the BSDeltaE (it holds for the solution built by projecting a solution, or by uniqueness of the one-step decomposition applied to G^*barY, which solves the homogeneous equation), and it needs barM_0 = 0 (also needed for M_0 = 0, i.e. (X,Y,Z,M) in S_N), which the text does not state.\n",
+  "locked_at": "2026-11-13T16:33:36Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Lemma 2.4, case m >= n: with Pi' = I - G(G^*G)^{-1}G^*, (barY,barZ,barM) (barM strongly orthogonal to W) solves Delta barY = -Pi' gamma tau + barZ dW + Delta barM, barY_N = Pi' eta; if tilde solves the reduced system, then X = tildeX, (Y,Z,M) = G(G^*G)^{-1}(tildeY,tildeZ,tildeM) + (barY,barZ,barM) solves (2.4), lambda=0, 'note G^*barY = G^*barZ = G^*barM = 0'. My check: the algebra is right given G^*bar(.) = 0. That fact is not immediate from the BSDeltaE (it holds for the solution built by projecting a solution, or by uniqueness of the one-step decomposition applied to G^*barY, which solves the homogeneous equation), and it needs barM_0 = 0 (also needed for M_0 = 0, i.e. (X,Y,Z,M) in S_N), which the text does not state.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:55Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "Omitted: (i) barM_0 = 0 is needed for M_0 = 0 (membership of S_N) and for G^*barM = 0, and is not stated; (ii) G^*barY = G^*barZ = G^*barM = 0 is asserted without argument; it follows since G^*barY solves the homogeneous BSDeltaE with zero terminal value, so backward induction with E_i and E_i[. dW^*] gives G^*barY = 0, G^*barZ = 0 and then G^*Delta barM = 0. With these the reduction is correct: G^*Y = tildeY, G^*Z = tildeZ, the backward equation and terminal condition follow from G(G^*G)^{-1}G^* + Pi' = I.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:42Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:38Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:eq:MV-fbsde_tilde_m>n: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:eq:MV-fbsde_tilde_m>n` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nOmitted: (i) barM_0 = 0 is needed for M_0 = 0 (membership of S_N) and for G^*barM = 0, and is not stated; (ii) G^*barY = G^*barZ = G^*barM = 0 is asserted without argument; it follows since G^*barY solves the homogeneous BSDeltaE with zero terminal value, so backward induction with E_i and E_i[. dW^*] gives G^*barY = 0, G^*barZ = 0 and then G^*Delta barM = 0. With these the reduction is correct: G^*Y = tildeY, G^*Z = tildeZ, the backward equation and terminal condition follow from G(G^*G)^{-1}G^* + Pi' = I."
+ }
+}

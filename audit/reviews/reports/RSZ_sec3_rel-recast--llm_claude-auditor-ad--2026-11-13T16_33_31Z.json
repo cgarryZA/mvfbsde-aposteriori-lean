@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:rel-recast",
+  "kind": "step",
+  "name": "RSZ:sec3:rel-recast",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:rel-recast"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "ec44a90c096bb34a2b72895a6e221ee5894029b02cef7185fe3c5bec20cde838"
+  },
+  "source_sha256": {
+   "RSZ:sec3:rel-recast": "ec44a90c096bb34a2b72895a6e221ee5894029b02cef7185fe3c5bec20cde838"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:rel-recast (my interpretation)\n\nContext (my reading). Proof of Theorem 3.3 (reliability, l.2095-2353) under (H.1); N >= N0 of Prop. 2.1; hat-tuple in S_N arbitrary; bar-tuple (3.3) (l.2054-2070): barZ = hatZ, barM = hatM, barX_0 = hatX_0, barY_0 = hatY_0, increments of barX, barY given by the coefficients evaluated at hatTheta. (3.4) (l.2072-2088) rewrites E_pi through the bar-tuple; as printed its last term lacks the expectation sign.\n\nPassage l.2182-2195. Claim: the bar-tuple solves (2.4) with lambda = 1, (barred) generator 0,\nxi_0 = barX_0, eta = barY_N, sources phi_i = b(t_i, hatTheta_i, law), psi_i = sigma(...), gamma_i\n= f(...), in M^2; hence Prop. 2.1 applies with lambda_0 = 1, unbarred = X^pi with (b,sigma,f,g)\nand zero sources, barred = bar-tuple.\nCheck: at lambda = 1 with zero generator, (2.4) reads Delta X = phi tau + psi dW, Delta Y =\n-gamma tau + Z dW + Delta M, X_0 = xi_0, Y_N = eta: matches (3.3). Zero generator satisfies\n(H.1(3)). The sources must be in M^2: adaptedness again (as rel-setup).\nMy expected judgment: holds only under the unstated adaptedness.\n",
+  "locked_at": "2026-11-13T16:29:43Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nAt lambda = 1 with zero (barred) generator, (2.4) is exactly (3.3) with\nxi_0 = barX_0, eta = barY_N and the stated sources; the zero generator satisfies (H.1(3)); Prop. 2.1\nthen applies with lambda_0 = 1 and zero unbarred sources. The sources must lie in M^2, which needs\nadaptedness of the coefficients at hatTheta.\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). The sources phi_i = b(t_i, hatTheta_i, law) etc. are in M^2 only under it (same\ncounterexample as rel-setup).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:11Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "ASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). The sources phi_i = b(t_i, hatTheta_i, law) etc. are in M^2 only under it (same\ncounterexample as rel-setup).\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:36Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step). audit/READINGS.md row 13 agrees: coefficient adaptedness is used by the proofs but not stated in (H.1)."
+ },
+ "submitted_at": "2026-11-13T16:33:31Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:sec3:rel-recast: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:sec3:rel-recast` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). The sources phi_i = b(t_i, hatTheta_i, law) etc. are in M^2 only under it (same\ncounterexample as rel-setup)."
+ }
+}

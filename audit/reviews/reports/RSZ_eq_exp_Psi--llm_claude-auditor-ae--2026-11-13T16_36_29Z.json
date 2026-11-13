@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:exp_Psi",
+  "kind": "step",
+  "name": "RSZ:eq:exp_Psi",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:exp_Psi"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "bde51c43a6f655959a4040253b1d72cdb88801a19ed325d30c6cd36963bdcf2a"
+  },
+  "source_sha256": {
+   "RSZ:eq:exp_Psi": "bde51c43a6f655959a4040253b1d72cdb88801a19ed325d30c6cd36963bdcf2a"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Lemma A.2, (eq:exp_Psi): E[Psi_i] = tau E[<l0(hat b - bar b)+dphi, G^*dY> + <G dX, -(l0(hat f-bar f)+dgamma)> + <l0(hat sigma-bar sigma)+dpsi, G^*dZ>]. My check: hat h^l - bar h^l = l0(hat h - bar h) because the linear parts coincide at barTheta (right). The third term uses E[<G S dW, dZ dW>] = tau E<S, G^*dZ> with S = l0(hat sigma - bar sigma)+dpsi, which needs S F_{t_i}-measurable: adaptedness of sigma and bar sigma. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds.\n",
+  "locked_at": "2026-11-13T16:33:28Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Lemma A.2, (eq:exp_Psi): E[Psi_i] = tau E[<l0(hat b - bar b)+dphi, G^*dY> + <G dX, -(l0(hat f-bar f)+dgamma)> + <l0(hat sigma-bar sigma)+dpsi, G^*dZ>]. My check: hat h^l - bar h^l = l0(hat h - bar h) because the linear parts coincide at barTheta (right). The third term uses E[<G S dW, dZ dW>] = tau E<S, G^*dZ> with S = l0(hat sigma - bar sigma)+dpsi, which needs S F_{t_i}-measurable: adaptedness of sigma and bar sigma. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:47Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "Assumption-dependent. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:17Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds. The project's reading list (row 13) records the same point at the level of (H.1): coefficient adaptedness in omega is used by the proofs but not stated, and is kept as a separate added hypothesis. I agree; this review locates where in the printed proof it is used."
+ },
+ "submitted_at": "2026-11-13T16:36:29Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:eq:exp_Psi: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:eq:exp_Psi` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nAssumption-dependent. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds."
+ }
+}

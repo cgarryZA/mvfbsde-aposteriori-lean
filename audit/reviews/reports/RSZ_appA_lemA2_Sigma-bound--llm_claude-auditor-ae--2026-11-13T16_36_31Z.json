@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:appA:lemA2:Sigma-bound",
+  "kind": "step",
+  "name": "RSZ:appA:lemA2:Sigma-bound",
+  "lean": [],
+  "claims": [
+   "RSZ:appA:lemA2:Sigma-bound"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "4b2eedd931db6ae325d69a0afc98742baca9f44351345918ca5cad3d412ff728"
+  },
+  "source_sha256": {
+   "RSZ:appA:lemA2:Sigma-bound": "4b2eedd931db6ae325d69a0afc98742baca9f44351345918ca5cad3d412ff728"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Lemma A.2: E Sigma_i <= tau^2 E[||G||^2|db^l|^2 + ||G||^2|l0(hat b-bar b)+dphi|^2 + |df^l|^2 + |l0(hat f - bar f)+dgamma|^2]. My check: <GA,-B> <= (|GA|^2+|B|^2)/2 and |a1+a2|^2 <= 2|a1|^2+2|a2|^2. Holds.\n",
+  "locked_at": "2026-11-13T16:33:30Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Lemma A.2: E Sigma_i <= tau^2 E[||G||^2|db^l|^2 + ||G||^2|l0(hat b-bar b)+dphi|^2 + |df^l|^2 + |l0(hat f - bar f)+dgamma|^2]. My check: <GA,-B> <= (|GA|^2+|B|^2)/2 and |a1+a2|^2 <= 2|a1|^2+2|a2|^2. Holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:48Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:22Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:31Z",
+ "issue_draft": null
+}

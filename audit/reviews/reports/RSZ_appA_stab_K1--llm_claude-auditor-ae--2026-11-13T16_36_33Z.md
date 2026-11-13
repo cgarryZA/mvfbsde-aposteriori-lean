@@ -1,0 +1,17 @@
+### RSZ:appA:stab:K1: RSZ:appA:stab:K1
+Pins: manuscript RSZ 2007.07731v3; project 594e7dcfeb16374b52c1e42d9fc5de93e519d5bf; source f65ad584fef27e84f90bb14ffcc7f2e3a036e7f2f681122e2fb824af7725d86c
+Reviewer: llm:claude-auditor-ae (model, claude-auditor-ae, self-declared); 2026-11-13T16:36:33Z; same model family as the author: unknown
+Phase 1 specification (locked 2026-11-13T16:33:32Z):
+Reviewer's own interpretation (pass 1, before any Lean was shown).
+
+Proof of Prop 2.2: choosing eps small, there is K1 'depending only on T and L' such that for N >= K1 and all i: E|dY_i|^2 + sum_{j>=i}(E|dZ_j|^2 tau + E|Delta dM_j|^2) <= E|dY_N|^2 + C(sum_{j>i} E|dY_j|^2 tau + sum_{j>=i}(E|dX_j|^2 tau + E|f-pert_j|^2 tau)). My check: absorbing (1/eps+C(eps+tau))tau E|dY_i|^2 and C(eps+tau) sum E|dZ|^2 tau into the left side divides by a factor < 1, so E|dY_N|^2 gets a coefficient > 1, not 1. Coefficient exactly 1 is false: counterexample n=m=d=1, G=1, beta1=0, beta2=alpha=1, l0=0, same generator both sides, equal xi, phi, psi (so dX=0), dgamma_{N-1}=1 and dgamma_j=0 otherwise, deta=K deterministic: dY_{N-1} = K + tau, dZ=dM=0; at i=N-1 the claim reads (K+tau)^2 <= K^2 + C tau, false for K > C/2. Also K1 depends on the C of the f-bound, hence on G, beta2, not only T and L.
+
+Comparison (verdict recorded 2026-11-13T16:34:50Z):
+No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.
+
+Proof of Prop 2.2: choosing eps small, there is K1 'depending only on T and L' such that for N >= K1 and all i: E|dY_i|^2 + sum_{j>=i}(E|dZ_j|^2 tau + E|Delta dM_j|^2) <= E|dY_N|^2 + C(sum_{j>i} E|dY_j|^2 tau + sum_{j>=i}(E|dX_j|^2 tau + E|f-pert_j|^2 tau)). My check: absorbing (1/eps+C(eps+tau))tau E|dY_i|^2 and C(eps+tau) sum E|dZ|^2 tau into the left side divides by a factor < 1, so E|dY_N|^2 gets a coefficient > 1, not 1. Coefficient exactly 1 is false: counterexample n=m=d=1, G=1, beta1=0, beta2=alpha=1, l0=0, same generator both sides, equal xi, phi, psi (so dX=0), dgamma_{N-1}=1 and dgamma_j=0 otherwise, deta=K deterministic: dY_{N-1} = K + tau, dZ=dM=0; at i=N-1 the claim reads (K+tau)^2 <= K^2 + C tau, false for K > C/2. Also K1 depends on the C of the f-bound, hence on G, beta2, not only T and L.
+
+Witness: —
+Verdict: false as printed — With coefficient exactly 1 in front of E|dY_N|^2 the display is false. Counterexample (a valid instance of (H.1) and (2.4)): n=m=d=1, G=1, beta_1=0, alpha=beta_2=1, lambda_0=0, the same generator for both tuples, the same xi_0, phi, psi (so dX = 0 since beta_1 = 0), dgamma_{N-1} = 1, dgamma_j = 0 for j < N-1, deta = K deterministic. Then dY_{N-1} = K + tau, dZ = dM = 0, and at i = N-1 the display says (K+tau)^2 <= K^2 + C tau, i.e. 2K + tau <= C, false for K > C/2 with C fixed by (H.1) (numerics/checks.py, item 3). Cause: absorbing the eps-terms into the left side divides by a factor below 1, so E|dY_N|^2 must carry a constant (e.g. 2). Repair: C E|dY_N|^2 on the right; (eq:deltaYZ_stab) is unaffected since it has a constant there anyway. Secondary: K1 depends on the constant of the f-bound, which involves ||G|| and beta_2, not only on T and L as printed.
+
+Disagreements with the author's review (shown 2026-11-13T16:35:28Z): None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds.

@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec2:p24-welldefined",
+  "kind": "step",
+  "name": "RSZ:sec2:p24-welldefined",
+  "lean": [],
+  "claims": [
+   "RSZ:sec2:p24-welldefined"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "f2dd6e5940a9a512294c5cc898a8c266c0b54d57a8499cc846de730c6a38c743"
+  },
+  "source_sha256": {
+   "RSZ:sec2:p24-welldefined": "f2dd6e5940a9a512294c5cc898a8c266c0b54d57a8499cc846de730c6a38c743"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec2:p24-welldefined (my interpretation)\n\nContext (my reading). Section 2, discrete MV-FBSDE (2.1) on the uniform grid pi_N, driven by a square-integrable martingale W with E_i[dW_i dW_i^*] = tau I_d (l.865-873). S_N (Def. 2.3, l.1095-1108): 4-tuples (X,Y,Z,M) of adapted square-integrable processes on [0,T], constant on [t_i,t_{i+1}) for i<N, M_0=0, M strongly orthogonal to W (M W^* a martingale). The value of Z at t_N=T is not constrained by the definition and does not enter (2.1) or (2.4); the line imposing Z_T=0 is commented out in the source. Equalities are a.s. (l.742-746). (H.1) (l.919-1011): measurable possibly random coefficients, monotonicity, Lipschitz (a.s., all arguments), integrability at the zero argument only; (H.1) does not state that b(t,x,y,z,mu), sigma, f are F_t-measurable (adapted) at every fixed argument. Prop. 2.1 (l.1203-1280): stability estimate, N >= N0, C uniform in N and lambda_0.\n\nPassage l.1427-1430. Claim: the hypothesis of Prop. 2.6 (for every M^2 sources and L^2(F_T)\nterminal datum, (2.4) at lambda_0 has a unique solution in S_N) and (H.1) make I_{lambda0+c}\nwell defined (for all c > 0).\nNeeded: phi^c, psi^c, gamma^c in M^2 and eta^c in L^2(F_T). Square integrability: from Lipschitz\nand the integrability at zero, |b(t_i,theta_i,P)| <= |b(t_i,0,delta_0)| + L(|theta_i| +\nW_2(P_theta_i, delta_0)), with W_2(P,delta_0)^2 = E|theta_i|^2: fine (reading M^2 as pointwise\nsquare integrable at grid times). Adaptedness: b(t_i, theta_i, P_theta_i) must be\nF_{t_i}-measurable. (H.1) gives joint measurability and adaptedness only at the argument\n(0, delta_0); it does not make omega -> b(omega, t_i, x, ...) F_{t_i}-measurable.\nCounterexample sketch (literal (H.1)): n=m=d=1, G=1, b = -(1+xi) y, sigma = -z, f = x, g = x\nwith xi in [0,1] F_T-measurable but not F_{t_1}-measurable: monotone (beta1 = beta2 = alpha = 1),\nLipschitz (L = 2), integrable. Then phi^c_0 = c(y_0 + b) = -c xi y_0 is not F_{t_0}-measurable,\nso it is not an admissible source; at lambda_0 = 0 the forward increment X_1 - X_0 contains\n-c xi y_0 tau and no adapted solution exists for y_0 = 1: I is not defined.\nMy expected judgment: holds only under adaptedness of the coefficients at every argument\n(implicitly used by the paper, cf. l.1785 'the adaptedness of coefficients'), not stated in (H.1).\nMinor: I is introduced for c in (0,1) but asserted well defined for all c > 0.\n",
+  "locked_at": "2026-11-13T16:29:39Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nSquare integrability of the sources follows from (H.1(2)), (H.1(3))\nand theta in S_N (W_2(P_theta, delta_0)^2 = E|theta|^2), and the hypothesis at lambda_0 then gives\na unique image. Adaptedness of the sources (needed for them to be in M^2) does not follow from\n(H.1).\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Counterexample under (H.1) as printed: n = m = d = 1, G = 1, b = -(1 + kappa) y, sigma = -z,\nf = x, g = x, kappa in [0,1] F_T-measurable but not F_{t_1}-measurable: monotone with alpha =\nbeta_1 = beta_2 = 1, Lipschitz with L = 2, integrability holds. phi^c_0 = c(y_0 + b(...)) =\n-c kappa y_0 is not F_{t_0}-measurable, so the hypothesis at lambda_0 (for M^2 sources) does not\napply, and at lambda_0 = 0 with y_0 = 1 the forward increment contains -c kappa tau, so no adapted\nsolution exists: I_{lambda0+c} is not defined. Minor: I is introduced for c in (0,1) but said to be\nwell defined for all c > 0.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:07Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "ASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Counterexample under (H.1) as printed: n = m = d = 1, G = 1, b = -(1 + kappa) y, sigma = -z,\nf = x, g = x, kappa in [0,1] F_T-measurable but not F_{t_1}-measurable: monotone with alpha =\nbeta_1 = beta_2 = 1, Lipschitz with L = 2, integrability holds. phi^c_0 = c(y_0 + b(...)) =\n-c kappa y_0 is not F_{t_0}-measurable, so the hypothesis at lambda_0 (for M^2 sources) does not\napply, and at lambda_0 = 0 with y_0 = 1 the forward increment contains -c kappa tau, so no adapted\nsolution exists: I_{lambda0+c} is not defined. Minor: I is introduced for c in (0,1) but said to be\nwell defined for all c > 0.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:23Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step). audit/READINGS.md row 13 agrees: coefficient adaptedness is used by the proofs but not stated in (H.1)."
+ },
+ "submitted_at": "2026-11-13T16:33:27Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:sec2:p24-welldefined: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:sec2:p24-welldefined` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Counterexample under (H.1) as printed: n = m = d = 1, G = 1, b = -(1 + kappa) y, sigma = -z,\nf = x, g = x, kappa in [0,1] F_T-measurable but not F_{t_1}-measurable: monotone with alpha =\nbeta_1 = beta_2 = 1, Lipschitz with L = 2, integrability holds. phi^c_0 = c(y_0 + b(...)) =\n-c kappa y_0 is not F_{t_0}-measurable, so the hypothesis at lambda_0 (for M^2 sources) does not\napply, and at lambda_0 = 0 with y_0 = 1 the forward increment contains -c kappa tau, so no adapted\nsolution exists: I_{lambda0+c} is not defined. Minor: I is introduced for c in (0,1) but said to be\nwell defined for all c > 0."
+ }
+}

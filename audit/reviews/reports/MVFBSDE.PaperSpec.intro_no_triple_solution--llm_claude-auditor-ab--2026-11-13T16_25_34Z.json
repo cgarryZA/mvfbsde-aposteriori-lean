@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.intro_no_triple_solution",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.intro_no_triple_solution",
+  "lean": [
+   "MVFBSDE.PaperSpec.intro_no_triple_solution"
+  ],
+  "claims": [
+   "RSZ:intro:no-triple-solution"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba14ec6759767e271a2",
+  "fingerprint": "pl-fp-v1:1b6dd4e504dc22630bb144f4cb31adf78759a5b180c60e6306c76cad9629905f",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:intro:no-triple-solution": "ea976d02076f80cbc24a51fcbe759cb246cd24452f9753d596e6152d58c3473f"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ab",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ab",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): intro claim, line ~700 (no well-posed solution triple)\n\nPassage: in the introduction's list of challenges, the paper says that since discrete-time\nmartingales \"in general\" lack the predictable representation property (PRP), the associated\ndiscrete MV-FBSDEs (the forward-Euler MV-FBSdeltaE (eq:MV-fbsde_exp), driven by a general\ndiscrete martingale W) are not well-posed in terms of a solution triple (X,Y,Z); hence the\nsolution is augmented by an orthogonal martingale M. Remark 2.1 (rmk:predictable) makes the\nsame point precisely: for a given martingale U there may be no adapted square-integrable Z\nwith dU_i = Z_i dW_i.\n\nWhat is claimed (my reading): an existential, \"not always\". There exist a setting -- a\nfiltered probability space, N, a square-integrable martingale W on pi_N with\nE_i[dW_i dW_i^*] = tau_N I_d, xi_0 in L^2(F_0), and a generator (b, sigma, f, g) -- for which\nthe system (eq:MV-fbsde_exp) has no solution triple, i.e. no (X,Y,Z) in S^0_N (adapted,\nsquare-integrable, M = 0) satisfying it.\n\nWeakest reasonable reading: existence of one such instance. \"Not well-posed\" could also mean\nnon-uniqueness, but the context (augment with M, Kunita-Watanabe for existence) supports\nnon-existence of a triple. The natural strong reading, which the paper's contrast suggests:\nthe instance satisfies the standing assumption (H.1) (so that a solution in S_N with an M\ndoes exist by Thm 2.? well-posedness), and the failure is due to lack of PRP, not to a\ndegenerate feature.\n\nWhat to check against Lean:\n- it is an existential over the instance; added conjuncts (H.1 holds, W satisfies the\n  covariance normalisation, a solution with M exists) STRENGTHEN the existential and are\n  welcome; their absence weakens it (a cheap witness -- e.g. a non-adapted generator, a W\n  violating the normalisation, an inconsistent terminal condition -- would make \"no triple\"\n  trivial and not the paper's point).\n- \"no triple\" must quantify over all adapted square-integrable (X,Y,Z) on the grid with\n  M = 0, with X_0 = xi_0 and Y_N = g(X_N, law X_N).\n- laws P_(X_i,Y_i,Z_i) are the true marginal laws.\n- a simple witness (e.g. b = sigma = f = 0, g(x)= a non-representable F_T r.v. or a\n  function of an extra independent coin) is acceptable.\n",
+  "locked_at": "2026-11-13T16:21:27Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean: an existential over n,m,d>0, T>0, N>=1, a complete probability space with a\nright-continuous filtration containing the null sets, and a driving grid martingale W\n(adapted, L^2, E_i[dW_i dW_i^*] = tau_N I_d), such that (a) some L^2 grid martingale U has no\nadapted L^2 Z with dU_i = Z_i dW_i a.s. for all i (failure of the PRP, as in Remark 2.1), and\n(b) some xi_0 and generator satisfying all of (H.1) (with constants), adaptedness and joint\nmeasurability, for which no triple (X,Y,Z) with (X,Y,Z,0) in S_N solves (2.1).\n\nAgainst my reading: the printed sentence, in its weakest reading, says that for a general\ndiscrete driving martingale the scheme need not have a solution triple. Conclusion (b) is\nexactly \"no solution in S^0_N\" (IsSolutionTriple = (X,Y,Z,0) in S_N and solves (2.1); the\nquantification is over all grid processes). Every added conjunct ((a), (H.1), adaptedness,\nmeasurability, usual conditions, positive dimensions) sits inside the existential and so\nstrengthens the statement; none weakens it, and they rule out cheap witnesses (non-adapted or\nnon-measurable coefficients, a W violating the covariance normalisation). Laws are true\nmarginal laws. \"Not well-posed\" read as non-existence, as the context supports.\n\nNote (not a defect against the printed sentence): nothing links the failure in (b) to the PRP\nfailure in (a) -- the statement does not require that a solution in S_N (with an M) exists for\nthe same data and N. Since (2.1) is only shown well-posed for fine grids, a witness with small\nN could fail for another reason. The printed sentence does not demand that link, so the\nstatement still implies its weakest reading.\nVerdict: faithful with representation choices (strengthening conjuncts in an existential).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:24:52Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices:\n1. Added conjuncts inside the existential (PRP failure of the same W, (H.1) with constants,\n   adaptedness and joint measurability of the generator, usual conditions, n,m,d>0, N>=1):\n   they strengthen an existential claim, so the Lean statement implies the printed one.\n2. Grid processes as Fin (N+1)-indexed random variables; martingale/adaptedness on the grid\n   sigma-algebras F_{t_i}: the paper's S_N consists of processes defined on pi_N.\n3. \"Not well-posed\" encoded as non-existence of a triple; the weakest reading the context\n   (augmenting by M for existence) supports.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T16:25:03Z",
+  "disagreements": "No author review is recorded for this unit. Against audit/READINGS.md: none on the encoding.\nOne remark (mine): the statement does not link the non-existence of a triple to the PRP\nfailure (no conjunct that a solution with an M exists for the same data and N); harmless for\nthe printed sentence, but adding it would make the clause say what the paper's \"as\" suggests."
+ },
+ "submitted_at": "2026-11-13T16:25:34Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.intro_no_triple_solution: faithful with representation choices (RSZ:intro:no-triple-solution)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.intro_no_triple_solution`, verdict **faithful with representation choices**.\n\nRepresentation choices:\n1. Added conjuncts inside the existential (PRP failure of the same W, (H.1) with constants,\n   adaptedness and joint measurability of the generator, usual conditions, n,m,d>0, N>=1):\n   they strengthen an existential claim, so the Lean statement implies the printed one.\n2. Grid processes as Fin (N+1)-indexed random variables; martingale/adaptedness on the grid\n   sigma-algebras F_{t_i}: the paper's S_N consists of processes defined on pi_N.\n3. \"Not well-posed\" encoded as non-existence of a triple; the weakest reading the context\n   (augmenting by M for existence) supports."
+ }
+}

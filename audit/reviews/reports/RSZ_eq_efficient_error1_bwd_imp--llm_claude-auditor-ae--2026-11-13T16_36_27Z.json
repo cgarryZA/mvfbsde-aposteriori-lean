@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:efficient_error1_bwd_imp",
+  "kind": "step",
+  "name": "RSZ:eq:efficient_error1_bwd_imp",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:efficient_error1_bwd_imp"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "5efb2c2f3714870e05ee4b3bacbdbe9621c58fef159843b29636cdf9884f6e5c"
+  },
+  "source_sha256": {
+   "RSZ:eq:efficient_error1_bwd_imp": "5efb2c2f3714870e05ee4b3bacbdbe9621c58fef159843b29636cdf9884f6e5c"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Theorem 3.1, (eq:efficient_error1). Claim: from the preceding Lipschitz/Cauchy-Schwarz bound E|dY_N-(g diff)|^2 <= C(E|dY_N|^2+E|dX_N|^2) (using W_2^2(P_hatX,P_X) <= E|dX|^2) and the identity (error_delta) one gets E_pi <= C(max E|dX_i|^2 + max E|dY_i|^2 + max_i(E|A_i|^2+E|B_i|^2)), C depending on T,L. My check: |g diff| <= L(|dX_N|+W_2) a.s., (a+b)^2 <= 2a^2+2b^2; E|dX_0|^2 <= max. Holds (reading the identity with its expectation).\n",
+  "locked_at": "2026-11-13T16:33:26Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Theorem 3.1, (eq:efficient_error1). Claim: from the preceding Lipschitz/Cauchy-Schwarz bound E|dY_N-(g diff)|^2 <= C(E|dY_N|^2+E|dX_N|^2) (using W_2^2(P_hatX,P_X) <= E|dX|^2) and the identity (error_delta) one gets E_pi <= C(max E|dX_i|^2 + max E|dY_i|^2 + max_i(E|A_i|^2+E|B_i|^2)), C depending on T,L. My check: |g diff| <= L(|dX_N|+W_2) a.s., (a+b)^2 <= 2a^2+2b^2; E|dX_0|^2 <= max. Holds (reading the identity with its expectation).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:44Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:10Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:27Z",
+ "issue_draft": null
+}

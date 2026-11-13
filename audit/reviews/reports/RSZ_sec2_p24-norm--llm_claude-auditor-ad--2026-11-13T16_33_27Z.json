@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec2:p24-norm",
+  "kind": "step",
+  "name": "RSZ:sec2:p24-norm",
+  "lean": [],
+  "claims": [
+   "RSZ:sec2:p24-norm"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "f42b885184f063c9c15f72a98aade7e0819faf697b59912bccf12a19261bcf44"
+  },
+  "source_sha256": {
+   "RSZ:sec2:p24-norm": "f42b885184f063c9c15f72a98aade7e0819faf697b59912bccf12a19261bcf44"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec2:p24-norm (my interpretation)\n\nContext (my reading). Section 2, discrete MV-FBSDE (2.1) on the uniform grid pi_N, driven by a square-integrable martingale W with E_i[dW_i dW_i^*] = tau I_d (l.865-873). S_N (Def. 2.3, l.1095-1108): 4-tuples (X,Y,Z,M) of adapted square-integrable processes on [0,T], constant on [t_i,t_{i+1}) for i<N, M_0=0, M strongly orthogonal to W (M W^* a martingale). The value of Z at t_N=T is not constrained by the definition and does not enter (2.1) or (2.4); the line imposing Z_T=0 is commented out in the source. Equalities are a.s. (l.742-746). (H.1) (l.919-1011): measurable possibly random coefficients, monotonicity, Lipschitz (a.s., all arguments), integrability at the zero argument only; (H.1) does not state that b(t,x,y,z,mu), sigma, f are F_t-measurable (adapted) at every fixed argument. Prop. 2.1 (l.1203-1280): stability estimate, N >= N0, C uniform in N and lambda_0.\n\nPassage l.1387-1397, proof of Prop. 2.6. Claim: S_N with\n||(x,y,z,m)||^2 = max_{i in 0..N}(E|x_i|^2 + E|y_i|^2) + sum_{i<N} E|z_i|^2 tau + E|m_N|^2\nis a Banach space.\nChecks: positive homogeneity, triangle inequality: yes (L^2-type norms). Definiteness: fails\nliterally: a tuple (0,0,z,0) with z = 0 on [0,T) and z_T != 0 is in S_N with norm 0 (z_N is not\nin the norm); also a.s.-equal processes. Completeness: not argued; it holds for the quotient\n(finitely many L^2 coordinates; m is determined by m_N via m_i = E_i m_N; the strong-orthogonality\nand martingale constraints pass to L^2 limits since products of L^2-convergent sequences converge\nin L^1).\nMy expected judgment: false as printed (seminorm, not a norm, on S_N as defined); true on the\nquotient by the null space or with z_N fixed.\n",
+  "locked_at": "2026-11-13T16:29:39Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nThe functional is a seminorm on S_N, not a norm: it does not see z_N.\nCompleteness is asserted without argument; it holds on the quotient (finitely many L^2\ncoordinates, m determined by m_N, the martingale and strong-orthogonality constraints closed under\nL^2 limits since products of L^2-convergent sequences converge in L^1).\n\nIn S_N as defined (Def. 2.3) the value Z_T = Z_N of the Z-component is any F_T-measurable square-integrable random variable; it enters neither (2.4) nor the S_N quantity of Prop. 2.1. The line imposing Z_T = 0 is commented out of the source. Failing case: (0,0,z,0) with z = 0 on [0,T) and z_T = 1 lies in S_N and has norm 0. Repair:\npass to the quotient by the null space, or fix z_N (e.g. z_N = 0) in S_N; then the norm is\ndefinite and S_N is a Banach space (completeness argument above, not given in the paper).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:06Z"
+ },
+ "verdict": {
+  "group": "problem",
+  "value": "false as printed",
+  "detail": "In S_N as defined (Def. 2.3) the value Z_T = Z_N of the Z-component is any F_T-measurable square-integrable random variable; it enters neither (2.4) nor the S_N quantity of Prop. 2.1. The line imposing Z_T = 0 is commented out of the source. Failing case: (0,0,z,0) with z = 0 on [0,T) and z_T = 1 lies in S_N and has norm 0. Repair:\npass to the quotient by the null space, or fix z_N (e.g. z_N = 0) in S_N; then the norm is\ndefinite and S_N is a Banach space (completeness argument above, not given in the paper).\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:22Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step). audit/READINGS.md row 6 agrees with my finding: Z_N enters no equation and no norm, so with it uniqueness fails and the norm is a seminorm; the Lean drops Z_N."
+ },
+ "submitted_at": "2026-11-13T16:33:27Z",
+ "issue_draft": {
+  "kind": "finding on a proof step",
+  "title": "RSZ:sec2:p24-norm: false as printed",
+  "body": "Review unit `step:RSZ:sec2:p24-norm` (a proof step, not the statement of its result), verdict **false as printed**.\n\nIn S_N as defined (Def. 2.3) the value Z_T = Z_N of the Z-component is any F_T-measurable square-integrable random variable; it enters neither (2.4) nor the S_N quantity of Prop. 2.1. The line imposing Z_T = 0 is commented out of the source. Failing case: (0,0,z,0) with z = 0 on [0,T) and z_T = 1 lies in S_N and has norm 0. Repair:\npass to the quotient by the null space, or fix z_N (e.g. z_N = 0) in S_N; then the norm is\ndefinite and S_N is a Banach space (completeness argument above, not given in the paper)."
+ }
+}

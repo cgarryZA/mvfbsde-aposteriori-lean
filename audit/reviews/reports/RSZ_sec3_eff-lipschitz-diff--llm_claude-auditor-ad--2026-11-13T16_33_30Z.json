@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:eff-lipschitz-diff",
+  "kind": "step",
+  "name": "RSZ:sec3:eff-lipschitz-diff",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:eff-lipschitz-diff"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "0e570e4c5edd63f86068fc86aceca1d59c1c1ef0ed9a22634253f299b5502613"
+  },
+  "source_sha256": {
+   "RSZ:sec3:eff-lipschitz-diff": "0e570e4c5edd63f86068fc86aceca1d59c1c1ef0ed9a22634253f299b5502613"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:eff-lipschitz-diff (my interpretation)\n\nContext (my reading). Proof of Theorem 3.1 (efficiency, l.1645-2044), hypothesis only (H.1(2)) (Lipschitz) and existence of a solution (X,Y,Z,M) in S_N; hat-tuple arbitrary in S_N; delta = hat minus solution; delta phi(t) = phi(t, hatTheta_t, law) - phi(t, Theta_t, law); C depends on T, L only. A_i, B_i are defined in (3.2'), l.1715-1753.\n\nPassage l.1828-1837. Claim: for j < N and phi = b, sigma: E|dphi(t_j)|^2 <= C E(|dTheta_j| +\nW_2(P_Theta_j, P_hatTheta_j))^2 <= C(E|dX_j|^2 + E|dY_j|^2 + E|dZ_j|^2).\nCheck: Lipschitz a.s.; (a+b)^2 <= 2a^2 + 2b^2; W_2^2 <= E|dTheta_j|^2; |Theta|^2 is the sum of\nsquared component norms (l.789-791). C = C(L).\nMy expected judgment: holds as printed.\n",
+  "locked_at": "2026-11-13T16:29:42Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nLipschitz continuity, (a+b)^2 <= 2a^2 + 2b^2, W_2^2 <= E|dTheta_j|^2\nand |Theta|^2 = |X|^2 + |Y|^2 + |Z|^2 give the chain with C = 4L^2.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:09Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:30Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step)."
+ },
+ "submitted_at": "2026-11-13T16:33:30Z",
+ "issue_draft": null
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:rel-setup",
+  "kind": "step",
+  "name": "RSZ:sec3:rel-setup",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:rel-setup"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "4e13a3298fa9624324d007831bf442481255bc40aaa28a3113ee53a33d0dd069"
+  },
+  "source_sha256": {
+   "RSZ:sec3:rel-setup": "4e13a3298fa9624324d007831bf442481255bc40aaa28a3113ee53a33d0dd069"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:rel-setup (my interpretation)\n\nContext (my reading). Proof of Theorem 3.3 (reliability, l.2095-2353) under (H.1); N >= N0 of Prop. 2.1; hat-tuple in S_N arbitrary; bar-tuple (3.3) (l.2054-2070): barZ = hatZ, barM = hatM, barX_0 = hatX_0, barY_0 = hatY_0, increments of barX, barY given by the coefficients evaluated at hatTheta. (3.4) (l.2072-2088) rewrites E_pi through the bar-tuple; as printed its last term lacks the expectation sign.\n\nPassage l.2154-2175. Claim (setup): fix N >= N0, hat-tuple in S_N, a solution (X^pi, ...),\ngeneric C from (H.1); the auxiliary bar-tuple (3.3) is in S_N.\nCheck of membership: barZ = hatZ, barM = hatM fine. barX_{i+1} = barX_i + b(t_i, hatTheta_i, law)\ntau + sigma(t_i, hatTheta_i, law) dW_i must be F_{t_{i+1}}-measurable and square integrable.\nSquare integrability of sigma(.)dW_i uses E|s dW|^2 = tau E|s|^2, valid for s F_{t_i}-measurable;\nfor a general L^2 s and L^2 increment the product is only L^1. Measurability requires b, sigma\n(and f for barY) adapted at every argument, not stated in (H.1).\nNecessity: sigma = kappa x with kappa depending on a later increment makes barX_1 not\nF_{t_1}-measurable, so the bar-tuple is not in S_N.\nExistence of X^pi for N >= N0 from Theorem 2.5.\nMy expected judgment: holds only under the unstated adaptedness.\n",
+  "locked_at": "2026-11-13T16:29:43Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nThe setup (N >= N0, hat-tuple, solution X^pi by Theorem 2.5, generic C) is\nfine; the assertion that the auxiliary tuple (3.3) is in S_N needs b, sigma, f at hatTheta_i to be\nF_{t_i}-measurable: for adaptedness of barX, barY and for square integrability of\nsigma(t_i, hatTheta_i, .) dW_i (E|s dW|^2 = tau E|s|^2 needs s F_{t_i}-measurable; otherwise the\nproduct of two L^2 variables is only L^1).\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Without it barX_1 = hatX_0 + b(...) tau + sigma(...) dW_0 need not be F_{t_1}-measurable\n(take sigma = kappa x with kappa depending on dW_1), so the bar-tuple is not in S_N.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:11Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "ASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Without it barX_1 = hatX_0 + b(...) tau + sigma(...) dW_0 need not be F_{t_1}-measurable\n(take sigma = kappa x with kappa depending on dW_1), so the bar-tuple is not in S_N.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:35Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step). audit/READINGS.md row 13 agrees: coefficient adaptedness is used by the proofs but not stated in (H.1)."
+ },
+ "submitted_at": "2026-11-13T16:33:31Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:sec3:rel-setup: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:sec3:rel-setup` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Without it barX_1 = hatX_0 + b(...) tau + sigma(...) dW_0 need not be F_{t_1}-measurable\n(take sigma = kappa x with kappa depending on dW_1), so the bar-tuple is not in S_N."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:dp_n>m",
+  "kind": "step",
+  "name": "RSZ:eq:dp_n>m",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:dp_n>m"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "de1652fa31a2fe50fe82cba61c8937a49fe5f084f21d6b85c054997d59ff6cf4"
+  },
+  "source_sha256": {
+   "RSZ:eq:dp_n>m": "de1652fa31a2fe50fe82cba61c8937a49fe5f084f21d6b85c054997d59ff6cf4"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Lemma 2.4: the linear BSDeltaE p_N = eta, Delta p_i = -[P_{i+1}(-b1 K p_i + tilde phi_i) + gamma_i]tau + q_i dW_i + Delta m_i with m_0 = 0, E_i Delta m = 0, E_i[Delta m dW^*] = 0, has a solution by backward induction and Kunita-Watanabe. My check: (I + b1 tau P_{i+1}K)p_i = E_i p_{i+1} + (P_{i+1}tilde phi + gamma)tau determines p_i (invertible); q_i = E_i[p_{i+1} dW^*]/tau and the remainder is Delta m_i. Holds.\n",
+  "locked_at": "2026-11-13T16:33:35Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Lemma 2.4: the linear BSDeltaE p_N = eta, Delta p_i = -[P_{i+1}(-b1 K p_i + tilde phi_i) + gamma_i]tau + q_i dW_i + Delta m_i with m_0 = 0, E_i Delta m = 0, E_i[Delta m dW^*] = 0, has a solution by backward induction and Kunita-Watanabe. My check: (I + b1 tau P_{i+1}K)p_i = E_i p_{i+1} + (P_{i+1}tilde phi + gamma)tau determines p_i (invertible); q_i = E_i[p_{i+1} dW^*]/tau and the remainder is Delta m_i. Holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:54Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:39Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:37Z",
+ "issue_draft": null
+}

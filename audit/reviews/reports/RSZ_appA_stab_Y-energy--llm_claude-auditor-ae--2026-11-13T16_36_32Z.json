@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:appA:stab:Y-energy",
+  "kind": "step",
+  "name": "RSZ:appA:stab:Y-energy",
+  "lean": [],
+  "claims": [
+   "RSZ:appA:stab:Y-energy"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "9f476ebc0e2eded4b63417d874738d2750e4b3f856eb5d12225a018bf2f24d8b"
+  },
+  "source_sha256": {
+   "RSZ:appA:stab:Y-energy": "9f476ebc0e2eded4b63417d874738d2750e4b3f856eb5d12225a018bf2f24d8b"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Prop 2.2: taking expectations and 'the orthogonality between dM and W' gives E|dY_{i+1}|^2 - E|dY_i|^2 = E<2dY_i - F tau, -F tau> + E|dZ|^2 tau + E|Delta dM|^2, F = f^l - bar f^l + dgamma. My check: the terms <2dY_i - F tau, dZ dW + Delta dM> and <dZ dW + Delta dM, -F tau> vanish in expectation only if F(t_i) is F_{t_i}-measurable (adaptedness of f and bar f); the orthogonality cited only handles <Delta dM, dZ dW>. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds.\n",
+  "locked_at": "2026-11-13T16:33:31Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Prop 2.2: taking expectations and 'the orthogonality between dM and W' gives E|dY_{i+1}|^2 - E|dY_i|^2 = E<2dY_i - F tau, -F tau> + E|dZ|^2 tau + E|Delta dM|^2, F = f^l - bar f^l + dgamma. My check: the terms <2dY_i - F tau, dZ dW + Delta dM> and <dZ dW + Delta dM, -F tau> vanish in expectation only if F(t_i) is F_{t_i}-measurable (adaptedness of f and bar f); the orthogonality cited only handles <Delta dM, dZ dW>. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:49Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "Assumption-dependent. The vanishing of E<F tau, dZ dW + Delta dM> needs F = f^l(t_i) - bar f^l(t_i) + dgamma_i to be F_{t_i}-measurable, i.e. adaptedness of f and of the perturbed bar f in omega, which (H.1) does not state; the text cites only the orthogonality of dM and W. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:25Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds. The project's reading list (row 13) records the same point at the level of (H.1): coefficient adaptedness in omega is used by the proofs but not stated, and is kept as a separate added hypothesis. I agree; this review locates where in the printed proof it is used."
+ },
+ "submitted_at": "2026-11-13T16:36:32Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:appA:stab:Y-energy: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:appA:stab:Y-energy` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nAssumption-dependent. The vanishing of E<F tau, dZ dW + Delta dM> needs F = f^l(t_i) - bar f^l(t_i) + dgamma_i to be F_{t_i}-measurable, i.e. adaptedness of f and of the perturbed bar f in omega, which (H.1) does not state; the text cites only the orthogonality of dM and W. The step needs that the coefficient values at time t_i, evaluated at F_{t_i}-measurable arguments, are themselves F_{t_i}-measurable (adaptedness of the random coefficients in omega). (H.1) only says the coefficients are measurable and that their values at the zero argument lie in M^2; the proof invokes 'adaptedness of the coefficients' as if granted, but no hypothesis of the paper states it (for the perturbed generator of Lemma A.2 / Prop 2.2 only (H.1(3)) is assumed). Without it the step fails: with d=1 and sigma(omega,t_j,x,...) = x*sign(Delta W_j(omega)) (Lipschitz with L=1, sigma(.,.,0,delta_0)=0 in M^2), the cross terms E[sigma_j dW_j sigma_k dW_k] no longer vanish and E|sum_j c sign(dW_j) dW_j|^2 ~ 2NTc^2/pi while sum_j E|c sign(dW_j)|^2 tau = Tc^2 (Monte Carlo in numerics/checks.py, item 1). With adaptedness added as a standing assumption the step holds."
+ }
+}

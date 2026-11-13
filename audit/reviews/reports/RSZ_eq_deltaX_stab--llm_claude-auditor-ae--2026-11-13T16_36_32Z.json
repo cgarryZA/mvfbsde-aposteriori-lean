@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:deltaX_stab",
+  "kind": "step",
+  "name": "RSZ:eq:deltaX_stab",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:deltaX_stab"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "b09e403fb77835b5a768067f941cacae7a989eee1c8c9536e6ef53b2da0b80c3"
+  },
+  "source_sha256": {
+   "RSZ:eq:deltaX_stab": "b09e403fb77835b5a768067f941cacae7a989eee1c8c9536e6ef53b2da0b80c3"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Prop 2.2, (eq:deltaX_stab): with Lipschitz of b, sigma, W_2 bound, discrete Gronwall (Lemma A.1) and dX_0 = dxi_0: sup_i E|dX_i|^2 <= C(E|dxi_0|^2 + sum E[|dY|^2+|dZ|^2]tau + sum E[|l0(hat b-bar b)+dphi|^2+|l0(hat sigma-bar sigma)+dpsi|^2]tau), C from (H.1). My check: |db^l|^2, |dsigma^l|^2 <= C|dTheta|^2 in expectation; Gronwall with y_n = E|dX_n|^2, g_k = C tau gives the bound with e^{CT}. Given the previous display it holds.\n",
+  "locked_at": "2026-11-13T16:33:31Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Prop 2.2, (eq:deltaX_stab): with Lipschitz of b, sigma, W_2 bound, discrete Gronwall (Lemma A.1) and dX_0 = dxi_0: sup_i E|dX_i|^2 <= C(E|dxi_0|^2 + sum E[|dY|^2+|dZ|^2]tau + sum E[|l0(hat b-bar b)+dphi|^2+|l0(hat sigma-bar sigma)+dpsi|^2]tau), C from (H.1). My check: |db^l|^2, |dsigma^l|^2 <= C|dTheta|^2 in expectation; Gronwall with y_n = E|dX_n|^2, g_k = C tau gives the bound with e^{CT}. Given the previous display it holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:49Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:24Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:32Z",
+ "issue_draft": null
+}

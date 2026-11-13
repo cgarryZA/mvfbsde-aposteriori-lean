@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:eff-conclusion",
+  "kind": "step",
+  "name": "RSZ:sec3:eff-conclusion",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:eff-conclusion"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "87ea7031132082eb4891cd74e7441862d79fc3b15cd57be45baf582b16ad06bf"
+  },
+  "source_sha256": {
+   "RSZ:sec3:eff-conclusion": "87ea7031132082eb4891cd74e7441862d79fc3b15cd57be45baf582b16ad06bf"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:eff-conclusion (my interpretation)\n\nContext (my reading). Proof of Theorem 3.1 (efficiency, l.1645-2044), hypothesis only (H.1(2)) (Lipschitz) and existence of a solution (X,Y,Z,M) in S_N; hat-tuple arbitrary in S_N; delta = hat minus solution; delta phi(t) = phi(t, hatTheta_t, law) - phi(t, Theta_t, law); C depends on T, L only. A_i, B_i are defined in (3.2'), l.1715-1753.\n\nPassage l.2023-2025. Claim: (3.5), (3.6), (3.7) give Theorem 3.1.\nCheck: (3.5) E_pi <= C(max E|dX|^2 + max E|dY|^2 + max_i(E|A_i|^2 + E|B_i|^2)); (3.6), (3.7)\nbound E|A_i|^2, E|B_i|^2 by C(max E(|dX|^2+|dY|^2) + sum E|dZ|^2 tau + E|dM_N|^2), which is C times\nthe LHS of Theorem 3.1. So LHS >= E_pi / C with C(T,L).\nMy expected judgment: holds as printed (the combination); (3.6) itself inherits the adaptedness\npremise of eff-A-isometry/covariance.\n",
+  "locked_at": "2026-11-13T16:29:41Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\n(3.5) with (3.6) and (3.7) gives E_pi <= C(max E(|dX|^2 + |dY|^2) +\nsum E|dZ|^2 tau + E|dM_N|^2), i.e. Theorem 3.1 with C(T,L). The combination holds; (3.6) inherits\nthe adaptedness premise recorded on eff-A-isometry and eff-A-covariance.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:11Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:34Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step)."
+ },
+ "submitted_at": "2026-11-13T16:33:31Z",
+ "issue_draft": null
+}

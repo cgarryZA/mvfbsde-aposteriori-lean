@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec4:cor43-step-membership",
+  "kind": "step",
+  "name": "RSZ:sec4:cor43-step-membership",
+  "lean": [],
+  "claims": [
+   "RSZ:sec4:cor43-step-membership"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "317c281268f3a6b204b41902d9722eb8fa5a1ea9a55ebb2de6528a448a444644"
+  },
+  "source_sha256": {
+   "RSZ:sec4:cor43-step-membership": "317c281268f3a6b204b41902d9722eb8fa5a1ea9a55ebb2de6528a448a444644"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec4:cor43-step-membership (my interpretation)\n\nContext (my reading). Section 4: W a d-dimensional Brownian motion, F the augmented filtration of W and F_0; (H.1) and (H.2) (modulus omega-bar, l.2418-2429); (X,Y,Z) the solution of the continuous MV-FBSDE (1.1); err (4.2) l.2486-2512 (max over i<N and t in [t_i,t_{i+1}] of E|X_t - hatX_i|^2 + E|Y_t - hatY_i|^2, plus sum of E int |Z_t - hatZ_i|^2 dt; note: hatX_N, hatY_N never enter err), err_pi (4.3) (max over i in {0..N}, so it includes hatX_N, hatY_N; with barZ_i = (1/tau) E_i int Z), R_pi (4.4'), Theorem 4.2 (l.2725-2771) with (4.4) err <= C(om^2 + R + E_pi) and (4.5) E_pi <= C(om^2 + R + err), both also with err_pi. hat-triple in S^0_N.\n\nPassage l.3131-3138 (identical text for the three cor43 units; this one by its id: membership).\nClaim: linear growth of (y_0, z_i), (H.1(2)), (H.1(3)) and (4.6) imply (hatX^{y,z}, hatY^{y,z},\nhatZ^{y,z}) in S^0_N.\nCheck by induction: square integrability from linear growth, Lipschitz, integrability at zero\nand E|s dW_i|^2 = tau E|s|^2 (for s F_{t_i}-measurable); adaptedness: hatX_{i+1} contains\nb(t_i, hatTheta_i, law) and sigma(t_i, ...) dW_i, F_{t_{i+1}}-measurable only if b, sigma are\nadapted at every argument (not in (H.1)); hatZ_N (value at T) is not specified by (4.6) and may\nbe set to 0. M^2 read as pointwise square integrable at grid times.\nMy expected judgment: holds only under the unstated adaptedness; trivial gap for hatZ_N.\n",
+  "locked_at": "2026-11-13T16:29:44Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nBy induction, linear growth of y_0, z_i, Lipschitz continuity and\nintegrability at zero give square integrability of each hatX_i, hatY_i, hatZ_i, provided the\ncoefficient values at hatTheta_i are F_{t_i}-measurable (also needed for E|s dW_i|^2 = tau E|s|^2).\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Without it hatX_{i+1} need not be F_{t_{i+1}}-measurable. Minor: (4.6) does not define\nhatZ_N (the value at T); any choice, e.g. 0, gives an element of S^0_N, and nothing depends on it.\nI read M^2 as square integrable at each grid time.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:15Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "ASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Without it hatX_{i+1} need not be F_{t_{i+1}}-measurable. Minor: (4.6) does not define\nhatZ_N (the value at T); any choice, e.g. 0, gives an element of S^0_N, and nothing depends on it.\nI read M^2 as square integrable at each grid time.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:47Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step). audit/READINGS.md row 13 agrees: coefficient adaptedness is used by the proofs but not stated in (H.1)."
+ },
+ "submitted_at": "2026-11-13T16:33:36Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:sec4:cor43-step-membership: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:sec4:cor43-step-membership` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nASSUMPTION-DEPENDENT. The step holds if the coefficients b, sigma, f are adapted at every argument (omega -> phi(omega, t, x, y, z, mu) F_t-measurable for each fixed t, x, y, z, mu, or progressively measurable). The paper uses this (l.1785 names 'the adaptedness of coefficients') but (H.1) does not state it: (H.1) gives joint measurability and adaptedness only at the argument (0, delta_0). Without it hatX_{i+1} need not be F_{t_{i+1}}-measurable. Minor: (4.6) does not define\nhatZ_N (the value at T); any choice, e.g. 0, gives an element of S^0_N, and nothing depends on it.\nI read M^2 as square integrable at each grid time."
+ }
+}

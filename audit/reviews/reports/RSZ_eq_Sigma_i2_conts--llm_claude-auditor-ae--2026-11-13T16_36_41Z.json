@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:Sigma_i2_conts",
+  "kind": "step",
+  "name": "Equation (A.24)",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:Sigma_i2_conts"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "a258d6f34b03937d868e0df9cf6c8fd44a2e832d47d263d4d567daf2b3b01b84"
+  },
+  "source_sha256": {
+   "RSZ:eq:Sigma_i2_conts": "a258d6f34b03937d868e0df9cf6c8fd44a2e832d47d263d4d567daf2b3b01b84"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Lemma A.3, (eq:Sigma_i2_conts): Hoelder (|int u|^2 <= tau int |u|^2), E int <Z_t - barZ_i, dZ_i>dt = 0, Lipschitz and (H.2) give Sigma_{i,2} <= (tau^{1/2}/4) E int |G(b - bar b)|^2 + tau^{1/2} E[int(|Z - barZ|^2 + |dZ_i|^2) + |Delta M^pi|^2] <= C tau^{1/2}(omega^2 tau + E int|Theta - barTheta|^2 + E|dZ|^2 tau + E|Delta M|^2). My check: dZ_i = barZ_i - Z^pi_i is F_{t_i}-measurable (no coefficient assumption), so the Pythagoras split is exact. Holds.\n",
+  "locked_at": "2026-11-13T16:33:39Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Lemma A.3, (eq:Sigma_i2_conts): Hoelder (|int u|^2 <= tau int |u|^2), E int <Z_t - barZ_i, dZ_i>dt = 0, Lipschitz and (H.2) give Sigma_{i,2} <= (tau^{1/2}/4) E int |G(b - bar b)|^2 + tau^{1/2} E[int(|Z - barZ|^2 + |dZ_i|^2) + |Delta M^pi|^2] <= C tau^{1/2}(omega^2 tau + E int|Theta - barTheta|^2 + E|dZ|^2 tau + E|Delta M|^2). My check: dZ_i = barZ_i - Z^pi_i is F_{t_i}-measurable (no coefficient assumption), so the Pythagoras split is exact. Holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:57Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:49Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:41Z",
+ "issue_draft": null
+}

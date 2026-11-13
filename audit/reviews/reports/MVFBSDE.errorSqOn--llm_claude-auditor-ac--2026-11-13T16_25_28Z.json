@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.errorSqOn",
+  "kind": "def",
+  "name": "MVFBSDE.errorSqOn",
+  "lean": [
+   "MVFBSDE.errorSqOn"
+  ],
+  "claims": [
+   "RSZ:intro:footnote-nonuniform"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "8a3f44a305707607c6f53905a9fe4e63",
+  "fingerprint": "pl-fp-v1:a2a34155965079d6d2a18395e6d35a566a32cfcb544de51306b3953856c10b6f",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ac",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ac",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "My interpretation (reviewer's own). The only passage is the footnote at line 776-778 of arXiv v3:\nthe paper works on a uniform grid for notational simplicity and asserts \"similar results are valid\nfor nonuniform time-steps\". The paper prints no non-uniform object; the intended reading is the\nuniform object of Sections 2-3 with tau_N = T/N replaced by the i-th step Delta_i = t_{i+1} - t_i\nof a partition 0 = t_0 < t_1 < ... < t_N = T. The introduction (lines 515-533) already writes the\nestimator with Delta_j on a general grid pi = {0 = t_0 < ... < t_N = T}, and line 684 says the\ndiscrete-only extra term is O(max_i Delta_i), which supports \"largest step small\" as the analogue\nof \"N >= N_0\".\nStanding setting (Sec. 1 Notation, Sec. 2): T > 0; complete probability space; filtration\nF = (F_t)_{t in [0,T]}; E_i = E[. | F_{t_i}]; Delta U_i = U_{i+1} - U_i for i < N; U_i = U_{t_i}.\nDimensions n, m, d; X in R^n, Y in R^m, Z in R^{m x d}, M in R^m; W in R^d.\n\nUnit: the squared error on a partition (left side of Theorems 3.1/3.2). Paper (uniform):\nmax_{i in 0..N} (E|Xh_i - X_i|^2 + E|Yh_i - Y_i|^2) + sum_{i=0}^{N-1} E|Zh_i - Z_i|^2 tau_N\n+ E|Mh_N - M_N|^2. Non-uniform: tau_N replaced by Delta_i inside the sum. The max of the sum of the\ntwo expectations (not the sum of separate maxima) over i = 0..N inclusive; Z sum excludes i = N;\nM only at N. Norms Euclidean / Frobenius.\n",
+  "locked_at": "2026-11-13T16:21:36Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Comparison (reviewer's own).\nValue: sup over i : Fin (N+1) of (E|dX_i|^2 + E|dY_i|^2) + sum over i : Fin N of E|dZ_i|^2 * step_i + E|dM_N|^2. Exactly the left side of Theorems 3.1/3.2 with tau_N -> Delta_i: the max of the sum, i = 0..N; Z sum over i < N; M at N only. Norms: Euclidean, Frobenius for Z (Mat with Euclidean norm).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:24:38Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices and why each is harmless:\n1. Values in [0, infinity] (lintegral of the squared extended norm) instead of real expectations: for L2 processes the values are the paper's finite numbers; for others the paper's quantity is undefined or infinite and infinity is the natural value. No totalisation to 0.\n2. Supremum over a finite nonempty index set = maximum.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T16:25:05Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-13T16:25:28Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.errorSqOn: faithful with representation choices (RSZ:intro:footnote-nonuniform)",
+  "body": "Review unit `def:MVFBSDE.errorSqOn`, verdict **faithful with representation choices**.\n\nRepresentation choices and why each is harmless:\n1. Values in [0, infinity] (lintegral of the squared extended norm) instead of real expectations: for L2 processes the values are the paper's finite numbers; for others the paper's quantity is undefined or infinite and infinity is the natural value. No totalisation to 0.\n2. Supremum over a finite nonempty index set = maximum."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec4:thm42-step-A3",
+  "kind": "step",
+  "name": "RSZ:sec4:thm42-step-A3",
+  "lean": [],
+  "claims": [
+   "RSZ:sec4:thm42-step-A3"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "f66b164023809e186dcc324105665ab1af340b0a8bfef93256a273626a4dff4c"
+  },
+  "source_sha256": {
+   "RSZ:sec4:thm42-step-A3": "f66b164023809e186dcc324105665ab1af340b0a8bfef93256a273626a4dff4c"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec4:thm42-step-A3 (my interpretation)\n\nContext (my reading). Section 4: W a d-dimensional Brownian motion, F the augmented filtration of W and F_0; (H.1) and (H.2) (modulus omega-bar, l.2418-2429); (X,Y,Z) the solution of the continuous MV-FBSDE (1.1); err (4.2) l.2486-2512 (max over i<N and t in [t_i,t_{i+1}] of E|X_t - hatX_i|^2 + E|Y_t - hatY_i|^2, plus sum of E int |Z_t - hatZ_i|^2 dt; note: hatX_N, hatY_N never enter err), err_pi (4.3) (max over i in {0..N}, so it includes hatX_N, hatY_N; with barZ_i = (1/tau) E_i int Z), R_pi (4.4'), Theorem 4.2 (l.2725-2771) with (4.4) err <= C(om^2 + R + E_pi) and (4.5) E_pi <= C(om^2 + R + err), both also with err_pi. hat-triple in S^0_N.\n\nPassage l.2960-2965. Claim: <= C(om(tau)^2 + R_pi + err).\nCheck: sum int om^2 = T om^2; sum_{j<N} int E|Theta_t - hatTheta_j|^2 dt <= T max_j max_t\n(E|X_t - hatX_j|^2 + E|Y_t - hatY_j|^2) + sum E int |Z_t - hatZ_j|^2 <= (T+1) err. R_pi not even\nneeded. Only hatTheta_j for j < N enters.\nMy expected judgment: holds as printed.\n",
+  "locked_at": "2026-11-13T16:29:45Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nsum int omega^2 = T omega^2; sum_{j<N} int E|Theta_t - hatTheta_j|^2 dt <=\n(T + 1) err (only hatTheta_j for j < N enter). R_pi is not even needed.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:14Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:44Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step)."
+ },
+ "submitted_at": "2026-11-13T16:33:35Z",
+ "issue_draft": null
+}

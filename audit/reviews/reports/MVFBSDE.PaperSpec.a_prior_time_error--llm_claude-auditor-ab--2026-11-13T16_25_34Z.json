@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.a_prior_time_error",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.a_prior_time_error",
+  "lean": [
+   "MVFBSDE.PaperSpec.a_prior_time_error"
+  ],
+  "claims": [
+   "RSZ:lemma:a_prior_time_error"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba13bfc8cf72226ce78",
+  "fingerprint": "pl-fp-v1:8f9ed7ee4b5972b4333e0cddd94f8efab3fd74c0716bc8c1019e3d7957cac84e",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:lemma:a_prior_time_error": "ed447a8c0fb29c13a2b92ae8ff94e0b95b49983c16ab158761c68be76345d4e8"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ab",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ab",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading (my interpretation): Lemma A.3 (arXiv v3)\n\nSetting: Section 4 setting: W d-dim Brownian motion, F augmented filtration of W and an\nindependent F_0, generator (b,sigma,f,g) (possibly random) satisfying (H.1) (constants\nG full rank m x n, alpha, beta_1, beta_2 >= 0 with the sign conditions, L) and (H.2) (time\nmodulus omegabar: increasing, [0,inf] -> [0,inf], vanishing and continuous at 0, uniform in\n(x,y,z,mu), a.s.). (X,Y,Z) in M^2 the (unique) solution of the continuous MV-FBSDE\n(eq:fbsde_conts_intro). N in N arbitrary (no \"N large\"), tau_N = T/N, t_i = i tau_N.\nZbar_i = (1/tau_N) E_i[int_{t_i}^{t_{i+1}} Z_s ds] for i < N (its cadlag extension only\nmatters at grid points). (X^pi,Y^pi,Z^pi,M^pi) in S_N any solution of (eq:MV-fbsde_exp) on\npi_N driven by the Brownian increments (M^pi a grid martingale, M_0 = 0, strongly orthogonal\nto W). dX = X - X^pi, dY = Y - Y^pi, dZ_i = Zbar_i - Z^pi_i (at grid points).\n\nConclusion: for all eps_1, eps_2 > 0,\n  alpha E|G dX_N|^2 + sum_{i<N} E[ beta_2 |G dX_i|^2 + beta_1 (|G^* dY_i|^2 + |G^* dZ_i|^2) ] tau_N\n  <= sum_{i<N} E[ eps_1 (|dY_i|^2 + |dZ_i|^2) + eps_2 |dX_i|^2 ] tau_N\n     + C ( omegabar(tau_N)^2 + R_pi(X,Y,Z) )\n     + C tau_N^{1/2} ( sum_{i<N} E[|dX_i|^2 + |dY_i|^2 + |dZ_i|^2] tau_N + E|M^pi_N|^2 ).\n(The \"%\\\\ %&\\quad\" in the source only removes a line break; the C(omegabar^2 + R_pi) term is\nprinted.) R_pi(X,Y,Z) = max_{i<N} sup_{t in [t_i,t_{i+1}]} (E|X_t - X_i|^2 + E|Y_t - Y_i|^2)\n  + sum_i E int_{t_i}^{t_{i+1}} |Z_t - Zbar_i|^2 dt.\n\nQuantifiers: for all eps_1, eps_2 > 0 there is C, depending ONLY on eps_1, eps_2 and the\nconstants of (H.1) -- T, alpha, beta_1, beta_2, L, G (Remark 3.? on constant dependence:\nspectral norms of G and its pseudo-inverses, not the dimensions) -- such that for every N,\nevery such setting with those constants (any xi_0, any generator, any omegabar) and every\nsolution, the inequality holds. So C must come before N, before the solution, before\nomegabar and the generator; it is the same C in both C-terms. The weakest acceptable form:\nforall eps1 eps2 >0, exists C, forall N and data. A Lean form with C chosen after N or after\nthe generator/solution would be weaker (mismatch on quantifier order). Allowing C to depend on\nT and on G is fine; allowing dependence on omegabar, xi_0, N or the dimensions of\nspecific data is not.\nAmbiguities: whether \"constants in (H.1)\" includes T and the dimensions (T yes, it is fixed in\n(H.1); Remark says no explicit dimension dependence). Norms: |.| Euclidean/Frobenius.\n",
+  "locked_at": "2026-11-13T16:21:28Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Lean (a_prior_time_error, \"as printed\"): for all n,m>0, T>0, G, alpha, beta_1, beta_2, L and\neps_1, eps_2>0 there is C>0 such that for every d>0, every Brownian setting (Section 4\nfiltration), xi_0, generator with (H.1) for exactly these constants, every modulus rho with\n(H.2), every N>=1, every solution (X,Y,Z) of (1.1) (X,Y in M^2, Z and sigma(Theta) Ito\nintegrands, b, f a.s. integrable, both equations a.s. for each t) and every solution u in S_N\nof (2.1) driven by the Brownian grid values: AprioriTimeErrorBound holds.\n\nMatch with my reading: hypotheses (H.1)-(H.2), the continuous solution, Zbar, the discrete\nsolution in S_N, delta's at grid points, for all N (no \"N large\"), for all eps>0. Quantifier\norder: C after eps and the (H.1) constants (T, G, alpha, beta_1, beta_2, L) and before the\ndata, omegabar, N and the solutions -- exactly \"C depending only on eps_1, eps_2 and the\nconstants in (H.1)\". C is also uniform in d (only n, m enter, through the type of G), which\nis stronger than the weakest reading and consistent with the paper's remark that its\nconstants do not depend explicitly on the dimensions. The bound itself is reviewed in the\ndefinition unit and matches. \"The solution\" of (1.1) read as any solution (unique anyway).\nNo adaptedness hypothesis: literal (H.1).\nVerdict: faithful with representation choices, coverage full.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:24:52Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices:\n1. C uniform in d (and in N, the generator, xi_0, omegabar): \"depending only on eps_1, eps_2\n   and the constants in (H.1)\"; independence of d is stronger than the weakest reading\n   (should d count as a constant of (H.1)) and matches the paper's remark on dimensions.\n2. N >= 1 for N in the paper's naturals; \"the solution\" of (1.1) as any solution.\n3. omegabar as a monotone map [0,inf] -> [0,inf] (ENNReal), inequality in [0,inf]: all terms\n   are nonnegative, so it is equivalent to the real inequality.\n4. Zbar's cadlag extension is not modelled: only its grid values enter the lemma.\n5. M^pi a grid martingale (discrete time), as S_N is a space of processes on pi_N.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T16:25:04Z",
+  "disagreements": "No author review is recorded for this unit. Against audit/READINGS.md: none. The constant's\nplacement (after eps and the (H.1) constants, before d and the data) matches the printed\n\"depending only on eps_1, eps_2 and the constants in (H.1)\", in the same way as row 40 reads\nLemma A.2."
+ },
+ "submitted_at": "2026-11-13T16:25:34Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.a_prior_time_error: faithful with representation choices (Lemma A.3)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.a_prior_time_error`, verdict **faithful with representation choices**.\n\nRepresentation choices:\n1. C uniform in d (and in N, the generator, xi_0, omegabar): \"depending only on eps_1, eps_2\n   and the constants in (H.1)\"; independence of d is stronger than the weakest reading\n   (should d count as a constant of (H.1)) and matches the paper's remark on dimensions.\n2. N >= 1 for N in the paper's naturals; \"the solution\" of (1.1) as any solution.\n3. omegabar as a monotone map [0,inf] -> [0,inf] (ENNReal), inequality in [0,inf]: all terms\n   are nonnegative, so it is equivalent to the real inequality.\n4. Zbar's cadlag extension is not modelled: only its grid values enter the lemma.\n5. M^pi a grid martingale (discrete time), as S_N is a space of processes on pi_N."
+ }
+}

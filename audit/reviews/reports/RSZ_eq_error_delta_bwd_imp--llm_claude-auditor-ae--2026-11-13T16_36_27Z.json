@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:eq:error_delta_bwd_imp",
+  "kind": "step",
+  "name": "RSZ:eq:error_delta_bwd_imp",
+  "lean": [],
+  "claims": [
+   "RSZ:eq:error_delta_bwd_imp"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "01b56befda9defed03330a6dbb9498f533246c6c5347644c9bd741f2b09791b6"
+  },
+  "source_sha256": {
+   "RSZ:eq:error_delta_bwd_imp": "01b56befda9defed03330a6dbb9498f533246c6c5347644c9bd741f2b09791b6"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Theorem 3.1 (efficiency), display (eq:error_delta_bwd_imp). Context: (X,Y,Z,M) solves (2.1) in S_N, hat-tuple arbitrary in S_N, delta = hat - true. Claim: summing (2.1) over i and inserting in the estimator (3.1), E_pi equals E|dX_0|^2 + E|dY_N - (g(hatX_N)-g(X_N))|^2 + max_i E|A_i|^2 + max_i [|B_i|^2], A_i, B_i the summed residual differences; uses dM_0=0. My check: with X_0=xi_0, Y_N=g(X_N), M_0=hatM_0=0 the identity holds term by term once the last term carries an expectation. As printed the last max has no expectation (the definition (3.1) has one): read literally the right side is a random variable and the equality fails. Typographical; repaired by inserting E.\n",
+  "locked_at": "2026-11-13T16:33:26Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Theorem 3.1 (efficiency), display (eq:error_delta_bwd_imp). Context: (X,Y,Z,M) solves (2.1) in S_N, hat-tuple arbitrary in S_N, delta = hat - true. Claim: summing (2.1) over i and inserting in the estimator (3.1), E_pi equals E|dX_0|^2 + E|dY_N - (g(hatX_N)-g(X_N))|^2 + max_i E|A_i|^2 + max_i [|B_i|^2], A_i, B_i the summed residual differences; uses dM_0=0. My check: with X_0=xi_0, Y_N=g(X_N), M_0=hatM_0=0 the identity holds term by term once the last term carries an expectation. As printed the last max has no expectation (the definition (3.1) has one): read literally the right side is a random variable and the equality fails. Typographical; repaired by inserting E.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:44Z"
+ },
+ "verdict": {
+  "group": "problem",
+  "value": "false as printed",
+  "detail": "Typographical. The last term is printed as max_i [|B_i|^2] without the expectation that the estimator (3.1) carries, so the displayed equality equates a number with a random variable and is false read literally. Repair: max_i E[|B_i|^2]. With the repair the identity holds: X_0 = xi_0, Y_N = g(X_N,P_{X_N}), and summing (2.1) gives the residuals of the true solution equal to 0; M_0 = hatM_0 = 0 turns hatM_{i+1} - (M_{i+1}-M_0) into sum_j Delta(dM)_j.\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:09Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:27Z",
+ "issue_draft": {
+  "kind": "finding on a proof step",
+  "title": "RSZ:eq:error_delta_bwd_imp: false as printed",
+  "body": "Review unit `step:RSZ:eq:error_delta_bwd_imp` (a proof step, not the statement of its result), verdict **false as printed**.\n\nTypographical. The last term is printed as max_i [|B_i|^2] without the expectation that the estimator (3.1) carries, so the displayed equality equates a number with a random variable and is false read literally. Repair: max_i E[|B_i|^2]. With the repair the identity holds: X_0 = xi_0, Y_N = g(X_N,P_{X_N}), and summing (2.1) gives the residuals of the true solution equal to 0; M_0 = hatM_0 = 0 turns hatM_{i+1} - (M_{i+1}-M_0) into sum_j Delta(dM)_j."
+ }
+}

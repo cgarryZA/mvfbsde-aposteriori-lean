@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:appA:stab:case1-lemmaA2",
+  "kind": "step",
+  "name": "RSZ:appA:stab:case1-lemmaA2",
+  "lean": [],
+  "claims": [
+   "RSZ:appA:stab:case1-lemmaA2"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "10119e41e5a814d9b28fde028c8d659b0cad0b9c625950781a05dbff6836d7e7"
+  },
+  "source_sha256": {
+   "RSZ:appA:stab:case1-lemmaA2": "10119e41e5a814d9b28fde028c8d659b0cad0b9c625950781a05dbff6836d7e7"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Prop 2.2, case 1: norm equivalence and Lemma A.2 with eps3 = beta1/2 give, for all eps1, eps2 > 0, sum E[|dY|^2+|dZ|^2]tau <= eps1 E|G^*dY_0|^2 + (C/eps1)E|dxi|^2 + eps2 E|GdX_N|^2 + (C/eps2) g-pert + sum E[eps2|GdX|^2 + C(1/eps2 + tau) f-pert + C((1+tau) b-pert + sigma-pert)]tau + C sum E|dTheta|^2 tau^2. My check: subtract eps3 terms, drop the nonnegative alpha- and beta2-terms, divide by beta1 c^2/2, rename eps1, eps2 (scaling only); valid for all eps1, eps2 > 0. Holds.\n",
+  "locked_at": "2026-11-13T16:33:33Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Prop 2.2, case 1: norm equivalence and Lemma A.2 with eps3 = beta1/2 give, for all eps1, eps2 > 0, sum E[|dY|^2+|dZ|^2]tau <= eps1 E|G^*dY_0|^2 + (C/eps1)E|dxi|^2 + eps2 E|GdX_N|^2 + (C/eps2) g-pert + sum E[eps2|GdX|^2 + C(1/eps2 + tau) f-pert + C((1+tau) b-pert + sigma-pert)]tau + C sum E|dTheta|^2 tau^2. My check: subtract eps3 terms, drop the nonnegative alpha- and beta2-terms, divide by beta1 c^2/2, rename eps1, eps2 (scaling only); valid for all eps1, eps2 > 0. Holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:51Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:31Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:34Z",
+ "issue_draft": null
+}

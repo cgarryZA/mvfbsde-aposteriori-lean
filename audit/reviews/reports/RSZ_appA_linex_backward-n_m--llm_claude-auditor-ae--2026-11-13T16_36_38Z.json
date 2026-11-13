@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:appA:linex:backward-n>m",
+  "kind": "step",
+  "name": "RSZ:appA:linex:backward-n>m",
+  "lean": [],
+  "claims": [
+   "RSZ:appA:linex:backward-n>m"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "ce1353b3661604abfc094040ead2fe9a9f450aa635165ee2dbced246af916d28"
+  },
+  "source_sha256": {
+   "RSZ:appA:linex:backward-n>m": "ce1353b3661604abfc094040ead2fe9a9f450aa635165ee2dbced246af916d28"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Lemma 2.4: substituting the Riccati, p and X recursions shows the backward equation Delta tildeY = -(b2 tildeX + gamma)tau + tildeZ dW + Delta tildeM. My check: tau-terms cancel to -b2 X - gamma; dW-terms give (I + b1 P_{i+1}K)tildeZ = P_{i+1}tilde psi + q, i.e. the chosen tildeZ. Holds.\n",
+  "locked_at": "2026-11-13T16:33:36Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Lemma 2.4: substituting the Riccati, p and X recursions shows the backward equation Delta tildeY = -(b2 tildeX + gamma)tau + tildeZ dW + Delta tildeM. My check: tau-terms cancel to -b2 X - gamma; dW-terms give (I + b1 P_{i+1}K)tildeZ = P_{i+1}tilde psi + q, i.e. the chosen tildeZ. Holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:54Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:41Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:38Z",
+ "issue_draft": null
+}

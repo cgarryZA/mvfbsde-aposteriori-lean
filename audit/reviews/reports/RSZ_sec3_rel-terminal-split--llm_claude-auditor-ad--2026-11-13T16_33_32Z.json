@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:rel-terminal-split",
+  "kind": "step",
+  "name": "RSZ:sec3:rel-terminal-split",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:rel-terminal-split"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "c3e1f7da7c7139add7f3d3d5190d9c410c70df69c1f1743d1d454551cea42bc5"
+  },
+  "source_sha256": {
+   "RSZ:sec3:rel-terminal-split": "c3e1f7da7c7139add7f3d3d5190d9c410c70df69c1f1743d1d454551cea42bc5"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:rel-terminal-split (my interpretation)\n\nContext (my reading). Proof of Theorem 3.3 (reliability, l.2095-2353) under (H.1); N >= N0 of Prop. 2.1; hat-tuple in S_N arbitrary; bar-tuple (3.3) (l.2054-2070): barZ = hatZ, barM = hatM, barX_0 = hatX_0, barY_0 = hatY_0, increments of barX, barY given by the coefficients evaluated at hatTheta. (3.4) (l.2072-2088) rewrites E_pi through the bar-tuple; as printed its last term lacks the expectation sign.\n\nPassage l.2270-2290. Claim: the previous bound <= C(E|xi_0 - hatX_0|^2 + E(|g(barX_N) -\ng(hatX_N)|^2 + |g(hatX_N) - hatY_N|^2 + |hatY_N - barY_N|^2) + sup_{i<N}(E|barX_{i+1} -\nhatX_{i+1}|^2 + E|barY_{i+1} - hatY_{i+1}|^2)) <= C E_pi.\nCheck: three-term split; index shift valid because the i = 0 terms vanish (barX_0 = hatX_0,\nbarY_0 = hatY_0). Last inequality: E|g(barX_N) - g(hatX_N)|^2 <= 4L^2 E|barX_N - hatX_N|^2 <=\n4L^2 max term of (3.4); the other terms are terms of (3.4) (index N - 1 for hatY_N - barY_N).\nMy expected judgment: holds as printed.\n",
+  "locked_at": "2026-11-13T16:29:43Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nThree-term split of g(barX_N) - barY_N; the index shift from i to\ni + 1 is valid because the i = 0 terms vanish; the last inequality bounds E|g(barX_N) - g(hatX_N)|^2\nby 4L^2 E|barX_N - hatX_N|^2 and every term by a term of (3.4).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:12Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:37Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step)."
+ },
+ "submitted_at": "2026-11-13T16:33:32Z",
+ "issue_draft": null
+}

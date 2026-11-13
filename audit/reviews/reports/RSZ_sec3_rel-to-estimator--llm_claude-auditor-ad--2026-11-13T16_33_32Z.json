@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:rel-to-estimator",
+  "kind": "step",
+  "name": "RSZ:sec3:rel-to-estimator",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:rel-to-estimator"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "7960cf28014991e6442c826005825aed0009558fa0c69cc65724db7d8e6dc95e"
+  },
+  "source_sha256": {
+   "RSZ:sec3:rel-to-estimator": "7960cf28014991e6442c826005825aed0009558fa0c69cc65724db7d8e6dc95e"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:rel-to-estimator (my interpretation)\n\nContext (my reading). Proof of Theorem 3.3 (reliability, l.2095-2353) under (H.1); N >= N0 of Prop. 2.1; hat-tuple in S_N arbitrary; bar-tuple (3.3) (l.2054-2070): barZ = hatZ, barM = hatM, barX_0 = hatX_0, barY_0 = hatY_0, increments of barX, barY given by the coefficients evaluated at hatTheta. (3.4) (l.2072-2088) rewrites E_pi through the bar-tuple; as printed its last term lacks the expectation sign.\n\nPassage l.2289-2295. Claim: the last line (<= C E_pi) used the equivalent form (3.4).\nCheck: (3.4) holds: hatX_{i+1} - barX_{i+1} is the third residual, hatY_{i+1} - barY_{i+1} the\nfourth (hatM_0 = 0). As printed (3.4)'s last term lacks the expectation (a random variable\ninside a deterministic identity): typesetting slip. The last line also needs Lipschitz of g\n(for g(barX_N) - g(hatX_N)), not cited in this sentence but cited before ('Lipschitz continuity\nof the generator').\nMy expected judgment: holds, with a gap (the missing expectation in (3.4); the Lipschitz use).\n",
+  "locked_at": "2026-11-13T16:29:43Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\n(3.4) is a correct rewriting of E_pi (hatX_{i+1} - barX_{i+1} and\nhatY_{i+1} - barY_{i+1} are the two residuals, using hatM_0 = 0), and with it the last line holds.\n\nGap (typesetting and citation, not mathematics): (3.4) as printed lacks the expectation in its\nlast term, so read literally it equates a number with a random variable; read with E it is right.\nThe last line also uses Lipschitz continuity of g to bound E|g(barX_N) - g(hatX_N)|^2, which this\nsentence does not cite (the earlier 'Lipschitz continuity of the generator' covers it).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:12Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds, with a gap in the argument",
+  "detail": "Gap (typesetting and citation, not mathematics): (3.4) as printed lacks the expectation in its\nlast term, so read literally it equates a number with a random variable; read with E it is right.\nThe last line also uses Lipschitz continuity of g to bound E|g(barX_N) - g(hatX_N)|^2, which this\nsentence does not cite (the earlier 'Lipschitz continuity of the generator' covers it).\n"
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:38Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step). audit/READINGS.md does not mention the missing expectation sign in (3.4) / the residual identity; not a disagreement."
+ },
+ "submitted_at": "2026-11-13T16:33:32Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "RSZ:sec3:rel-to-estimator: holds, with a gap in the argument",
+  "body": "Review unit `step:RSZ:sec3:rel-to-estimator` (a proof step, not the statement of its result), verdict **holds, with a gap in the argument**.\n\nGap (typesetting and citation, not mathematics): (3.4) as printed lacks the expectation in its\nlast term, so read literally it equates a number with a random variable; read with E it is right.\nThe last line also uses Lipschitz continuity of g to bound E|g(barX_N) - g(hatX_N)|^2, which this\nsentence does not cite (the earlier 'Lipschitz continuity of the generator' covers it)."
+ }
+}

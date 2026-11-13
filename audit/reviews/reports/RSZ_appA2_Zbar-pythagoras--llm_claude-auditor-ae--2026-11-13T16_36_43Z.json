@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:appA2:Zbar-pythagoras",
+  "kind": "step",
+  "name": "RSZ:appA2:Zbar-pythagoras",
+  "lean": [],
+  "claims": [
+   "RSZ:appA2:Zbar-pythagoras"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "38e36e003e60040558d48f7c5515f1b2ce970b0304cc8fac181afc19bfa1b863"
+  },
+  "source_sha256": {
+   "RSZ:appA2:Zbar-pythagoras": "38e36e003e60040558d48f7c5515f1b2ce970b0304cc8fac181afc19bfa1b863"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ae",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ae",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "Reviewer's own interpretation (pass 1, before any Lean was shown).\n\nProof of Prop 4.1: the identity E int|Z_t - Z^pi_i|^2 dt = E int|Z_t - barZ_i|^2 dt + E|dZ_i|^2 tau (barZ_i the conditional time-average, dZ_i = barZ_i - Z^pi_i F_{t_i}-measurable), with Gronwall and the argument of (eq:deltaYZ_stab). Holds.\n",
+  "locked_at": "2026-11-13T16:33:41Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step (review show: no declarations), so the verdict is on the printed step in its context, judged with the proof's earlier displays as premises.\n\nProof of Prop 4.1: the identity E int|Z_t - Z^pi_i|^2 dt = E int|Z_t - barZ_i|^2 dt + E|dZ_i|^2 tau (barZ_i the conditional time-average, dZ_i = barZ_i - Z^pi_i F_{t_i}-measurable), with Gronwall and the argument of (eq:deltaYZ_stab). Holds.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:34:59Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:35:53Z",
+  "disagreements": "None. The author's review stage shows no account of this step (no Lean linked, no route, no earlier step review); the only recorded items are source-region placement findings, which do not bear on whether the step holds."
+ },
+ "submitted_at": "2026-11-13T16:36:43Z",
+ "issue_draft": null
+}

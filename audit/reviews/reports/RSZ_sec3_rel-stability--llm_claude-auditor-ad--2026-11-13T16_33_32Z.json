@@ -1,0 +1,65 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "step:RSZ:sec3:rel-stability",
+  "kind": "step",
+  "name": "RSZ:sec3:rel-stability",
+  "lean": [],
+  "claims": [
+   "RSZ:sec3:rel-stability"
+  ],
+  "papers": [
+   "RSZ"
+  ],
+  "target": "proof-passage",
+  "parent": null,
+  "route": []
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": null,
+  "fingerprint": null,
+  "fingerprints": {
+   "source": "733d146a703fc8444c5e2a43905eaae29a030f32f94b5e2f87fb14f9347b4126"
+  },
+  "source_sha256": {
+   "RSZ:sec3:rel-stability": "733d146a703fc8444c5e2a43905eaae29a030f32f94b5e2f87fb14f9347b4126"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ad",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ad",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of step:RSZ:sec3:rel-stability (my interpretation)\n\nContext (my reading). Proof of Theorem 3.3 (reliability, l.2095-2353) under (H.1); N >= N0 of Prop. 2.1; hat-tuple in S_N arbitrary; bar-tuple (3.3) (l.2054-2070): barZ = hatZ, barM = hatM, barX_0 = hatX_0, barY_0 = hatY_0, increments of barX, barY given by the coefficients evaluated at hatTheta. (3.4) (l.2072-2088) rewrites E_pi through the bar-tuple; as printed its last term lacks the expectation sign.\n\nPassage l.2196-2238. Claim: Prop. 2.1 gives LHS (X^pi - bar) <= C{E|xi_0 - barX_0|^2 +\nE|g(barX_N) - barY_N|^2 + sum_{i<N}(E|f(barTheta_i) - f(hatTheta_i)|^2 + same for b, sigma) tau}.\nCheck: substituting in Prop. 2.1: lambda_0(g - barg)(barX_N) + eta - bareta = g(barX_N) - barY_N;\nf term f(barTheta_i) - 0 + 0 - f(hatTheta_i); likewise b, sigma. N >= N0.\nMy expected judgment: holds as printed (given rel-recast).\n",
+  "locked_at": "2026-11-13T16:29:43Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "No Lean is linked to this step; the verdict is on the printed step in its context (arXiv v3).\n\nThe substitution into Prop. 2.1 gives exactly the printed right-hand side:\nlambda_0(g - barg)(barX_N) + eta - bareta = g(barX_N) - barY_N, and the f, b, sigma terms become\ncoefficient(barTheta_i) - coefficient(hatTheta_i). (Typo: a missing bracket in the sigma term.)\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:32:11Z"
+ },
+ "verdict": {
+  "group": "holds",
+  "value": "holds as printed",
+  "detail": ""
+ },
+ "correspondence": null,
+ "author_review": {
+  "shown_at": "2026-11-13T16:32:36Z",
+  "disagreements": "None. The author stage records no account, review or correspondence for this step (no Lean is linked; scope proof-step)."
+ },
+ "submitted_at": "2026-11-13T16:33:32Z",
+ "issue_draft": null
+}

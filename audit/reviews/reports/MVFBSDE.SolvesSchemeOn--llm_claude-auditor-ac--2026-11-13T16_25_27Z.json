@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.SolvesSchemeOn",
+  "kind": "def",
+  "name": "MVFBSDE.SolvesSchemeOn",
+  "lean": [
+   "MVFBSDE.SolvesSchemeOn"
+  ],
+  "claims": [
+   "RSZ:intro:footnote-nonuniform"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "dfcd275743bd0ff70000000000000000",
+  "fingerprint": "pl-fp-v1:ac04f5dfe2d7227823d069b39ed721f93c49df9b182f83626380948b83d7852a",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ac",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ac",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "My interpretation (reviewer's own). The only passage is the footnote at line 776-778 of arXiv v3:\nthe paper works on a uniform grid for notational simplicity and asserts \"similar results are valid\nfor nonuniform time-steps\". The paper prints no non-uniform object; the intended reading is the\nuniform object of Sections 2-3 with tau_N = T/N replaced by the i-th step Delta_i = t_{i+1} - t_i\nof a partition 0 = t_0 < t_1 < ... < t_N = T. The introduction (lines 515-533) already writes the\nestimator with Delta_j on a general grid pi = {0 = t_0 < ... < t_N = T}, and line 684 says the\ndiscrete-only extra term is O(max_i Delta_i), which supports \"largest step small\" as the analogue\nof \"N >= N_0\".\nStanding setting (Sec. 1 Notation, Sec. 2): T > 0; complete probability space; filtration\nF = (F_t)_{t in [0,T]}; E_i = E[. | F_{t_i}]; Delta U_i = U_{i+1} - U_i for i < N; U_i = U_{t_i}.\nDimensions n, m, d; X in R^n, Y in R^m, Z in R^{m x d}, M in R^m; W in R^d.\n\nUnit: the scheme (2.1) on a non-uniform partition. Paper: for all i < N,\nX_{i+1} - X_i = b(t_i, Theta_i, Law(Theta_i)) tau_N + sigma(t_i, Theta_i, Law(Theta_i)) Delta W_i,\nY_{i+1} - Y_i = -f(t_i, Theta_i, Law(Theta_i)) tau_N + Z_i Delta W_i + Delta M_i,\nX_0 = xi_0, Y_N = g(X_N, Law(X_N)); Theta_i = (X_i, Y_i, Z_i); Law(Theta_i) is the joint law of\nthe triple at t_i (in P_2 of R^{n+m+md}); equalities a.s. (componentwise, P-a.s., by the Notation\nparagraph). Coefficients may be random (depend on omega). Non-uniform: tau_N replaced by Delta_i\nin both drift terms; t_i the partition's times. sigma Delta W is matrix-vector; Z Delta W\nlikewise. Uses the grid time t_i (not the index) as the time argument.\n",
+  "locked_at": "2026-11-13T16:21:36Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Comparison (reviewer's own).\nFields: for each i < N, a.s. Delta X_i = step_i b(t_i, Theta_i, law Theta_i) + sigma(...) Delta W_i; for each i < N, a.s. Delta Y_i = -step_i f(t_i, Theta_i, law Theta_i) + Z_i Delta W_i + Delta M_i; X_0 = xi_0 a.e.; a.s. Y_N = g(X_N, law X_N). Theta_i = (X_i, Y_i, Z_i), law = pushforward of P, time argument t_i = pi.t i. Matches (2.1) with tau_N -> Delta_i; signs and terminal condition as printed.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:24:37Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices and why each is harmless:\n1. Processes are functions of the grid index (Fin (N+1) -> Omega -> E) with sigma-algebras F_{t_i} of a real-indexed filtration, instead of processes on [0,T] constant on [t_i,t_{i+1}): only grid values enter every object of Sections 2-3, so nothing is lost or gained.\n2. The a.s. quantifier is inside 'for each i'; with finitely many i this is equivalent to one null set for all i.\n3. law P X = Measure.map X P; for the measurable processes of S_N this is the law; elsewhere (non-measurable) the value is not the paper's, but the predicate is only used together with InSNOn.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T16:25:02Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-13T16:25:27Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.SolvesSchemeOn: faithful with representation choices (RSZ:intro:footnote-nonuniform)",
+  "body": "Review unit `def:MVFBSDE.SolvesSchemeOn`, verdict **faithful with representation choices**.\n\nRepresentation choices and why each is harmless:\n1. Processes are functions of the grid index (Fin (N+1) -> Omega -> E) with sigma-algebras F_{t_i} of a real-indexed filtration, instead of processes on [0,T] constant on [t_i,t_{i+1}): only grid values enter every object of Sections 2-3, so nothing is lost or gained.\n2. The a.s. quantifier is inside 'for each i'; with finitely many i this is equivalent to one null set for all i.\n3. law P X = Measure.map X P; for the measurable processes of S_N this is the law; elsewhere (non-measurable) the value is not the paper's, but the predicate is only used together with InSNOn."
+ }
+}

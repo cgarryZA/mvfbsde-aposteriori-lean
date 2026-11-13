@@ -457,3 +457,57 @@ Review by llm:claude-auditor-t: faithful with representation choices (report `re
 
 Review by llm:claude-auditor-x: faithful with representation choices (report `reports/MVFBSDE.errGridAt--llm_claude-auditor-x--2026-11-13T00_38_01Z.md`).
 <!-- def-review: MVFBSDE.errGridAt 6cbab7ad3e20a232f31cd38abf833330 by=llm:claude-auditor-x -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.Partition--llm_claude-auditor-ac--2026-11-13T16_25_25Z.md`).
+<!-- def-review: MVFBSDE.Partition 1233336491e30aa10000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.Partition.mk--llm_claude-auditor-ac--2026-11-13T16_25_25Z.md`).
+<!-- def-review: MVFBSDE.Partition.mk 8c190276c8602e460000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.Partition.step--llm_claude-auditor-ac--2026-11-13T16_25_26Z.md`).
+<!-- def-review: MVFBSDE.Partition.step 5f803c50b22280336ee9826362150c40 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.Partition.t--llm_claude-auditor-ac--2026-11-13T16_25_26Z.md`).
+<!-- def-review: MVFBSDE.Partition.t cfcf2938cc1934fa9438d7002ce9ffef by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.IsDrivingMartingaleOn--llm_claude-auditor-ac--2026-11-13T16_25_26Z.md`).
+<!-- def-review: MVFBSDE.IsDrivingMartingaleOn 84c061873015820c0000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.IsDrivingMartingaleOn.mk--llm_claude-auditor-ac--2026-11-13T16_25_26Z.md`).
+<!-- def-review: MVFBSDE.IsDrivingMartingaleOn.mk fc31b3833cce68950000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.InSNOn--llm_claude-auditor-ac--2026-11-13T16_25_27Z.md`).
+<!-- def-review: MVFBSDE.InSNOn 9205c0f9586e1b180000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.InSNOn.mk--llm_claude-auditor-ac--2026-11-13T16_25_27Z.md`).
+<!-- def-review: MVFBSDE.InSNOn.mk 5bf1c3fa61b0ee9f0000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.SolvesSchemeOn--llm_claude-auditor-ac--2026-11-13T16_25_27Z.md`).
+<!-- def-review: MVFBSDE.SolvesSchemeOn dfcd275743bd0ff70000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.SolvesSchemeOn.mk--llm_claude-auditor-ac--2026-11-13T16_25_27Z.md`).
+<!-- def-review: MVFBSDE.SolvesSchemeOn.mk 182c630275dbe60f0000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.IsGridMartingaleOn--llm_claude-auditor-ac--2026-11-13T16_25_27Z.md`).
+<!-- def-review: MVFBSDE.IsGridMartingaleOn 8a07b1a5313b07f90000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.IsGridMartingaleOn.mk--llm_claude-auditor-ac--2026-11-13T16_25_28Z.md`).
+<!-- def-review: MVFBSDE.IsGridMartingaleOn.mk af16fee1d62685a20000000000000000 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.errorSqOn--llm_claude-auditor-ac--2026-11-13T16_25_28Z.md`).
+<!-- def-review: MVFBSDE.errorSqOn 8a3f44a305707607c6f53905a9fe4e63 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.GridAdaptedL2On--llm_claude-auditor-ac--2026-11-13T16_25_28Z.md`).
+<!-- def-review: MVFBSDE.GridAdaptedL2On 3183099eb0d0250c2e9137455912f8e3 by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.GridAdaptedL2On_--llm_claude-auditor-ac--2026-11-13T16_25_28Z.md`).
+<!-- def-review: MVFBSDE.GridAdaptedL2On' 6307d4cc75015fddff7fc7380c634abd by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.StronglyOrthogonalOn--llm_claude-auditor-ac--2026-11-13T16_25_28Z.md`).
+<!-- def-review: MVFBSDE.StronglyOrthogonalOn bbc8d764fd4dd185e0cfe62e34580abb by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful with representation choices (report `reports/MVFBSDE.estimatorOn--llm_claude-auditor-ac--2026-11-13T16_25_29Z.md`).
+<!-- def-review: MVFBSDE.estimatorOn a54feb1de5a2ab021945fd4e52037aef by=llm:claude-auditor-ac -->
+
+Review by llm:claude-auditor-ac: faithful (report `reports/MVFBSDE.IsSolutionOn--llm_claude-auditor-ac--2026-11-13T16_25_29Z.md`).
+<!-- def-review: MVFBSDE.IsSolutionOn 1efd9d0cf8cf115b0478863ef9628ac4 by=llm:claude-auditor-ac -->

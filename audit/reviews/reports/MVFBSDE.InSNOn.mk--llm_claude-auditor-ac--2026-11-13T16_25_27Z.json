@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.InSNOn.mk",
+  "kind": "def",
+  "name": "MVFBSDE.InSNOn.mk",
+  "lean": [
+   "MVFBSDE.InSNOn.mk"
+  ],
+  "claims": [
+   "RSZ:intro:footnote-nonuniform"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "5bf1c3fa61b0ee9f0000000000000000",
+  "fingerprint": "pl-fp-v1:7bd98e5ecb3315348f6932b0a306ee2c6fa37b7c28b1fa416e1507b39165fa4b",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ac",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ac",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "My interpretation (reviewer's own). The only passage is the footnote at line 776-778 of arXiv v3:\nthe paper works on a uniform grid for notational simplicity and asserts \"similar results are valid\nfor nonuniform time-steps\". The paper prints no non-uniform object; the intended reading is the\nuniform object of Sections 2-3 with tau_N = T/N replaced by the i-th step Delta_i = t_{i+1} - t_i\nof a partition 0 = t_0 < t_1 < ... < t_N = T. The introduction (lines 515-533) already writes the\nestimator with Delta_j on a general grid pi = {0 = t_0 < ... < t_N = T}, and line 684 says the\ndiscrete-only extra term is O(max_i Delta_i), which supports \"largest step small\" as the analogue\nof \"N >= N_0\".\nStanding setting (Sec. 1 Notation, Sec. 2): T > 0; complete probability space; filtration\nF = (F_t)_{t in [0,T]}; E_i = E[. | F_{t_i}]; Delta U_i = U_{i+1} - U_i for i < N; U_i = U_{t_i}.\nDimensions n, m, d; X in R^n, Y in R^m, Z in R^{m x d}, M in R^m; W in R^d.\n\nUnit: constructor of the S_N-on-a-partition predicate; read with it. Expected fields:\nadaptedness and square integrability of X, Y, Z, M at grid times 0..N, M_0 = 0, M a grid\nmartingale, M strongly orthogonal to W.\n",
+  "locked_at": "2026-11-13T16:21:33Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Comparison (reviewer's own).\nConstructor with exactly the seven fields of S_N on the partition (adapted L2 X, Y, Z, M; M_0 = 0 a.e.; M grid martingale; strong orthogonality).\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:24:37Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices and why each is harmless:\n1. Processes are functions of the grid index (Fin (N+1) -> Omega -> E) with sigma-algebras F_{t_i} of a real-indexed filtration, instead of processes on [0,T] constant on [t_i,t_{i+1}): only grid values enter every object of Sections 2-3, so nothing is lost or gained.\n2. Z has no value at t_N: Z_N never enters the scheme, the estimator or the error, so dropping it is harmless.\n3. M_0 = 0 is stated almost surely; the paper's equalities are P-a.s. by its Notation paragraph.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T16:25:02Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-13T16:25:27Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.InSNOn.mk: faithful with representation choices (RSZ:intro:footnote-nonuniform)",
+  "body": "Review unit `def:MVFBSDE.InSNOn.mk`, verdict **faithful with representation choices**.\n\nRepresentation choices and why each is harmless:\n1. Processes are functions of the grid index (Fin (N+1) -> Omega -> E) with sigma-algebras F_{t_i} of a real-indexed filtration, instead of processes on [0,T] constant on [t_i,t_{i+1}): only grid values enter every object of Sections 2-3, so nothing is lost or gained.\n2. Z has no value at t_N: Z_N never enters the scheme, the estimator or the error, so dropping it is harmless.\n3. M_0 = 0 is stated almost surely; the paper's equalities are P-a.s. by its Notation paragraph."
+ }
+}

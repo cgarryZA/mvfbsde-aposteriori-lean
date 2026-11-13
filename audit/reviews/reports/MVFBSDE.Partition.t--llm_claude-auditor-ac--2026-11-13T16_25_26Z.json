@@ -1,0 +1,63 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.Partition.t",
+  "kind": "def",
+  "name": "MVFBSDE.Partition.t",
+  "lean": [
+   "MVFBSDE.Partition.t"
+  ],
+  "claims": [
+   "RSZ:intro:footnote-nonuniform"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-116a129497d8",
+  "project_commit": "594e7dcfeb16374b52c1e42d9fc5de93e519d5bf",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "cfcf2938cc1934fa9438d7002ce9ffef",
+  "fingerprint": "pl-fp-v1:c0c5338012c6a3be49b3319e5977936d4675d1e1ad7298ded4a2cc9442d3e0b2",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-ac",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-ac",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "My interpretation (reviewer's own). The only passage is the footnote at line 776-778 of arXiv v3:\nthe paper works on a uniform grid for notational simplicity and asserts \"similar results are valid\nfor nonuniform time-steps\". The paper prints no non-uniform object; the intended reading is the\nuniform object of Sections 2-3 with tau_N = T/N replaced by the i-th step Delta_i = t_{i+1} - t_i\nof a partition 0 = t_0 < t_1 < ... < t_N = T. The introduction (lines 515-533) already writes the\nestimator with Delta_j on a general grid pi = {0 = t_0 < ... < t_N = T}, and line 684 says the\ndiscrete-only extra term is O(max_i Delta_i), which supports \"largest step small\" as the analogue\nof \"N >= N_0\".\nStanding setting (Sec. 1 Notation, Sec. 2): T > 0; complete probability space; filtration\nF = (F_t)_{t in [0,T]}; E_i = E[. | F_{t_i}]; Delta U_i = U_{i+1} - U_i for i < N; U_i = U_{t_i}.\nDimensions n, m, d; X in R^n, Y in R^m, Z in R^{m x d}, M in R^m; W in R^d.\n\nUnit: the field projection giving the grid times t_i of a partition; read with the\nstructure. Expected: t_i for i in {0,...,N} with t_0 = 0, t_N = T, strictly increasing; uniform\ncase t_i = i tau_N. Values beyond N, if any, unconstrained and unused.\n",
+  "locked_at": "2026-11-13T16:21:35Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "Comparison (reviewer's own).\nField projection t : Fin (N+1) -> R of the partition, the grid times t_0..t_N, with the structure's constraints.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T16:24:36Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful",
+  "detail": ""
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T16:24:59Z",
+  "disagreements": "none"
+ },
+ "submitted_at": "2026-11-13T16:25:26Z",
+ "issue_draft": null
+}
