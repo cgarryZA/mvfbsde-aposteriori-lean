@@ -2325,7 +2325,7 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_adapted_hypotheses"
     },
     {
-     "name": "journal printing of the drift term (false; to be refuted)",
+     "name": "journal printing of the drift term",
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal",
      "refute": "MVFBSDE.Acceptance.stab_exp_journal_admissible",
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses"
