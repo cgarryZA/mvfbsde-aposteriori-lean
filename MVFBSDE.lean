@@ -54,6 +54,7 @@ import MVFBSDE.Acceptance.Section2WellPosedness
 import MVFBSDE.Reliability
 import MVFBSDE.ReliabilityConstants
 import MVFBSDE.Acceptance.Section3Reliability
+import MVFBSDE.Bridges.GridMartingale
 
 /-!
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs
