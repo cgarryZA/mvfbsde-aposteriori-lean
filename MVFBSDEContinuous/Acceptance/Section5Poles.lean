@@ -22,9 +22,10 @@ encoding of the printed `lq_mean_Y`, not the printed formula itself.
 At `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 16`, `h̄ = 6`, `c_g = -4`, (5.1) has a solution
 (`lqnSolution_solves`) with `𝔼[Y_1] = m_1 > 0`, while the encoded formula at `t = T` is
 `x_0 η̄_T e^{…} = c_g e^{…} < 0` for every real value of the exponent (`lqEtaBar_terminal`). There
-`η̄` has a pole in `(0, 1)` and `∫_0^1 η̄` diverges, so the printed formula has no value: the paper's
-representation of the mean is not well-defined at these parameters, which admit a solution and
-lie outside the implicit restriction `c_g ≥ 0`. The encoding totalises the divergent integral.
+`η̄` has a pole in `(0, 1)` and `∫_0^1 η̄` diverges, so the printed formula has no value: the
+paper's representation of the mean is not well-defined at these parameters, which admit a
+solution and lie outside the implicit restriction `c_g ≥ 0`. The encoding totalises the divergent
+integral.
 -/
 
 noncomputable section
