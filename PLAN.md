@@ -352,6 +352,9 @@ After adding or changing a dependency, push to `main` so that CI publishes the n
 
 ## MachineChecked feedback
 
+The MachineChecked issues that block or slow this audit, ranked: cgarryZA/mvfbsde-aposteriori-lean#6
+(an epic; the owner works from it). Keep it current when an item is fixed or a new blocker appears.
+
 Standing rule (`CLAUDE.md`): every bug, missing feature, and every check made by other means is
 raised as an issue on MachineChecked's repository, generically. Filed from this project so far:
 #567 to #618, and comments on #124, #568, #577 and #578. Agents write their feedback to a file
