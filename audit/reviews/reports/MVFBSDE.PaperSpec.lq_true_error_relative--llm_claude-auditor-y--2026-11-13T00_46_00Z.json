@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.lq_true_error_relative",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.lq_true_error_relative",
+  "lean": [
+   "MVFBSDE.PaperSpec.lq_true_error_relative"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-608fc8382ad5",
+  "project_commit": "f27b6eba63eeb254c1c11ffd47b403e8d40bb0d5",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba1403751fdfd2a5c27",
+  "fingerprint": "pl-fp-v1:57b2a6a5e8fe0df2245ffb6a6a4a2c6f8e6ca1b80ecddecd130a2f50a20d93ca",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:eq:TrueError": "24387a1a0148f1c3d9678f36ef8fd3cf82347812b34066b6841e21a250a56aca"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-y",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-y",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading for the corrected rate clause of (5.5) (eq:TrueError, Section 5.1)\n\nMy interpretation, from the paper alone. The passage is the same as for the printed clause\n(see my reading of spec lq_true_error): LHS_N (true squared grid error with X_{t_i}, Y_{t_i},\npointwise Z_{t_i}) and RHS_N (the computable surrogate with Euler X^MS, eta_{t_i} X^MS_i +\nxi_{t_i}, sigma eta_{t_i}) as defined there, in the setting of (5.1)-(5.3).\n\n## What is false and what a correction should keep\n- In my reading, (5.5) \"LHS_N = RHS_N + O(N^{-2})\" fails because of the cross terms\n  2E[(X^MS_i - Xhat_i)(X_{t_i} - X^MS_i)] (and the analogous Y term), of order N^{-1} times\n  the size of the surrogate error. The Z-sums agree exactly under the pointwise reading.\n- A correction that changes only what is false should:\n  * keep the setting (5.1), the true eta, xi, Z = sigma eta, the same Euler X^MS driven by the\n    same W, the same LHS and RHS (max over 0..N of X+Y terms; Z-sum over 0..N-1 times tau_N),\n    the same class of numerical solutions (no added hypothesis on Xhat, Yhat, Zhat beyond\n    square integrability on the grid);\n  * replace only the remainder O(N^{-2}) by a true one, e.g. a relative bound\n    |LHS_N - RHS_N| <= C (N^{-1} sqrt(RHS_N) + N^{-2}) or <= C (N^{-1} sqrt(LHS_N) + N^{-2}),\n    or eps RHS_N + C_eps N^{-2}; which preserves the paper's evident intent that for errors\n    much larger than N^{-1} the surrogate is accurate to leading order.\n  * have C depend only on the model constants (x0, T, c_a, sigma, c_x, hbar, c_g), uniform in N\n    and in the numerical solution (this is attainable); a constant depending on the family is\n    weaker (acceptable as under-claiming, but should be said).\n- Things a correction must not do: add hypotheses that make the remainder trivial (e.g. Xhat\n  O(1/N)-close to X^MS), switch Z_{t_i} to Zbar_i, change index ranges, or replace the true\n  X, Y by something else. Whether the monotonicity condition -c_x + hbar^2/(4c_a) < 0 is assumed\n  is harmless (the text assumes it for well-posedness) but it is an added hypothesis relative to\n  the display if the equation's solution is otherwise given.\n- Whether the solution (X,Y,Z) is given as a hypothesis (with Y = eta X + xi, Z = sigma eta)\n  or constructed: either is acceptable if the hypotheses are exactly the paper's facts.\n",
+  "locked_at": "2026-11-13T00:39:14Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: spec lq_true_error_relative (clause \"corrected remainder, c_g >= 0\")\n\nSame LHS, RHS, model, solution notion, X^MS, eta, xi, hybrid numerical solutions as the printed\nclause (identical let-bindings; see my comparison of lq_true_error). Pointwise Z_{t_i} kept as\nsigma eta_{t_i}.\n\nWhat changes:\n1. Remainder: rem = C (rhs^{1/2} / N + 1/N^2), two-sided: lhs <= rhs + rem and rhs <= lhs + rem.\n   This is the relative bound I anticipated in my reading (|LHS - RHS| <= C(N^{-1} sqrt(RHS) +\n   N^{-2})). It is true by my own argument: with a = X^MS_i - Xhat_i and e = X_{t_i} - X^MS_i,\n   |E|a + e|^2 - E|a|^2| <= 2 ||a|| ||e|| + ||e||^2, ||e|| <= C/N (Euler for additive noise\n   with C^1-in-time coefficients), ||a||^2 <= rhs; the Y term is the same with the factor eta\n   and xi; the Z sums agree exactly.\n   The exponent is real: the source has rhs ^ (1 / 2 : R) (rpow). The `show` text prints\n   `rhs ^ (1 / 2)` without the ascription, which on its own would also parse as a natural-number\n   power with exponent 0; I checked the source (PaperSpec/Section5.lean line 169).\n2. Quantifier: C is chosen after the parameters and the solution and BEFORE the family and N,\n   so C does not depend on the numerical solution. This is stronger than the printed reading\n   (W), uniform as my reading asked, and achievable.\n   Because C is uniform, the fixed-domain-per-family restriction of the printed clause no\n   longer narrows anything (any per-N choice of domain is covered N by N).\n3. Added hypothesis 0 <= c_g. The display does not state a sign of c_g (the paper's list of\n   positive constants omits c_g), but the same paragraph asserts that (5.1) satisfies (H.1)\n   with alpha = c_g, and (H.1) requires alpha >= 0 (with beta_1 = 0, alpha + beta_1 > 0 gives\n   c_g > 0). So the paper's own setting of (5.5) has c_g > 0 and 0 <= c_g is no stronger than\n   what it grants; it also keeps the denominator of (5.2) positive.\n4. hbar > 0, x0 > 0 etc. as in the paper. No monotonicity hypothesis (the clause is more\n   general there).\n\nDoes it correct only what is false? Yes: the only printed element changed is the remainder\nO(N^{-2}), replaced by a true remainder of the same two-sided shape that reduces to O(N^{-2})\nwhen rhs = O(N^{-2}); nothing on the left or right is altered, no hypothesis on the numerical\nsolution is added. The c_g >= 0 condition is from the paper's context. Representation choices as\nfor the printed clause (Z as sigma eta, deterministic weights, ENNReal).\nNon-vacuity: a witness theorem for the hypotheses is named (lq_true_error_relative_hypotheses);\nI did not inspect it. The `show` record lists no acceptance theorem for this clause, so this\nreview covers the statement only.\n\nVerdict: faithful with representation choices, as a correction of (5.5); coverage partial (it is\nthe corrected clause, not the printed rate), basis direct.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T00:45:32Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices in spec lq_true_error_relative and why each is harmless:\n1. The remainder O(N^{-2}) is replaced by C (N^{-1} rhs^{1/2} + N^{-2}): this is the correction\n   itself, the only element of (5.5) changed; the rest of the display is kept verbatim.\n2. 0 <= c_g: the paper asserts (H.1) for (5.1) with alpha = c_g, which requires c_g >= 0 (indeed\n   > 0); so this is within the paper's setting of (5.5).\n3. Z_{t_i} on the left as sigma eta_{t_i}: the paper's identity Z_t = sigma eta_t.\n4. Deterministic weights on the indicator basis: the paper calls the weights deterministic.\n5. Values in [0, infinity]; the exponent 1/2 is a real exponent (rpow) in the source.\n"
+ },
+ "correspondence": {
+  "coverage": "partial",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T00:45:37Z",
+  "disagreements": "No author review is recorded. I agree with READINGS row 69 on the corrected clause. One\naddition: the account does not justify the added hypothesis 0 <= c_g. The justification is in\nthe paper. Line ~3290 asserts (H.1) with alpha = c_g, and (H.1) requires alpha >= 0. Recording\nthis would show that the correction adds nothing beyond the paper's setting. The `show` text\nprints `rhs ^ (1 / 2)` without its real-number ascription, so I had to read the source to\nconfirm that the exponent is real. I found no acceptance theorem linked for this clause."
+ },
+ "submitted_at": "2026-11-13T00:46:00Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.lq_true_error_relative: faithful with representation choices (RSZ:eq:TrueError)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.lq_true_error_relative`, verdict **faithful with representation choices**.\n\nRepresentation choices in spec lq_true_error_relative and why each is harmless:\n1. The remainder O(N^{-2}) is replaced by C (N^{-1} rhs^{1/2} + N^{-2}): this is the correction\n   itself, the only element of (5.5) changed; the rest of the display is kept verbatim.\n2. 0 <= c_g: the paper asserts (H.1) for (5.1) with alpha = c_g, which requires c_g >= 0 (indeed\n   > 0); so this is within the paper's setting of (5.5).\n3. Z_{t_i} on the left as sigma eta_{t_i}: the paper's identity Z_t = sigma eta_t.\n4. Deterministic weights on the indicator basis: the paper calls the weights deterministic.\n5. Values in [0, infinity]; the exponent 1/2 is a real exponent (rpow) in the source."
+ }
+}

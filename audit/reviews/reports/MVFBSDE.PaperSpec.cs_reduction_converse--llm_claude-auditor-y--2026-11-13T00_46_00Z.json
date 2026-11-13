@@ -1,0 +1,69 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.cs_reduction_converse",
+  "kind": "spec",
+  "name": "MVFBSDE.PaperSpec.cs_reduction_converse",
+  "lean": [
+   "MVFBSDE.PaperSpec.cs_reduction_converse"
+  ],
+  "claims": [
+   "RSZ:sec5.2:reduction"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-608fc8382ad5",
+  "project_commit": "f27b6eba63eeb254c1c11ffd47b403e8d40bb0d5",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "ed839d34f480cba13d12facccfbe4f7f",
+  "fingerprint": "pl-fp-v1:419d35b241cf46af9d65dd7dc311da5bbb4b15685040e2f3722c947f366bc347",
+  "fingerprints": null,
+  "source_sha256": {
+   "RSZ:sec5.2:reduction": "3e3230949f8d6f5f887a8e15778b8665456e4d04d8f37520e45fcd9cc09ca8db"
+  }
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-y",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-y",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of the Section 5.2 reduction (tex line ~4006), converse direction\n\nMy interpretation, from the paper alone.\n\n## Setting\n- System (5.6) (label eq:fbsde_cs) with kernel (5.7): kappa(x,v,x',v') = (v'-v)/(1+|x-x'|^2)^beta.\n  Here beta = 0 (high-dimensional linear examples), so kappa(x,v,x',v') = v' - v; its partial\n  derivatives: d_x kappa = d_{x'} kappa = 0, d_v kappa = -I_n, d_{v'} kappa = I_n.\n- n in N, T > 0, gamma > 0, sigma in R^{n x n}, x0, v0 square-integrable R^n-valued (initial\n  data; in the experiments uniform on [0,1]^{2n}), W n-dimensional BM. Unknowns X, V, Y^1, Y^2\n  (R^n-valued) and Z^1, Z^2 (the text says \"n-dimensional\"; with n-dimensional W they must be\n  n x n matrices; I read them as R^{n x n}).\n- With beta = 0 the coefficient terms become: drift of V: E[V_t] - V_t - Y^2_t/(2 gamma);\n  Y^1 driver: 0; Y^2 driver: Y^1_t - Y^2_t + E[Y^2_t] + 2(V_t - E V_t).\n\n## The passage's claim\nSince (Y^1, Z^1) = 0 and X is the time integral of V, (5.6) \"reduces\" to an n-dimensional linear\nMV-FBSDE in (V, Y^2, Z^2):\n  dV = (E[V_t] - V_t - Y^2_t/(2 gamma)) dt + sigma dW, V_0 = v0;\n  dY^2 = -(-Y^2_t + E[Y^2_t] + 2(V_t - E[V_t])) dt + Z^2 dW, Y^2_T = 2(V_T - E[V_T]).\nThe paper solves this reduced system and uses the result as a solution of (5.6).\n\n## The converse (what the paper relies on)\nIf (V, Y^2, Z^2) solves the reduced system (adapted, square integrable, the equations holding\na.s. for all t), then setting X_t = x0 + int_0^t V_s ds, Y^1 = 0, Z^1 = 0, the 6-tuple\n(X, V, Y^1, Y^2, Z^1, Z^2) solves (5.6) with beta = 0. This is elementary (my check): the V and\nY^2 coefficients of (5.6) at beta = 0 do not involve X, the Y^1 equation reads dY^1 = Z^1 dW\nwith Y^1_T = 0 (satisfied by zeros), and the Y^1 term in the Y^2 driver vanishes.\n- Quantifiers: for every n, gamma > 0, sigma, initial data and every solution of the reduced\n  system. No dependence on the closed form (5.8) for alpha.\n- A formal statement should: use the general (5.6) with the kernel at beta = 0 (or its\n  derivatives exactly as printed: E[d_x kappa(x,v,X,V)] Y^2 and E[d_{x'} kappa(X,V,x,v) Y^2],\n  etc.), not an already simplified system; otherwise the content of the converse is hidden in\n  the formalisation of the coefficients. Representation of the SDEs (integral form) is fine.\n- Note (not part of the claim): the text says \"along with Y^2_T = 0\" for the forward direction,\n  where Y^1_T = 0 is meant (typo). The forward direction (every solution has Y^1 = Z^1 = 0)\n  needs uniqueness for the Y^1 BSDE; it is not this unit.\n- Ambiguity: whether the \"solution\" notion includes uniqueness or the filtration; for the\n  converse only existence-type verification matters.\n",
+  "locked_at": "2026-11-13T00:39:14Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: spec cs_reduction_converse against the reduction passage of Section 5.2\n\nFull system (csGenerator, beta = 0): state (x, v) in R^{n+n}, backward (y1, y2) in R^{n+n},\nz in R^{(n+n) x n}, W n-dimensional. b = (v, E'[kappa(x, v, X', V')] - y2/(2 gamma)); sigma =\n(0; sigma); f = (E'[grad_x <kappa(x, v, X', V'), y2>] + E'[grad_x <kappa(X', V', x, v), Y2'>],\ny1 + E'[grad_v <kappa(x, v, X', V'), y2>] + E'[grad_v <kappa(X', V', x, v), Y2'>] + 2(v - E V)),\ng = (0, 2(v - E V_T)); with dY = -f dt + Z dW. Against (5.6) term by term: matches, including\nwhich slot is differentiated and which Y2 (own or the copy's) multiplies it. csKernel is (5.7)\n(rpow of exponent -beta; at beta = 0 it is v' - v). Init (x0, v0).\nChoice: \"d kappa Y2\" is read as the gradient of <kappa, y2>, i.e. the transposed Jacobian\ntimes y2. At beta = 0 the x-derivatives vanish and the v-derivatives are -I and I (symmetric),\nso the choice does not affect this clause.\n\nReduced system (csReduced): b = E V - V - Y/(2 gamma), sigma, f = -Y + E Y + 2(V - E V),\ng = 2(V - E V), init v0. My own substitution of beta = 0 into (5.6) gives exactly this\n(y1 = 0). Matches my reading.\n\nHypotheses: n > 0, T > 0, gamma > 0, sigma any n x n matrix, x0, v0 in L^2 and measurable for\nF_0 of the setting's filtration (I read MemL2At's source: StronglyMeasurable for the given\nsigma-algebra, here S.filtration 0, and MemLp 2). The paper says \"square integrable random\nvariables\"; F_0-measurability of initial data is the paper's standing convention\n(xi_0 in L^2(F_0)). (V, Y2, Z2) any solution of the reduced system in the same Brownian\nsetting (SolvesMVFBSDE, the same solution notion as for the full system).\n\nConclusion: there exist X, Y, Z solving the full system with second half of X equal to V, Y =\n(0, Y2) and Z = (0; Z2) for all t and omega. This is the converse I wrote: Y1 = Z1 = 0 and the\nvelocity and adjoint parts are the reduced solution. The position X is not given explicitly as\nx0 + int V, but SolvesMVFBSDE forces its first half to be x0 + int_0^t V ds a.s. for each t; an\nexistential is what \"X can be obtained by integrating V\" needs.\n\nNothing added or weakened that I can find. Representation choices: R^{n+n} packing; Z^1, Z^2\nas n x n blocks (the paper's \"n-dimensional\" is loose); gradient reading of the kernel\nproducts; integral form of the SDEs. The forward direction (every solution has Y1 = Z1 = 0) is\nnot this clause.\n\nVerdict: faithful with representation choices; coverage partial (the converse clause of the\nreduction), basis direct.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T00:45:33Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices in spec cs_reduction_converse and why each is harmless:\n1. (X, V) and (Y1, Y2) packed in R^{n+n}, Z in R^{(n+n) x n} with blocks Z1, Z2: a relabelling.\n2. \"d_x kappa(...) Y2\" read as grad_x <kappa, y2> (transposed Jacobian times y2): at beta = 0 the\n   x-Jacobians are zero and the v-Jacobians are -I, I, so both readings agree.\n3. X given by an existential with its velocity half equal to V: the full equation forces the\n   position half to be x0 + int V.\n4. Initial data required F_0-measurable: the paper's standing convention for initial values.\n"
+ },
+ "correspondence": {
+  "coverage": "partial",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T00:45:38Z",
+  "disagreements": "No author review is recorded. I agree with READINGS rows 71 and 72, including the gradient\n(transpose) reading of the kernel products, F_0-measurability of the initial data, and the\ntypo Y^2_T = 0 for Y^1_T = 0 (I noted the same typo in my reading). One correction to my own\nreading: I numbered the system (5.6) and the kernel (5.7). In source order they are (5.8) and\n(5.9). None."
+ },
+ "submitted_at": "2026-11-13T00:46:00Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.PaperSpec.cs_reduction_converse: faithful with representation choices (RSZ:sec5.2:reduction)",
+  "body": "Review unit `spec:MVFBSDE.PaperSpec.cs_reduction_converse`, verdict **faithful with representation choices**.\n\nRepresentation choices in spec cs_reduction_converse and why each is harmless:\n1. (X, V) and (Y1, Y2) packed in R^{n+n}, Z in R^{(n+n) x n} with blocks Z1, Z2: a relabelling.\n2. \"d_x kappa(...) Y2\" read as grad_x <kappa, y2> (transposed Jacobian times y2): at beta = 0 the\n   x-Jacobians are zero and the v-Jacobians are -I, I, so both readings agree.\n3. X given by an existential with its velocity half equal to V: the full equation forces the\n   position half to be x0 + int V.\n4. Initial data required F_0-measurable: the paper's standing convention for initial values."
+ }
+}

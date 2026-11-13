@@ -1,0 +1,67 @@
+{
+ "schema": "prooflens/review-report@1",
+ "mode": "independent",
+ "unit": {
+  "id": "def:MVFBSDE.errGridAt",
+  "kind": "def",
+  "name": "MVFBSDE.errGridAt",
+  "lean": [
+   "MVFBSDE.errGridAt"
+  ],
+  "claims": [
+   "RSZ:eq:TrueError"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "pins": {
+  "release": "r-608fc8382ad5",
+  "project_commit": "f27b6eba63eeb254c1c11ffd47b403e8d40bb0d5",
+  "manuscripts": {
+   "RSZ": "2007.07731v3"
+  },
+  "legacy_hash": "6cbab7ad3e20a232f31cd38abf833330",
+  "fingerprint": "pl-fp-v1:9aa637f173a21ca322e6e9de97ff453ee02296dca8aba58103b643ab6ceca8ee",
+  "fingerprints": null,
+  "source_sha256": {}
+ },
+ "reviewer": {
+  "id": "llm:claude-auditor-x",
+  "kind": "model",
+  "name": null,
+  "model": "claude-auditor-x",
+  "same_family_as_author": "unknown",
+  "identity": "self-declared"
+ },
+ "reading": {
+  "text": "# Reading of the passage for def:MVFBSDE.errGridAt (claim RSZ:eq:TrueError, line 3478)\n\nThis is my interpretation of the paper (arXiv v3, Section 5.1, display (5.5), label eq:TrueError).\n\n## The object the definition should capture\n\nThe left-hand side of (5.5): the squared approximation error \"on the grid\" of a numerical\nsolution (X^P, Y^P, Z^P) (hats in the paper) against the true solution (X, Y, Z) of the\none-dimensional linear MV-FBSDE (5.1):\n\n  max_{0 <= i <= N} ( E|X_i - Xhat_i|^2 + E|Y_i - Yhat_i|^2 ) + sum_{i=0}^{N-1} E|Z_i - Zhat_i|^2 * tau_N.\n\n## Parameters and conventions\n\n- Grid: uniform partition pi_N = {t_i}, t_i = i tau_N, tau_N = T/N, N >= 1 (Section 2 notation,\n  line ~759, repeated at ~3356). Index set for X, Y: i in {0, ..., N} (max includes both ends);\n  for Z: i in {0, ..., N-1} (sum, N terms), each weighted by tau_N = T/N.\n- X_i, Y_i, Z_i are the true solution's processes evaluated at the grid times: X_{t_i}, Y_{t_i},\n  Z_{t_i}. The paper does not spell this out at (5.5); I read it from the right-hand side, which\n  substitutes Y_{t_i} = eta_{t_i} X_{t_i} + xi_{t_i} and Z_i = sigma eta_i (= sigma eta_{t_i}),\n  i.e. pointwise values. Pointwise evaluation of Z is meaningful here because Z_t = sigma eta_t is\n  deterministic and continuous (line ~3340). An alternative reading (Z_i = the L2 time-average\n  (1/tau_N) E_i int_{t_i}^{t_{i+1}} Z_t dt, as \\bar Z_i in the proofs) is not supported by the\n  text of (5.5); I take the pointwise reading.\n- Xhat_i, Yhat_i, Zhat_i: random variables indexed by i (the numerical solution); Zhat_i needed\n  only for i < N (Zhat_N not defined in the scheme; Yhat_N = c_g Xhat_N).\n- |.|: absolute value (one-dimensional). A generic version using the Euclidean / Frobenius norm\n  squared on R^n, R^m, R^{m x d} would be a harmless generalisation.\n- E: expectation under the underlying probability measure P. The paper presupposes all\n  quantities square integrable (the solution in S^2/H^2, the scheme's outputs in L^2); it does\n  not say what happens otherwise.\n- The quantity is a nonnegative real number (sum of a max of nonnegative terms and a nonnegative\n  sum).\n- The definition itself is only the left-hand side; the \"= ... + O(N^{-2})\" asymptotic identity is\n  a claim about it, not part of the definition. The definition does not depend on (5.1)\n  specifically: it makes sense for any processes X, Y, Z on [0,T] and any grid-indexed random\n  variables.\n\n## Edge cases / what is left open\n\n- N = 0 is excluded (tau_N = T/N).\n- Non-square-integrable inputs: undefined in the paper; a Lean totalisation (Bochner integral\n  of a non-integrable function = 0) would differ there but is irrelevant where the paper uses it.\n- Order of max and sum: the max is over the X and Y terms jointly (max of the sum of the two\n  expectations), not max of each separately; the Z sum is outside the max.\n",
+  "locked_at": "2026-11-13T00:36:54Z",
+  "revealed_by": []
+ },
+ "comparison": {
+  "text": "# Comparison: def:MVFBSDE.errGridAt against the left-hand side of (5.5) (RSZ:eq:TrueError)\n\nLean (as `review show` gives it): for P, T, N, processes X : R -> Omega -> R^n,\nY : R -> Omega -> R^m, grid values Zg : Fin N -> Omega -> R^{m x d}, and grid-indexed\nXh, Yh : Fin (N+1) -> ..., Zh : Fin N -> ...,\n\n  errGridAt = (sup_{i : Fin (N+1)} (meanSq P (X(t_i) - Xh_i) + meanSq P (Y(t_i) - Yh_i)))\n              + sum_{i : Fin N} meanSq P (Zg_i - Zh_i) * ofReal(T/N),\n\nwith t_i = gridTime T N i = i * (T/N), meanSq P U = lintegral of ||U||_e^2 (value in [0, infinity]),\nVec k = EuclideanSpace R (Fin k), Mat k l = EuclideanSpace R (Fin k x Fin l) (Frobenius norm).\n\n## What matches\n- Index ranges: max over i = 0..N for the X and Y terms (Fin (N+1), nonempty, so the sup is a\n  max); sum over i = 0..N-1 for Z (Fin N). Matches my reading.\n- Structure: the max is taken of the sum of the X and Y second moments jointly; the Z sum is\n  outside the max and each term is weighted by tau_N = T/N. Matches.\n- X_i, Y_i are the true processes evaluated at grid times t_i = i T / N (uniform grid). Matches.\n- Squared error is E|.|^2 with the Euclidean norm; for the paper's one-dimensional example\n  (n = m = d = 1), the norm on EuclideanSpace R (Fin 1) and on Fin 1 x Fin 1 is the absolute value.\n- Xh_i, Yh_i for i <= N and Zh_i for i < N, as the scheme provides them.\n\n## What differs (representation choices; see detail)\n1. The Z term takes the grid values Zg_i as an input rather than evaluating a process Z at t_i.\n   The paper's Z_i is recovered by Zg_i := Z_{t_i} (here sigma eta_{t_i}, deterministic). The\n   definition is therefore agnostic to the pointwise-vs-averaged question I flagged in the\n   reading; whether (5.5) is stated with Z_{t_i} is a matter for the unit that uses this\n   definition, not for this one.\n2. Values in [0, infinity] via the lower Lebesgue integral: equal to the paper's real number\n   whenever all differences are square integrable (the paper's setting), and infinity otherwise\n   (where the paper's quantity is undefined, or infinite). No silent zero from a Bochner\n   integral.\n3. General dimensions n, m, d with Euclidean and Frobenius norms, a harmless generalisation of\n   the scalar example.\n4. N = 0 is not excluded (T/0 = 0 in Lean, empty Z sum); the paper never uses N = 0.\n\nNo measurability or sub-sigma-algebra enters the definition (meanSq uses the ambient\nsigma-algebra of P), so I did not need to read the source for the pitfall noted in the brief.\n\n## Verdict\nFaithful with representation choices; coverage full; basis direct.\n",
+  "witness": "",
+  "checklist": {},
+  "decided_at": "2026-11-13T00:37:41Z"
+ },
+ "verdict": {
+  "group": "matches",
+  "value": "faithful with representation choices",
+  "detail": "Representation choices, and why each is harmless:\n1. Zg (grid values of Z) is a parameter instead of a process evaluated at t_i: instantiating\n   Zg_i := Z_{t_i} gives exactly the paper's sum_{i<N} E|Z_i - Zhat_i|^2 tau_N; the definition\n   adds no constraint and loses none. (Users of the definition must pass Z_{t_i}; that is checked\n   in the claim unit, not here.)\n2. ENNReal value via lintegral of ||.||_e^2: equals the paper's real value for square-integrable\n   inputs (the paper's setting); infinity otherwise rather than a junk 0.\n3. Vec n / Mat m d with Euclidean / Frobenius norms instead of scalars: with n = m = d = 1 the\n   norm is the absolute value, so the paper's example is the special case.\n4. N = 0 allowed (T/0 = 0): outside the paper's range N >= 1; no effect for N >= 1.\n"
+ },
+ "correspondence": {
+  "coverage": "full",
+  "basis": "direct"
+ },
+ "author_review": {
+  "shown_at": "2026-11-13T00:37:41Z",
+  "disagreements": "None. The author's account (READINGS.md row 75) matches my reading and comparison: X, Y evaluated\nat t_i, the grid values of Z supplied as an argument because a control has no canonical value at\na time. Whether the user of the definition supplies Z_{t_i} = sigma eta_{t_i} belongs to the\nreview of the statement of (5.5), not to this definition."
+ },
+ "submitted_at": "2026-11-13T00:38:01Z",
+ "issue_draft": {
+  "kind": "explanatory note",
+  "title": "MVFBSDE.errGridAt: faithful with representation choices (RSZ:eq:TrueError)",
+  "body": "Review unit `def:MVFBSDE.errGridAt`, verdict **faithful with representation choices**.\n\nRepresentation choices, and why each is harmless:\n1. Zg (grid values of Z) is a parameter instead of a process evaluated at t_i: instantiating\n   Zg_i := Z_{t_i} gives exactly the paper's sum_{i<N} E|Z_i - Zhat_i|^2 tau_N; the definition\n   adds no constraint and loses none. (Users of the definition must pass Z_{t_i}; that is checked\n   in the claim unit, not here.)\n2. ENNReal value via lintegral of ||.||_e^2: equals the paper's real value for square-integrable\n   inputs (the paper's setting); infinity otherwise rather than a junk 0.\n3. Vec n / Mat m d with Euclidean / Frobenius norms instead of scalars: with n = m = d = 1 the\n   norm is the absolute value, so the paper's example is the special case.\n4. N = 0 allowed (T/0 = 0): outside the paper's range N >= 1; no effect for N >= 1."
+ }
+}
