@@ -6,10 +6,11 @@ those of the arXiv v3 source; the journal version prints the same mathematics
 (`paper/README.md`).
 
 **Status of every item: found by one reader, then checked by a second who was asked to refute
-it. None is established in Lean yet.** An item becomes part of the audit when its claim has a
-Lean statement: a false printed statement is stated as printed and refuted beside the corrected
-one, and a reading is recorded with the definition it concerns (`audit/READINGS.md`, once the
-definitions exist). Counterexamples below are sketches for that work, not results.
+it.** An item becomes part of the audit when its claim has a Lean statement: a false printed
+statement is stated as printed and refuted beside the corrected one, and a reading is recorded
+with the definition it concerns (`audit/READINGS.md`). Each item says what is in Lean;
+`machinechecked check` gives the status, and its reviewers are AI models of the author's
+family, not human reviewers.
 
 **How to read these items.** The paper is the authors' published work, and the audit starts
 from the assumption that its arguments are sound: a discrepancy is first sought in our own
@@ -39,7 +40,8 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    an adaptedness hypothesis kept apart from (H.1); each affected claim stated as printed and
    refuted, and stated with the hypothesis. In Lean so far: printed Theorem 3.1 refuted in the
    paper's class (`Examples/FiniteCoin.lean`), the auxiliary processes' membership in `S_N`
-   likewise (`Examples/TwoCoin.lean`); the others in the formal class only (`PLAN.md`, item 9).
+   likewise (`Examples/TwoCoin.lean`); the others in the formal class only (`PLAN.md`, "What
+   is left", item 7).
 2. **Proposition 2.1, the drift term of the stability bound** (line 1268): a difference of
    typesetting between the two printings, not of mathematics. arXiv v3 leaves a
    parenthesis open; the journal (its Proposition 2.4) closes it so that the difference of the
@@ -137,7 +139,7 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     Brownian increments for the continuous problem. They are read as summaries, part of the
     theorems they point to.
 
-## Expected false as printed; not yet refuted in Lean
+## False as printed, found after the inventory
 
 15. **Section 5.1, the remainder `O(N^{-2})` in (5.5) is false; refuted on a fixed bounded
     family on a proper interval** (lines 3478–3492). Read with `Z_{t_i}` the explicit version

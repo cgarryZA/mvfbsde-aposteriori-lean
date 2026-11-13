@@ -10,8 +10,8 @@ Read first: `tools/orchestration/briefs/COMMON.md`; the repository's `CLAUDE.md`
 reviews") and the example `/home/user/machinechecked/examples/toy-paper` (`claims.json`,
 `lean/Toy/PaperSpec.lean`, `lean/Toy/Acceptance.lean`): it shows the shape of everything you
 produce. Then the paper passages of your claims (arXiv v3 LaTeX; `audit/claims.json` gives each
-claim's lines) with everything they rely on, and the readers' entries for them in
-`audit/notes/*.json` (`statement`, `ambiguities`, `suspect`), and, where they exist,
+claim's lines) with everything they rely on, the readers' digests of the part of the paper
+(`audit/notes/intro.md`, `sec2.md`, `sec3.md`, `sec4.md`, `appA2.md`), and
 `tools/orchestration/briefs/DESIGN.md`, `audit/READINGS.md` and `audit/FINDINGS.md`.
 
 ## Where you work
@@ -19,7 +19,7 @@ claim's lines) with everything they rely on, and the readers' entries for them i
 Your own worktree: `tools/orchestration/mkwt <name given in your prompt> <base branch given in your
 prompt>`; edit, build and commit only there (`tools/orchestration/lrun lake build`; commit on its
 branch; never push; never touch `/home/user/mvfbsde-aposteriori-lean` or another agent's
-worktree). The disk has under 1 GB free: no copies of `.lake`, no `lake exe cache get`.
+worktree). `mkwt` links the Lake packages: no copies of `.lake`, no `lake exe cache get`.
 
 ## What to write, per claim
 
@@ -59,10 +59,12 @@ worktree). The disk has under 1 GB free: no copies of `.lake`, no `lake exe cach
    `"corrects": "as printed"`. Leave `accept` out while there is no proof. Change no other
    field of the inventory. List new modules in `machinechecked.toml` (`modules`) if
    `machinechecked check` says they are missing, and import them from `MVFBSDE.lean`.
-5. **Your own account**, for the reviewers to read after their verdict: append to
-   `audit/reviews/statements.md` a section per proposition: what the paper prints (your words),
-   what the proposition says, each representation choice and why it is harmless, and what the
-   witness shows. No marker: you do not write review markers.
+5. **Your own account**, for the reviewers to read after their verdict, in
+   `audit/reviews/accounts/<module>.md` (for example `accounts/Section2.md`; your own file, so
+   that branches merge cleanly): a section per proposition with what the paper prints (your
+   words), what the proposition says, each representation choice and why it is harmless, and
+   what the witness shows. When a later proof or refutation settles a point, update the section
+   rather than adding a new one. No marker: you do not write review markers.
 
 ## Checks before you report
 
@@ -72,18 +74,20 @@ worktree). The disk has under 1 GB free: no copies of `.lake`, no `lake exe cach
   about them, and read its warnings about your propositions (totalised operations, witness
   obligations): each is either fixed or explained in your account.
 - Re-read each proposition against the paper once more as an adversary would.
-- MachineChecked feedback (`$S/rsz/mc-feedback/<your name>.md`), as the common brief says.
+- MachineChecked feedback in your one feedback file, as the common brief says.
 
 Final message (at most 250 words): per claim, the proposition's name and one line on what it
 states; the choices you made; what `machinechecked check` says about your claims; anything you
 could not do.
 
 
-## Addendum (after the definitions landed)
+## Conventions of this formalisation
 
 - The definitions of the discrete part are in `MVFBSDE/Basic.lean`, `Wasserstein.lean`,
   `Setting.lean`, `Generator.lean`, `SolutionSpace.lean`, `Scheme.lean`, `Estimator.lean`;
-  `audit/READINGS.md` lists every reading they embody. Build your propositions on them. Do not
+  those of Sections 4–5 under `MVFBSDEContinuous/` (`Setting.lean`, `Equation.lean`,
+  `Error.lean`, `DeepBSDE.lean`, `Examples5/`); `audit/READINGS.md` lists every reading they
+  embody. Build your propositions on them. Do not
   change them: if a definition is wrong or missing for your claim, say so in your report (you
   may add a new definition your claim needs in a new module of your own, with its row for
   `audit/READINGS.md` given in your report).
@@ -93,18 +97,15 @@ could not do.
   (DESIGN item 15).
 - Adaptedness of the coefficients (`Generator.IsAdapted`) is not part of (H.1) as printed.
   For a result that needs it: one clause "as printed" without it (the proposition the paper
-  literally states; it is expected to be false and will be refuted later: give it no `accept`),
-  and one clause "with adapted coefficients" with `"corrects": "as printed"`.
+  literally states; give it no `accept`, and a `refute` only for a refutation in the paper's
+  class), and one clause "with adapted coefficients" with `"corrects": "as printed"`.
 - Constants: in the printed order. Where the paper also says what a constant depends on, that
   is a further clause (`"name": "dependence of the constants"`), stated in the uniform order.
 - Inequalities between squared-L² quantities are in `ℝ≥0∞` (`estimator`, `errorSq`, `meanSq`),
   with a positive real constant `C` entering as `ENNReal.ofReal C`.
-- Witnesses for these statements need a concrete probability space with a driving martingale
-  on a grid; another agent is building one. Do not build your own: leave the `witness` field
-  out, and say in your report exactly which hypotheses a witness must meet for each
-  proposition.
-- Write your account (item 5) in a file of your own, `audit/reviews/accounts/<module>.md`
-  (for example `accounts/Section2.md`), not in `statements.md`, so that branches merge cleanly.
+- Witnesses are built on the concrete settings that exist: the coin spaces and the linear
+  generator (`MVFBSDE/Examples/`), the Brownian setting on a complete space
+  (`MVFBSDEContinuous/`), the explicit solutions of Section 5 (`MVFBSDEContinuous/Examples5/`).
 - Other authors are working on other sections at the same time. Touch the shared files
   minimally: one import line in `MVFBSDE.lean`, the `clauses` of your own claims in
   `audit/claims.json`.

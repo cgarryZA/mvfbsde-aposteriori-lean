@@ -11,8 +11,8 @@ You are not here to confirm. For each finding assigned to you in your prompt:
 
 1. Read the paper's own text for the statement and its proof (arXiv v3 LaTeX; and the journal
    PDF where the finding is about the journal's printing), not only the reader's restatement.
-   The reader's entry is in `audit/notes/<part>.json` under the key given; its `suspect`,
-   `ambiguities` and `statement` fields hold the finding and any counterexample.
+   The finding is in `audit/FINDINGS.md` under the item given, with the reader's digest of that
+   part of the paper in `audit/notes/<part>.md`.
 2. Try to defeat the finding:
    - Is there a reasonable reading of the printed text under which the statement is true and
      the counterexample does not apply? A convention standard in this literature (for example
@@ -41,7 +41,7 @@ computations written out, and the proposal. Be concrete and complete enough that
 person can check your computation line by line. Numerical checks are welcome as support (keep
 scripts in `$S/rsz/verify/scripts/`), never as the only argument.
 
-MachineChecked feedback as in the common brief (`$S/rsz/mc-feedback/<your agent name>.md`): for
+MachineChecked feedback in your one feedback file, as in the common brief: for
 example, would a way to record a counterexample against a printed claim before any Lean exists
 have helped, and what would it need to hold?
 

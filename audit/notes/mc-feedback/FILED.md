@@ -1,6 +1,8 @@
 # Filed on cgarryZA/MachineChecked
 
 One line per feedback item: file, item title → issue created or commented on, or why skipped.
+Each agent's feedback file is deleted once all its items are recorded here; git keeps it.
+`cgall.md`, in this folder, is not filed yet.
 
 - examples.md, "Guide authors on modules of example objects used by witnesses" → created #648
 - examples.md, "Report which witness-only declarations a planned example module would add" → created #649

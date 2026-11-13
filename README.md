@@ -7,16 +7,39 @@ A Lean 4 + Mathlib formalisation, in progress, of
 > [doi:10.1093/imanum/drad060](https://doi.org/10.1093/imanum/drad060),
 > [arXiv:2007.07731](https://arxiv.org/abs/2007.07731).
 
-**Status: the definitions of the discrete part are in Lean, unreviewed; one lemma is accepted.**
-The claim inventory (`audit/claims.json`) lists 302 claims of the paper: its 22 numbered
-statements, the definitions and standing settings, the claims made in running text, and 122
-steps of its proofs. The setting of Sections 2 and 3 is defined (the grid, the driving
-martingale, Assumption (H.1), the solution space, the scheme, the estimator), with every
-departure from the printed text listed in [`audit/READINGS.md`](audit/READINGS.md); none of
-these definitions has a review yet. Lemma A.1 (a discrete Grönwall inequality) is stated,
-proved and reviewed. No theorem of Sections 2 to 4 is stated, and no scope decision is
-reviewed. `machinechecked check` prints the current count of every status; that output, not
-this paragraph, is the record.
+## Where the formalisation stands
+
+The paper's statements are stated in Lean as printed, under `MVFBSDE.PaperSpec`: the
+discrete part (Sections 2–3, Appendix A.1) on Mathlib alone, Sections 4–5 and Appendix A.2 in
+the library `MVFBSDEContinuous` on LevyStochCalc's Brownian motion and Itô integral. Where a
+printed statement is false it is refuted beside a corrected statement. The exceptions are
+Lemma A.3 and two claims of the Introduction, not yet stated. The claim inventory
+(`audit/claims.json`) lists 302 claims of arXiv v3: its numbered statements, definitions and
+standing settings, the claims of its running text, and 122 steps of its proofs.
+
+`machinechecked check` is the record. On `main` it reports, for the 102 claims in scope:
+
+| Status (`machinechecked check`'s words) | Claims |
+|---|---|
+| formal: accepted | 19 |
+| refuted as printed; corrected statement proved | 7 |
+| refuted as printed; other clauses open | 1 |
+| formal: open | 16 |
+| formal: unspecified | 3 |
+| definition: reviewed | 39 |
+| definition: review pending | 1 |
+| definition: not yet stated | 16 |
+
+and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
+citations of the literature, 14 empirical).
+
+Fourteen of the 16 "formal: open" claims are results that need the omitted adaptedness below.
+The clause with adaptedness added is proved, but it adds a hypothesis the paper does not print,
+so a faithful review of it (and of the definition of adaptedness) says "narrower", a verdict
+MachineChecked cannot promote yet (MachineChecked #639); the printed clause is refuted in
+Lean's formal class at most. The other two are the mean of `Y` in Section 5.1 (its formula has
+no value beyond a pole; the restricted clauses are proved) and the Cucker–Smale reduction (its
+converse is not proved). `PLAN.md` lists what remains.
 
 **Who reviews.** Statements are written by an AI author and reviewed by AI reviewers of the same
 model family, each in a separate session that reads the paper and locks its reading before
@@ -25,10 +48,29 @@ maintainer accepts it explicitly (`review promote --accept-same-family`). "Accep
 repository therefore means: proved in Lean, and judged faithful to the paper by such a
 reviewer. No human has reviewed a statement.
 
-[`PLAN.md`](PLAN.md) is the plan of record: what is done, what is next, and how the work is
-run. [`audit/FINDINGS.md`](audit/FINDINGS.md) lists what reading the paper turned up: statements
-that are false as printed, gaps in printed proofs, and readings the text leaves open. Two
-independent readings agree on each; none is established in Lean yet.
+**What the audit found** ([`audit/FINDINGS.md`](audit/FINDINGS.md); each finding is stated as a
+formula false under its literal quantifiers, an intended result recoverable by a convention, or
+a claim about an algorithm's outputs):
+
+- **One omitted assumption.** (H.1) asks the coefficients to be adapted only at one point; the
+  proofs use adaptedness everywhere. This one omission affects Theorems 2.5, 3.1 and 3.2,
+  Proposition 2.4 and Section 4. With adaptedness added, every affected result is proved in Lean.
+- **Theorem 4.2's endpoint mismatch** (journal: Theorem 4.3). The error `ERR` never sees the
+  approximation's terminal values, while the estimator does, so the bound of the estimator by
+  `ERR` fails for arbitrary triples of `S_N^0`. The same bound with the grid error `ERR_π`
+  holds, and so does the bound by `ERR` for approximations that follow the Euler recursions
+  (the hybrid scheme, the deep BSDE recursion), by an argument not yet in Lean.
+- **The rate in (5.5).** The remainder `O(N^{-2})` fails for an approximation of the displayed
+  form (5.3) with fixed bounded weights; a relative remainder holds (proved for `c_g ≥ 0`).
+  The counterexample is not shown to be an output of the paper's algorithm, and says nothing
+  about the reported experiments.
+- **Section 5's parameter conditions.** The first example satisfies (H.1) only if `c_g > 0`, which
+  is not stated; the Cucker–Smale example at `β = 0` satisfies (H.2) but not (H.1).
+
+Typos and routine justifications the paper leaves implicit are recorded with the proofs
+(`audit/notes/*-proof.md`) and the statement author's accounts (`audit/reviews/accounts/`).
+[`PLAN.md`](PLAN.md) is the plan of record: how the work is run, the settled decisions and what
+is left.
 
 ## The two versions of the paper
 
@@ -40,7 +82,7 @@ which matters in one place: a parenthesis in the stability estimate of Propositi
 Proposition 2.4) is left open in arXiv v3 and closed in the wrong place in the journal.
 
 MachineChecked reads arXiv v3, the version whose source can be read, so the audit on `main` is
-an audit of both. The branch `arxiv-v3` holds the same audit and has no other content yet.
+an audit of both. The remote branch `arxiv-v3` is obsolete.
 
 ## Build and check
 

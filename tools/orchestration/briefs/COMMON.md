@@ -22,9 +22,10 @@ it cannot be, we record what was missing (see "MachineChecked feedback" below).
   - **The journal version**, PDF:
     `/home/user/mvfbsde-aposteriori-lean/paper/private/reisinger-stockinger-zhang-imanum-drad060.pdf`.
     It numbers statements differently and has changes; `paper/README.md` maps the numbers.
-- The statements MachineChecked finds in arXiv v3 (23 of them, with their ids) are in
-  `$S/rsz/check-zero.json` (`claims[].number`, `claims[].id`). It prints the paper's "(H.1)",
-  "(H.2)" as "Assumption 1", "Assumption 2".
+- The inventory of the paper's claims is `audit/claims.json` (ids, passages, scopes, clauses);
+  `machinechecked check --json` gives each claim's status (`claims[].id`, `claims[].number`,
+  `claims[].status`). MachineChecked prints the paper's "(H.1)", "(H.2)" as "Assumption 1",
+  "Assumption 2".
 
 ## Rules that do not bend
 
@@ -40,8 +41,8 @@ it cannot be, we record what was missing (see "MachineChecked feedback" below).
    silently repair it.
 4. **Kernel-checked is not reviewed; a restatement is not the paper.** Mark every
    interpretation you make as yours.
-5. Unless your brief says otherwise: do not edit any file of the repository, do not run `git`
-   commands that change anything, and do not run `lake`.
+5. Unless your brief says otherwise: do not edit any file of the repository (your feedback
+   file below excepted), do not run `git` commands that change anything, and do not run `lake`.
 6. No model names, session links or personal names in any file you write.
 
 ## MachineChecked
@@ -56,7 +57,10 @@ it cannot be, we record what was missing (see "MachineChecked feedback" below).
   paper-to-Lean audit tool could have guided or checked (finding claims, deciding scope,
   comparing two versions, checking that a statement is not vacuous, checking a statement's
   meaning, planning proofs, handing work between agents, anything), or (c) you see a feature that
-  would have saved you time: append an item to `$S/rsz/mc-feedback/<your agent name>.md`:
+  would have saved you time: append an item to your one feedback file,
+  `audit/notes/mc-feedback/<your agent name>.md` in your worktree, committed on your branch (if
+  you work without a worktree, for instance in a shared review directory, write it to
+  `$S/rsz/mc-feedback/<your agent name>.md` instead and the orchestrator commits it):
 
   ```
   ## <one-line title>
@@ -69,7 +73,9 @@ it cannot be, we record what was missing (see "MachineChecked feedback" below).
   ```
 
   The MachineChecked repository is public, so the title, what, why, done-when and example must
-  be generic. The orchestrator files the issues; do not file them yourself.
+  be generic. The orchestrator files the issues (or comments on existing ones), records one line
+  per item in `audit/notes/mc-feedback/FILED.md` and deletes your file; do not file them
+  yourself.
 
 ## Reporting
 

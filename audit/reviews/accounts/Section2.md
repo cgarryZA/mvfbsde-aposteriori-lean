@@ -33,10 +33,12 @@ readings of `audit/READINGS.md`. Proofs and witnesses are listed in the sections
   coefficients" (`Generator.IsAdapted 𝓕 T`, `corrects`). In Proposition 2.1 both generators
   are made adapted in the corrected clause, since the proof expands the perturbation terms of
   the second one too. Lemma 2.3 and the sentence on `λ = 1` do not involve the coefficients'
-  measurability and have no such pair. Sketch (mine, not established) of why Proposition 2.1 as
-  printed is expected false: a diffusion coefficient `L x s_i(ω)` on the `i`-th step, with
-  `s_i` the sign of the next increment of `W`, makes `σ ΔW_i = L√τ x`, so two solutions with
-  different initial values separate by a factor `(1 + L√τ)^N`, unbounded in `N`.
+  measurability and have no such pair. Why Proposition 2.1 as printed fails: a diffusion
+  coefficient `L x s_i(ω)` on the `i`-th step, with `s_i` the sign of the next increment of `W`,
+  makes `σ ΔW_i = L√τ x`, so two solutions with different initial values separate by a factor
+  `(1 + L√τ)^N`, unbounded in `N`. In Lean this is a refutation in the formal class only
+  (`Acceptance.stab_exp`, `Section2Refutations.lean`: the coin filtration is neither complete
+  nor right-continuous), with no `refute` mark.
 - **Squared quantities** are in `[0, ∞]` (`meanSq`, `errorSq`), `τ_N` enters as
   `ENNReal.ofReal (stepSize T N)` and `C` as `ENNReal.ofReal C` (READINGS rows 28–29).
 
@@ -54,12 +56,13 @@ at `(t_i, Θ̄_i, ℙ_{Θ̄_i})`.
 **The drift term.** arXiv v3 opens a parenthesis after `λ₀` and does not close it (l. 1268).
 `stab_exp` reads it as `λ₀(b − b̄) + φ_i − φ̄_i`, the form of the other three terms and of the
 proof (Lemma A.2); `stab_exp_journal` takes the journal's closing, `λ₀(b − b̄ + φ_i − φ̄_i)`.
-The journal printing is expected false at `λ₀ = 0` (FINDINGS 2): two systems differing only in
-`φ` have a positive left side and a zero right side. `stab_exp_journal` keeps the rest of the
-printed statement, without adaptedness, and is a clause to be refuted (its inventory name says
-so; it gets a `refute`, never an `accept`). The refutation must not lean on non-adapted or
-non-measurable coefficients: at `λ₀ = 0` take the same adapted linear generator for both systems
-and sources differing only in `φ`, so that it hits the printed sentence.
+The journal printing is false at `λ₀ = 0` (FINDINGS 2): two systems differing only in `φ` have a
+positive left side and a zero right side. `stab_exp_journal` keeps the rest of the printed
+statement, without adaptedness, and is a clause to be refuted (it gets a `refute`, never an
+`accept`). Its refutation `Acceptance.stab_exp_journal` (`Section2.lean`) does not lean on
+non-adapted or non-measurable coefficients: at `λ₀ = 0` it takes the same adapted linear
+generator for both systems and sources differing only in `φ`. It lies on the coin space, which
+is not complete, so it is a refutation in the formal class and carries no `refute` mark yet.
 
 **The second generator is measurable** (READINGS row 35). The paper asks the second generator
 only "(H.1)(3)", but the bound takes expectations of its coefficients at `Θ̄_i`, which are
@@ -85,8 +88,8 @@ satisfying `IsMeasurable`, `MonotonicityH1` (with constants meeting `Monotonicit
 `LipschitzH1`, `CoeffIntegrability` (and `IsAdapted` for the adapted clause); `λ₀ ∈ [0, 1]`;
 two tuples in `𝒮_N` solving (2.3) for admissible sources and `L²(𝓕_0)` initial values, the
 second for a generator with `CoeffIntegrability` (and `IsAdapted`), not both trivial. The linear
-generator of PLAN item 1 at `λ₀ = 0` with zero sources and two initial values needs solutions of
-the linear system, i.e. Lemma 2.3 at that instance.
+generator (`Examples/LinearGenerator.lean`) at `λ₀ = 0` with zero sources and two initial values
+needs solutions of the linear system, i.e. Lemma 2.3 at that instance.
 
 ### Corollary 2.2 (journal 2.5): `uniqueness_bwd_imp`, `uniqueness_bwd_imp_adapted`
 
@@ -138,8 +141,9 @@ needs Lemma 2.3 and Corollary 2.2 at the instance).
 
 **Printed.** Under (H.1), for all sufficiently large `N`, (2.1) has a unique solution in `𝒮_N`.
 **Lean**: `∃ N₀ ≥ 1, ∀ N ≥ N₀, ∀ W` driving: existence of an `IsSolution` and almost sure
-equality of any two. As printed it is expected false (FINDINGS 1: a drift looking at the sign
-of `W_T`). **Witness needs**: `AssumptionH1` (and `IsAdapted`) on a space with driving
+equality of any two. As printed it is false (FINDINGS 1: a drift looking at the sign of `W_T`);
+`Acceptance.wp_bwd_imp` refutes it in the formal class only (`Section2Refutations.lean`, no
+`refute` mark). **Witness needs**: `AssumptionH1` (and `IsAdapted`) on a space with driving
 martingales for every `N`.
 
 ### The sentence after (2.3): `lambda_one_implies`
@@ -189,7 +193,8 @@ filtration is as above; conclusion: the representation property. No symmetry and
 is asked: the covariance condition already makes each coordinate centred with variance `τ_N`,
 and an asymmetric two-valued walk is a Bernoulli process too (an earlier version asked
 `±√τ_N`, which a reviewer rightly found narrower than the text). The values may depend on `i`
-and `k`. `rmk21_bernoulli_prp` is for every `d ≥ 1` and is expected false for `d ≥ 2` (two
+and `k`. `rmk21_bernoulli_prp` is for every `d ≥ 1` and is false for `d ≥ 2`, refuted in the
+paper's class at `d = 2` (`Acceptance.rmk21_bernoulli_prp`, `Examples/TwoCoins.lean`; two
 independent coordinates give four values per step, and the product of the centred coordinates
 is a martingale increment not of the form `Z ΔW`); `rmk21_bernoulli_prp_dim_one` is `d = 1`,
 where it holds (a centred two-valued increment spans, with the constants, every function of
@@ -199,9 +204,9 @@ would be vacuous there; the coordinatewise reading is the one under which the se
 something for every `d`, and a refutation of the printed clause says that it uses it.
 
 **Witness needs**: a space with a driving martingale having the representation property and the
-generated filtration, e.g. the coin walk of PLAN item 1 with `𝓖` trivial; for the generation
+generated filtration, e.g. the coin walk (`Examples/Coin.lean`) with `𝓖` trivial; for the generation
 hypothesis the coin filtration must be replaced by the one generated by the walk's coins at grid
-times (the coin filtration of PLAN item 1 also holds the coins off the grid).
+times (the coin filtration also holds the coins off the grid).
 
 ### Warnings from `machinechecked check`
 
@@ -209,7 +214,6 @@ times (the coin filtration of PLAN item 1 also holds the coins off the grid).
   repository's rules ask; the check reads them as numbers of arXiv v3 (absent, or of another
   kind). The docstring of `stab_exp` cites the journal's Proposition 2.4, which in arXiv v3 is a
   different statement; it is not flagged.
-- Every clause has a `witness` obligation (the needs are listed above) and its review pending.
 
 `ENNReal.toReal` inside `LipschitzH1` (answered by `wasserstein2_lt_top`, READINGS row 9) and
 the Bochner integrals inside `MonotonicityH1` (READINGS row 16) reach every proposition through
@@ -279,8 +283,8 @@ gap or false step was found in these three arguments.
   `G`), which (H.1)(1) supplies; the uniqueness at `λ = 0` is Corollary 2.2. (4) The last step
   is the sentence on `λ = 1`. The proof goes through Proposition 2.1 with adapted coefficients,
   so only the adapted clause is proved; the printed clause has a refutation,
-  `Acceptance.wp_bwd_imp : ¬ PaperSpec.wp_bwd_imp` (`Section2Refutations.lean`), which the
-  inventory does not yet name.
+  `Acceptance.wp_bwd_imp : ¬ PaperSpec.wp_bwd_imp` (`Section2Refutations.lean`), in the formal
+  class only, so the inventory gives it no `refute` mark.
 
 **Witnesses** (coin space of `Section2.lean`, `T = 1`, the linear generator, `G = I_1`,
 `α = β₁ = β₂ = L = 1`, initial value `coinInit`). `lambda_one_implies_hypotheses`: (H.1), and for

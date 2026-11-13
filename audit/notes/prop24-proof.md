@@ -1,10 +1,13 @@
-# Proposition 2.4: the proof (unfinished: it waits for Proposition 2.1)
+# Proposition 2.4 with adapted coefficients: the proof
 
 Proposition 2.4 of arXiv v3 (Proposition 2.7 of the journal version), `RSZ:prop:moc_bwd_imp`.
-Kernel checked is not reviewed. Nothing here is accepted: the two theorems below are
-implications from Proposition 2.1, which is not proved yet, so no clause has an `accept` field.
+The clauses "with adapted coefficients" and "dependence of the constants, with adapted
+coefficients" are proved by `MVFBSDE.Acceptance.moc_bwd_imp_adapted` and
+`moc_bwd_imp_dependence_adapted` (`MVFBSDE/Acceptance/Section2Stability.lean`), from the
+continuation step below and Proposition 2.1 (`audit/notes/prop21-proof.md`). Kernel checked is
+not reviewed.
 
-## Done
+## The continuation step
 
 `MVFBSDE/Continuation.lean` proves the continuation step outright, from a stability hypothesis:
 
@@ -28,23 +31,14 @@ implications from Proposition 2.1, which is not proved yet, so no clause has an 
 
 Both use only `propext`, `Classical.choice`, `Quot.sound`. The statements are unchanged.
 
-## Remaining (exact goals)
+## How the pieces combine
 
-1. `theorem moc_bwd_imp_adapted : PaperSpec.moc_bwd_imp_adapted :=
-   moc_bwd_imp_adapted_of_stab_exp_adapted stab_exp_adapted` as soon as
-   `MVFBSDE.Acceptance.stab_exp_adapted : PaperSpec.stab_exp_adapted` exists (another agent);
-   then `"accept": "MVFBSDE.Acceptance.moc_bwd_imp_adapted"` on the clause
-   "with adapted coefficients".
-2. `UniformSourceStability`. `PaperSpec.stab_exp_adapted` does not give it (its `C` comes after
-   the space and the generator). The proof of Proposition 2.1 should be written so that it
-   yields a constant from `n, m, T, G, α, β₁, β₂, L` alone (Lemma A.2's constant already
-   depends on `G, β₁, β₂, L` only) and its `N₀` after the generator; then
-   `theorem moc_bwd_imp_dependence_adapted : PaperSpec.moc_bwd_imp_dependence_adapted :=
-   moc_bwd_imp_dependence_adapted_of_uniform h` and `accept` on the clause "dependence of the
-   constants, with adapted coefficients". Only the same-generator case is needed.
-3. Witnesses for the four clauses (need a `λ₀` at which (2.3) is uniquely solvable at the
-   instance: `λ₀ = 0` from Lemma 2.3 and Corollary 2.2).
-4. The clauses "as printed" (without adaptedness) are not addressed (FINDINGS item 1).
+`moc_bwd_imp_adapted` is `moc_bwd_imp_adapted_of_stab_exp_adapted stab_exp_adapted`.
+`PaperSpec.stab_exp_adapted` does not give `UniformSourceStability` (its `C` comes after the
+space and the generator), so the proof of Proposition 2.1 is written to yield a constant from
+`n, m, T, G, α, β₁, β₂, L` alone and its `N₀` after the generator; only the same-generator case
+is needed. The witnesses are described in `audit/reviews/accounts/Section2.md`. The clauses "as
+printed" (without adaptedness) are neither proved nor refuted (FINDINGS item 1).
 
 ## How the formal proof goes (my reading of the printed one)
 

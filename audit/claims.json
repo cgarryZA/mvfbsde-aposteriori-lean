@@ -4032,6 +4032,7 @@
     {
      "name": "Theorem 4.2, as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence",
+     "refute": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence",
      "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses"
     },
     {

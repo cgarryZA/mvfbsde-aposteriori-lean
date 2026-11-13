@@ -42,24 +42,23 @@ Young's inequality" is a routine justification omitted, and correct once `c_g > 
 
 **`lq_H2`.** "(H.2) is clearly satisfied", proved with the modulus `0`.
 
-**`lq_decouple`, `lq_mean_Y`, `lq_Z`** (as printed: stated, not proved, undecided;
-`..._nonneg_cg`: proved). For every solution of (5.1): `Y_t = η_t X_t + ξ_t` a.s. for each
-`t ∈ [0, T]`; `𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α)∫_0^t η̄}`; `Z = σ η` `dt ⊗ dP`-a.e. The functions are
+**`lq_decouple`, `lq_mean_Y`, `lq_Z`** (the printed decoupling and `Z = ση`: proved for every
+`c_g`, last section; the printed mean: proved where `η̄` has no pole, undefined beyond it). For
+every solution of (5.1): `Y_t = η_t X_t + ξ_t` a.s. for each `t ∈ [0, T]`;
+`𝔼[Y_t] = x_0 η̄_t e^{-(1/c_α)∫_0^t η̄}`; `Z = σ η` `dt ⊗ dP`-a.e. The functions are
 transcribed (`lqEta`, `lqXi`, `lqEtaBar`), with the undefined `C = C_x` read as `c_x` (a typo).
 
-Why the printed clauses are not proved. The paper puts no condition on `c_g`. With
+Where the printed formulas can fail to be defined. The paper puts no condition on `c_g`. With
 `a = √(c_α c_x)` and `E = e^{2√(c_x/c_α)(T-t)} ≥ 1`, the denominator of `η` is
 `a - c_g + (a + c_g) E`, which is at least `2a > 0` when `c_g ≥ -a` but vanishes at
 `E = (c_g - a)/(c_g + a)` when `c_g < -a`, i.e. inside `[0, T]` once `T` is large. Likewise the
 denominator `δ⁻E - δ⁺ - c_g (E - 1)/c_α` of `η̄` is negative for `c_g ≥ 0` and vanishes inside
 `[0, T]` for `c_g < c_α δ⁻` and large `T`. At such a point Lean's `x / 0 = 0` gives `η`, `η̄` a
-value the paper never assigns, and the Riccati equations fail there. Whether a solution of (5.1)
-exists at such parameters (for the linear FBSDE a blow-up of the Riccati function usually means
-none, which would make the printed clauses vacuously true there) is not settled here, so the
-printed clauses are left undecided rather than refuted: a refutation would need a solution at a
-`c_g` with a pole. The corrected clauses add `0 ≤ c_g` (the paper's experiments use
-`c_g = 0.3`); for `-a ≤ c_g < 0` with no pole of `η̄` the same proof would apply, but no clause
-covers that range.
+value the paper never assigns, and the Riccati equations fail there. Where `η` has a pole, (5.1)
+has no solution, so the printed decoupling and `Z = ση` hold vacuously there (last section).
+Where `η̄` has a pole and `η` none, a solution exists and the printed mean formula has no value
+(below). The restrictions to `0 ≤ c_g` (the paper's experiments use `c_g = 0.3`) and to the
+no-pole ranges are proved; the exact ranges are in "The range of `c_g`" below.
 
 Proofs (`Acceptance/Section5Solutions.lean`; axioms `propext`, `Classical.choice`,
 `Quot.sound`). No Itô formula and no FBSDE uniqueness theorem is used. For `A ∈ 𝓕_t`,
@@ -77,9 +76,10 @@ sum of the step process `σ η(t_{j+1})` and the orthogonality of martingale inc
 Classification of the printed derivation: routine justification omitted (cited to a textbook),
 and a missing hypothesis on `c_g` (gap) for the explicit formulas.
 
-**`lq_true_error`** (stated as printed, not proved, expected false). (5.5): the grid error of
-the hybrid output equals the same expression with `X` replaced by `X^MS` and `Y_{t_i}`, `Z_i` by
-`η_{t_i} X^MS_i + ξ_{t_i}`, `σ η_{t_i}`, up to `O(N^{-2})`. Readings: the left side is
+**`lq_true_error`** (as printed: refuted, `lq_true_error_bounded_proper`, below). (5.5): the
+grid error of the hybrid output equals the same expression with `X` replaced by `X^MS` and
+`Y_{t_i}`, `Z_i` by `η_{t_i} X^MS_i + ξ_{t_i}`, `σ η_{t_i}`, up to `O(N^{-2})`. Readings: the left
+side is
 `errGridAt` (READINGS row 75), the error at the grid times, with `X_{t_i}`, `Y_{t_i}` the values
 of the given solution and `Z_{t_i}` the explicit version `σ η_{t_i}` that the paper has just
 given (lines 3335–3338): a solution's `Z` is determined only `dt ⊗ dP`-almost everywhere, so its
@@ -88,19 +88,19 @@ add a term of order `N^{-1}` that the paper does not print. With this reading th
 sums are identical. A numerical solution is given for each `N` (indicator basis, `K_N ≥ 3`,
 arbitrary weights); `O(N^{-2})` is `∃ C` after the family, both inequalities in `[0, ∞]`.
 
-Why I expect it to be false: with `e_i = X_{t_i} - X^MS_i` and `Y_{t_i} = η_{t_i} X_{t_i} + ξ_{t_i}`,
+Why it is false: with `e_i = X_{t_i} - X^MS_i` and `Y_{t_i} = η_{t_i} X_{t_i} + ξ_{t_i}`,
 the `i`-th term of the left side minus that of the right side is
 `2𝔼[e_i (X^MS_i - X̂_i)] + 𝔼|e_i|²` plus `η_{t_i}` times the same with `Ŷ`. `𝔼|e_i|² = O(N^{-2})`
 (strong order one, additive noise), but the cross term is `O(N^{-1})` times the error of the
 numerical solution, and its mean part `𝔼[e_i] 𝔼[X^MS_i - X̂_i]` does not vanish: `𝔼[e_i]` is the
 Euler weak error of the mean equation, of exact order `N^{-1}`. A numerical check (exact Gaussian
 moments on a fine grid, `FINDINGS` item 15) with a fixed bounded family (`ŷ ≡ -5`, `ẑ ≡ 0`, `K = 3`)
-gives a difference `-28.0/N`. Cauchy–Schwarz alone would only bound the difference; the
-numerical value is what indicates failure. Not refuted in Lean: that needs an explicit solution
-and a lower bound on the weak error (`audit/notes/sec5-proofs.md`).
+gives a difference `-28.0/N`. Cauchy–Schwarz alone would only bound the difference; the Lean
+refutation below proves a lower bound on the weak error at an explicit solution.
 
-**`lq_true_error_relative`** (corrected, stated, not proved). For `c_g ≥ 0`, a constant `C`
-chosen before the family gives `|lhs - rhs| ≤ C(N^{-1} rhs^{1/2} + N^{-2})`. Mathematically:
+**`lq_true_error_relative`** (corrected; proved, `Acceptance/Section5Strong.lean`, the route in
+`audit/notes/sec5-proofs.md`). For `c_g ≥ 0`, a constant `C` chosen before the family gives
+`|lhs - rhs| ≤ C(N^{-1} rhs^{1/2} + N^{-2})`. Mathematically:
 the triangle inequality in `L²(Ω; ℝ²)` at each `i` gives `|√L_i - √R_i| ≤ ε_N` with
 `ε_N² = max_i (1 + η_{t_i}²) 𝔼|e_i|² = O(N^{-2})`, hence `|max L - max R| ≤ 2ε_N √(max R) + ε_N²`,
 and the control sums cancel. It needs the decoupling `Y = ηX + ξ` (`lq_decouple`) and the strong
@@ -222,12 +222,9 @@ values of Section 5.1 (with `N = 2`, `K = 3`) and a complete space with a Browni
 dimension one. `cs_linear_H2_not_H1_hypotheses`, `cs_terminal_3d_hypotheses`,
 `cs_terminal_hypotheses`: `n = 1`, `γ = 0.3`, `β = 1`, the initial values `e₁` (in `L²(𝓕_0)`)
 and the measurable trial with `y₀ = 0` and `z_i` constant. The statements about the solutions of
-(5.1) and (5.8) (`lq_decouple`, `lq_mean_Y`, `lq_Z`, `lq_true_error`, `cs_Y1_zero`, `cs_3d`,
-`cs_reduction`) have no witness: one needs a solution of (5.1) (for `c_g > 0`, the affine
-process `X` of the decoupled forward SDE with `Y = ηX + ξ`, `Z = ση`, which requires the Itô
-formula above) or of (5.8) with `β = 0` (the same with the Riccati function `a`), and, for
-`cs_3d`, a solution `a` of the Riccati problem (the inventory's notes argue that it exists on all of
-`[0, T]`; not checked in Lean).
+(5.1) and (5.8) have witnesses built from explicit solutions: for (5.1), `lq_solution_exists`
+(the solution at `c_g = 2`, below) and `lq_eta_no_pole_hypotheses` (`c_g = -4`); for (5.8),
+`cs_reduction_hypotheses` and `cs_3d_hypotheses` (above). `cs_Y1_zero` has none.
 
 ### The `totalised` warnings of `machinechecked check`
 
@@ -247,72 +244,61 @@ formula above) or of (5.8) with `β = 0` (the same with the Riccati function `a`
 
 ### The refutation of `lq_true_error` and the solution of (5.1) at `c_g = 2`
 
-**`lq_true_error`** is refuted (`MVFBSDE.Acceptance.lq_true_error`,
-`MVFBSDEContinuous/Acceptance/Section5Rate.lean`). Instance: `x_0 = T = c_α = 1`, `σ = 0.7`,
-`c_x = 4`, `h̄ = 3`, `c_g = 2` (so `c_g = c_α √(c_x/c_α)` and `η ≡ 2`, `lqEta_two`), on the
-complete space of `exists_complete_setting`. The solution is explicit
-(`Examples5/LQSolution.lean`, `lqSolution_solves`): `X = p + U`, `Y = q + 2U`, `Z = 2σ`, with
-`p_t = A e^t + B e^{-4t}`, `q = -p'`, `A = 2/(2 + 3e^5)`, `B = 3e^5/(2 + 3e^5)`
-(`Examples5/LQExplicit.lean`), and `U_t = σ W_t - 2σ e^{-2t} ∫_0^t e^{2r} W_r dr` built from the
-continuous version `contW` of `W`; both equations of (5.1) hold pathwise for the continuous
-version, and the two Itô integrals, of the constant integrands `σ` and `2σ`, are `σ W_t`,
-`2σ W_t` almost surely. `𝔼[U_t] = 0` (Fubini), so the mean entering `ξ` is `q`, and
-`ξ = q - 2p` on `[0, 1]` (`lqXi_two`). The family: `K_N = 3`, `x_min = x_max = 0` (the middle
-indicator is empty, the outer two partition `ℝ`), all weights of `ŷ` equal to `-N⁴`, all
-weights of `ẑ` equal to `0`. Then `X̂_i = 1 + N⁴ t_i + σ(W_{t_i} - W_0)`; the mean of `X^MS_N`
-is the Euler scheme `lqPE` of `p' = -(2p + ξ)`, whose lag behind `p_1` is at least `A τ_N²/2`
-(`lqPE_error`, from the convexity bound `p(t+τ) - p(t) + τq(t) ≥ Aτ²/2`). At `i = N` the right
-side is at least `5(P_N - 1 - N⁴)²` (Jensen) and the left side at most `5((p_1 - 1 - N⁴)² + 4κ)`
-(`𝔼[U_1 - σW_1] = 0`, `κ = 𝔼(∫_0^1 |W_r| dr)²`); at `i < N` the left side is at most
-`4(N⁴ + 4)² + B_c`. The difference exceeds `5A(N² - 2) - 20κ`, so for every `C` some `N`
-violates `rhs ≤ lhs + C/N²` (`lq_true_error_counterexample`, which holds in every Brownian
-setting of dimension one).
+**The solution.** Instance: `x_0 = T = c_α = 1`, `σ = 0.7`, `c_x = 4`, `h̄ = 3`, `c_g = 2` (so
+`c_g = c_α √(c_x/c_α)` and `η ≡ 2`, `lqEta_two`), on the complete space of
+`exists_complete_setting`. The solution is explicit (`Examples5/LQSolution.lean`,
+`lqSolution_solves`): `X = p + U`, `Y = q + 2U`, `Z = 2σ`, with `p_t = A e^t + B e^{-4t}`,
+`q = -p'`, `A = 2/(2 + 3e^5)`, `B = 3e^5/(2 + 3e^5)` (`Examples5/LQExplicit.lean`), and
+`U_t = σ W_t - 2σ e^{-2t} ∫_0^t e^{2r} W_r dr` built from the continuous version `contW` of `W`;
+both equations of (5.1) hold pathwise for the continuous version, and the two Itô integrals, of
+the constant integrands `σ` and `2σ`, are `σ W_t`, `2σ W_t` almost surely. `𝔼[U_t] = 0`
+(Fubini), so the mean entering `ξ` is `q`, and `ξ = q - 2p` on `[0, 1]` (`lqXi_two`).
 
 The counterexample does not depend on the identification of the filtration (READINGS rows 45,
 59): it holds for every `BrownianSetting` (every `𝓕₀`); the integrands of both Itô integrals
 are constants, whose integrals are `c W_t` for any filtration for which `W` is a Brownian
 motion; `X`, `Y` are functionals of the path of `W` on `[0, t]` (modified on a null set), hence
 adapted to the completion of `σ(W_s : s ≤ t)` as well as to `S.filtration`; and neither side of
-(5.5) involves the filtration. That `SolvesMVFBSDE` would also hold for the completed raw
-filtration is argued here, not proved in Lean (the predicate is tied to `S.filtration`). The
-family grows with `N`; the printed `O(N^{-2})` has its constant after the family, so a growing
-family is admissible. The second refutation below does not need that.
+(5.5) involves the filtration. The Lean filtration is in any case the paper's
+(`Filtration/Blumenthal.lean`).
 
-**`lq_true_error`, on a fixed family** (`MVFBSDE.Acceptance.lq_true_error_bounded`,
+**`lq_true_error`, on a fixed family** (`MVFBSDE.Acceptance.lq_true_error_bounded_proper`,
 `MVFBSDEContinuous/Acceptance/Section5RateBounded.lean`; deterministic lemmas in
-`Examples5/LQEuler.lean`). Same instance and solution; the family is `K_N = 3`,
-`x_min = x_max = 0`, all weights of `ŷ` equal to `-5` and all weights of `ẑ` equal to `0` for
-every `N`, so `ŷ_i ≡ -5`, `ẑ_i ≡ 0` do not depend on `N` (the encoding indexes the weights by
-`N`, but they are the same numbers at every `N`). Then `X̂_i = 1 + 5t_i + σ(W_{t_i} - W_0)` and
-`X^MS_i = P_i + V_i` (`lqXMS_eq_add`), with `P = lqPE` and `V` the centred Euler scheme of
-`dU = -2U dt + σ dW` (`ouV`). The control sums of the two sides are equal (`zsum_eq`,
-`zsum_eq_real`) and cancel. At `i < N` the left side is at most `36 + 4 + 81 + 40 = 161`
-(`errAt_castSucc_le_five`, with `κ ≤ 1`, `lqKappa_le_one`). At `i = N`: the left side is
-`5((p_1 - 6)² + 𝔼|U_1 - σW_1|²)` and `𝔼|U_1 - σW_1|² ≤ σ²((1 - e^{-4})/4 + e^{-2})`
-(`meanSq_lqU_sub_W_le`: the Euler schemes `V_M - σ(W_1 - W_0) = -2σ Q_M`, `Q` the Euler scheme of
-`J' = W - 2J`, converge pathwise to `U_1 - σ(W_1 - W_0) = -2σ J_1` (`tendsto_ouEuler`, by uniform
-continuity on `[0, 1]`), and Fatou's lemma bounds the limit's second moment by the limit
-`lim_M ouVar σ M` of theirs); the right side is `5((P_N - 6)² + ouVar σ N)` exactly
-(`rhsAt_last_ge_five`; `integral_ouD_sq` from the recursions of `𝔼V_k²` and `𝔼[V_k W_{t_k}]`,
-which use that increments are orthogonal to the past). With `d_N = p_1 - P_N ≥
-3 B e^{-4}(1 - e^{-2})/N` (`lqPE_error_ge`: the local error of the Euler step is at least
-`6 B e^{-4} τ²` for `τ ≤ 1/8`, by the third-order bound on `e^{-4τ}`, and the lags add up with
-the factors `(1 - 2τ)^k`) and `ouVar σ N ≥ σ²((1 - e^{-4})/4 + e^{-2}(1 - 4/N))`
-(`ouVar_ge`, from `e^{-2}(1 - 4/N) ≤ (1 - 2/N)^N ≤ e^{-2}`), the right side at `t_N` exceeds
-the left by at least `5(3 B e^{-4}(1 - e^{-2})(12 - 2p_1) - 4σ²e^{-2})/N ≥ 1/N` (`core_ineq`,
-with `p_1 ≤ 1/20`, `B ≥ 0.995`, `e^{-2} ∈ [0.135, 0.14]`), and exceeds `161` by more than `1`.
-For every `C`, `N = ⌈max(C, 0)⌉ + 8` violates `rhs ≤ lhs + C/N²`
-(`lq_true_error_counterexample_bounded`, in every Brownian setting of dimension one). The
-remarks above on the filtration apply unchanged.
+`Examples5/LQEuler.lean`). The family is `K_N = 3` indicator functions on `[0, 2]`, all weights
+of `ŷ` equal to `-5` and all weights of `ẑ` equal to `0` for every `N`. The three indicators of
+`(-∞, x_min)`, `[x_min, x_max)`, `[x_max, ∞)` sum to one for every `x_min ≤ x_max`
+(`sum_indicatorBasis_three`), so `ŷ_i ≡ -5`, `ẑ_i ≡ 0` on every such interval and do not depend
+on `N` (the encoding indexes the weights by `N`, but they are the same numbers at every `N`);
+the counterexample is proved for all such intervals at once
+(`lq_true_error_counterexample_bounded_on`). Then `X̂_i = 1 + 5t_i + σ(W_{t_i} - W_0)` and
+`X^MS_i = P_i + V_i` (`lqXMS_eq_add`), with `P = lqPE` the Euler scheme of the mean equation
+`p' = -(2p + ξ)` and `V` the centred Euler scheme of `dU = -2U dt + σ dW` (`ouV`). The control
+sums of the two sides are equal (`zsum_eq`, `zsum_eq_real`) and cancel. At `i < N` the left
+side is at most `36 + 4 + 81 + 40 = 161` (`errAt_castSucc_le_five`, with `κ ≤ 1`,
+`lqKappa_le_one`). At `i = N`: the left side is `5((p_1 - 6)² + 𝔼|U_1 - σW_1|²)` and
+`𝔼|U_1 - σW_1|² ≤ σ²((1 - e^{-4})/4 + e^{-2})` (`meanSq_lqU_sub_W_le`: the Euler schemes
+`V_M - σ(W_1 - W_0) = -2σ Q_M`, `Q` the Euler scheme of `J' = W - 2J`, converge pathwise to
+`U_1 - σ(W_1 - W_0) = -2σ J_1` (`tendsto_ouEuler`, by uniform continuity on `[0, 1]`), and
+Fatou's lemma bounds the limit's second moment by the limit `lim_M ouVar σ M` of theirs); the
+right side is `5((P_N - 6)² + ouVar σ N)` exactly (`rhsAt_last_ge_five`; `integral_ouD_sq` from
+the recursions of `𝔼V_k²` and `𝔼[V_k W_{t_k}]`, which use that increments are orthogonal to the
+past). With `d_N = p_1 - P_N ≥ 3 B e^{-4}(1 - e^{-2})/N` (`lqPE_error_ge`: the local error of
+the Euler step is at least `6 B e^{-4} τ²` for `τ ≤ 1/8`, by the third-order bound on
+`e^{-4τ}`, and the lags add up with the factors `(1 - 2τ)^k`) and
+`ouVar σ N ≥ σ²((1 - e^{-4})/4 + e^{-2}(1 - 4/N))` (`ouVar_ge`, from
+`e^{-2}(1 - 4/N) ≤ (1 - 2/N)^N ≤ e^{-2}`), the right side at `t_N` exceeds the left by at least
+`5(3 B e^{-4}(1 - e^{-2})(12 - 2p_1) - 4σ²e^{-2})/N ≥ 1/N` (`core_ineq`, with `p_1 ≤ 1/20`,
+`B ≥ 0.995`, `e^{-2} ∈ [0.135, 0.14]`), and exceeds `161` by more than `1`. For every `C`,
+`N = ⌈max(C, 0)⌉ + 8` violates `rhs ≤ lhs + C/N²`, in every Brownian setting of dimension one.
 
 **Witnesses.** `lq_decouple_hypotheses`, `lq_mean_Y_hypotheses`, `lq_Z_hypotheses` and
 `lq_true_error_relative_hypotheses` are all `lq_solution_exists`: the parameters above with
 `c_g = 2 ≥ 0` and the explicit solution on a complete space (and `K_N = 3` for the last).
 
-## The `c_g ≥ 0` corrections: justification and scope (maintainer's note after review)
+## The `c_g ≥ 0` restrictions: justification and scope (maintainer's note after review)
 
 A blind reviewer judged `lq_decouple_nonneg_cg`, `lq_mean_Y_nonneg_cg` and `lq_Z_nonneg_cg`
-"narrower", as a correction must be: each is the printed claim plus `0 ≤ c_g`, and nothing else
+"narrower", as a restriction must be: each is the printed claim plus `0 ≤ c_g`, and nothing else
 differs (the mean formula reads the printed `C = C_x` as `c_x`). The condition is justified only
 implicitly by the paper: Section 5.1 says (5.1) satisfies (H.1) with `α = c_g`, and (H.1) asks
 `α ≥ 0`; the experiments use `c_g = 0.3`. It is not minimal: `η` stays defined for
@@ -376,27 +362,25 @@ integrands. Generally (argued, not in Lean): when `η` has no pole and `η̄` ha
 `t* ∈ (0, T)`, `p` changes sign at `t*` and the printed formula is undefined for `t ∈ [t*, T]`
 (it holds on `[0, t*)`).
 
-**The printed decoupling and control, outside the range (argued, not in Lean).** If `η` has a
+**The printed decoupling and control, outside the range** (in Lean: last section). If `η` has a
 pole at `t* ∈ [0, T)` (always simple, since numerator and denominator of the Möbius form do not
 vanish together), then for every solution the decoupling holds on `(t*, T]` (the proof uses `η`
 only on `[t, T]`), and the argument of `lq_Z_of_den` on `[t, T]`, `t > t*`, would give `Z = ση`
 a.e. there; `∫_{t*}^T η² = ∞` then contradicts `Z ∈ ℳ²` because `σ > 0`. So (5.1) has no solution
 of the paper's class, and the printed `lq_decouple`, `lq_Z` hold vacuously there: they are true
 as printed for every real `c_g` on this argument, and cannot be refuted. The no-pole clauses are
-therefore not corrections of a false claim but the part proved in Lean. Formalising the
-non-existence needs `ItoStep.ae_eq_of_increment_bound` on a subinterval `[t, T]` and the
-divergence of `∫ η²` at a simple pole; not done. Where `η` has a pole, `lq_mean_Y` holds
+therefore not corrections of a false claim but restrictions of a true one. Where `η` has a pole,
+`lq_mean_Y` holds
 vacuously by the same argument; it fails where `η` has none and `η̄` has one in `(0, T)`, in the
-sense above (the formula is undefined there). If `η̄` vanishes at `t = 0` exactly, the mean problem has no solution (`x_0 > 0`), so
-again none of (5.1).
+sense above (the formula is undefined there; argued, not in Lean). If `η̄` vanishes at `t = 0`
+exactly, the mean problem has no solution (`x_0 > 0`), so again none of (5.1).
 
-Status words: `machinechecked check` (below in the commit) is the record; the reviewers are AI
-models of the author's family, so any "accepted" is not a human review, and these new clauses
-have not been reviewed.
+Status words: `machinechecked check` is the record; the reviewers are AI models of the author's
+family, so any "accepted" is not a human review.
 
 **Maintainer's note on the clause kinds.** For the decoupling field and `Z = ση` the printed
-clauses are argued true for every `c_g` (where `η` has a pole in `[0, T)`, `Z = ση` would not be
-square integrable, so (5.1) has no solution and the claims hold vacuously; not yet in Lean). Their
+clauses are true for every `c_g` (where `η` has a pole in `[0, T)`, `Z = ση` would not be
+square integrable, so (5.1) has no solution and the claims hold vacuously; last section). Their
 `c_g ≥ 0` and no-pole clauses are therefore restrictions of claims believed true, not
 corrections, and carry no `corrects` mark; they are named "restricted to …". For the mean of `Y`,
 see the note below: its printed formula is undefined, not false, beyond the pole.

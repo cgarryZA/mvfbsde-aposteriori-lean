@@ -29,8 +29,9 @@ Line numbers are those of the arXiv v3 source. All restatements are mine.
   case `∞ / c = ∞` says that an infinite estimator forces an infinite error, which is what the
   printed inequality means in `[0, ∞]`.
 - **Adaptedness.** (H.1) does not say the coefficients are adapted (FINDINGS 1). Every claim
-  whose proof needs it has a proposition as printed (expected false; no proof) and one with
-  `Generator.IsAdapted` added (`_adapted`, the inventory's `corrects`). The two propositions
+  whose proof needs it has a proposition as printed (false; its refutations are listed below)
+  and one with `Generator.IsAdapted` added (`_adapted`, the inventory's `corrects`). The two
+  propositions
   that are proved need no adaptedness and have one clause.
 
 ### Theorem 3.1 (`error_efficient_discrete_exp`, `error_efficient_discrete_exp_adapted`)
@@ -119,8 +120,10 @@ efficiency and reliability and summarises Theorems 3.1 and 3.2; the second holds
 sufficiently large `N`, so the weakest reasonable reading of the summary carries that threshold
 (READINGS row 41). An earlier version read it for every `N ≥ 1`, which claims more than both
 theorems; a refutation of that reading at a coarse grid would have refuted a statement the paper
-does not make (a reviewer's point, accepted). The printed clause is still expected false, for
-want of adaptedness (FINDINGS 1); the adapted clause differs from it by `IsAdapted` alone. One
+does not make (a reviewer's point, accepted). The printed clause is false for want of
+adaptedness (FINDINGS 1), refuted in the formal class only
+(`Acceptance.estimator_equivalent_to_error`, no `refute` mark); the adapted clause differs from it
+by `IsAdapted` alone. One
 `C` serves both directions (the maximum of the two theorems' constants).
 
 ### The auxiliary processes lie in `𝒮_N` (`auxiliary_inSN`, `_adapted`)
@@ -215,8 +218,8 @@ at the last index is `N² τ_N = N`), so `ℰ/C ≤ Err` fails. The generator, t
 the dimensions do not depend on `N`, so the negation also refutes every weaker reading in which
 `C` may depend on them; only the driver depends on `N`, as DESIGN 6 and the paper's "for each
 `N` … a given (possibly piecewise-constant) martingale" (lines 844–870) allow. A reading with
-one driver for all `N` (a Brownian motion) is not refuted in Lean (no Brownian motion is
-available here); a sketch: `σ = x · sgn(W_{t + 2^{-ℓ(t)}T} − W_t)` at dyadic `t` of level
+one driver for all `N` (a Brownian motion) is not refuted in Lean; a sketch:
+`σ = x · sgn(W_{t + 2^{-ℓ(t)}T} − W_t)` at dyadic `t` of level
 `ℓ(t)`, `N = 2^k`, gives a forward term of order `N T`.
 
 **As printed, in the paper's class** (`Acceptance.error_efficient_discrete_exp_admissible`, the
@@ -243,6 +246,7 @@ state `0`). Theorem 3.1 does not assume (H.1)(1), so this does not weaken the re
 printed statement; it does mean the example says nothing about a reading of Theorem 3.1 under
 all of (H.1). Everything the printed statement fixes before the constant, namely `T` and
 `L`, is fixed in the counterexample (`T = L = 1`); the space, the dimensions, `ξ₀`, the
-generator and `N` all come after `C`, so a finite space chosen with `N` is enough. The space depends
-on `N`; a statement that fixed the space before `N` would need another example (PLAN, step 9).
+generator and `N` all come after `C`, so a finite space chosen with `N` is enough. The space
+depends on `N`; a statement that fixed the space before `N` would need another example
+(`PLAN.md`, "What is left", item 7).
 The reviewers are AI models of the author's family; nothing here is a human review.

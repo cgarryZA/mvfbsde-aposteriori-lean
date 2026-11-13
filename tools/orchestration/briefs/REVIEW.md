@@ -19,8 +19,8 @@ anyone recorded about it. So, for the whole task:
 - Do not open any file under `MVFBSDE/`, `audit/reviews/`, `audit/READINGS.md`, or the Lean
   sources anywhere, and do not run `machinechecked compare`, `inspect`, `check` or `view`.
   The only way you look at Lean is `machinechecked review show UNIT`, after `lock`.
-- Do not open `tools/orchestration/briefs/DESIGN.md`, `tools/orchestration/briefs/DEFS.md`, `audit/notes/`,
-  `$S/rsz/verify/` or other agents' feedback files: they hold other people's interpretations.
+- Do not open `tools/orchestration/briefs/DESIGN.md`, `audit/notes/`, `$S/rsz/verify/` or other
+  agents' feedback files: they hold other people's interpretations.
 - You may, and should, read the paper itself (arXiv v3 LaTeX, path in the common brief) as
   much as you like, including everything a statement relies on.
 
@@ -90,7 +90,7 @@ maintainer decides.
 
 If a step is refused (`order`, `stale`, `conflict`, `no-build`), read the message and do what it
 says; do not bypass it. If the tool misbehaves, record it in your MachineChecked feedback file
-(`$S/rsz/mc-feedback/<worktree name>.md`), along with anything you had to check by hand that the
+(the common brief says where), along with anything you had to check by hand that the
 review page could have shown or checked for you.
 
 ## Report

@@ -12,8 +12,9 @@ statements embody are rows 43–62 of `audit/READINGS.md`.
   `AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L`, and a modulus `ρ` (the paper's `ω̄`) with
   `TimeRegularity P T gen ρ`: the hypotheses "(H.1)–(H.2)" every Section 4 result names, in the
   setting of l. 2373–2379. The space is not asked to be complete (READINGS 43, 61) and
-  `S.filtration` contains the paper's augmented filtration and equals it by a Blumenthal-type
-  theorem not proved here (READINGS 45, 59): the Lean class of settings is at least the
+  `S.filtration` is the usual augmentation and equals the completion of the raw filtration by a
+  Blumenthal-type theorem (`BrownianSetting.filtration_eq_completedFiltration`,
+  `Filtration/Blumenthal.lean`; READINGS 45, 59): the Lean class of settings is at least the
   paper's.
 - **The solution.** "Let `(X,Y,Z) ∈ ℳ²` be the solution" is read as every triple with
   `SolvesMVFBSDE S T ξ₀ gen X Y Z` (READINGS 51); existence and uniqueness are cited by the
@@ -40,9 +41,8 @@ Printed (l. 2665–2702): under (H.1)–(H.2) and for the solution, `∃ C > 0` 
 `N`, the grid error of the discrete solution against the grid values of `(X, Y, Z̄)` plus
 `𝔼|M^π_N|²` is at most `C(ω̄(τ_N)² + R_π)`. The left side is `errGrid … u.X u.Y u.Z` (the same
 expression as `ERR_π` with `X̂ = X^π`, maximum over `i = 0..N`) plus `meanSq P (u.M (Fin.last N))`.
-The printed proof (Appendix A.3, Lemma A.3) is flawed (FINDINGS 6), but the statement is
-expected true through Theorem 3.2 (`audit/notes/verification-section4.md`), with adapted
-coefficients.
+The printed proof (Appendix A.3, Lemma A.3) has gaps (FINDINGS 6), but the statement is proved
+with adapted coefficients through Theorem 3.2 (`audit/notes/prop41-proof.md`).
 
 ### Theorem 4.2 (`a_posterior_conts`, `a_posterior_conts_adapted`; clauses below)
 
@@ -69,12 +69,11 @@ The corrected parent drops the bound by `ERR`, which is false even with adapted 
   for it. The terminal term gives `ℰ_π ≥ 𝔼|0 − g(X̂_N)|² = 1`. The space is the completion of
   LevyStochCalc's Wiener space (`completedSetting`, `𝓕₀ = ⊥`): complete
   (`Measure.completion.isComplete`), with the right-continuous augmented filtration
-  (`isRightContinuous_filtration`), stated in `reliable_T_counterexample_complete`. The one
-  condition of the paper's class not proved is that `S.filtration` equals the augmentation of
-  `σ(W_s : s ≤ t)` without the right limit (Blumenthal, READINGS 59); every object of the
-  counterexample is deterministic, so the same computation refutes the printed bound for that
-  filtration too. `reliable_T_counterexample` gives the failure on every Brownian setting in
-  dimension one, for every `C` and every `N`.
+  (`isRightContinuous_filtration`), stated in `reliable_T_counterexample_complete`. That
+  `S.filtration` equals the augmentation of `σ(W_s : s ≤ t)` without the right limit is proved
+  (`Filtration/Blumenthal.lean`, READINGS 59), so the clause carries its `refute` mark; every
+  object of the counterexample is deterministic in any case. `reliable_T_counterexample` gives
+  the failure on every Brownian setting in dimension one, for every `C` and every `N`.
 - **`sec4:thm42-errpi`** (`a_posterior_conts_errGrid`, `_adapted`): both inequalities with
   `ERR_π`.
 
@@ -184,9 +183,10 @@ is the content: `C` is chosen before them.
    `n ≤ m`. In the square case both conditions apply.
 5. *Theorem 4.2 as printed.* The remark is about the printed theorem, so the printed clause
    carries all four inequalities. It is false in the formal class, because it implies
-   `a_posterior_conts`, which is refuted (`Acceptance.a_posterior_conts`). The theorem
-   `¬ PaperSpec.a_posterior_conts_constant_dependence` is in the module. Like that refutation,
-   it carries no `refute` mark until the filtration is identified (READINGS 59).
+   `a_posterior_conts`, which is refuted (`Acceptance.a_posterior_conts`, with its `refute`
+   mark since the filtration was identified). The theorem
+   `¬ PaperSpec.a_posterior_conts_constant_dependence` is in the module and reduces to it; the
+   inventory gives this clause no `refute` mark yet.
 
 **Witnesses.** `<name>_hypotheses` for each of the six: `κ = κ₁ = κ₂ = 1` (the spectral norms
 of `G = I_1`, from `constant_dependence_hypotheses`) together with the Section 4 witness of the
