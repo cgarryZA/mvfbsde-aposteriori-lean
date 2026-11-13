@@ -34,14 +34,35 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
      error 1 and estimator `1 + L²NT`, so no constant depending only on `T` and `L` serves
      every `N`.
 
-   One omission, several affected statements (Theorems 2.5, 3.1, 3.2, Proposition 2.4 and
-   everything in Section 4). It does not show that the estimator fails in the intended adapted
-   setting: with the condition added, Theorem 3.1 and Lemma A.2 are proved in Lean. Treatment:
+   One omission, several affected statements (Propositions 2.1, 2.4, Corollary 2.2, Theorems
+   2.5, 3.1, 3.2, Remark 3.1 and everything in Section 4). It does not show that the estimator
+   fails in the intended adapted setting: with the condition added, Theorem 3.1 and Lemma A.2 are proved in Lean. Treatment:
    an adaptedness hypothesis kept apart from (H.1); each affected claim stated as printed and
-   refuted, and stated with the hypothesis. In Lean so far: printed Theorem 3.1 refuted in the
-   paper's class (`Examples/FiniteCoin.lean`), the auxiliary processes' membership in `S_N`
-   likewise (`Examples/TwoCoin.lean`); the others in the formal class only (`PLAN.md`, "What
-   is left", item 7).
+   refuted, and stated with the hypothesis. In Lean, every printed clause of Sections 2–3 that
+   omits adaptedness is refuted in the paper's class: Theorem 3.1 on finitely many coins
+   (`Examples/FiniteCoin.lean`; its constant comes before the space), the auxiliary processes'
+   membership in `S_N` on two coins (`Examples/TwoCoin.lean`), and Propositions 2.1 (both
+   printings), 2.4 (both clauses), Corollary 2.2, Theorems 2.5, 3.2, Remark 3.1 and the
+   equivalence sentence on **one** setting that serves every `N`: the completed Wiener space with
+   the augmented Brownian filtration (complete, right-continuous, containing the null sets, equal
+   to the completed natural filtration), generators measurable jointly in `(ω, t, θ, μ)` that
+   satisfy all of (H.1) and are not adapted (`MVFBSDEContinuous/Acceptance/PrintedRefutations.lean`,
+   `printed_refutations_setting`). A fixed coefficient `c(·, t)` cannot read the increment of the
+   current step on every grid `π_N` (the grid times of `π_N` lie in `π_{kN}`, and the filtration
+   is right-continuous), but it can on the prime grids: a fraction `j/p` with `p` prime and
+   `0 < j < p` determines `p`, so `c(ω, j/p) = w(p, j) sgn⁺(B_{(j+1)/p} − B_{j/p})` reads the
+   current step of `π_p` at every grid time but `0`. With the walk of these signs as driving
+   martingale (`ΔW_i = ±√τ_p`):
+   - `σ = −z + c x` makes `σ ΔW_i = −z ΔW_i + √τ_p x`; the deterministic solution with initial
+     value 1 grows like `(1 + √τ_p)^{i−1}` while the zero tuple has estimator 1 (Theorem 3.2,
+     Remark 3.1, the equivalence; Proposition 2.1 at `λ₀ = 1`, against the zero solution).
+   - `b = −y + sgn⁺(B_1 − B_{1/2}) x` (no prime grids needed): no solution of (2.3) for any
+     `λ ∈ (0, 1]` and `N ≥ 2`, while `λ = 0` is uniquely solvable (Theorem 2.5, Proposition 2.4).
+   - `b = −y`, `σ = −z + c y`, with weights `w(p, j) ∈ [0, 1]` chosen so that a deterministic
+     tuple with `X_0 = 0` and `X_p > 0` solves (2.1) for every prime `p ≥ 64`: two solutions
+     with the same data (Corollary 2.2 at `λ₀ = 1`; so non-adapted coefficients break uniqueness,
+     not only existence). The Lean counterexamples on the coin space (`Section2Refutations.lean`,
+     `Acceptance/Section3.lean`) are kept, in the formal class only.
 2. **Proposition 2.1, the drift term of the stability bound** (line 1268): a difference of
    typesetting between the two printings, not of mathematics. arXiv v3 leaves a
    parenthesis open; the journal (its Proposition 2.4) closes it so that the difference of the

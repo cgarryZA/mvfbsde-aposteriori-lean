@@ -250,3 +250,23 @@ generator and `N` all come after `C`, so a finite space chosen with `N` is enoug
 depends on `N`; a statement that fixed the space before `N` would need another example
 (`PLAN.md`, "What is left", item 7).
 The reviewers are AI models of the author's family; nothing here is a human review.
+
+### Theorem 3.2, Remark 3.1 and the equivalence: refutations in the paper's class (author's account)
+
+`error_reliable_discrete_exp`, `constant_dependence` (its clause "as printed") and
+`estimator_equivalent_to_error` carry `refute` marks naming
+`Acceptance.error_reliable_discrete_exp_admissible`, `constant_dependence_admissible` and
+`estimator_equivalent_to_error_admissible` (`MVFBSDEContinuous/Acceptance/PrintedRefutations.lean`).
+Each statement fixes the space, the filtration and the generator before `N₀` (Remark 3.1 also
+before `C`'s threshold), so one setting serves every `N`: the completed Wiener space with the
+augmented Brownian filtration, as in the account of Section 2. The generator `futureGrowth`
+(`b = 0`, `σ = −z + c(ω, t) x`, `f = x`, `g = x`) satisfies all of (H.1) with `G = I_1`, `α = 1`,
+`β₁ = 0`, `β₂ = 3/4`, `L = 2`, is measurable jointly in `(ω, t, θ, μ)` and is not adapted; `c`
+reads at `t = j/p` (`p` prime, `0 < j < p`) the sign of `B_{(j+1)/p} − B_{j/p}`. With the walk of
+these signs as driving martingale on `π_p`, `σ ΔW_i = −z ΔW_i + √τ_p x` for `i ≥ 1`, the
+deterministic `shiftTuple p` (`X_i = (1 + √τ_p)^{i−1}`) solves (2.1) with initial value `1`, the
+zero tuple (in `𝒮_p`) has estimator `1`, and its squared error against `shiftTuple p` is at least
+`p − 2`. Primes are unbounded, so no `C` and `N₀` serve; for Remark 3.1 the constants of (H.1)
+and the norms of `G` are those above. The earlier coin-space refutations in
+`MVFBSDE/Acceptance/Section3.lean` stay, in the formal class only. The reviewers are AI models
+of the author's family; nothing here is a human review, and these refutations are not reviewed.

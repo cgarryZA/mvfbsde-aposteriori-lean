@@ -16,7 +16,8 @@ neither right-continuous nor complete, which the paper assumes, so these counter
 the class of the Lean definitions only and are not recorded as refutations of the printed
 claims. Each statement fixes the space before its threshold `N₀`, so a counterexample in the
 paper's class needs one complete space with a right-continuous filtration that carries a driving
-martingale for arbitrarily large `N`.
+martingale for arbitrarily large `N`: the completed Wiener space of
+`MVFBSDEContinuous/Acceptance/PrintedRefutations.lean`.
 -/
 
 noncomputable section

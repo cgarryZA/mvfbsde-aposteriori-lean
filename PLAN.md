@@ -79,19 +79,14 @@ stated"; 200 out of scope (122 of them proof steps). The README has the table.
    proved.
 6. **The 122 printed proof steps** (`step:` units): review whether each printed step holds; no
    Lean needed. The suspect steps are in `audit/FINDINGS.md` and the proof notes.
-7. **Refutations in the formal class only.** `¬ PaperSpec.wp_bwd_imp`, `stab_exp`,
-   `stab_exp_journal`, `error_reliable_discrete_exp`, `constant_dependence` and
-   `estimator_equivalent_to_error` are proved for Lean's wider class and carry no `refute` mark.
-   (`a_posterior_conts_constant_dependence` reduces to the refutation of Theorem 4.2 in the
-   paper's class, but its clause has no `refute` mark yet.) Where the printed statement fixes
-   the space, filtration and generator before the threshold `N₀`, a refutation in the paper's
-   class needs one admissible setting (complete space, complete right-continuous filtration, jointly
-   measurable coefficients) that serves arbitrarily large `N`; a finite space cannot. A Brownian
-   setting is now available (Section 4). For the journal's drift term, isolate the defect as a
-   lemma first (`Examples/DriftSource.lean`). The omitted adaptedness is one omission with
-   several affected statements, not several findings. The printed clauses of the other adapted
-   results (Corollary 2.2, Proposition 2.4, Lemma A.2, Proposition 4.1, Theorem 4.2's `ERR_π`
-   bounds, Corollary 4.3, Remark 4.3) are neither proved nor refuted.
+7. **Printed clauses that omit adaptedness.** All of Sections 2–3 are refuted in the paper's
+   class: Theorem 3.1 on finitely many coins, the auxiliary processes on two coins, and
+   Propositions 2.1, 2.4, Corollary 2.2, Theorems 2.5, 3.2, Remark 3.1 and the equivalence
+   sentence on one Brownian setting serving every `N`, via prime grids
+   (`MVFBSDEContinuous/Acceptance/PrintedRefutations.lean`, FINDINGS item 1). Left: the
+   journal's drift term at `λ₀ = 0` in the paper's class; the printed clauses of Lemma A.2,
+   Proposition 4.1, Theorem 4.2's `ERR_π` bounds, Corollary 4.3 and Remark 4.3 (neither proved
+   nor refuted). The omitted adaptedness is one omission with several affected statements.
 8. **Smaller items.** Link the 16 definition entries "not yet stated" to their Lean definitions
    or scope them; Remark 4.3's Euler bound for every `N ≥ 1` (the Lean proof gives it; the clause
    has a threshold); a candidate corrected clause of Theorem 4.2 for approximations that follow

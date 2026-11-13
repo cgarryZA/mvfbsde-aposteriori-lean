@@ -314,3 +314,60 @@ coefficients at this instance (`coin_uniquelySolvable`), not from a hand-made so
   increments from the past and of `𝓖` from `W` (hypotheses of the statement as printed, kept).
   So the scalar example holds under weaker hypotheses than printed; nothing in the statement
   is changed.
+
+### Refutations in the paper's class (`MVFBSDEContinuous/Acceptance/PrintedRefutations.lean`)
+
+Author's account, not a review. The clauses `stab_exp`, `stab_exp_journal`,
+`uniqueness_bwd_imp`, `moc_bwd_imp`, `moc_bwd_imp_dependence` and `wp_bwd_imp` carry `refute`
+marks naming the `*_admissible` theorems of this module. Each fixes the space, the filtration
+and the generator before its threshold, so the counterexample uses **one** setting for every
+`N`: the completed Wiener space of `exists_complete_setting`, with the augmented Brownian
+filtration `S.filtration` (complete space; every `𝔽_t` contains the null sets; right-continuous;
+equal to the completed natural filtration, `Filtration/Blumenthal.lean`). The generators are
+measurable jointly in `(ω, t, θ, μ)`, satisfy all of (H.1) (monotonicity included) and are not
+adapted; these facts are one theorem, `printed_refutations_setting`. Dimensions are `1`, `T = 1`.
+
+- **How one coefficient serves every `N`.** `c(·, t)` cannot read the increment of the current
+  step on every grid `π_N`: a grid time of `π_N` is one of `π_{kN}` for every `k`, whose step
+  tends to `0`, and `𝔽` is right-continuous. It can on the prime grids: `j/p` with `p` prime,
+  `0 < j < p` determines `(p, j)` (`isPrimeCell_unique`), and `S.primeSign w` takes at `j/p` the
+  value `w(p, j) · sgn⁺(B_{(j+1)/p} − B_{j/p})`, and `0` elsewhere (in particular at `t = 0`,
+  where Blumenthal's law forbids reading the future). It is jointly measurable because it is
+  constant off a countable set of times. The driving martingale on `π_p` is the sign walk
+  `ΔW_i = √τ_p sgn⁺(B_{t_{i+1}} − B_{t_i})`, a driving martingale for `𝔽` on every grid
+  (`isDrivingMartingale_signWalk`; it uses that a centred Gaussian has no atom and is
+  symmetric). The statements quantify over every driving martingale after `N`, so choosing it is
+  allowed. A threshold statement fails as soon as some `N ≥ N₀` fails, and primes are unbounded.
+- **Proposition 2.1, both printings** (`stab_exp_admissible`, `stab_exp_journal_admissible`):
+  `futureGrowth` (`b = 0`, `σ = −z + c x`, `f = x`, `g = x`, weight `1`; (H.1) with `G = I_1`,
+  `α = 1`, `β₁ = 0`, `β₂ = 3/4`, `L = 2`), `λ₀ = 1`, the same generator and zero sources in both
+  systems, initial values `0` and `1`. The zero tuple and `shiftTuple p` (`X_i = (1 + √τ_p)^{i−1}`,
+  deterministic) solve; the squared error is at least `p − 2`, the right side is `C`. The drift
+  terms of both printings vanish, so the journal's parenthesis plays no role here; the earlier
+  refutation of the journal printing at `λ₀ = 0` (coin space) stays in the formal class.
+- **Corollary 2.2** (`uniqueness_bwd_imp_admissible`): `futureCoupling` (`b = −y`,
+  `σ = −z + c y`, `f = x`, `g = x`, (H.1) with `G = I_1`, `α = 1`, `β₁ = β₂ = 1/2`, `L = 2`),
+  `λ₀ = 1`, zero sources, `ξ₀ = 0`. On `π_p`, `p ≥ 64`, with weights `w(p, j) = designW p j ∈
+  [0, 1]`, the zero tuple and the deterministic `designTuple p` both solve (2.1) and differ at
+  `t_p` (`X_p ≥ 1/2`). The design: `X_j` linear in `j` for `j ≥ 1` with slope `κ τ`,
+  `κ = 2(1 + 2τ − τ²)/((1 − τ)(3 − 2τ))` chosen so that `Y_p = X_p`, and `w_j = √τ (κ + Y_j)/Y_j`
+  so that `X_{j+1} − X_j = (−τ + w_j √τ) Y_j`. This settles the question left open above: without
+  adaptedness, uniqueness fails too, not only existence. It also refutes the uniqueness half of
+  Theorem 2.5.
+- **Theorem 2.5** (`wp_bwd_imp_admissible`) and **Proposition 2.4, both clauses**
+  (`moc_bwd_imp_admissible`, `moc_bwd_imp_dependence_admissible`): `futureDrift`
+  (`b = −y + sgn⁺(B_1 − B_{1/2}) x`, `σ = −z`, `f = x`, `g = x`; (H.1) with `G = I_1`, `α = 1`,
+  `β₁ = β₂ = 1/2`, `L = 2`), initial value `1`, the Brownian grid as driving martingale (no prime
+  grids needed; the sign read lies inside `[0, T]`). For `N ≥ 2` and `λ ∈ (0, 1]`, (2.3) with
+  zero sources has no solution in `𝒮_N`: the first forward step would make
+  `λ τ sgn⁺(B_1 − B_{1/2})` measurable for `𝔽_{t_1}`, `t_1 ≤ 1/2`, which an independent fair
+  sign cannot be (`not_aeEq_incSign`). At `λ = 0` the system does not involve the generator and
+  is uniquely solvable for all sources and all large `N` (Lemma 2.3, and Corollary 2.2 for the
+  adapted generator with `c ≡ 1`, `futureDrift_uniquelySolvable_zero`), so the hypothesis of
+  Proposition 2.4 holds at `λ₀ = 0` and no `c₀ > 0` serves.
+
+What the refutations do not use: the uniformity over driving martingales of the Lean statements
+beyond choosing one martingale per `N` (READINGS row 38); Lean's values for undefined
+expressions (every quantity involved is finite and every solution is exhibited). The reviewers
+are AI models of the author's family; nothing here is a human review, and none of these
+refutations has been reviewed yet.

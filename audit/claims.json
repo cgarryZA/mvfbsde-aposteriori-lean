@@ -2301,6 +2301,7 @@
     {
      "name": "as printed (drift term as in the proof)",
      "spec": "MVFBSDE.PaperSpec.stab_exp",
+     "refute": "MVFBSDE.Acceptance.stab_exp_admissible",
      "witness": "MVFBSDE.Acceptance.stab_exp_hypotheses"
     },
     {
@@ -2313,6 +2314,7 @@
     {
      "name": "journal printing of the drift term (false; to be refuted)",
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal",
+     "refute": "MVFBSDE.Acceptance.stab_exp_journal_admissible",
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses"
     }
    ]
@@ -2383,6 +2385,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp",
+     "refute": "MVFBSDE.Acceptance.uniqueness_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses"
     },
     {
@@ -2525,6 +2528,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp",
+     "refute": "MVFBSDE.Acceptance.moc_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses"
     },
     {
@@ -2537,6 +2541,7 @@
     {
      "name": "dependence of the constants",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence",
+     "refute": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_admissible",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses"
     },
     {
@@ -2846,6 +2851,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp",
+     "refute": "MVFBSDE.Acceptance.wp_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses"
     },
     {
@@ -3175,6 +3181,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error",
+     "refute": "MVFBSDE.Acceptance.estimator_equivalent_to_error_admissible",
      "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_hypotheses"
     },
     {
@@ -3989,6 +3996,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp",
+     "refute": "MVFBSDE.Acceptance.error_reliable_discrete_exp_admissible",
      "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_hypotheses"
     },
     {
@@ -4016,6 +4024,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.constant_dependence",
+     "refute": "MVFBSDE.Acceptance.constant_dependence_admissible",
      "witness": "MVFBSDE.Acceptance.constant_dependence_hypotheses"
     },
     {
