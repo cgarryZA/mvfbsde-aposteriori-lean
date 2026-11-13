@@ -5,16 +5,20 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `b023e82d7d63d8d84e76f2427222a4554bc6bbef`
+- Commit: `956e6692338bd3c1cbd6f6111465f686fc40b3bb`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 140 rows (51 accept, 18 refute, 71 witness), 131 distinct declarations; 131 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 154 rows (54 accept, 25 refute, 75 witness), 145 distinct declarations; 145 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
 | `RSZ:intro:no-triple-solution` | as printed | accept | `MVFBSDE.Acceptance.intro_no_triple_solution` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.1 on a partition, with adapted coefficients | accept | `MVFBSDE.Acceptance.nonuniform_error_efficient_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.1 on a partition, with adapted coefficients | witness | `MVFBSDE.Acceptance.nonuniform_error_efficient_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.2 on a partition, with adapted coefficients | accept | `MVFBSDE.Acceptance.nonuniform_error_reliable_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.2 on a partition, with adapted coefficients | witness | `MVFBSDE.Acceptance.nonuniform_error_reliable_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:W2-coupling-bound` | as printed | accept | `MVFBSDE.Acceptance.w2_coupling_bound` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:W2-coupling-bound` | as printed | witness | `MVFBSDE.Acceptance.w2_coupling_bound_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec2:rmk21-no-prp` | as printed | accept | `MVFBSDE.Acceptance.rmk21_no_prp` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -81,6 +85,7 @@ says.
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, as printed | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR | accept | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Corollary 4.3, as printed | refute | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, as printed | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -95,6 +100,7 @@ says.
 | `RSZ:thm:a_posterior_conts` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR | accept | `MVFBSDE.Acceptance.a_posterior_conts_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:efficient_T` | as printed | refute | `MVFBSDE.Acceptance.efficient_T_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | with adapted coefficients | accept | `MVFBSDE.Acceptance.efficient_T_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | with adapted coefficients | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -102,15 +108,19 @@ says.
 | `RSZ:eq:reliable_T` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients | accept | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:thm42-errpi` | as printed | refute | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients | accept | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:deep_bsde` | as printed | refute | `MVFBSDE.Acceptance.deep_bsde_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | as printed | witness | `MVFBSDE.Acceptance.deep_bsde_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients | accept | `MVFBSDE.Acceptance.deep_bsde_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients | witness | `MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmk43-euler` | as printed | refute | `MVFBSDE.Acceptance.rmk43_euler_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | as printed | witness | `MVFBSDE.Acceptance.rmk43_euler_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | with adapted coefficients | accept | `MVFBSDE.Acceptance.rmk43_euler_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | with adapted coefficients | witness | `MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmk43-loss` | as printed | refute | `MVFBSDE.Acceptance.rmk43_loss_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | as printed | witness | `MVFBSDE.Acceptance.rmk43_loss_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | with adapted coefficients | accept | `MVFBSDE.Acceptance.rmk43_loss_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | with adapted coefficients | witness | `MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -151,6 +161,10 @@ says.
 | `RSZ:eq:cs_terminal_3d` | statement | witness | `MVFBSDE.Acceptance.cs_terminal_3d_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:gronwall` | as printed | accept | `MVFBSDE.Acceptance.lemma_gronwall` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:gronwall` | as printed | witness | `MVFBSDE.Acceptance.lemma_gronwall_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:stab_a_priori_exp` | as printed | refute | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:stab_a_priori_exp` | as printed | witness | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:stab_a_priori_exp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:stab_a_priori_exp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | as printed | witness | `MVFBSDE.Acceptance.a_prior_time_error_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
