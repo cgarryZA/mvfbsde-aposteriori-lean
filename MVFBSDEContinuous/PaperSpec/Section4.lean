@@ -394,7 +394,7 @@ def rmk43_euler_adapted : Prop :=
             + meanSq P (u.M (Fin.last N)))
 
 /-- Remark 4.3 (Remark 4.6 of the journal version), the bound of the terminal loss, as printed:
-under the hypotheses of Corollary 4.3 there is `C > 0` such that for every `N ≥ 1`, the infimum
+under the hypotheses of Corollary 4.3 there is `C > 0` such that for all large `N`, the infimum
 over `𝒞_N` of the terminal loss equals that of `ℰ_π(X̂^{y,z}, Ŷ^{y,z}, Ẑ^{y,z})`, and the latter
 is at most `C (ω̄(τ_N)² + R_π(X, Y, Z)
 + inf_{𝒞_N} (𝔼|Ŷ^{y,z}_0 - Y_0|² + ∑_{i<N} 𝔼|Ẑ^{y,z}_i - Z̄_i|² τ_N))`. -/
