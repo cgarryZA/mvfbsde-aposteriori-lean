@@ -9,6 +9,7 @@ import MVFBSDEContinuous.Acceptance.Section4Witnesses
 import MVFBSDEContinuous.Examples.LevelSign
 import MVFBSDEContinuous.Examples.HiddenGrowth
 import MVFBSDEContinuous.Examples.BrownianTerminal
+import MVFBSDEContinuous.Acceptance.PrintedRefutations
 
 /-!
 # The printed a posteriori bounds of Section 4 without adaptedness, refuted
@@ -1109,5 +1110,99 @@ theorem rmk43_euler_admissible : ¬ PaperSpec.rmk43_euler := by
     (lt_irrefl _)
 
 end Refutations
+
+/-! ### The setting -/
+
+section Setting
+
+variable (S : BrownianSetting P 1)
+
+/-- At the odd grid time `33/64` of the window of level `1`, the field is
+`sgn⁺(B_{34/64} - B_{33/64}) / 2`. -/
+lemma levelSign_33 (ω : Ω) : S.levelSign ω (33 / 64) = 1 / 2 * S.incSign (33 / 64) (34 / 64) ω := by
+  have hin : InLevel 1 (33 / 64) := ⟨le_rfl, by norm_num [lvlLo], by norm_num [lvlLo]⟩
+  unfold BrownianSetting.levelSign
+  rw [level_eq hin, S.levelPart_of_level le_rfl (level_eq hin)]
+  have ht : tri 1 (33 / 64) = 1 := by
+    unfold tri lvlN
+    rw [show Real.pi * ((64 : ℝ) ^ 1 * (33 / 64) / 2)
+        = Real.pi / 2 + ((16 : ℤ) : ℝ) * Real.pi by push_cast; ring,
+      Real.sin_add_int_mul_pi, Real.sin_pi_div_two, mul_one]
+    simp
+  have hc : cellIdx 1 (33 / 64) = 16 := by
+    unfold cellIdx lvlN; rw [Int.floor_eq_iff]; norm_num
+  rw [ht, hc]
+  unfold BrownianSetting.pairSign BrownianSetting.incSign lvlAmp lvlN
+  norm_num
+
+/-- The coefficients of `levelGen S` are not adapted: `σ(·, 33/64, x = (0, 1), y = z = 0, δ₀)`
+has the entry `sgn⁺(B_{34/64} - B_{33/64}) / 2`, which no function measurable for `𝔽_{33/64}`
+equals almost surely. -/
+theorem not_levelGen_isAdapted : ¬ (levelGen S).IsAdapted S.filtration 1 := by
+  intro h
+  set t : ℝ := 33 / 64
+  have ht : t ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num [t], by norm_num [t]⟩
+  have hm := (h.σ t ht (Measure.dirac 0) dirac_zero_mem_P2).comp
+    (measurable_prodMk_right (m := S.filtration t) (y := Triple.mk e2 0 0))
+  have hF : Measurable[S.filtration t] fun ω =>
+      2 * ((levelGen S).σ ω t (Triple.mk e2 0 0) (Measure.dirac 0)) (1, 0) :=
+    (((EuclideanSpace.proj ((1 : Fin 2), (0 : Fin 1)) :
+      Mat 2 1 →L[ℝ] ℝ).continuous.comp_stronglyMeasurable
+        hm.stronglyMeasurable).measurable).const_mul 2
+  refine S.not_aeEq_incSign (s := t) (t := 34 / 64) (u := t) (by norm_num [t]) (by norm_num [t])
+    le_rfl hF (ae_of_all _ fun ω => ?_)
+  have hσ : ((levelGen S).σ ω t (Triple.mk e2 0 0) (Measure.dirac 0)) (1, 0)
+      = S.levelSign ω t := by
+    rw [levelGen_σ_y0, PiLp.smul_apply, hgE_apply, if_pos rfl, smul_eq_mul, mul_one, e2_one,
+      clip_of_one_le le_rfl, mul_one]
+  simp only [hσ, t, levelSign_33]
+  ring
+
+/-- The counterexamples of this file lie in the paper's class. The space is complete, every `𝔽_t`
+contains the null sets, `𝔽` is right-continuous and is the completed Brownian filtration; the
+field `c = S.levelSign` is measurable jointly in `(ω, t)`, bounded by `1/2`, has the deterministic
+modulus `levelModulus` (monotone, `0` at `0`, continuous there) and, on every grid `π_{N_K}`,
+reads the increment of the current step from the window of level `K` on; the coefficients of
+`levelGen S` are measurable jointly in `(ω, t, θ, μ)`, satisfy (H.1) with the initial value `0`
+and (H.2), and are not adapted; the zero triple solves (1.1); the Brownian grid is a driving
+martingale on every grid. One space, one filtration and one generator serve every `N`. -/
+theorem section4_printed_setting :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      P.IsComplete ∧
+      (∀ (t : ℝ) (A : Set Ω), MeasurableSet A → P A = 0 → MeasurableSet[S.filtration t] A) ∧
+      S.filtration.IsRightContinuous ∧
+      S.filtration = S.completedFiltration ∧
+      (Measurable fun x : Ω × ℝ => S.levelSign x.1 x.2) ∧
+      (∀ ω t, |S.levelSign ω t| ≤ 1 / 2) ∧
+      Monotone levelModulus ∧ levelModulus 0 = 0 ∧ ContinuousAt levelModulus 0 ∧
+      (∀ ω t s, ENNReal.ofReal |S.levelSign ω t - S.levelSign ω s|
+        ≤ levelModulus (ENNReal.ofReal |t - s|)) ∧
+      (∀ K : ℕ, 1 ≤ K → ∀ j : ℕ, 64 ^ K - 32 ^ K ≤ j → ∀ ω,
+        S.levelSign ω (j / lvlN K) * (S.B ((j + 1) / lvlN K) ω - S.B (j / lvlN K) ω)
+          = levelWeight K j * |S.B ((j + 1) / lvlN K) ω - S.B (j / lvlN K) ω|) ∧
+      ((Measurable fun p : Ω × ℝ × Triple 2 1 1 × Measure (Triple 2 1 1) =>
+          (levelGen S).b p.1 p.2.1 p.2.2.1 p.2.2.2) ∧
+        (Measurable fun p : Ω × ℝ × Triple 2 1 1 × Measure (Triple 2 1 1) =>
+          (levelGen S).σ p.1 p.2.1 p.2.2.1 p.2.2.2) ∧
+        (Measurable fun p : Ω × ℝ × Triple 2 1 1 × Measure (Triple 2 1 1) =>
+          (levelGen S).f p.1 p.2.1 p.2.2.1 p.2.2.2) ∧
+        (Measurable fun p : Ω × Vec 2 × Measure (Vec 2) => (levelGen S).g p.1 p.2.1 p.2.2)) ∧
+      AssumptionH1 P S.filtration 1 0 (levelGen S) hgG 0 1 0 3 ∧
+      TimeRegularity P 1 (levelGen S) levelModulus ∧
+      SolvesMVFBSDE S 1 0 (levelGen S) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) ∧
+      ¬ (levelGen S).IsAdapted S.filtration 1 ∧
+      (∀ N : ℕ, IsDrivingMartingale P S.filtration 1 N (S.gridW 1 N)) := by
+  obtain ⟨Ω, _, P, _, S, hc⟩ := exists_complete_setting
+  exact ⟨Ω, _, P, _, S, hc, fun t _ hA h0 => S.measurableSet_filtration_of_null_ref t hA h0,
+    S.isRightContinuous_filtration, S.filtration_eq_completedFiltration,
+    S.measurable_levelSign_uncurry, S.abs_levelSign_le, levelModulus_mono, levelModulus_zero,
+    levelModulus_continuousAt_zero, fun ω t s => S.ofReal_abs_levelSign_sub_le ω t s,
+    fun K hK j hj ω => S.levelSign_mul_increment hK hj ω,
+    hiddenGrowth_jointlyMeasurable S.measurable_levelSign_uncurry, levelGen_assumptionH1 S,
+    levelGen_timeRegularity S, levelGen_solves S, not_levelGen_isAdapted S,
+    fun N => S.isDrivingMartingale_gridW one_pos N⟩
+
+end Setting
 
 end MVFBSDE.Acceptance
