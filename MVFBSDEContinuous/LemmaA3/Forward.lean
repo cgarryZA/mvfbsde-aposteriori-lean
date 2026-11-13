@@ -50,7 +50,7 @@ theorem fwd_est (hT : 0 < T) (hH : AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β
   have hv : InSN P 𝓕 T N W v := auxiliary_inSN hT hN had hH.lipschitz hH.integrable.coeff hW hû
   have hX0 : MemL2At P (𝓕 0) (û.X 0) := by simpa [gridTime] using hû.X 0
   have hgapfin : auxGap P T N ξ₀ gen W û < ⊤ :=
-    hgap.trans_lt (ENNReal.mul_lt_top (by simp [hcG, ENNReal.add_lt_top, ENNReal.mul_lt_top]) hE)
+    hgap.trans_lt (ENNReal.mul_lt_top (by simp [ENNReal.add_lt_top, ENNReal.mul_lt_top]) hE)
   -- the data terms
   have ht : ∀ i : Fin N, gridTime T N i ∈ Set.Icc 0 T := fun i =>
     gridTime_mem_Icc hT.le hN i.2.le
@@ -103,7 +103,8 @@ theorem fwd_est (hT : 0 < T) (hH : AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β
   have nn : ∀ {F : Type _} [NormedAddCommGroup F] (U : Ω → F), 0 ≤ ∫ ω, ‖U ω‖ ^ 2 ∂P :=
     fun U => integral_nonneg fun _ => by positivity
   have hξr : ∫ ω, ‖ξ₀ ω - û.X 0 ω‖ ^ 2 ∂P = 0 := by
-    rw [meanSq_eq_ofReal_integral (X := fun ω => ξ₀ ω - û.X 0 ω) (hH.integrable.init.2.sub hX0.2), ENNReal.ofReal_eq_zero] at hξ
+    rw [meanSq_eq_ofReal_integral (X := fun ω => ξ₀ ω - û.X 0 ω) (hH.integrable.init.2.sub hX0.2),
+      ENNReal.ofReal_eq_zero] at hξ
     exact le_antisymm hξ (nn _)
   rw [hξr, zero_add] at hfb
   have hKF := Stab.fwdConst_pos T β₁ G L
