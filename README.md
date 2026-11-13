@@ -42,9 +42,11 @@ it adds a hypothesis the paper does not print, so a faithful review of it (and o
 of adaptedness) says "narrower", a verdict MachineChecked cannot promote yet (MachineChecked
 #639); their printed clauses are neither proved nor refuted. The ninth is the mean of `Y` in
 Section 5.1 (its formula has no value beyond a pole of `η̄`; the restricted clauses are
-proved). In Sections 2–3 every printed clause that omits adaptedness is refuted in the paper's
-own class: a complete probability space carrying a Brownian motion, its augmented filtration,
-and jointly measurable coefficients that are not adapted. The claim "proved, review pending" is
+proved). In Sections 2–3 every printed clause that omits adaptedness is refuted on a complete
+probability space carrying a Brownian motion, its augmented filtration, and jointly measurable
+coefficients that are not adapted. Six of these refutations use a driving walk chosen for each
+grid, defined at grid times only; that they meet the paper's driver convention and quantifier
+order is not yet established (issue #8). The claim "proved, review pending" is
 the Introduction's no-triple claim; "unspecified" is the footnote on non-uniform grids, being
 stated now. The 122 printed proof steps have each been read, out of the audit, by AI readers of
 the author's family (`audit/reviews/proof-steps/`): 87 hold, 9 hold with a gap, 21 hold only
