@@ -93,6 +93,13 @@ generic inequalities in `Examples5/LQRelative.lean`): with
 clause with `C = 2K + 8K²`. The weighted inequality `(u + v)² ≤ (1 + λ)u² + (1 + 1/λ)v²` is used
 instead of Minkowski, so the numerical solution (arbitrary weights) needs no measurability.
 
+A supplemental mathematical derivation is in
+[`lq-strong-bound-handoff-2026-11-13.md`](../reviews/lq-strong-bound-handoff-2026-11-13.md)
+(non-blind AI review; not a Lean proof). It supplies the non-circular moment bootstrap, the
+orthogonal Brownian local-error split, and an explicit constant valid for every `N ≥ 1`.
+It also gives the direct decoupling argument without the closed formula for the mean, and a
+lemma-by-lemma Lean handoff. The strong-bound theorem remains to be implemented and checked.
+
 What remains is `LqStrongBound` for every solution of (5.1) with `c_g ≥ 0`. It quantifies over
 every solution and every `c_g ≥ 0`, so it needs, in this order:
 
