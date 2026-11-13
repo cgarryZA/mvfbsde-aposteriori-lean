@@ -1,0 +1,113 @@
+## Printed claims read literally (`*_literal` in `MVFBSDE/PaperSpec/Section2.lean`, `Section3.lean`): the author's account
+
+Written by the statement author, for reviewers to read after their verdict. It is not a review.
+Line numbers are those of the arXiv v3 source. All restatements are mine. The readings are rows
+22, 24, 38, 78 and 79 of `audit/READINGS.md`.
+
+### What the clauses change, and why
+
+The clauses "as printed" of Sections 2–3 read two things on the grid only: the solution space
+`𝒮_N` (martingales for the grid σ-algebras) and the driving martingale (grid values, quantified
+after `N`). Read literally, the paper says more in both places, and the clauses `*_literal` say
+it.
+
+- **The solution space.** Definition 2.1 (l. 1091–1136) asks for 4-tuples in `ℳ²(0, T)`,
+  constant on every `[t_i, t_{i+1})`, with `M_0 = 0` and `M` a martingale strongly orthogonal to
+  `W`, the footnote saying that `M W^*` is a martingale on `[0, T]`. `Bridges.LiteralInSN`
+  (`MVFBSDE/LiteralSpace.lean`) states exactly this for processes `ℝ → Ω → ·`: step processes on
+  `[0, T]`, every value in `L²(𝓕_t)`, `M` and `M W^*` martingales for the whole filtration
+  (`IsMartingaleOn`). The paper's quantities (the scheme, `ℰ_π`, the error) involve grid values
+  only, and are evaluated at the grid tuple `literalTuple`.
+- **The driver.** (2.1) is introduced "for each `N`" (l. 844), with `W` "a given (possibly
+  piecewise-constant) martingale" in `ℳ²(0, T; ℝ^d)` satisfying `𝔼_i[ΔW_i ΔW_i^*] = τ_N I_d` for
+  `i < N` (l. 865–873). `Bridges.IsContinuousDriver` states this of a process on `[0, T]`:
+  every value in `L²(𝓕_t)`, measurable jointly in `(ω, t)`, a martingale on `[0, T]`, the
+  covariance condition on the grid values. Joint measurability and the pointwise `L²` bound are
+  my reading of `ℳ²`; the time-integrated bound follows (`IsContinuousDriver.lintegral_lt_top`).
+- **Quantifier order of the driver.** My reading: one driver for each grid, `N ↦ W^N`, given
+  with the space, the filtration and the generator, before the theorems' constants. Reasons: the
+  driver sits inside "for each `N`", its condition involves `τ_N` and `i < N`, the paper allows it
+  to be piecewise constant (which no single process can be while meeting the covariance condition
+  on every grid), and Remark 2.1 (l. 882–887) describes it as a discrete approximation of Brownian
+  increments such as a Gauss–Hermite walk, a different walk for each `N`. The theorems themselves
+  (Proposition 2.1, l. 1206–1207; Theorem 3.2) quantify only `N ≥ N₀` and the solutions, so the
+  family is part of the setting. Section 4's single Brownian motion is a constant family, so these
+  clauses imply the single-process ones.
+
+These are the weakest readings I can defend for the six sign-walk claims: the literal space is
+contained in the grid one (`LiteralInSN.inSN`) and enters them only universally, the family comes
+before the constants, and the uniqueness clause concludes only equality at grid times. So each of
+these six `*_literal` clauses follows from the corresponding "as printed" clause through
+`LiteralInSN.inSN` and `IsContinuousDriver.isDrivingMartingale` (an implication I have not stated
+in Lean), and refuting it refutes the printed claim under every reading of these two points that
+I know, except one: a single driving process serving every grid, under which the six are open
+(see below). `wp_bwd_imp_literal` is different: its existence half asks for a literal solution,
+which is more than a grid one, so it does not follow from `wp_bwd_imp`; its refutation shows that
+no grid solution exists, hence no literal one.
+
+The sources `(φ, ψ, γ, η)` of (2.3) stay grid processes: a grid source is the grid values of its
+step extension, which is adapted and square integrable at every `t`, and only grid values enter
+(2.3).
+
+### `stab_exp_literal`, `stab_exp_journal_literal` (Proposition 2.1 of arXiv v3, Proposition 2.4 of the journal version)
+
+The statement of `stab_exp` (resp. `stab_exp_journal`) with: the family of drivers inserted
+after the generator's hypotheses and before `∃ N₀ … ∃ C`; the two solutions literal members
+`(X, Y, Z, M)`, `(X', Y', Z', M')` for `W N`, solving (2.3) on the grid values of `W N`; and
+`u, u'` naming their grid tuples, so that the bound is written exactly as in `stab_exp`.
+
+Refutation (`stab_exp_literal_admissible`, `stab_exp_journal_literal_admissible`): the setting
+and generator of `stab_exp_admissible` (`futureGrowth S` on the completed Wiener space), the
+family `N ↦ S.signDriver N`, on every prime grid the step extensions of the zero tuple and of
+`shiftTuple p`. Witness: `stab_exp_literal_hypotheses` (that instance, every prime `p`).
+
+### `uniqueness_bwd_imp_literal` (Corollary 2.2 of arXiv v3, Corollary 2.5 of the journal version)
+
+The statement of `uniqueness_bwd_imp` with the family of drivers before `N₀` and the two
+solutions literal members; the conclusion is `Tuple.AEEq` of their grid tuples. Refutation:
+`futureCoupling S`, the family `N ↦ S.signDriver N`, the step extensions of the zero tuple and
+of `designTuple p` (`p ≥ 64` prime), whose values at `t_p` differ. Witness:
+`uniqueness_bwd_imp_literal_hypotheses`.
+
+### `wp_bwd_imp_literal` (Theorem 2.5 of arXiv v3, Theorem 2.8 of the journal version)
+
+Existence of a literal solution of (2.1) and uniqueness at grid times, for `N ≥ N₀`, `N₀` after
+the family. Refutation: `futureDrift S` with the Brownian driver on `[0, 1]` for every grid
+(`S.continuousDriver 1 N (S.gridW 1 N)`); a literal solution's grid tuple would be a grid
+solution, which `futureDrift_no_solvesLambda` excludes for `N ≥ 2`. Witness:
+`wp_bwd_imp_literal_hypotheses`.
+
+### `error_reliable_discrete_exp_literal`, `constant_dependence_literal`, `estimator_equivalent_to_error_literal` (Theorem 3.2, Remark 3.1, the sentence before Theorem 3.1)
+
+The statements with the family before `C` and `N₀` (for Remark 3.1: `C` stays before the
+space, as printed, and the family comes with the space, before `N₀`), `û` and `u` literal
+members, `u` solving (2.1) on the grid values of `W N`. Refutations: `futureGrowth S`, the family
+`N ↦ S.signDriver N`, the step extensions of the zero tuple and of `shiftTuple p`. Witness:
+`error_reliable_discrete_exp_literal_hypotheses` (and the two that reuse it).
+
+### The drivers of the refutations
+
+`S.signDriver N` (`MVFBSDEContinuous/Examples/SignDriver.lean`) is defined for every `N` before
+any threshold: the sign walk `√τ_N ∑_{j<k} sgn⁺(ΔB_j)` at the grid times and, at every other
+time, a right-continuous version of `t ↦ 𝔼[W_N | 𝔽_t]` (LevyStochCalc's `condExpModif`). It is a
+martingale for the augmented Brownian filtration on `[0, 1]`, measurable jointly in `(ω, t)`,
+with every value in `L²(𝔽_t)` and grid values the sign walk (`isContinuousDriver_signDriver`,
+`gridValues_signDriver`). Its conditional covariance is that of the walk, as only grid values
+enter the condition. The orthogonality condition is on `M`, which is `0` in every counterexample.
+
+### What is not covered
+
+- **A single driving process serving every grid.** The six sign-walk counterexamples have
+  deterministic solutions because the generator reads `ΔW_i = ±√τ_p` on the prime grids. With
+  `|c| ≤ 1` and the covariance condition this forces `|ΔW_i| = √τ_p` almost surely, and no single
+  process has this on both `π_2` and `π_3` (`W_1 − W_0` would lie in `{0, ±√2}` and in
+  `{±1/√3, ±√3}`; this argument is not in Lean). A refutation with one driver (the Brownian
+  motion) would need random solutions; it is not attempted. Under that reading the six claims are
+  neither proved nor refuted.
+- **Lemma 2.3 and Proposition 2.4 read literally.** On the Brownian filtration the literal
+  reading makes Lemma 2.3 false (`linear_existence_grid_not_literal`,
+  `MVFBSDEContinuous/Bridges/LiteralBrownian.lean`: with `η = (ΔB_{N-1})²`, `G = I_1`, any
+  `β₁, β₂` and any generator, (2.3) at `λ = 0` has a grid solution and no literal one). This is
+  why the grid reading is kept for the existence claims; no `*_literal` clause is stated for
+  Lemma 2.3 or Proposition 2.4, whose literal hypothesis at `λ₀ = 0` already fails there, so the
+  refutation `moc_bwd_imp_admissible` concerns the grid reading only.
