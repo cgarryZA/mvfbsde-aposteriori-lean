@@ -197,4 +197,59 @@ theorem lhs_le (hT : 0 < T) (hH : AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β�
         congr 1
         exact Finset.sum_congr rfl fun i _ => by ring
 
+
+/-- `4α / min{1, α} + 2`, the factor by which the absorption multiplies the right side. -/
+def muA (α : ℝ) : ℝ := 4 * α / min 1 α + 2
+
+/-- The weight `η` with which Lemma A.2 is applied. -/
+def etaA (G : Matrix (Fin m) (Fin n) ℝ) (α ε₁ ε₂ : ℝ) : ℝ :=
+  min ε₁ ε₂ / (10 * muA α * gg G)
+
+/-- The weight `ε₂` with which Lemma A.2 is applied. -/
+def epsA (T L : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ ε₁ ε₂ : ℝ) : ℝ :=
+  if 0 < α then min (min 1 α / 2) (etaA G α ε₁ ε₂)
+  else etaA G α ε₁ ε₂ / (gg G * Stab.fwdConst T β₁ G L)
+
+/-- The constant of the discrete form of Lemma A.3. -/
+def discConst (T L : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ ε₁ ε₂ : ℝ) : ℝ≥0∞ :=
+  let η := etaA G α ε₁ ε₂
+  let e := epsA T L G α β₁ ε₁ ε₂
+  let K2 := ENNReal.ofReal (2 * (β₁ + β₂) * gg G)
+  let cG := 9 + 2 * ENNReal.ofReal (4 * L ^ 2) + 3 * ENNReal.ofReal T * ENNReal.ofReal (4 * L ^ 2)
+  (ENNReal.ofReal (muA α) * estConst T L G β₁ β₂ η e
+      + ENNReal.ofReal α * 2 * ENNReal.ofReal (gg G) + K2 * 2 * ENNReal.ofReal T)
+    + (2 * estConst T L G β₁ β₂ η e + 2 * ENNReal.ofReal η * (4 * ENNReal.ofReal T + cG)
+      + K2 * 2 * ENNReal.ofReal T)
+    + ENNReal.ofReal (muA α) * ENNReal.ofReal (aprioriConstant G β₁ β₂ L)
+      * (2 * ENNReal.ofReal (Real.sqrt T))
+    + ENNReal.ofReal ((β₁ + β₂) * gg G)
+
+lemma discConst_ne_top (T L : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ ε₁ ε₂ : ℝ) :
+    discConst T L G α β₁ β₂ ε₁ ε₂ ≠ ⊤ := by
+  have := estConst_ne_top T L G β₁ β₂ (etaA G α ε₁ ε₂) (epsA T L G α β₁ ε₁ ε₂)
+  unfold discConst
+  simp [ENNReal.mul_eq_top, ENNReal.add_eq_top, this]
+
+
+lemma muA_nonneg {α : ℝ} (hα : 0 ≤ α) : 2 ≤ muA α := by
+  unfold muA
+  have : 0 ≤ 4 * α / min 1 α := div_nonneg (by linarith) (le_min zero_le_one hα)
+  linarith
+
+lemma muA_zero : muA 0 = 2 := by simp [muA]
+
+lemma etaA_pos {α ε₁ ε₂ : ℝ} (hα : 0 ≤ α) (h₁ : 0 < ε₁) (h₂ : 0 < ε₂)
+    (G : Matrix (Fin m) (Fin n) ℝ) : 0 < etaA G α ε₁ ε₂ := by
+  unfold etaA
+  have := muA_nonneg hα
+  have := gg_pos G
+  exact div_pos (lt_min h₁ h₂) (by positivity)
+
+lemma one_le_fwdConst {T : ℝ} (hT : 0 < T) (β₁ L : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) :
+    1 ≤ Stab.fwdConst T β₁ G L := by
+  unfold Stab.fwdConst
+  have hK := Stab.fwdK₀_nonneg β₁ G L
+  have h1 : 1 ≤ Real.exp ((1 + 3 * Stab.fwdK₀ β₁ G L) * T) := Real.one_le_exp (by positivity)
+  nlinarith
+
 end MVFBSDE.LemmaA3

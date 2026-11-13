@@ -20,6 +20,8 @@ import MVFBSDEContinuous.Acceptance.Section4Estimates
 import MVFBSDEContinuous.Acceptance.Section4DeepBSDE
 import MVFBSDEContinuous.Acceptance.Section4Remark41
 import MVFBSDEContinuous.Acceptance.Section4Dependence
+import MVFBSDEContinuous.PaperSpec.AppendixA3
+import MVFBSDEContinuous.Acceptance.AppendixA3
 import MVFBSDEContinuous.PaperSpec.Section5
 import MVFBSDEContinuous.Acceptance.Section5
 import MVFBSDEContinuous.Acceptance.Section5Rate
