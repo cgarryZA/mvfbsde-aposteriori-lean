@@ -167,6 +167,17 @@ theorem cs_reduction_hypotheses :
   obtain ⟨Ω, _, P, _, S, hc⟩ := exists_complete_setting
   exact ⟨Ω, _, P, _, S, hc, memL2At_zero, _, _, _, cs_solves_zero S 1 1⟩
 
+/-- The hypotheses of `cs_Y1_zero` hold together: `n = 1`, `T = γ = 1`, `σ = 0`,
+`x_0 = v_0 = 0` and the zero solution of (5.8). -/
+theorem cs_Y1_zero_hypotheses :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1), P.IsComplete ∧
+      MemL2At P (S.filtration 0) (fun _ => (0 : Vec 1)) ∧
+      ∃ (X Y : ℝ → Ω → Vec (1 + 1)) (Z : ℝ → Ω → Mat (1 + 1) 1),
+        SolvesMVFBSDE S 1 (csInit (fun _ => (0 : Vec 1)) fun _ => 0)
+          (csGenerator Ω 1 0 1 0) X Y Z :=
+  cs_reduction_hypotheses
+
 /-- The hypotheses of `cs_3d` hold together: `n = 1`, `T = 1`, `γ = 1/3`, `σ = 0`, the solution
 `a` of `isCsRiccati_third`, `x_0 = v_0 = 0` and the zero solution of (5.8). -/
 theorem cs_3d_hypotheses :

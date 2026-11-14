@@ -200,7 +200,16 @@
    "scope": "definition",
    "scope_note": "Defines the object of Theorems 4.2/Proposition 4.1/Corollary 4.3. The solution concept is fixed only in Section 4 (lines 2373-2407: W Brownian, F the augmented filtration of W and F_0, coefficients satisfying (H.1), unique solution in M^2).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.SolvesMVFBSDE",
+      "MVFBSDE.tripleProcess"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "39517cc6f923246463d4646a5d4f405f60e4ac9432f4b15df88bc008251c7ae6",
@@ -471,7 +480,15 @@
    "scope": "definition",
    "scope_note": "Used as a definition by Theorem 4.2 (line 2764 'defined as in (1.2)'), Section 4 (line 2558) and all of Section 5. Section 3 (lines 1578-1584) states that (3.1) reduces to (1.2) when M^ = 0, on the uniform grid pi_N.",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.introEstimator"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "98502e168ecfa9938373a100aaed266e66514d85abd288d1da77ae688bb087c0",
@@ -7725,7 +7742,8 @@
     {
      "name": "statement",
      "spec": "MVFBSDE.PaperSpec.cs_Y1_zero",
-     "accept": "MVFBSDE.Acceptance.cs_Y1_zero"
+     "accept": "MVFBSDE.Acceptance.cs_Y1_zero",
+     "witness": "MVFBSDE.Acceptance.cs_Y1_zero_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -11044,7 +11062,16 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.zBar",
+      "MVFBSDE.ItoStep.gridTuple"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "e8d34272db206c2e48164a4001f46f4124a0d4f9135bd6bf28d7d3c860e2d536",

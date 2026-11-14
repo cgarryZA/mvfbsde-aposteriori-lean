@@ -111,8 +111,26 @@ has the table.
    printed clauses, Remark 4.1 and Lemma A.3 are not restated there); the `ℳ²` reading of
    (H.1)(3) and its relation to the pointwise one (`Bridges/IntegrabilityReading.lean`, issue
    #10).
-8. **Smaller items.** Link the 16 definition entries "not yet stated" to their Lean definitions
-   or scope them; a candidate corrected clause of Theorem 4.2 for approximations that follow
+8. **Smaller items.** Thirteen definition entries are "not yet stated" (three were linked on
+   14 November: (1.1), the estimator (1.2), and the grid tuple of Lemma A.3). None of the
+   thirteen has a Lean declaration that states it, and a link would claim a correspondence
+   that is not there. Proposed scopes, for the owner to decide (a scope decision is reviewed):
+   - Standing conventions, carried by binders and not by a declaration: the probability space
+     and filtration (`notation-probability-space`), the filtration larger than that of the
+     noise (`notation-filtration-content`), componentwise almost-sure relations
+     (`notation-componentwise-as`), the index sets (`notation-index-sets`), "efficient" and
+     "reliable" (`sec3:efficient-reliable-defs`). Proposed: `expository`, each with the READINGS
+     row that records how Lean carries it.
+   - Notation inside a printed proof: the interpolated coefficients and differences of the
+     proofs of Lemma A.2 and Proposition 2.1 (`appA:lemA2:notation`, `appA:stab:setup`; the
+     interpolation itself is inside `SolvesLambda`, already linked from (2.3)), the set-up of
+     the proof of Proposition 4.1 (`appA2:time-error-setup`) and the remainder `Σ_i` of (A.21)
+     (`eq:Sigma_i_conts`). Proposed: `proof-step`, read with the steps of their proofs.
+   - Constructions of the printed proof of Lemma 2.3 in its two cases (`appA:linex:setup`,
+     `eq:riccati_n>m`, `eq:dX_n>m`, `appA:linex:defs-m>n`). The Lean proof uses one construction
+     for both cases (`LinearScheme.rr`, `Pm`, `Zs`, `Xs`, `Ys`, `Ms`), not the printed ones.
+     Proposed: `proof-step`, with a note naming the Lean construction that replaces them.
+   Also: a candidate corrected clause of Theorem 4.2 for approximations that follow
    the Euler recursions (below; not stated); scope reviews, the advisory warnings on passage
    bounds, Comparator replay, the release gate.
 
