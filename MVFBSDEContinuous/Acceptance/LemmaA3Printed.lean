@@ -472,4 +472,431 @@ lemma pathRegularity_a3_le (K N : ℕ) :
 
 end Instance
 
+/-! ### The solution of the scheme on the grid of level `K` -/
+
+section Scheme
+
+variable (S : BrownianSetting P 1)
+
+/-- The sum `S_i = ∑_{l<i} e_l |ΔB_l|` of the kicks before the step `i` of `π_{N_K}`. -/
+def a3S (K i : ℕ) (ω : Ω) : ℝ := ∑ l ∈ Finset.range i, detW K l * |dB S K l ω|
+
+/-- The mean `𝔼|ΔB_l|` of the absolute increment of the step `l` of `π_{N_K}`. -/
+def a3m (K l : ℕ) : ℝ := ∫ ω, |dB S K l ω| ∂P
+
+/-- The slope `A_i = 1 + (N - i) τ_N` of the decoupling field at the step `i`. -/
+def a3A (K i : ℕ) : ℝ := 1 + (lvlN K - i) / lvlN K
+
+/-- The intercept `B_i = -∑_{i ≤ l < N} A_{l+1} e_l 𝔼|ΔB_l|` of the decoupling field. -/
+def a3B (K i : ℕ) : ℝ := -∑ l ∈ Finset.Ico i (64 ^ K), a3A K (l + 1) * detW K l * a3m S K l
+
+/-- The martingale `M_i = -∑_{l<i} A_{l+1} e_l (|ΔB_l| - 𝔼|ΔB_l|)`. -/
+def a3Mc (K i : ℕ) (ω : Ω) : ℝ :=
+  -∑ l ∈ Finset.range i, a3A K (l + 1) * detW K l * (|dB S K l ω| - a3m S K l)
+
+lemma a3S_succ (K i : ℕ) (ω : Ω) :
+    a3S S K (i + 1) ω = a3S S K i ω + detW K i * |dB S K i ω| := Finset.sum_range_succ _ _
+
+lemma a3S_nonneg (K i : ℕ) (ω : Ω) : 0 ≤ a3S S K i ω :=
+  Finset.sum_nonneg fun _ _ => mul_nonneg (detW_nonneg _ _) (abs_nonneg _)
+
+lemma a3S_mono (K : ℕ) {i j : ℕ} (h : i ≤ j) (ω : Ω) : a3S S K i ω ≤ a3S S K j ω :=
+  Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono h)
+    fun _ _ _ => mul_nonneg (detW_nonneg _ _) (abs_nonneg _)
+
+lemma a3A_succ (K i : ℕ) : a3A K i = a3A K (i + 1) + 1 / lvlN K := by
+  unfold a3A
+  have := (lvlN_pos K).ne'
+  push_cast
+  field_simp
+  ring
+
+lemma a3A_last (K : ℕ) : a3A K (64 ^ K) = 1 := by
+  unfold a3A; rw [lvlN_cast, sub_self, zero_div, add_zero]
+
+lemma one_le_a3A (K : ℕ) {i : ℕ} (hi : i ≤ 64 ^ K) : 1 ≤ a3A K i := by
+  unfold a3A
+  have hN := lvlN_pos K
+  have : (i : ℝ) ≤ lvlN K := by rw [← lvlN_cast]; exact_mod_cast hi
+  have : 0 ≤ (lvlN K - i) / lvlN K := div_nonneg (by linarith) hN.le
+  linarith
+
+lemma a3A_le_two (K i : ℕ) : a3A K i ≤ 2 := by
+  unfold a3A
+  have hN := lvlN_pos K
+  have : (lvlN K - i) / lvlN K ≤ 1 := by
+    rw [div_le_one hN]; linarith [Nat.cast_nonneg (α := ℝ) i]
+  linarith
+
+lemma a3B_succ (K : ℕ) {i : ℕ} (hi : i < 64 ^ K) :
+    a3B S K i = a3B S K (i + 1) - a3A K (i + 1) * detW K i * a3m S K i := by
+  unfold a3B
+  rw [Finset.sum_eq_sum_Ico_succ_bot hi]
+  ring
+
+lemma a3B_last (K : ℕ) : a3B S K (64 ^ K) = 0 := by simp [a3B]
+
+lemma a3Mc_succ (K i : ℕ) (ω : Ω) :
+    a3Mc S K (i + 1) ω
+      = a3Mc S K i ω - a3A K (i + 1) * detW K i * (|dB S K i ω| - a3m S K i) := by
+  unfold a3Mc
+  rw [Finset.sum_range_succ]
+  ring
+
+lemma measurable_abs_dB {K l i : ℕ} (h : l + 1 ≤ i) :
+    Measurable[S.filtration (i / lvlN K)] (fun ω => |dB S K l ω|) := by
+  have h1 : ((l : ℝ) + 1) / lvlN K ≤ i / lvlN K := by
+    have := div_lvlN_le (K := K) h; push_cast at this; exact this
+  have h2 : (l : ℝ) / lvlN K ≤ i / lvlN K := div_lvlN_le (K := K) (by omega)
+  exact measurable_abs.comp ((measurable_B_filtration S h1).sub (measurable_B_filtration S h2))
+
+lemma measurable_a3S (K i : ℕ) : Measurable[S.filtration (i / lvlN K)] (a3S S K i) :=
+  Finset.measurable_sum _ fun _ hl =>
+    (measurable_abs_dB S (Finset.mem_range.1 hl)).const_mul _
+
+lemma measurable_a3Mc (K i : ℕ) : Measurable[S.filtration (i / lvlN K)] (a3Mc S K i) :=
+  (Finset.measurable_sum _ fun _ hl =>
+    ((measurable_abs_dB S (Finset.mem_range.1 hl)).sub_const _).const_mul _).neg
+
+lemma memLp_a3S (K i : ℕ) : MemLp (a3S S K i) 2 P :=
+  memLp_finsetSum (f := fun l ω => detW K l * |dB S K l ω|) _
+    fun l _ => ((memLp_dB S K l).abs).const_mul _
+
+lemma memLp_a3Mc (K i : ℕ) : MemLp (a3Mc S K i) 2 P :=
+  (memLp_finsetSum (f := fun l ω => a3A K (l + 1) * detW K l * (|dB S K l ω| - a3m S K l)) _
+    fun l _ => (((memLp_dB S K l).abs).sub (memLp_const _)).const_mul _).neg
+
+lemma integrable_abs_dB (K l : ℕ) : Integrable (fun ω => |dB S K l ω|) P :=
+  ((memLp_dB S K l).abs).integrable one_le_two
+
+lemma dB_times (K l : ℕ) :
+    (0 : ℝ) ≤ l / lvlN K ∧ (l : ℝ) / lvlN K < (l + 1) / lvlN K := by
+  have hN := lvlN_pos K
+  refine ⟨by positivity, ?_⟩
+  rw [div_lt_div_iff_of_pos_right hN]
+  linarith
+
+lemma measurable_dB (K l : ℕ) : Measurable (dB S K l) :=
+  (S.measurable_B _).sub (S.measurable_B _)
+
+/-- A function of the increment of the step `l` is independent of `𝔽_{t_l}`:
+`𝔼[h(ΔB_l) | 𝔽_{t_l}] = 𝔼 h(ΔB_l)`. -/
+lemma condExp_comp_dB (K l : ℕ) {h : ℝ → ℝ} (hh : Measurable h) :
+    P[fun ω => h (dB S K l ω) | S.filtration (l / lvlN K)]
+      =ᵐ[P] fun _ => ∫ ω, h (dB S K l ω) ∂P := by
+  obtain ⟨hs, hst⟩ := dB_times K l
+  have hsm : StronglyMeasurable[MeasurableSpace.comap (dB S K l) inferInstance]
+      (fun ω => h (dB S K l ω)) := (hh.comp (comap_measurable _)).stronglyMeasurable
+  exact condExp_indep_eq (measurable_dB S K l).comap_le (S.filtration.le _) hsm
+    ((S.isBrownianFiltration 0).indep hs hst).symm
+
+lemma integral_dB (K l : ℕ) : ∫ ω, dB S K l ω ∂P = 0 := by
+  obtain ⟨hs, hst⟩ := dB_times K l
+  exact S.integral_increment 0 hs hst
+
+/-- `𝔼[|ΔB_l| ΔB_l] = 0`: the law of the increment is symmetric. -/
+lemma integral_abs_mul_dB (K l : ℕ) : ∫ ω, |dB S K l ω| * dB S K l ω ∂P = 0 := by
+  obtain ⟨hs, hst⟩ := dB_times K l
+  have hg : Continuous fun x : ℝ => |x| * x := continuous_abs.mul continuous_id
+  have e1 : ∫ ω, |dB S K l ω| * dB S K l ω ∂P = ∫ x, |x| * x ∂(P.map (dB S K l)) :=
+    (integral_map (measurable_dB S K l).aemeasurable hg.aestronglyMeasurable).symm
+  have hmap : P.map (dB S K l)
+      = gaussianReal 0 ⟨(l + 1) / lvlN K - l / lvlN K, by linarith⟩ := S.map_increment hs hst
+  rw [e1, hmap]
+  generalize (⟨(l + 1) / lvlN K - l / lvlN K, by linarith⟩ : NNReal) = v
+  have hneg : (gaussianReal 0 v).map (fun x => -x) = gaussianReal 0 v := by
+    rw [gaussianReal_map_neg, neg_zero]
+  have e2 : ∫ x, |x| * x ∂(gaussianReal 0 v) = ∫ x, |(-x)| * (-x) ∂(gaussianReal 0 v) := by
+    conv_lhs => rw [← hneg]
+    exact integral_map measurable_neg.aemeasurable hg.aestronglyMeasurable
+  have e3 : ∫ x, |(-x)| * (-x) ∂(gaussianReal 0 v) = -∫ x, |x| * x ∂(gaussianReal 0 v) := by
+    rw [← integral_neg]
+    congr 1
+    funext x
+    rw [abs_neg]
+    ring
+  linarith
+
+lemma condExp_abs_dB_sub (K l : ℕ) :
+    P[fun ω => |dB S K l ω| - a3m S K l | S.filtration (l / lvlN K)] =ᵐ[P] 0 := by
+  have h := condExp_comp_dB S K l (h := fun x => |x| - a3m S K l)
+    (measurable_abs.sub_const _)
+  filter_upwards [h] with ω hω
+  rw [hω, integral_sub (integrable_abs_dB S K l) (integrable_const _), integral_const]
+  simp [a3m]
+
+lemma condExp_dB (K l : ℕ) : P[dB S K l | S.filtration (l / lvlN K)] =ᵐ[P] 0 := by
+  have h := condExp_comp_dB S K l (h := fun x => x) measurable_id
+  filter_upwards [h] with ω hω
+  rw [hω, integral_dB]
+  rfl
+
+lemma integrable_abs_sub_mul_dB (K l : ℕ) :
+    Integrable (fun ω => (|dB S K l ω| - a3m S K l) * dB S K l ω) P :=
+  (((memLp_dB S K l).abs).sub (memLp_const _)).integrable_mul (memLp_dB S K l)
+
+lemma condExp_abs_dB_sub_mul (K l : ℕ) :
+    P[fun ω => (|dB S K l ω| - a3m S K l) * dB S K l ω | S.filtration (l / lvlN K)]
+      =ᵐ[P] 0 := by
+  have h := condExp_comp_dB S K l (h := fun x => (|x| - a3m S K l) * x)
+    ((measurable_abs.sub_const _).mul measurable_id)
+  filter_upwards [h] with ω hω
+  rw [hω]
+  have e : (fun ω => (|dB S K l ω| - a3m S K l) * dB S K l ω)
+      = fun ω => |dB S K l ω| * dB S K l ω - a3m S K l * dB S K l ω := by
+    funext ω; ring
+  have i1 : Integrable (fun ω => |dB S K l ω| * dB S K l ω) P :=
+    ((memLp_dB S K l).abs).integrable_mul (memLp_dB S K l)
+  have i2 : Integrable (fun ω => a3m S K l * dB S K l ω) P :=
+    ((memLp_dB S K l).integrable one_le_two).const_mul _
+  rw [e, integral_sub i1 i2, integral_abs_mul_dB, integral_const_mul, integral_dB]
+  simp
+
+/-- `𝔼[M_{i+1} | 𝔽_{t_i}] = M_i`. -/
+lemma a3Mc_condExp (K i : ℕ) :
+    P[a3Mc S K (i + 1) | S.filtration (i / lvlN K)] =ᵐ[P] a3Mc S K i := by
+  have hle := S.filtration.le ((i : ℝ) / lvlN K)
+  have hint : Integrable (a3Mc S K i) P := (memLp_a3Mc S K i).integrable one_le_two
+  have hinc : Integrable (fun ω => (-(a3A K (i + 1) * detW K i))
+      * (|dB S K i ω| - a3m S K i)) P :=
+    ((integrable_abs_dB S K i).sub (integrable_const _)).const_mul _
+  have heq : a3Mc S K (i + 1) = a3Mc S K i + fun ω => (-(a3A K (i + 1) * detW K i))
+      * (|dB S K i ω| - a3m S K i) := by
+    funext ω
+    rw [Pi.add_apply, a3Mc_succ]
+    ring
+  have h1 := condExp_add hint hinc (S.filtration ((i : ℝ) / lvlN K))
+  have h2 : P[a3Mc S K i | S.filtration (i / lvlN K)] = a3Mc S K i :=
+    condExp_of_stronglyMeasurable hle (measurable_a3Mc S K i).stronglyMeasurable hint
+  have h3 : P[fun ω => (-(a3A K (i + 1) * detW K i)) * (|dB S K i ω| - a3m S K i)
+      | S.filtration (i / lvlN K)] =ᵐ[P] 0 := by
+    have hc := condExp_smul (μ := P) (-(a3A K (i + 1) * detW K i))
+      (fun ω => |dB S K i ω| - a3m S K i) (S.filtration ((i : ℝ) / lvlN K))
+    filter_upwards [hc, condExp_abs_dB_sub S K i] with ω hω h0
+    have e : (fun ω => (-(a3A K (i + 1) * detW K i)) * (|dB S K i ω| - a3m S K i))
+        = (-(a3A K (i + 1) * detW K i)) • fun ω => |dB S K i ω| - a3m S K i := rfl
+    rw [e, hω, Pi.smul_apply, h0]
+    simp
+  rw [heq]
+  filter_upwards [h1, h3] with ω hω1 hω3
+  rw [hω1, Pi.add_apply, h2, hω3]
+  simp
+
+
+lemma memLp_B (t : ℝ) : MemLp (S.B t) 2 P :=
+  LevyStochCalc.Brownian.Martingale.brownianMotion_memLp_2 (S.motion.W 0) t
+
+/-- The product `M_i B_{t_i}`. -/
+def a3P (K i : ℕ) (ω : Ω) : ℝ := a3Mc S K i ω * S.B (i / lvlN K) ω
+
+lemma integrable_a3P (K i : ℕ) : Integrable (a3P S K i) P :=
+  (memLp_a3Mc S K i).integrable_mul (memLp_B S _)
+
+lemma B_succ (K i : ℕ) (ω : Ω) :
+    S.B (((i + 1 : ℕ) : ℝ) / lvlN K) ω = S.B (i / lvlN K) ω + dB S K i ω := by
+  unfold dB
+  push_cast
+  ring
+
+/-- `𝔼[M_{i+1} B_{t_{i+1}} | 𝔽_{t_i}] = M_i B_{t_i}`: the martingale is strongly orthogonal to the
+Brownian grid. -/
+lemma a3P_condExp (K i : ℕ) :
+    P[a3P S K (i + 1) | S.filtration (i / lvlN K)] =ᵐ[P] a3P S K i := by
+  have hle := S.filtration.le ((i : ℝ) / lvlN K)
+  set c : ℝ := -(a3A K (i + 1) * detW K i) with hc
+  have hMc : MemLp (a3Mc S K i) 2 P := memLp_a3Mc S K i
+  have hBi : MemLp (S.B (i / lvlN K)) 2 P := memLp_B S _
+  have hd : MemLp (dB S K i) 2 P := memLp_dB S K i
+  have hq : MemLp (fun ω => |dB S K i ω| - a3m S K i) 2 P := (hd.abs).sub (memLp_const _)
+  have mMc : StronglyMeasurable[S.filtration ((i : ℝ) / lvlN K)] (a3Mc S K i) := (measurable_a3Mc S K i).stronglyMeasurable
+  have mBi : StronglyMeasurable[S.filtration ((i : ℝ) / lvlN K)] (fun ω => c * S.B (i / lvlN K) ω) :=
+    ((measurable_B_filtration S le_rfl).const_mul c).stronglyMeasurable
+  -- the four terms
+  have iT1 : Integrable (a3P S K i) P := integrable_a3P S K i
+  have iT2 : Integrable (a3Mc S K i * dB S K i) P := hMc.integrable_mul hd
+  have iT3 : Integrable ((fun ω => c * S.B (i / lvlN K) ω)
+      * fun ω => |dB S K i ω| - a3m S K i) P := (hBi.const_mul c).integrable_mul hq
+  have iT4 : Integrable (c • fun ω => (|dB S K i ω| - a3m S K i) * dB S K i ω) P :=
+    (integrable_abs_sub_mul_dB S K i).smul c
+  have heq : a3P S K (i + 1) = a3P S K i + (a3Mc S K i * dB S K i
+      + ((fun ω => c * S.B (i / lvlN K) ω) * (fun ω => |dB S K i ω| - a3m S K i)
+        + c • fun ω => (|dB S K i ω| - a3m S K i) * dB S K i ω)) := by
+    funext ω
+    simp only [a3P, Pi.add_apply, Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
+    rw [a3Mc_succ, B_succ, hc]
+    ring
+  have hA := condExp_add iT1 (iT2.add (iT3.add iT4)) (S.filtration ((i : ℝ) / lvlN K))
+  have hB := condExp_add iT2 (iT3.add iT4) (S.filtration ((i : ℝ) / lvlN K))
+  have hC := condExp_add iT3 iT4 (S.filtration ((i : ℝ) / lvlN K))
+  have e1 : P[a3P S K i | S.filtration ((i : ℝ) / lvlN K)] = a3P S K i :=
+    condExp_of_stronglyMeasurable hle
+      ((measurable_a3Mc S K i).mul (measurable_B_filtration S le_rfl)).stronglyMeasurable iT1
+  have e2 := condExp_mul_of_stronglyMeasurable_left mMc iT2 (hd.integrable one_le_two)
+  have e3 := condExp_mul_of_stronglyMeasurable_left mBi iT3 (hq.integrable one_le_two)
+  have e4 := condExp_smul (μ := P) c
+    (fun ω => (|dB S K i ω| - a3m S K i) * dB S K i ω)
+    (S.filtration ((i : ℝ) / lvlN K))
+  rw [heq]
+  filter_upwards [hA, hB, hC, e2, e3, e4, condExp_dB S K i, condExp_abs_dB_sub S K i,
+    condExp_abs_dB_sub_mul S K i] with ω hA hB hC e2 e3 e4 z1 z2 z3
+  rw [hA, Pi.add_apply, hB, Pi.add_apply, hC, Pi.add_apply, e1, e2, e3, e4, Pi.mul_apply,
+    Pi.mul_apply, Pi.smul_apply, z1, z2, z3]
+  simp
+
+/-- The forward component `X_i = -1 - S_i` of the solution of the scheme on `π_{N_K}`. -/
+def a3TX (K : ℕ) : Fin (64 ^ K + 1) → Ω → Vec 1 := fun i ω => (-1 - a3S S K i ω) • dcE
+
+/-- The backward component `Y_i = A_i X_i + B_i`. -/
+def a3TY (K : ℕ) : Fin (64 ^ K + 1) → Ω → Vec 1 :=
+  fun i ω => (a3A K i * (-1 - a3S S K i ω) + a3B S K i) • dcE
+
+/-- The martingale component `M_i`. -/
+def a3TM (K : ℕ) : Fin (64 ^ K + 1) → Ω → Vec 1 := fun i ω => a3Mc S K i ω • dcE
+
+/-- The solution `(X, Y, 0, M)` of the scheme on `π_{N_K}`. -/
+def a3Tuple (K : ℕ) : Tuple Ω 1 1 1 (64 ^ K) :=
+  ⟨a3TX S K, a3TY S K, fun _ _ => 0, a3TM S K⟩
+
+lemma smul_dcE_apply (a : ℝ) (k : Fin 1) : (a • dcE) k = a := by
+  fin_cases k; simp [dcE]
+
+lemma smul_E00_apply (a : ℝ) (k : Fin 1 × Fin 1) : (a • E00) k = a := by
+  obtain ⟨i, j⟩ := k
+  fin_cases i; fin_cases j; simp [E00]
+
+lemma outer_smul_dcE (a : ℝ) (w : Vec 1) : Mat.outer (a • dcE) w = (a * w 0) • E00 := by
+  ext ⟨i, j⟩
+  fin_cases i; fin_cases j
+  simp [Mat.outer_apply, dcE, E00]
+
+lemma a3TM_martingale (K : ℕ) : IsGridMartingale P S.filtration 1 (64 ^ K) (a3TM S K) where
+  adapted i := by
+    rw [gridTime_lvl]
+    exact ((measurable_a3Mc S K i).smul_const dcE).stronglyMeasurable
+  integrable i := ((memLp_a3Mc S K i).integrable one_le_two).smul_const dcE
+  condExp_succ i := by
+    rw [gridTime_lvl]
+    refine condExp_euclidean_ae_eq
+      (((memLp_a3Mc S K i.succ).integrable one_le_two).smul_const dcE) fun k => ?_
+    have e1 : (fun ω => a3TM S K i.succ ω k) = a3Mc S K (i + 1) := by
+      funext ω; simp only [a3TM, smul_dcE_apply, Fin.val_succ]
+    have e2 : (fun ω => a3TM S K i.castSucc ω k) = a3Mc S K i := by
+      funext ω; simp only [a3TM, smul_dcE_apply, Fin.val_castSucc]
+    rw [e1, e2]
+    exact a3Mc_condExp S K i
+
+lemma a3_outer (K : ℕ) (i : Fin (64 ^ K + 1)) :
+    (fun ω => Mat.outer (a3TM S K i ω) (S.gridW 1 (64 ^ K) i ω))
+      = fun ω => a3P S K i ω • E00 := by
+  funext ω
+  change Mat.outer (a3Mc S K i ω • dcE) (S.W (gridTime 1 (64 ^ K) i) ω) = _
+  rw [outer_smul_dcE, gridTime_lvl]
+  rfl
+
+lemma a3TM_orthogonal (K : ℕ) :
+    StronglyOrthogonal P S.filtration 1 (64 ^ K) (a3TM S K) (S.gridW 1 (64 ^ K)) where
+  adapted i := by
+    rw [a3_outer, gridTime_lvl]
+    exact (((measurable_a3Mc S K i).mul (measurable_B_filtration S le_rfl)).smul_const
+      E00).stronglyMeasurable
+  integrable i := by
+    rw [a3_outer]
+    exact (integrable_a3P S K i).smul_const E00
+  condExp_succ i := by
+    rw [a3_outer, a3_outer, gridTime_lvl]
+    refine condExp_euclidean_ae_eq ((integrable_a3P S K i.succ).smul_const E00) fun k => ?_
+    have e1 : (fun ω => (a3P S K i.succ ω • E00) k) = a3P S K (i + 1) := by
+      funext ω; simp only [smul_E00_apply, Fin.val_succ]
+    have e2 : (fun ω => (a3P S K i.castSucc ω • E00) k) = a3P S K i := by
+      funext ω; simp only [smul_E00_apply, Fin.val_castSucc]
+    rw [e1, e2]
+    exact a3P_condExp S K i
+
+lemma mulVec_smul_identity (a : ℝ) (w : Vec 1) :
+    Mat.mulVec (a • Mat.identity 1) w = (a * w 0) • dcE := by
+  ext k
+  fin_cases k
+  simp [Mat.mulVec_apply, Mat.identity, dcE]
+
+lemma clip_of_le_neg_one {x : ℝ} (h : x ≤ -1) : clip x = -1 := by
+  unfold clip
+  rw [min_eq_right (by linarith), max_eq_left h]
+
+lemma a3Gen_σ_mk (K : ℕ) (ω : Ω) (t : ℝ) (x y : Vec 1) (μ : Measure (Triple 1 1 1)) :
+    (a3Gen S K).σ ω t (Triple.mk x y 0) μ
+      = (S.levelPart K ω t * clip (x 0)) • Mat.identity 1 := by
+  simp [driftClip]
+
+lemma a3Gen_f_mk (K : ℕ) (ω : Ω) (t : ℝ) (x y : Vec 1) (z : Mat 1 1)
+    (μ : Measure (Triple 1 1 1)) : (a3Gen S K).f ω t (Triple.mk x y z) μ = x := by
+  simp [driftClip]
+
+/-- On the grid `π_{N_K}`, `K ≥ 1`, the tuple `(X, Y, 0, M)` is a solution of the scheme (2.1)
+for `a3Gen S K`, the initial value `-1` and the Brownian driver. -/
+theorem a3Tuple_isSolution {K : ℕ} (hK : 1 ≤ K) :
+    IsSolution P S.filtration 1 (64 ^ K) (fun _ => a3X0) (a3Gen S K) (S.gridW 1 (64 ^ K))
+      (a3Tuple S K) := by
+  have hc : ∀ {k : ℕ} {E : Type} [NormedAddCommGroup E] (U : Fin k → E),
+      GridAdaptedL2 P S.filtration 1 (64 ^ K) (fun i (_ : Ω) => U i) :=
+    fun U i => ⟨stronglyMeasurable_const, memLp_const (U i)⟩
+  refine ⟨⟨fun i => ⟨?_, ?_⟩, fun i => ⟨?_, ?_⟩, hc (fun _ => 0), fun i => ⟨?_, ?_⟩,
+    ae_of_all _ fun ω => ?_, a3TM_martingale S K, a3TM_orthogonal S K⟩, ?_⟩
+  · rw [gridTime_lvl]
+    exact ((measurable_const.sub (measurable_a3S S K i)).smul_const dcE).stronglyMeasurable
+  · exact (memLp_top_const dcE).smul ((memLp_const (-1)).sub (memLp_a3S S K i))
+  · rw [gridTime_lvl]
+    exact ((((measurable_const.sub (measurable_a3S S K i)).const_mul _).add_const
+      _).smul_const dcE).stronglyMeasurable
+  · exact (memLp_top_const dcE).smul
+      ((((memLp_const (-1)).sub (memLp_a3S S K i)).const_mul _).add (memLp_const _))
+  · rw [gridTime_lvl]
+    exact ((measurable_a3Mc S K i).smul_const dcE).stronglyMeasurable
+  · exact (memLp_top_const dcE).smul (memLp_a3Mc S K i)
+  · simp [a3Tuple, a3TM, a3Mc]
+  · have hΘ : ∀ (i : Fin (64 ^ K)) (ω : Ω), (a3Tuple S K).Θ i ω
+        = Triple.mk ((-1 - a3S S K i ω) • dcE)
+          ((a3A K i * (-1 - a3S S K i ω) + a3B S K i) • dcE) 0 := fun _ _ => rfl
+    have hτ : stepSize 1 (64 ^ K) = 1 / lvlN K := by unfold stepSize; rw [lvlN_cast]
+    refine
+      { forward := fun i => ae_of_all _ fun ω => ?_
+        backward := fun i => ae_of_all _ fun ω => ?_
+        initial := ae_of_all _ fun ω => ?_
+        terminal := ae_of_all _ fun ω => ?_ }
+    · have hinc : increment (a3Tuple S K).X i ω
+          = (-(detW K i * |dB S K i ω|)) • dcE := by
+        rw [increment_apply]
+        change (-1 - a3S S K (i + 1) ω) • dcE - (-1 - a3S S K i ω) • dcE = _
+        rw [a3S_succ, ← sub_smul]
+        congr 1
+        ring
+      have hb : (a3Gen S K).b ω (gridTime 1 (64 ^ K) i) ((a3Tuple S K).Θ i ω)
+          (law P ((a3Tuple S K).Θ i)) = 0 := by
+        change gridDrive K (gridTime 1 (64 ^ K) i) • dcE = 0
+        rw [gridTime_lvl, gridDrive_grid, zero_smul]
+      rw [hb, hΘ, a3Gen_σ_mk, mulVec_smul_identity, increment_gridW_lvl, hinc, smul_zero,
+        zero_add, smul_dcE_apply, clip_of_le_neg_one (by linarith [a3S_nonneg S K i ω]),
+        gridTime_lvl]
+      congr 1
+      have := levelPart_mul_dB S hK i ω
+      linarith
+    · have hinc : increment (a3Tuple S K).Y i ω
+          = (a3A K (i + 1) * (-1 - a3S S K (i + 1) ω) + a3B S K (i + 1)) • dcE
+            - (a3A K i * (-1 - a3S S K i ω) + a3B S K i) • dcE := by
+        rw [increment_apply]; rfl
+      have hincM : increment (a3Tuple S K).M i ω
+          = a3Mc S K (i + 1) ω • dcE - a3Mc S K i ω • dcE := by
+        rw [increment_apply]; rfl
+      have hZ : (a3Tuple S K).Z i ω = 0 := rfl
+      rw [hinc, hincM, hΘ, a3Gen_f_mk, hZ, Mat.mulVec_zero_left, hτ, a3S_succ, a3Mc_succ,
+        a3A_succ K i, a3B_succ S K i.isLt]
+      module
+    · simp [a3Tuple, a3TX, a3S, a3X0]
+    · change (a3A K (64 ^ K) * (-1 - a3S S K (64 ^ K) ω) + a3B S K (64 ^ K)) • dcE
+        = (-1 - a3S S K (64 ^ K) ω) • dcE
+      rw [a3A_last, a3B_last]
+      congr 1
+      ring
+
+end Scheme
+
 end MVFBSDE.Acceptance
