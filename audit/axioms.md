@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `680ac9342e5713a468ff3cd528e5b9b7da9c41a7` (with uncommitted changes to Lean inputs)
+- Commit: `b2f6db274cdf7e503a17519e7c682b1e4be5547a`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 180 rows (58 accept, 36 refute, 86 witness), 172 distinct declarations; 172 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 181 rows (58 accept, 36 refute, 87 witness), 173 distinct declarations; 173 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -176,6 +176,7 @@ says.
 | `RSZ:eq:cs_terminal` | statement | accept | `MVFBSDE.Acceptance.cs_terminal` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:cs_terminal` | statement | witness | `MVFBSDE.Acceptance.cs_terminal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.2:beta0-Y1-zero` | statement | accept | `MVFBSDE.Acceptance.cs_Y1_zero` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec5.2:beta0-Y1-zero` | statement | witness | `MVFBSDE.Acceptance.cs_Y1_zero_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:cs_3d` | statement | accept | `MVFBSDE.Acceptance.cs_3d` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:cs_3d` | statement | witness | `MVFBSDE.Acceptance.cs_3d_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.2:reduction` | statement | accept | `MVFBSDE.Acceptance.cs_reduction` | `propext`, `Classical.choice`, `Quot.sound` |
