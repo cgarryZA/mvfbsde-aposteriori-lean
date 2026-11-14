@@ -471,15 +471,7 @@
    "scope": "definition",
    "scope_note": "Used as a definition by Theorem 4.2 (line 2764 'defined as in (1.2)'), Section 4 (line 2558) and all of Section 5. Section 3 (lines 1578-1584) states that (3.1) reduces to (1.2) when M^ = 0, on the uniform grid pi_N.",
    "scope_reviewed": false,
-   "clauses": [
-    {
-     "name": "definition",
-     "spec": null,
-     "defs": [
-      "MVFBSDE.introEstimator"
-     ]
-    }
-   ],
+   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "98502e168ecfa9938373a100aaed266e66514d85abd288d1da77ae688bb087c0",

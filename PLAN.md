@@ -111,15 +111,16 @@ has the table.
    printed clauses, Remark 4.1 and Lemma A.3 are not restated there); the `ℳ²` reading of
    (H.1)(3) and its relation to the pointwise one (`Bridges/IntegrabilityReading.lean`, issue
    #10).
-8. **Smaller items.** Fifteen definition entries are "not yet stated" (the estimator (1.2) was
-   linked to `introEstimator` on 14 November). Two of them restate definitions that are
-   already linked and reviewed elsewhere: (1.1) in the Introduction (`eq:fbsde_conts_intro`;
-   `SolvesMVFBSDE`, linked from `sec4:continuous-mvfbsde`) and the grid tuple of Lemma A.3
-   (`appA2:grid-tuple`; `zBar`, linked from `eq:error_T_N`). Linking them again voids the
-   existing reviews of those definitions, because the reviewers did not read the second
-   passage: eleven claims fell from "formal: accepted" to "proved, review pending" when it was
-   tried, so it was undone. Proposed: `part-of` the claim that already carries the definition,
-   or a link made together with a fresh review of the definition against both passages. The
+8. **Smaller items.** Sixteen definition entries are "not yet stated". Three of them restate
+   definitions that are already linked or reviewed elsewhere: (1.1) in the Introduction
+   (`eq:fbsde_conts_intro`; `SolvesMVFBSDE`, linked from `sec4:continuous-mvfbsde`), the
+   estimator (1.2) (`eq:error_estimator_intro`; `introEstimator`) and the grid tuple of Lemma
+   A.3 (`appA2:grid-tuple`; `zBar`, linked from `eq:error_T_N`). Linking them voids the
+   existing reviews of those definitions (the reviewers did not read the added passage, or
+   its notation macros): when it was tried on 14 November, "formal: accepted" fell from 20 to
+   9 for the three links and from 20 to 16 for the estimator alone, so all three were undone
+   (MachineChecked #742). They should be linked together with a fresh review of each
+   definition against all its passages, or scoped `part-of` the claim that carries it. The
    other thirteen have no Lean declaration that states them, and a link would claim a
    correspondence that is not there. Proposed scopes, for the owner to decide (a scope decision
    is reviewed):
