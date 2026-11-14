@@ -24,10 +24,9 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 
 ## Current state (14 November 2026)
 
-`machinechecked check` on `main` on 14 November: 20 claims "formal: accepted", 20 "refuted as
+`machinechecked check` on `main` on 14 November: 20 claims "formal: accepted", 21 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
-2 "refuted as printed", 2 "formal: proved, review pending", 1 "formal: open as printed; corrected
-statement proved, review pending" (Lemma A.3); 39 definitions "definition: reviewed", 1 "review pending", 16
+2 "refuted as printed", 2 "formal: proved, review pending"; no printed claim is left open; 39 definitions "definition: reviewed", 1 "review pending", 16
 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
 `audit/reviews/proof-steps/`). 202 obligations: 162 definitions and 39 propositions without a
 current review, and one statement (`cs_Y1_zero`) without a witness of its hypotheses. The README
@@ -76,12 +75,12 @@ has the table.
    as a correction must be, and cannot be promoted (MachineChecked #639): this keeps 15 claims
    "formal: open". The reports not promoted are kept under `audit/reviews/pending/`. The other
    MachineChecked blockers are in the epic cgarryZA/mvfbsde-aposteriori-lean#6.
-2. **Lemma A.3 as printed.** Stated; proved with adapted coefficients
-   (`Acceptance/AppendixA3.lean`); the printed clause is neither proved nor refuted. Its
-   constant comes before the generator and `N`, so a field made for one grid is allowed; a
-   candidate counterexample in dimension one is sketched in
-   `audit/reviews/accounts/PrintedSection4.md` ("Open: Lemma A.3"). It needs an explicit
-   solution of the scheme with `Z = 0`, `Y` affine in `X` and a nonzero martingale `M`.
+2. **Reviews of the refutations of 14 November.** Proposition 4.1 and its constant clause
+   (`Acceptance/Proposition41Printed.lean`) and Lemma A.3 (`Acceptance/LemmaA3Printed.lean`)
+   are refuted as printed; their accounts are in `audit/reviews/accounts/PrintedSection4.md`
+   and a numerical check of each mechanism in `audit/verify/`. No reviewer has read them. The
+   refutation of Lemma A.3 uses a generator that depends on the grid, which the order of its
+   quantifiers allows; a reviewer should confirm that order against the paper.
 3. **The footnote on non-uniform grids** (`RSZ:intro:footnote-nonuniform`), with no clause:
    that the results extend to non-uniform grids. State Theorems 3.1 and 3.2 on a general grid
    and prove them.
@@ -92,10 +91,11 @@ has the table.
    Remark 4.3's Euler clause after its threshold was dropped).
 6. **The 122 printed proof steps** (`step:` units): each read once, non-blind
    (`audit/reviews/proof-steps/`); blind reviews through `machinechecked review` are running.
-7. **Printed clauses that omit adaptedness.** All refuted in the paper's class except Lemma
-   A.3 (issue #15). Proposition 4.1 and its constant clause: `Proposition41Printed.lean`, with a
-   gate on the field opened by the Euler error of a deterministic drift (14 November; reviews
-   owed). The others: Sections 2–3 with one driver per grid, a
+7. **Printed clauses that omit adaptedness.** All refuted in the paper's class (issue #15).
+   Proposition 4.1 and its constant clause: `Proposition41Printed.lean`, with a gate on the
+   field opened by the Euler error of a deterministic drift; Lemma A.3:
+   `LemmaA3Printed.lean`, with a generator made for one grid (14 November; reviews owed). The
+   others: Sections 2–3 with one driver per grid, a
    martingale on `[0, T]` (`PrintedRefutationsLiteral.lean`, issue #8; a single process driving
    every grid is not covered), Section 4 and Lemma A.2 with a generator that reads the current
    increment on shrinking windows (`Section4Printed*.lean`, `LemmaA2Printed.lean`; verified in

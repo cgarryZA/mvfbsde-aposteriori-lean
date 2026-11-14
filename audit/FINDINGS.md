@@ -152,7 +152,7 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    (`MVFBSDEContinuous/TimeError/`, `audit/notes/prop41-proof.md`), with `M̂ = 0` and the grid
    values `(X_{t_i}, Y_{t_i}, Z̄_i, 0)`, so no orthogonal martingale is built. The proof's
    classification of the printed steps: the product dropped in (A.20) is a gap (Proposition 4.1
-   holds; whether Lemma A.3 holds as printed is not settled); the steps at lines 5707 and 5972
+   holds; Lemma A.3 as printed, without adaptedness, is refuted, item 1); the steps at lines 5707 and 5972
    are false as equalities but repaired by a factor 2; the step at line 5926 is a gap, and its
    conclusion (A.28) holds with other constants when `M^π` is replaced by `∫(Z − Z̄) dW`.
 
