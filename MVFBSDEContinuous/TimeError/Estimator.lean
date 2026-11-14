@@ -17,6 +17,8 @@ against its Euler sum plus a time integral against its Euler sum.
 * `timeErrorConst T L d` is `K`.
 * `estimator_gridTuple_le_of` is the bound for any factor `c` of the matrix Itô bound, with
   `timeErrorConst T L c`; `estimator_gridTuple_le` is the case `c = d`.
+* `estimator_gridTuple_le_of_lipschitz` is the same bound from (H.1)(2) and (H.1)(3) alone: the
+  monotonicity (H.1)(1) is not used.
 -/
 
 noncomputable section
@@ -155,15 +157,16 @@ lemma final_arith {T : ℝ} (hT : 0 ≤ T) (L : ℝ) (d : ℕ) (r Rs Rz : ℝ≥
         unfold timeErrorConst
         linarith
 
-/-- **The estimator of the grid values, for a given factor of the Itô bound.** Under (H.1) with
-constants `G, α, β₁, β₂, L`, adapted coefficients and (H.2) with modulus `ρ`, for a solution
-`(X, Y, Z)` of (1.1) with `R_π < ∞` and `N ≥ 1`, if the matrix Itô integral differs from its
-Euler sum by at most `cI` times the `L²` distance of the integrands, then the estimator of
-`(X_{t_i}, Y_{t_i}, Z̄_i, 0)` driven by the Brownian grid values is at most
-`K (ρ(τ_N)² + R_π)` with `K = timeErrorConst T L cI`. -/
-theorem estimator_gridTuple_le_of (S : BrownianSetting P d) {T : ℝ} (hT : 0 < T) {N : ℕ}
-    (hN : 1 ≤ N) {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ}
-    {α β₁ β₂ L : ℝ} (hH : AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L)
+/-- **The estimator of the grid values, for a given factor of the Itô bound, from (H.1)(2) and
+(H.1)(3).** Under the Lipschitz condition with constant `L` and the integrability of (H.1),
+adapted coefficients and (H.2) with modulus `ρ`, for a solution `(X, Y, Z)` of (1.1) with
+`R_π < ∞` and `N ≥ 1`, if the matrix Itô integral differs from its Euler sum by at most `cI`
+times the `L²` distance of the integrands, then the estimator of `(X_{t_i}, Y_{t_i}, Z̄_i, 0)`
+driven by the Brownian grid values is at most `K (ρ(τ_N)² + R_π)` with
+`K = timeErrorConst T L cI`. -/
+theorem estimator_gridTuple_le_of_lipschitz (S : BrownianSetting P d) {T : ℝ} (hT : 0 < T)
+    {N : ℕ} (hN : 1 ≤ N) {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {L : ℝ}
+    (hLip : LipschitzH1 P T gen L) (hInt : IntegrabilityH1 P S.filtration T ξ₀ gen)
     (had : gen.IsAdapted S.filtration T) {ρ : ℝ≥0∞ → ℝ≥0∞} (hρ : TimeRegularity P T gen ρ)
     {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d}
     (hsol : SolvesMVFBSDE S T ξ₀ gen X Y Z)
@@ -184,7 +187,7 @@ theorem estimator_gridTuple_le_of (S : BrownianSetting P d) {T : ℝ} (hT : 0 < 
   set u := gridTuple P 𝓕 T N X Y Z with hu_def
   obtain ⟨hX2, hY2, hu⟩ := inSN_gridTuple hT hN hsol.X_mem hsol.Y_mem hsol.Z_mem hR
     (S.gridW T N)
-  have hL : 0 ≤ L := hH.lipschitz.nonneg
+  have hL : 0 ≤ L := hLip.nonneg
   set τ := stepSize T N with hτ_def
   set r := ρ (ENNReal.ofReal τ) with hr
   set c := ENNReal.ofReal (4 * L ^ 2) with hc
@@ -229,24 +232,24 @@ theorem estimator_gridTuple_le_of (S : BrownianSetting P d) {T : ℝ} (hT : 0 < 
   have hgb : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.b ω t θ μ - gen.b ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.b ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).1, fun t ht => (hl.1 t ht).1⟩
   have hgσ : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.σ ω t θ μ - gen.σ ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.σ ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).2.1, fun t ht => (hl.1 t ht).2.1⟩
   have hgf : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.f ω t θ μ - gen.f ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.f ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).2.2, fun t ht => (hl.1 t ht).2.2⟩
   have hLσ : ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.σ ω t) :=
-    hH.lipschitz.ae.mono fun ω h t ht => (h.1 t ht).2.1
+    hLip.ae.mono fun ω h t ht => (h.1 t ht).2.1
   have hLb : ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.b ω t) :=
-    hH.lipschitz.ae.mono fun ω h t ht => (h.1 t ht).1
+    hLip.ae.mono fun ω h t ht => (h.1 t ht).1
   have hLf : ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.f ω t) :=
-    hH.lipschitz.ae.mono fun ω h t ht => (h.1 t ht).2.2
+    hLip.ae.mono fun ω h t ht => (h.1 t ht).2.2
   -- the Itô part of a residual
   have hito : ∀ {k : ℕ} {H : ℝ → Ω → Mat k d} (hHi : IsItoIntegrand P 𝓕 T H)
       (V : Fin N → Ω → Mat k d), (∀ j : Fin N, MemL2At P (𝓕 (gridTime T N j)) (V j)) →
@@ -293,7 +296,7 @@ theorem estimator_gridTuple_le_of (S : BrownianSetting P d) {T : ℝ} (hT : 0 < 
     intro i
     set t' := gridTime T N ((i : ℕ) + 1) with ht'_def
     have ht' : t' ∈ Set.Icc 0 T := ⟨gridTime_nonneg hT.le N _, gridTime_le_T hT (by omega)⟩
-    have hVσ := memL2At_coeff hT hu gen.σ had.σ hLσ hH.integrable.coeff.σ
+    have hVσ := memL2At_coeff hT hu gen.σ had.σ hLσ hInt.coeff.σ
     have heq : (fun ω => u.X i.succ ω - u.X 0 ω - ∑ j ∈ Finset.Iic i,
         (stepSize T N • gen.b ω (gridTime T N j) (u.Θ j ω) (law P (u.Θ j))
           + Mat.mulVec (gen.σ ω (gridTime T N j) (u.Θ j ω) (law P (u.Θ j)))
@@ -408,6 +411,32 @@ theorem estimator_gridTuple_le_of (S : BrownianSetting P d) {T : ℝ} (hT : 0 < 
         rw [zero_add, zero_add, hPR]
         exact final_arith hT.le L cI r Rs Rz
 
+
+/-- **The estimator of the grid values, for a given factor of the Itô bound.** Under (H.1) with
+constants `G, α, β₁, β₂, L`, adapted coefficients and (H.2) with modulus `ρ`, for a solution
+`(X, Y, Z)` of (1.1) with `R_π < ∞` and `N ≥ 1`, if the matrix Itô integral differs from its
+Euler sum by at most `cI` times the `L²` distance of the integrands, then the estimator of
+`(X_{t_i}, Y_{t_i}, Z̄_i, 0)` driven by the Brownian grid values is at most
+`K (ρ(τ_N)² + R_π)` with `K = timeErrorConst T L cI`. -/
+theorem estimator_gridTuple_le_of (S : BrownianSetting P d) {T : ℝ} (hT : 0 < T) {N : ℕ}
+    (hN : 1 ≤ N) {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ}
+    {α β₁ β₂ L : ℝ} (hH : AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L)
+    (had : gen.IsAdapted S.filtration T) {ρ : ℝ≥0∞ → ℝ≥0∞} (hρ : TimeRegularity P T gen ρ)
+    {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d}
+    (hsol : SolvesMVFBSDE S T ξ₀ gen X Y Z)
+    (hR : pathRegularity P S.filtration T N X Y Z < ∞) (cI : ℕ)
+    (hItoC : ∀ {k : ℕ} {H : ℝ → Ω → Mat k d} (hH : IsItoIntegrand P S.filtration T H)
+      (V : Fin N → Ω → Mat k d),
+      (∀ j : Fin N, StronglyMeasurable[S.filtration (gridTime T N j)] (V j)) →
+      (∀ j, MemLp (V j) 2 P) → ∀ i : Fin N,
+      meanSq P (fun ω => S.itoIntegral hH (gridTime T N (i + 1)) ω - S.itoIntegral hH 0 ω
+        - ∑ j ∈ Finset.Iic i, Mat.mulVec (V j ω) (increment (S.gridW T N) j ω))
+      ≤ (cI : ℝ≥0∞) * ∑ j : Fin N, ∫⁻ ω, ∫⁻ s in Set.Icc (gridTime T N j) (gridTime T N (j + 1)),
+          ‖H s ω - V j ω‖ₑ ^ 2 ∂volume ∂P) :
+    estimator P T N ξ₀ gen (S.gridW T N) (gridTuple P S.filtration T N X Y Z)
+      ≤ ENNReal.ofReal (timeErrorConst T L cI)
+        * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2 + pathRegularity P S.filtration T N X Y Z) :=
+  estimator_gridTuple_le_of_lipschitz S hT hN hH.lipschitz hH.integrable had hρ hsol hR cI hItoC
 
 /-- **The estimator of the grid values.** Under (H.1) with constants `G, α, β₁, β₂, L`, adapted
 coefficients and (H.2) with modulus `ρ`, for a solution `(X, Y, Z)` of (1.1) with `R_π < ∞` and
