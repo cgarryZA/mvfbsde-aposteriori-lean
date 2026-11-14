@@ -28,8 +28,8 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
 2 "refuted as printed", 2 "formal: proved, review pending"; no printed claim is left open; 39 definitions "definition: reviewed", 1 "review pending", 16
 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
-`audit/reviews/proof-steps/`). 202 obligations: 162 definitions and 39 propositions without a
-current review, and one statement (`cs_Y1_zero`) without a witness of its hypotheses. The README
+`audit/reviews/proof-steps/`). 201 obligations: 162 definitions and 39 propositions without a
+current review. The README
 has the table.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
