@@ -62,6 +62,9 @@ import MVFBSDEContinuous.PaperSpec.Section4Horizon
 import MVFBSDEContinuous.Acceptance.Section4Horizon
 import MVFBSDEContinuous.Bridges.IntegrabilityReading
 import MVFBSDEContinuous.Bridges.IntegrabilityWitnesses
+import MVFBSDEContinuous.Examples.DetectorDrive
+import MVFBSDEContinuous.Examples.GatedGrowth
+import MVFBSDEContinuous.Acceptance.Proposition41Printed
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

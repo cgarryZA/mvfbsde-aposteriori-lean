@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `aa6e04b6ef52f2ac959a239d60c1ae3942e07f46` (with uncommitted changes to Lean inputs)
+- Commit: `a497e059faa9246a0ff1f206106e35b7fc01c7c2` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 177 rows (58 accept, 33 refute, 86 witness), 169 distinct declarations; 169 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 179 rows (58 accept, 35 refute, 86 witness), 171 distinct declarations; 171 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -100,6 +100,7 @@ says.
 | `RSZ:rmk:constant_dependence` | with adapted coefficients, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.constant_dependence_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | with adapted coefficients | accept | `MVFBSDE.Acceptance.constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | with adapted coefficients | witness | `MVFBSDE.Acceptance.constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Proposition 4.1, as printed | refute | `MVFBSDE.Acceptance.time_error_constant_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, as printed | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients | accept | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -115,6 +116,7 @@ says.
 | `RSZ:sec4:rmkR-vanishing` | as printed | witness | `MVFBSDE.Acceptance.rmkR_vanishing_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-rate-decoupling` | as printed | accept | `MVFBSDE.Acceptance.rmkR_rate_decoupling` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-rate-decoupling` | as printed | witness | `MVFBSDE.Acceptance.rmkR_rate_decoupling_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:time_error` | as printed | refute | `MVFBSDE.Acceptance.time_error_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | as printed | witness | `MVFBSDE.Acceptance.time_error_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |

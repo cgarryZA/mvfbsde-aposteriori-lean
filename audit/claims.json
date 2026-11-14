@@ -4120,6 +4120,7 @@
     {
      "name": "Proposition 4.1, as printed",
      "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence",
+     "refute": "MVFBSDE.Acceptance.time_error_constant_dependence_admissible",
      "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses"
     },
     {
@@ -5034,6 +5035,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.time_error",
+     "refute": "MVFBSDE.Acceptance.time_error_admissible",
      "witness": "MVFBSDE.Acceptance.time_error_hypotheses"
     },
     {
