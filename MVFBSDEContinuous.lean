@@ -65,6 +65,8 @@ import MVFBSDEContinuous.Bridges.IntegrabilityWitnesses
 import MVFBSDEContinuous.Examples.DetectorDrive
 import MVFBSDEContinuous.Examples.GatedGrowth
 import MVFBSDEContinuous.Acceptance.Proposition41Printed
+import MVFBSDEContinuous.Examples.DriftClip
+import MVFBSDEContinuous.Acceptance.LemmaA3Printed
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

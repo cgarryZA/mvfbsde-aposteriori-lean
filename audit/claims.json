@@ -11018,6 +11018,7 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.a_prior_time_error",
+     "refute": "MVFBSDE.Acceptance.a_prior_time_error_admissible",
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_hypotheses"
     },
     {

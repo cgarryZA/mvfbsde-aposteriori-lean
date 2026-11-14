@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `a497e059faa9246a0ff1f206106e35b7fc01c7c2` (with uncommitted changes to Lean inputs)
+- Commit: `680ac9342e5713a468ff3cd528e5b9b7da9c41a7` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 179 rows (58 accept, 35 refute, 86 witness), 171 distinct declarations; 171 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 180 rows (58 accept, 36 refute, 86 witness), 172 distinct declarations; 172 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -190,6 +190,7 @@ says.
 | `RSZ:lemma:stab_a_priori_exp` | as printed | witness | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:stab_a_priori_exp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:stab_a_priori_exp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | as printed | refute | `MVFBSDE.Acceptance.a_prior_time_error_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | as printed | witness | `MVFBSDE.Acceptance.a_prior_time_error_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |

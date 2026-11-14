@@ -174,15 +174,55 @@ the scheme from their definitions and finds, on `N = 64²`: the Riemann sums equ
 the integral `1/12`, no step whose diffusion term reads beyond the current step, and the mean of
 `x̄(1) - x_N` above the bound of the Lean proof.
 
-## Open: Lemma A.3
+## Lemma A.3, `a_prior_time_error`: refuted
 
-`a_prior_time_error`.
+`a_prior_time_error_admissible` (`MVFBSDEContinuous/Acceptance/LemmaA3Printed.lean`); the
+setting is `lemmaA3_printed_setting`. Written 14 November 2026.
 
-Its left side only sees `G δX`, `G^* δY`, `G^* δZ`, so the hidden row of the instance above does
-not enter it (there the left side is `0`). Its constant comes before the generator and `N`, so a
-field made for one grid is allowed. A candidate, not formalised: `n = m = d = 1`, `G = 1`,
-`b = β_N(t)` (a drift whose samples on `π_N` vanish and whose integral over `[0, 1/2]` is `1`),
-`σ = -z + c_N(ω, t) κ(x)` with the field of one level and `κ` the clip, `f = g = x`, from
-`x = -1`; the continuous solution reaches `0` at `1/2` and stays, the discrete one stays at `-1`
-until the window and is then pushed down by `∑ e_l |ΔB_l|`, with `Z^π = 0`, `Y^π` affine in
-`X^π` and a nonzero martingale `M^π`. Status: neither proved nor refuted.
+**What is different from Proposition 4.1.** The left side of the lemma only sees `G δX`,
+`G^* δY`, `G^* δZ`, so a component hidden from (H.1)(1) does not enter it; the anticipating
+term must sit in a visible component, and the scheme is then coupled. But the constant of the
+lemma comes before the space, the generator, the modulus and `N` (the statement holds for every
+`N ≥ 1`), so the generator may be made for one grid: no coarser level has to be switched off.
+
+**The generator** of level `K ≥ 1` (`a3Gen S K = driftClip (S.levelPart K) (gridDrive K)`,
+`n = m = d = 1`, `G = I_1`, `T = 1`, `N = 64^K`, initial value `-1`): `b = gridDrive K (t)`,
+`σ = -z + c(ω, t) κ(x)`, `f = g = x`, with `c` the field of level `K` alone (zero outside the
+window `[ℓ_K, ℓ_{K+1})`) and `κ` the clip to `[-1, 1]`. It is `clipGrowth` (the generator of
+the refutation of Remark 4.3's loss bound) with a deterministic drift: (H.1) holds with `α = 1`,
+`β₁ = 0`, `β₂ = 3/4`, `L = 2`; at the origin `b` is deterministic and `σ = 0`. (H.2) holds with
+`a3Modulus K = levelModulus + min(4, 4π 64^{K+1} h)`. `gridDrive K` is
+`4 sin²(π 64^{K+1} t / 2)` on `[0, 1/2]` and `0` elsewhere: it vanishes at every grid time of
+`π_N` and its integral over `[0, 1/2]` is `1`.
+
+**The two solutions.** The solution of (1.1) is deterministic: `X_t = -1 + ∫_0^t gridDrive K`,
+which is `0` from `1/2` on, so `κ(X) = 0` where the field lives; `Y_t = ∫_t^1 X`, `Z = 0`
+(`a3Gen_solves`). On `π_N` the drift is never seen, `X^π` stays at `-1` until the window and
+`κ(X^π) = -1` throughout, so the diffusion term does not depend on the state:
+`X^π_i = -1 - S_i`, `S_i = ∑_{l<i} e_l |ΔB_l|`. Then the decoupling field is affine:
+`Y^π_i = A_i X^π_i + B_i` with `A_i = 1 + (N - i) τ`, `B_i = -∑_{l ≥ i} A_{l+1} e_l 𝔼|ΔB_l|`,
+`Z^π = 0`, and `M^π_i = -∑_{l<i} A_{l+1} e_l (|ΔB_l| - 𝔼|ΔB_l|)`
+(`a3Tuple_isSolution`). `M^π` is a martingale because `|ΔB_l|` is independent of `𝔽_{t_l}`
+(`a3Mc_condExp`), and strongly orthogonal to the Brownian grid because
+`𝔼[(|ΔB_l| - m) ΔB_l] = 0` by the symmetry of the Gaussian law (`a3P_condExp`).
+
+**The bound.** The left side is at least `α 𝔼|X_1 - X^π_N|² = 𝔼(1 + S_N)² ≥ (2^{K-2} 𝔼|G|)²`.
+On the right, every squared difference is bounded pointwise by a multiple of `(1 + S_N)²` plus a
+multiple of `(𝔼 S_N)²`, `𝔼(1 + S_N)² ≤ 2 + 2 · 4^{K-1}` (weighted Cauchy–Schwarz) and
+`𝔼 S_N ≤ 2^{K-1}`; with `ε₁ = g²/704`, `ε₂ = g²/32`, `g = 𝔼|G|`, the `ε` terms are at most
+`g² 4^{K-1}/8` plus a constant, the term `C(ω̄(τ)² + R_π)` at most `66 C`, and the term with
+`τ^{1/2} = 8^{-K}` at most `54 C + g² 4^{K-1}/16` for `K` large (`a3_bound_fails`,
+`exists_a3_level`). So the inequality fails for large `K`.
+
+**What it does not show.** As for Proposition 4.1: the printed text read literally, in which
+(H.1) never states that the coefficients are adapted. With adapted coefficients the lemma is
+proved (`a_prior_time_error_adapted`). The generator depends on the grid, which the order of
+the lemma's quantifiers allows; a reading that fixes the generator before `C` is a different
+statement and is not refuted here. Non-adaptedness of the coefficients is proved for the level
+`K = 1` only (`not_a3Gen_isAdapted`); for the other levels it follows from the proved adapted
+clause, since the inequality fails.
+
+**Checked by other means.** `audit/verify/lemmaA3_mc.py` re-implements the generator and the
+tuple from their definitions and finds, on `N = 64²` and `N = 64³`: the residuals of the forward
+and backward equations of (2.1) at rounding level, sample means of `ΔM` and `ΔM ΔW` at zero,
+and the left side growing with `K` while the `ε` and `τ^{1/2}` terms stay small.

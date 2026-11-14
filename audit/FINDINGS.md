@@ -84,7 +84,11 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    (`Acceptance/Proposition41Printed.lean`): a deterministic drift whose Euler sums differ between
    the grids of `64^{3J+2}` steps opens the gate only in the window where the field reads the
    increment of the current step, so the scheme has an adapted solution there, at a distance of
-   order `2^J` from the solution of (1.1). Lemma A.3 as printed is neither proved nor refuted
+   order `2^J` from the solution of (1.1). Lemma A.3, whose constant comes before the generator
+   and the grid, is refuted with a generator made for one grid, in dimension one
+   (`Acceptance/LemmaA3Printed.lean`): the scheme has the explicit solution `X^π = -1 - S`,
+   `Y^π` affine in `X^π`, `Z^π = 0` and a nonzero martingale `M^π`, and the left side of the
+   lemma grows like `4^K` on `π_{64^K}` while its right side does not
    (`audit/reviews/accounts/PrintedSection4.md`).
 2. **Proposition 2.1, the drift term of the stability bound** (line 1268): a difference of
    typesetting between the two printings, not of mathematics. arXiv v3 leaves a
