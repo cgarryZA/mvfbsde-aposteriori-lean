@@ -111,10 +111,18 @@ has the table.
    printed clauses, Remark 4.1 and Lemma A.3 are not restated there); the `ℳ²` reading of
    (H.1)(3) and its relation to the pointwise one (`Bridges/IntegrabilityReading.lean`, issue
    #10).
-8. **Smaller items.** Thirteen definition entries are "not yet stated" (three were linked on
-   14 November: (1.1), the estimator (1.2), and the grid tuple of Lemma A.3). None of the
-   thirteen has a Lean declaration that states it, and a link would claim a correspondence
-   that is not there. Proposed scopes, for the owner to decide (a scope decision is reviewed):
+8. **Smaller items.** Fifteen definition entries are "not yet stated" (the estimator (1.2) was
+   linked to `introEstimator` on 14 November). Two of them restate definitions that are
+   already linked and reviewed elsewhere: (1.1) in the Introduction (`eq:fbsde_conts_intro`;
+   `SolvesMVFBSDE`, linked from `sec4:continuous-mvfbsde`) and the grid tuple of Lemma A.3
+   (`appA2:grid-tuple`; `zBar`, linked from `eq:error_T_N`). Linking them again voids the
+   existing reviews of those definitions, because the reviewers did not read the second
+   passage: eleven claims fell from "formal: accepted" to "proved, review pending" when it was
+   tried, so it was undone. Proposed: `part-of` the claim that already carries the definition,
+   or a link made together with a fresh review of the definition against both passages. The
+   other thirteen have no Lean declaration that states them, and a link would claim a
+   correspondence that is not there. Proposed scopes, for the owner to decide (a scope decision
+   is reviewed):
    - Standing conventions, carried by binders and not by a declaration: the probability space
      and filtration (`notation-probability-space`), the filtration larger than that of the
      noise (`notation-filtration-content`), componentwise almost-sure relations

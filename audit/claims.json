@@ -200,16 +200,7 @@
    "scope": "definition",
    "scope_note": "Defines the object of Theorems 4.2/Proposition 4.1/Corollary 4.3. The solution concept is fixed only in Section 4 (lines 2373-2407: W Brownian, F the augmented filtration of W and F_0, coefficients satisfying (H.1), unique solution in M^2).",
    "scope_reviewed": false,
-   "clauses": [
-    {
-     "name": "definition",
-     "spec": null,
-     "defs": [
-      "MVFBSDE.SolvesMVFBSDE",
-      "MVFBSDE.tripleProcess"
-     ]
-    }
-   ],
+   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "39517cc6f923246463d4646a5d4f405f60e4ac9432f4b15df88bc008251c7ae6",
@@ -11062,16 +11053,7 @@
    "scope": "definition",
    "scope_note": "",
    "scope_reviewed": false,
-   "clauses": [
-    {
-     "name": "definition",
-     "spec": null,
-     "defs": [
-      "MVFBSDE.zBar",
-      "MVFBSDE.ItoStep.gridTuple"
-     ]
-    }
-   ],
+   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "e8d34272db206c2e48164a4001f46f4124a0d4f9135bd6bf28d7d3c860e2d536",
