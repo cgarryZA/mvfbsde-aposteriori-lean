@@ -79,10 +79,13 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
    `ERR_π` by the estimator, Corollary 4.3 and its constant clause, and both formal claims of
    Remark 4.3 (`Acceptance/Section4Printed.lean`, `Section4PrintedLoss.lean`). Lemma A.2, a
    discrete lemma whose constant comes before the grid, is refuted by the two solutions of
-   Corollary 2.2's refutation (`Acceptance/LemmaA2Printed.lean`). Proposition 4.1 and Lemma A.3,
-   which bound the error of solutions of (2.1) only, are neither proved nor refuted: an adapted
-   solution of (2.1) must vanish wherever such a field is not adapted, and no admissible kick was
-   found (`audit/reviews/accounts/PrintedSection4.md`).
+   Corollary 2.2's refutation (`Acceptance/LemmaA2Printed.lean`). Proposition 4.1, which bounds
+   the error of solutions of (2.1) only, is refuted with a gate on the same field
+   (`Acceptance/Proposition41Printed.lean`): a deterministic drift whose Euler sums differ between
+   the grids of `64^{3J+2}` steps opens the gate only in the window where the field reads the
+   increment of the current step, so the scheme has an adapted solution there, at a distance of
+   order `2^J` from the solution of (1.1). Lemma A.3 as printed is neither proved nor refuted
+   (`audit/reviews/accounts/PrintedSection4.md`).
 2. **Proposition 2.1, the drift term of the stability bound** (line 1268): a difference of
    typesetting between the two printings, not of mathematics. arXiv v3 leaves a
    parenthesis open; the journal (its Proposition 2.4) closes it so that the difference of the

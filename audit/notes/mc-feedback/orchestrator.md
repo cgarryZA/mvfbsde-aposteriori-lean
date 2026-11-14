@@ -24,3 +24,31 @@ example: Synthetic: claim with clauses "arXiv printing" (refuted), "journal prin
   `stretch: 3 of 122 proved` and the release gate ignores the rest.
 - **Done when:** `check` reports optional claims separately and the release gate does not
   require them.
+
+## A numerical check of a refutation as a recorded workflow (enhancement)
+
+- **What:** a way to attach to a `refute` clause a script that re-implements the counterexample
+  from its mathematical description and checks the quantities the refutation rests on, with the
+  command, its output and the date recorded in the evidence, and `check` reporting whether the
+  record is current for the refuting declaration.
+- **Why:** a refutation of a printed claim is the place where a wrong reading costs most. A
+  simulation written from the mathematics, not from the Lean, is an independent check that the
+  mechanism is what the account says. Here it was done by hand (a script and a note in
+  `audit/verify/`), and nothing ties the note to the declaration it checks.
+- **Example:** a clause `{"refute": "Toy.Acceptance.lem1_false", "numeric_check":
+  "audit/verify/lem1.py"}`; `machinechecked verify-numeric` runs the script, stores its output
+  with the fingerprint of `lem1_false`, and `check` warns when the declaration changed since.
+- **Done when:** `check` lists, for each refutation, whether a numerical check is recorded and
+  current.
+
+## A statement whose constant precedes the grid admits per-grid data (docs)
+
+- **What:** the quantifier report of a statement should say, for each universally quantified
+  object, which constants are chosen before it. A reviewer or author looking for a
+  counterexample needs to see at once that a generator may depend on `N`.
+- **Why:** two statements of one paper looked alike, but in one the constant came before the
+  generator and the grid, so a coefficient made for a single grid was admissible; this was
+  noticed only late, in prose.
+- **Example:** for `∀ ε, ∃ C, ∀ gen, ∀ N, P ε C gen N` report "`gen` and `N` may depend on `C`".
+- **Done when:** `review show` or the reader prints the dependency order of the quantified
+  objects of a proposition.

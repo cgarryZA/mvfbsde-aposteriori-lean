@@ -118,23 +118,71 @@ at least its terminal loss `≥ (2^{K-2} 𝔼 min(|G|, 1) 𝔼|G|)²`; the right
 1)` since `𝔼|Ŷ_0 - Y_0|² + ∑ 𝔼|Ẑ_i - Z̄_i|² τ = 1`. The refutation uses the second conjunct (the
 bound); the first (the equality of the two infima) is not used.
 
-## Open: Proposition 4.1 and Lemma A.3
+## Proposition 4.1, `time_error` and `time_error_constant_dependence`: refuted
 
-`time_error`, `time_error_constant_dependence`, `a_prior_time_error`.
+`time_error_admissible`, `time_error_constant_dependence_admissible`
+(`MVFBSDEContinuous/Acceptance/Proposition41Printed.lean`); the setting is
+`proposition41_printed_setting`. Written 14 November 2026.
 
-These quantify over the solutions of (2.1) only, which must be adapted. The instances above do not
-refute them, and by the author's (unformalised) reasoning they cannot: for `hiddenGrowth` the
-visible rows form an adapted monotone system with zero data, which forces `Y = Z = M = 0`, and the
-hidden row then stays at `0`; for `clipGrowth` a kick needs `Z ≠ 0`, and the scalar fixed-point
-equation for `Z_0` that a kicked solution would have to satisfy seems to have only the root `0`. A
-counterexample needs a nonzero adapted solution of (2.1) that differs from the grid values of the
-continuous solution. With one coefficient fixed before `N` and obeying (H.2), the field is
-non-adapted at grid times of `π_{N_K}` before the window of level `K` (the coarse levels), where an
-adapted solution forces the state it multiplies to vanish; a kick at the start of the window would
-have to come from a coefficient that vanishes on the continuous solution, and the Riemann-sum errors
-of a time-regular drift give one only of size `O(τ_N)` and from time `0` on. No construction was
-found, and no proof: the printed proofs use adaptedness (FINDINGS item 6 for Lemma A.3). For Lemma
-A.3, whose constant comes before the generator and `N` (so a per-grid field is allowed and the junk
-disappears), the left side only sees `G δX`, `G^* δY`, `G^* δZ`, so the hidden-component
-construction does not apply, and a visible anticipating term needs an exact coupled discrete
-solution of (2.1) with Brownian increments, which was not found. Status: neither proved nor refuted.
+**What had to be found.** The statement quantifies over the solutions of (2.1) only, which are
+adapted. With one coefficient fixed before `N` and obeying (H.2), the field `S.levelSign` is not
+adapted at the grid times of `π_{N_K}` that lie in the windows of the coarser levels, and an
+adapted solution forces the state it multiplies to vanish there. So the kick must be switched on
+by something that tells the grids apart, vanishes on the continuous solution, and is itself fixed
+before `N`.
+
+**The generator** (`detGen S = gatedGrowth S.levelSign detDrive detThrAt`, `n = 2`, `m = d = 1`,
+`G = (1 0)`, `T = 1`, initial value `(0, -1)`): the visible rows are those of `hiddenGrowth`
+(`b₁ = -y`, `σ₁ = -z`, `f = g = 0`); the hidden row has `b₂ = detDrive(t)` and
+`σ₂ = -c(ω, t) γ(θ_k - x₂)`, `c = S.levelSign`, `k` the level of `t`, `γ(u) = max(0, min(1, u))`,
+`θ_k = -1 + detSum(⌊(k+1)/3⌋ + 2)`, `detSum(j) = 1/12 - 4^{-j}/3`.
+
+- `detDrive` is deterministic: on the slot `[1/2 - 2^{-j}, 1/2 - 2^{-(j+1)})`, `j ≥ 1`, it is
+  `2^{-j} sin²(π 64^{3j-1} t / 2)`; it vanishes outside `[0, 1/2)`. It is continuous with the
+  modulus `detModulus` (`sup_j 2^{1-j} min(2, 4 · 64^{3j-1} h)`), so (H.2) holds with
+  `detGenModulus = 2 levelModulus + detModulus`.
+- On the grid of `64^{3J+2}` steps the left Riemann sums of `detDrive` are exact on the slots
+  `j ≤ J + 1` (the samples pair up, `sin² θ + sin²(θ + π/2) = 1`) and vanish on the later slots
+  (the samples are zeros of the profile): they stop at `detSum(J + 2)` (`sum_detDrive_grid`). The
+  integral over `[0, 1/2]` is at least every `detSum(j)` (`detSum_le_detPrim`).
+- (H.1): the hidden row does not enter (H.1)(1); `L = 3`; at the origin `b` is deterministic and
+  `σ` vanishes because every threshold is `≤ 0` (`gatedGrowth_assumptionH1`). The coefficients are
+  jointly measurable and not adapted (`not_detGen_isAdapted`, at `t = 33/64`, `x₂ = -3`).
+
+**The two solutions.** The solution of (1.1) is deterministic, `X_t = (0, -1 + ∫_0^t detDrive)`,
+`Y = Z = 0`: for `t ≥ 1/2` its second component is above every threshold, the gate is closed, and
+before `1/2` the field vanishes (`detGen_solves`). On `π_N`, `N = 64^{3J+2}`, the scheme has the
+solution `((0, x_i), 0, 0, 0)` with `x_{i+1} = x_i + detDrive(t_i) τ - e_i |ΔB_i| γ(θ_K - x_i)`
+(`detTuple_isSolution`): up to the window of level `K = 3J + 2` it rests at `-1 + detSum(J + 2)`,
+which is at or above the thresholds of the levels `k < K` (so the diffusion term vanishes where
+the field reads beyond the current step) and below `θ_K` by `4^{-(J+2)}/4`; in the window the field
+reads the increment of the current step (`levelSign_mul_increment`), so the recursion is adapted,
+and `x` moves down by at least `4^{-(J+2)}/4 · ∑ 2^{-K} |ΔB_l|` over the odd steps of the window.
+
+**The bound.** `𝔼|X_1 - X^π_N|² ≥ (2^{3J+1}/2 · 4^{-(J+2)}/4 · 𝔼|G|)² = (2^J 𝔼|G| / 64)²`, by
+`lintegral_window` and `(𝔼 F)² ≤ 𝔼 F²`; the right side is at most `C (12² + 1)`
+(`detGenModulus ≤ 12`, `R_π ≤ 1`). The constant clause fixes `T = 1`, `α = 0`, `β₁ = 1`, `β₂ = 0`,
+`L = 3` and the spectral norms of `G` first; the same instance defeats every `C`.
+
+**What it does not show.** It refutes the printed text read literally: (H.1) never states that
+the coefficients are adapted. With adapted coefficients Proposition 4.1 is proved
+(`time_error_adapted`). The violation is slow (`2^J / 64` on a grid of `64^{3J+2}` steps); it
+says nothing about a computation with an adapted generator.
+
+**Checked by other means.** `audit/verify/detector_mc.py` re-implements the field, the drift and
+the scheme from their definitions and finds, on `N = 64²`: the Riemann sums equal to `detSum(2)`,
+the integral `1/12`, no step whose diffusion term reads beyond the current step, and the mean of
+`x̄(1) - x_N` above the bound of the Lean proof.
+
+## Open: Lemma A.3
+
+`a_prior_time_error`.
+
+Its left side only sees `G δX`, `G^* δY`, `G^* δZ`, so the hidden row of the instance above does
+not enter it (there the left side is `0`). Its constant comes before the generator and `N`, so a
+field made for one grid is allowed. A candidate, not formalised: `n = m = d = 1`, `G = 1`,
+`b = β_N(t)` (a drift whose samples on `π_N` vanish and whose integral over `[0, 1/2]` is `1`),
+`σ = -z + c_N(ω, t) κ(x)` with the field of one level and `κ` the clip, `f = g = x`, from
+`x = -1`; the continuous solution reaches `0` at `1/2` and stays, the discrete one stays at `-1`
+until the window and is then pushed down by `∑ e_l |ΔB_l|`, with `Z^π = 0`, `Y^π` affine in
+`X^π` and a nonzero martingale `M^π`. Status: neither proved nor refuted.

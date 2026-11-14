@@ -22,12 +22,11 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
 | formal: accepted | 20 |
-| refuted as printed; corrected statement proved | 18 |
+| refuted as printed; corrected statement proved | 20 |
 | a printed variant refuted; corrected statement proved | 1 |
-| refuted as printed; corrected statement proved; other clauses open | 1 |
 | refuted as printed | 2 |
 | formal: proved, review pending | 2 |
-| formal: open as printed; corrected statement proved, review pending | 2 |
+| formal: open as printed; corrected statement proved, review pending | 1 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
 | definition: not yet stated | 16 |
@@ -35,9 +34,13 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
 citations of the literature, 14 empirical).
 
-Every printed claim but two is proved or refuted as printed. The two left, Proposition 4.1 and
-Lemma A.3, bound exact solutions of the scheme: their clauses with adaptedness added are proved,
-the printed ones neither proved nor refuted (issue #15). The printed clauses that omit
+Every printed claim but one is proved or refuted as printed. The one left is Lemma A.3, which
+bounds exact solutions of the scheme: its clause with adaptedness added is proved, the printed
+one neither proved nor refuted (issue #15). Proposition 4.1, which also bounds exact solutions
+only, is refuted as printed with a generator whose anticipating term is switched on by the
+Euler error of a deterministic drift, on the grids where the scheme still has an adapted
+solution (`Acceptance/Proposition41Printed.lean`, checked numerically in
+`audit/verify/proposition41-printed-refutation.md`). The printed clauses that omit
 adaptedness are refuted on a complete probability space carrying a Brownian motion, its augmented
 filtration, and jointly measurable coefficients that are not adapted: in Sections 2–3 with one
 driver per grid, a martingale on `[0, T]` (READINGS row 78, issue #8); in Section 4 and Appendix
