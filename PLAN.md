@@ -22,14 +22,17 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 - **Reviews** through `machinechecked review`, promoted into `audit/reviews/` (below).
 - **Findings** about the paper, `audit/FINDINGS.md`, framed as below.
 
-## Current state (13 November 2026)
+## Current state (14 November 2026)
 
-`machinechecked check` on `main` (`af8e76f`): 20 claims "formal: accepted", 13 "refuted as
-printed; corrected statement proved", 1 "refuted as printed; corrected statement proved; other
-clauses open", 1 "refuted as printed", 1 "formal: proved, review pending", 9 "formal: open",
-1 "formal: unspecified"; 39 definitions "definition: reviewed", 1 "review pending", 16 "not yet
-stated"; 200 out of scope (122 of them proof steps, each read in `audit/reviews/proof-steps/`).
-The README has the table.
+`machinechecked check` on `main` after the merge of 14 November: 20 claims "formal: accepted",
+18 "refuted as printed; corrected statement proved", 1 "a printed variant refuted; corrected
+statement proved", 1 "refuted as printed; corrected statement proved; other clauses open", 2
+"refuted as printed", 2 "formal: proved, review pending", 2 "formal: open as printed; corrected
+statement proved, review pending"; 39 definitions "definition: reviewed", 1 "review pending", 16
+"not yet stated"; 200 out of scope (122 of them proof steps, each read in
+`audit/reviews/proof-steps/`). 202 obligations: 162 definitions and 39 propositions without a
+current review, and one statement (`cs_Y1_zero`) without a witness of its hypotheses. The README
+has the table.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
   every result that needs adaptedness is proved with it, each constant with the dependence the
@@ -93,12 +96,38 @@ The README has the table.
    increment on shrinking windows (`Section4Printed*.lean`, `LemmaA2Printed.lean`; verified in
    `audit/verify/`). The literal continuous-time solution space (issue #9) is refuted for
    Lemma 2.3 and the λ = 0 solvability, which justifies the grid reading; Theorem 2.5's literal
-   clause is refuted with no correction. Also open: #10, #13, #14 (transfers). The omitted
-   adaptedness is one omission with several affected statements.
+   clause is refuted with no correction. The omitted adaptedness is one omission with several
+   affected statements.
+   Transfers merged on 14 November, none of them yet a clause of the inventory: progressive
+   versions of `ℳ²` processes and the transfer of the paper's solutions with continuous `X, Y`
+   (`Bridges/Progressive*.lean`, issue #14; that every solution has continuous `X, Y` is not
+   proved); Section 4 with adapted coefficients on a finite horizon, without an extension on the
+   same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; no witness yet, and the
+   printed clauses, Remark 4.1 and Lemma A.3 are not restated there); the `ℳ²` reading of
+   (H.1)(3) and its relation to the pointwise one (`Bridges/IntegrabilityReading.lean`, issue
+   #10).
 8. **Smaller items.** Link the 16 definition entries "not yet stated" to their Lean definitions
    or scope them; a candidate corrected clause of Theorem 4.2 for approximations that follow
    the Euler recursions (below; not stated); scope reviews, the advisory warnings on passage
    bounds, Comparator replay, the release gate.
+
+## Stretch goals: the claims out of scope
+
+The 200 claims out of scope keep their scope in the inventory: the scope says what kind of
+passage a claim is, and MachineChecked has no status for "in scope, optional" (a claim marked
+`formal` without a clause is an obligation and fails the release gate). What could still be done
+for each kind, after everything above:
+
+- **Proof steps (122).** Each printed step as a Lean lemma linked to its claim, so that a step
+  is checked and not only read. The 39 steps read as failing or having a gap come first.
+- **Part of another claim (22).** Nothing to prove: each is carried by the claim it names. The
+  stretch is a review that the named claim does carry it.
+- **Literature (15).** Results of other papers. Only those the paper's own proofs use are
+  candidates, first the existence and uniqueness of the solution of (1.1), which Section 4
+  takes as a hypothesis. The others are beyond the paper as written.
+- **Empirical (14).** The experiments of Section 5. Not statements Lean can prove; the stretch
+  is a reproduction of the reported numbers by a script kept under `audit/verify/`.
+- **Expository (27).** No checkable content.
 
 ## How the work is run
 
