@@ -254,3 +254,45 @@ Each agent's feedback file is deleted once all its items are recorded here; git 
 - nonuniform.md, "A clause that generalises other claims cannot say so" → created #716
 - nonuniform.md, "New definitions that specialise reviewed ones have no recorded bridge" → created #717 (related #691)
 - nonuniform.md, "No guidance for claims the paper asserts without any statement" → created #718
+- driver.md, "Track quantifier-scope readings as a first-class inventory field" → commented on #635 (a deviation that is a choice of quantifier position; related #633, #673)
+- driver.md, "Check that one clause implies another (stronger/weaker encodings)" → commented on #716 (encoding and literal reading of one claim)
+- driver.md, "Witness obligations for statements quantified over "every member of an unbounded set"" → commented on #683 (an unbounded index set suffices)
+- horizon.md, "Declare a statement as another statement under listed substitutions" → created #731 (related #632, #631)
+- horizon.md, "Record that a hypothesis has two readings and which bridge theorems relate them" → commented on #715 (case 1)
+- horizon.md, "List the concrete instances a refutation uses" → skipped: duplicate of #696 (the use made of the list is in the #696 comment)
+- meandef.md, "Ask a definedness obligation for every totalised operation in a claimed equality" → commented on #641 (condition stated as a conjunct of the conclusion; "refuted by undefinedness")
+- meandef.md, "Recognise IntervalIntegrable as the condition of an interval integral" → created #732
+- meandef.md, "A status for a claim whose only open clause is an encoding that cannot be settled" → created #733
+- nonuniform32.md, "Show which proof declarations a generalised statement duplicates" → skipped: already provided (`inspect NAME --dependencies` lists the project declarations a proof depends on); comparing two such lists is not filed
+- nonuniform32.md, "Record that a clause is implied by another clause" → covered by the #716 comment
+- orchestrator.md, "One correction for two printings of the same claim" → created #734
+- orchestrator.md, "A status for optional claims" → created #735
+- orchestrator.md, "A numerical check of a refutation as a recorded workflow" → commented on #601 (beside a `refute` clause)
+- orchestrator.md, "A statement whose constant precedes the grid admits per-grid data" → commented on #633 (which constants each universal object may depend on)
+- printed4.md, "A command to set a clause's `refute` or `accept` field" → created #736
+- printed4.md, "Link an admissibility ("setting") theorem to a refutation" → commented on #730 (a `setting` field for refutations inside the paper's class)
+- printed4.md, "A fast check of the axioms and types of new acceptance declarations" → skipped: already provided after the pinned commit (`check --claim`, #615, closed by #725)
+- printed4.md, "Reuse of a counterexample across claims: show which other clauses an instance meets" → commented on #696 (group refutations that share an instance)
+- progressive.md, "Record hypotheses a Lean statement adds to the paper, and the theorems that discharge them" → commented on #715 (case 2)
+- progressive.md, "Witnesses for bridge theorems outside the inventory" → created #737
+- verify4.md, "Record a numerical sanity check beside a refutation of a printed claim" → covered by the #601 comment
+- verify4.md, "Flag statements whose encoded driver lives on a smaller index set than the printed one" → commented on #715 (case 3; related #628)
+- llm_claude-auditor-ab.md, "`review show --json` has no plain-text view of a statement and its definitions" → created #738 (related #616)
+- llm_claude-auditor-ab.md, "Show the diff between two clauses of the same claim" → skipped: duplicate of #631
+- llm_claude-auditor-ab.md, "`decide` with "narrower" refused without --detail" → skipped: duplicate of #614
+- llm_claude-auditor-ab.md, "Flag a recorded reading that disagrees with the current statement" → commented on #635 (a deviation entry gone stale)
+- llm_claude-auditor-ac.md, "Elaborated statement text drops explicit sigma-algebra arguments of measurability predicates" → skipped: duplicate of #607
+- llm_claude-auditor-ac.md, "`decide ... narrower` requires --detail, not documented" → skipped: duplicate of #614
+- llm_claude-auditor-ac.md, "One passage serving many definition units: no way to lock a shared reading once" → skipped: duplicate of #616
+- llm_claude-auditor-ac.md, "Comparing an analogue against the uniform statement had to be done by hand" → commented on #666 (related printed statements as context passages; related #716)
+- llm_claude-auditor-ad.md, "Proof-step units with identical passages do not say which part each one covers" → skipped: duplicate of #671 and #713
+- llm_claude-auditor-ad.md, "Step units with no linked Lean show only the passage, not the proof up to it" → commented on #666 (context equal to text; related #125)
+- llm_claude-auditor-ad.md, "Step verdicts have no way to mark "holds only under an unstated assumption"" → commented on #673 (a structured field or a verdict for steps)
+- llm_claude-auditor-ad.md, "Checking a printed step's counterexample is done by hand" → commented on #601 (structured counterexample beside a step verdict)
+- llm_claude-auditor-ae.md, "A proof-step verdict for "holds only under an unstated assumption"" → covered by the #673 comment
+- llm_claude-auditor-ae.md, "Batch pass-1/pass-2 for large step queues" → created #739
+- llm_claude-auditor-ae.md, "Show that no Lean is linked before the reading is locked, for step units" → created #740
+- llm_claude-auditor-ae.md, "Numerical counterexample attachments for false steps" → covered by the #601 comment
+- llm_claude-auditor-ae.md, "Step context cut at display boundaries" → created #741 (bug; related #573, #125)
+- llm_claude-auditor-af.md, "Show the source lines around a passage, with comment lines marked" → skipped: duplicate of #620 (related #590)
+- llm_claude-auditor-af.md, "For a definition unit, list where its arguments' side conditions will come from" → commented on #692 (related #662, #689)
