@@ -22,14 +22,14 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 - **Reviews** through `machinechecked review`, promoted into `audit/reviews/` (below).
 - **Findings** about the paper, `audit/FINDINGS.md`, framed as below.
 
-## Current state (14 November 2026)
+## Current state (15 November 2026)
 
-`machinechecked check` on `main` on 14 November: 20 claims "formal: accepted", 21 "refuted as
+`machinechecked check` on `main` on 15 November: 20 claims "formal: accepted", 21 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
 2 "refuted as printed", 2 "formal: proved, review pending"; no printed claim is left open; 39 definitions "definition: reviewed", 1 "review pending", 16
 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
-`audit/reviews/proof-steps/`). 201 obligations: 162 definitions and 39 propositions without a
-current review. The README
+`audit/reviews/proof-steps/`). 287 obligations: 240 definitions and 47 propositions without a
+current review (the eight clauses of the one-driver reading added 86). The README
 has the table.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
