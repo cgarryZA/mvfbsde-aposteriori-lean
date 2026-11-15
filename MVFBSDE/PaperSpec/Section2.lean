@@ -596,4 +596,91 @@ def uniqueness_bwd_imp_literal_adapted : Prop :=
       (Bridges.literalTuple T N X' Y' Z' M') →
     (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M')
 
+/-- Proposition 2.1 of arXiv v3 (Proposition 2.4 of the journal version), with the drift term of
+its proof, as printed, read literally with one driver: the statement of `stab_exp_literal` for a
+single driving martingale `W` on `[0, T]` that serves every grid `π_N`, given with the space, the
+filtration and the generator, before `N₀` and `C`. -/
+def stab_exp_single : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+  ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+  ∀ (𝓕 : Filtration ℝ m0) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+    gen.IsMeasurable (m0 := m0) T → MonotonicityH1 P T gen G α β₁ β₂ →
+    LipschitzH1 P T gen L → CoeffIntegrability P 𝓕 T gen →
+  ∀ W : ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N W) →
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∃ C : ℝ, 0 < C ∧
+  ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+  ∀ lam ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m)
+    (s : Sources Ω n m d N) (ξ₀ : Ω → Vec n),
+    Bridges.LiteralInSN P 𝓕 T N W X Y Z M → s.Admissible P 𝓕 T N → MemL2At P (𝓕 0) ξ₀ →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N W)
+      (Bridges.literalTuple T N X Y Z M) →
+  ∀ (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d) (M' : ℝ → Ω → Vec m)
+    (gen' : Generator Ω n m d) (s' : Sources Ω n m d N) (ξ₀' : Ω → Vec n),
+    Bridges.LiteralInSN P 𝓕 T N W X' Y' Z' M' → gen'.IsMeasurable (m0 := m0) T →
+    CoeffIntegrability P 𝓕 T gen' → s'.Admissible P 𝓕 T N →
+    MemL2At P (𝓕 0) ξ₀' →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀' gen' s' (Bridges.gridValues T N W)
+      (Bridges.literalTuple T N X' Y' Z' M') →
+  ∀ u u' : Tuple Ω n m d N, Bridges.literalTuple T N X Y Z M = u →
+    Bridges.literalTuple T N X' Y' Z' M' = u' →
+  errorSq P T N u u' ≤ ENNReal.ofReal C *
+    (meanSq P (fun ω => ξ₀ ω - ξ₀' ω)
+      + meanSq P (fun ω => lam • (gen.g ω (u'.X (Fin.last N) ω) (law P (u'.X (Fin.last N)))
+          - gen'.g ω (u'.X (Fin.last N) ω) (law P (u'.X (Fin.last N)))) + s.η ω - s'.η ω)
+      + ∑ i : Fin N,
+          (meanSq P (fun ω => lam • (gen.f ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.f ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.γ i ω - s'.γ i ω)
+              * ENNReal.ofReal (stepSize T N)
+            + meanSq P (fun ω => lam • (gen.b ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.b ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.φ i ω - s'.φ i ω)
+              * ENNReal.ofReal (stepSize T N)
+            + meanSq P (fun ω => lam • (gen.σ ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.σ ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.ψ i ω - s'.ψ i ω)
+              * ENNReal.ofReal (stepSize T N)))
+
+/-- Proposition 2.4 of the journal version (Proposition 2.1 of arXiv v3) as the journal prints
+it, read literally with one driver: the statement of `stab_exp_journal_literal` for a single
+driving martingale `W` on `[0, T]` that serves every grid `π_N`, given before `N₀` and `C`. -/
+def stab_exp_journal_single : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+  ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+  ∀ (𝓕 : Filtration ℝ m0) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+    gen.IsMeasurable (m0 := m0) T → MonotonicityH1 P T gen G α β₁ β₂ →
+    LipschitzH1 P T gen L → CoeffIntegrability P 𝓕 T gen →
+  ∀ W : ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N W) →
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∃ C : ℝ, 0 < C ∧
+  ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+  ∀ lam ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m)
+    (s : Sources Ω n m d N) (ξ₀ : Ω → Vec n),
+    Bridges.LiteralInSN P 𝓕 T N W X Y Z M → s.Admissible P 𝓕 T N → MemL2At P (𝓕 0) ξ₀ →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N W)
+      (Bridges.literalTuple T N X Y Z M) →
+  ∀ (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d) (M' : ℝ → Ω → Vec m)
+    (gen' : Generator Ω n m d) (s' : Sources Ω n m d N) (ξ₀' : Ω → Vec n),
+    Bridges.LiteralInSN P 𝓕 T N W X' Y' Z' M' → gen'.IsMeasurable (m0 := m0) T →
+    CoeffIntegrability P 𝓕 T gen' → s'.Admissible P 𝓕 T N →
+    MemL2At P (𝓕 0) ξ₀' →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀' gen' s' (Bridges.gridValues T N W)
+      (Bridges.literalTuple T N X' Y' Z' M') →
+  ∀ u u' : Tuple Ω n m d N, Bridges.literalTuple T N X Y Z M = u →
+    Bridges.literalTuple T N X' Y' Z' M' = u' →
+  errorSq P T N u u' ≤ ENNReal.ofReal C *
+    (meanSq P (fun ω => ξ₀ ω - ξ₀' ω)
+      + meanSq P (fun ω => lam • (gen.g ω (u'.X (Fin.last N) ω) (law P (u'.X (Fin.last N)))
+          - gen'.g ω (u'.X (Fin.last N) ω) (law P (u'.X (Fin.last N)))) + s.η ω - s'.η ω)
+      + ∑ i : Fin N,
+          (meanSq P (fun ω => lam • (gen.f ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.f ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.γ i ω - s'.γ i ω)
+              * ENNReal.ofReal (stepSize T N)
+            + meanSq P (fun ω => lam • (gen.b ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.b ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i)) + s.φ i ω - s'.φ i ω))
+              * ENNReal.ofReal (stepSize T N)
+            + meanSq P (fun ω => lam • (gen.σ ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.σ ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.ψ i ω - s'.ψ i ω)
+              * ENNReal.ofReal (stepSize T N)))
+
 end MVFBSDE.PaperSpec

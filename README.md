@@ -44,7 +44,8 @@ numerically in `audit/verify/proposition41-printed-refutation.md`; neither has b
 yet. The printed clauses that omit
 adaptedness are refuted on a complete probability space carrying a Brownian motion, its augmented
 filtration, and jointly measurable coefficients that are not adapted: in Sections 2–3 with one
-driver per grid, a martingale on `[0, T]` (READINGS row 78, issue #8); in Section 4 and Appendix
+driver per grid, a martingale on `[0, T]`, and, except Corollary 2.2, also with one driver for
+every grid (READINGS row 78, issue #8); in Section 4 and Appendix
 A.2 with one generator fixed before the constants, satisfying (H.1) and (H.2), and the Brownian
 driver (`audit/verify/section4-printed-refutations.md`, an adversarial check with a Monte Carlo).
 They refute the printed text read literally: (H.1) never states adaptedness, and read with

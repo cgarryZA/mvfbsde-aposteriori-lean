@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `b2f6db274cdf7e503a17519e7c682b1e4be5547a`
+- Commit: `791aa9cb1823884375c109527da60b5d4e0954a5` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 181 rows (58 accept, 36 refute, 87 witness), 173 distinct declarations; 173 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 197 rows (61 accept, 41 refute, 95 witness), 189 distinct declarations; 189 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -40,6 +40,10 @@ says.
 | `RSZ:thm:stab_exp` | journal printing of the drift term | witness | `MVFBSDE.Acceptance.stab_exp_journal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:stab_exp` | journal printing of the drift term, read literally (driver per grid on [0, T]) | refute | `MVFBSDE.Acceptance.stab_exp_journal_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:stab_exp` | journal printing of the drift term, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.stab_exp_journal_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:stab_exp` | as printed (drift term as in the proof), read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.stab_exp_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:stab_exp` | as printed (drift term as in the proof), read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.stab_exp_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:stab_exp` | journal printing of the drift term, read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.stab_exp_journal_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:stab_exp` | journal printing of the drift term, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.stab_exp_journal_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.uniqueness_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | as printed, read literally (driver per grid on [0, T]) | refute | `MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -72,6 +76,10 @@ says.
 | `RSZ:sec3:estimator-equivalent-to-error` | as printed, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec3:estimator-equivalent-to-error` | with adapted coefficients, read literally (driver per grid on [0, T]) | accept | `MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec3:estimator-equivalent-to-error` | with adapted coefficients, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec3:estimator-equivalent-to-error` | as printed, read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec3:estimator-equivalent-to-error` | as printed, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.estimator_equivalent_to_error_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec3:estimator-equivalent-to-error` | with adapted coefficients, read literally (one driver on [0, T]) | accept | `MVFBSDE.Acceptance.estimator_equivalent_to_error_single_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec3:estimator-equivalent-to-error` | with adapted coefficients, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.estimator_equivalent_to_error_single_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec3:estimator-equivalent-to-error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.estimator_equivalent_to_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec3:estimator-equivalent-to-error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.estimator_equivalent_to_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:error_efficient_discrete_exp` | as printed | refute | `MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -90,6 +98,10 @@ says.
 | `RSZ:thm:error_reliable_discrete_exp` | as printed, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:error_reliable_discrete_exp` | with adapted coefficients, read literally (driver per grid on [0, T]) | accept | `MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:error_reliable_discrete_exp` | with adapted coefficients, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:error_reliable_discrete_exp` | as printed, read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:error_reliable_discrete_exp` | as printed, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.error_reliable_discrete_exp_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:error_reliable_discrete_exp` | with adapted coefficients, read literally (one driver on [0, T]) | accept | `MVFBSDE.Acceptance.error_reliable_discrete_exp_single_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:error_reliable_discrete_exp` | with adapted coefficients, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.error_reliable_discrete_exp_single_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:error_reliable_discrete_exp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:error_reliable_discrete_exp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | as printed | refute | `MVFBSDE.Acceptance.constant_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -98,6 +110,10 @@ says.
 | `RSZ:rmk:constant_dependence` | as printed, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.constant_dependence_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | with adapted coefficients, read literally (driver per grid on [0, T]) | accept | `MVFBSDE.Acceptance.constant_dependence_literal_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | with adapted coefficients, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.constant_dependence_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | as printed, read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.constant_dependence_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | as printed, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.constant_dependence_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | with adapted coefficients, read literally (one driver on [0, T]) | accept | `MVFBSDE.Acceptance.constant_dependence_single_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | with adapted coefficients, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.constant_dependence_single_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | with adapted coefficients | accept | `MVFBSDE.Acceptance.constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | with adapted coefficients | witness | `MVFBSDE.Acceptance.constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, as printed | refute | `MVFBSDE.Acceptance.time_error_constant_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |

@@ -40,8 +40,9 @@ before the constants, and the uniqueness clause concludes only equality at grid 
 these six `*_literal` clauses follows from the corresponding "as printed" clause through
 `LiteralInSN.inSN` and `IsContinuousDriver.isDrivingMartingale` (an implication I have not stated
 in Lean), and refuting it refutes the printed claim under every reading of these two points that
-I know, except one: a single driving process serving every grid, under which the six are open
-(see below). `wp_bwd_imp_literal` is different: its existence half asks for a literal solution,
+I know, except one: a single driving process serving every grid. That reading has its own
+clauses, `*_single`, for five of the six (see "One driver for every grid" below); Corollary 2.2
+with one driver is open. `wp_bwd_imp_literal` is different: its existence half asks for a literal solution,
 which is more than a grid one, so it does not follow from `wp_bwd_imp`; its refutation shows that
 no grid solution exists, hence no literal one.
 
@@ -113,15 +114,42 @@ with every value in `L²(𝔽_t)` and grid values the sign walk (`isContinuousDr
 `gridValues_signDriver`). Its conditional covariance is that of the walk, as only grid values
 enter the condition. The orthogonality condition is on `M`, which is `0` in every counterexample.
 
+### One driver for every grid
+
+The clauses `*_single` (`MVFBSDE/PaperSpec/Section2.lean`, `Section3.lean`) are the `*_literal`
+statements with one process `W : ℝ → Ω → ℝ^d` that is a driver on `[0, T]` for every grid
+(`∀ N ≥ 1, IsContinuousDriver P 𝓕 T N W`), given before the constants. The Brownian motion of a
+`BrownianSetting` is such a process (`BrownianSetting.isContinuousDriver_W`), and it is the
+driver of every refutation and witness below
+(`MVFBSDEContinuous/Acceptance/PrintedRefutationsSingle.lean`).
+
+- **Theorem 3.2, Remark 3.1, the equivalence of the estimator and the error.** Generator
+  `levelGen S` (the anticipating field of Section 4's refutations, with `ξ₀ = 0`), the zero
+  solution of (2.1) and the approximation `tripX` on the grids `π_{64^K}`: its estimator stays
+  bounded while its squared error grows without bound along the levels
+  (`tripX_error_exceeds`). Corrections: the `*_single_adapted` clauses, each the `*_literal_adapted`
+  theorem applied to the constant family.
+- **Proposition 2.1, both printings.** Generator `detGen S` of Proposition 4.1's refutation in
+  both systems, `λ₀ = 1`, zero sources, on the grids `π_{64^{3J+2}}`: the solution from
+  `(0, −1)` crosses the gate and the deterministic Euler solution from `0` does not, so the
+  squared difference of the solutions grows without bound along these grids while the right-hand
+  side is the squared difference of the initial values, `1` (`detTuple_error_exceeds`). The two printings of the drift term agree here
+  as the sources vanish. No `*_single_adapted` clause is stated for Proposition 2.1: its
+  correction `stab_exp_corrected` is not a literal clause.
+
+The witnesses `*_single_hypotheses` and `*_single_adapted_hypotheses` show the hypotheses hold
+together at these instances. None of these clauses has been reviewed.
+
 ### What is not covered
 
-- **A single driving process serving every grid.** The six sign-walk counterexamples have
-  deterministic solutions because the generator reads `ΔW_i = ±√τ_p` on the prime grids. With
-  `|c| ≤ 1` and the covariance condition this forces `|ΔW_i| = √τ_p` almost surely, and no single
-  process has this on both `π_2` and `π_3` (`W_1 − W_0` would lie in `{0, ±√2}` and in
-  `{±1/√3, ±√3}`; this argument is not in Lean). A refutation with one driver (the Brownian
-  motion) would need random solutions; it is not attempted. Under that reading the six claims are
-  neither proved nor refuted.
+- **Corollary 2.2 with a single driving process serving every grid.** The sign-walk
+  counterexample has deterministic solutions because the generator reads `ΔW_i = ±√τ_p` on the
+  prime grids. With `|c| ≤ 1` and the covariance condition this forces `|ΔW_i| = √τ_p` almost
+  surely, and no single process has this on both `π_2` and `π_3` (`W_1 − W_0` would lie in
+  `{0, ±√2}` and in `{±1/√3, ±√3}`; this argument is not in Lean). A refutation with one driver
+  needs two different literal solutions of (2.1) with the same initial value on arbitrarily fine
+  grids; I have no such pair, and no proof that none exists. No clause is stated: under that
+  reading the corollary as printed is neither proved nor refuted.
 - **Lemma 2.3 and Proposition 2.4 read literally.** On the Brownian filtration the literal
   reading makes Lemma 2.3 false (`linear_existence_grid_not_literal`,
   `MVFBSDEContinuous/Bridges/LiteralBrownian.lean`: with `η = (ΔB_{N-1})²`, `G = I_1`, any

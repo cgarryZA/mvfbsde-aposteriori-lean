@@ -96,8 +96,9 @@ has the table.
    field opened by the Euler error of a deterministic drift; Lemma A.3:
    `LemmaA3Printed.lean`, with a generator made for one grid (14 November; reviews owed). The
    others: Sections 2–3 with one driver per grid, a
-   martingale on `[0, T]` (`PrintedRefutationsLiteral.lean`, issue #8; a single process driving
-   every grid is not covered), Section 4 and Lemma A.2 with a generator that reads the current
+   martingale on `[0, T]` (`PrintedRefutationsLiteral.lean`, issue #8), and with one process driving
+   every grid, the Brownian motion, for all of them but Corollary 2.2, which is open under that
+   reading (`PrintedRefutationsSingle.lean`, 15 November; reviews owed), Section 4 and Lemma A.2 with a generator that reads the current
    increment on shrinking windows (`Section4Printed*.lean`, `LemmaA2Printed.lean`; verified in
    `audit/verify/`). The literal continuous-time solution space (issue #9) is refuted for
    Lemma 2.3 and the λ = 0 solvability, which justifies the grid reading; Theorem 2.5's literal

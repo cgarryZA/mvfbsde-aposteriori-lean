@@ -62,4 +62,28 @@ theorem uniqueness_bwd_imp_literal_adapted : PaperSpec.uniqueness_bwd_imp_litera
     hall N hN hNN _ ((hW N hN).isDrivingMartingale hT.le hN) lam hlam s hs ξ₀ hξ₀ _ _
       (hu.inSN hT.le hN) hsu (hv.inSN hT.le hN) hsv⟩
 
+/-- Theorem 3.2 with adapted coefficients, read literally with one driver: the constant family
+of `error_reliable_discrete_exp_literal_adapted`. -/
+theorem error_reliable_discrete_exp_single_adapted :
+    PaperSpec.error_reliable_discrete_exp_single_adapted := by
+  intro n m d hn hm hd T hT Ω m0 P hP 𝓕 ξ₀ gen G α β₁ β₂ L hH had W hW
+  exact error_reliable_discrete_exp_literal_adapted n m d hn hm hd T hT Ω P 𝓕 ξ₀ gen G α β₁ β₂
+    L hH had (fun _ => W) hW
+
+/-- Remark 3.1 with adapted coefficients, read literally with one driver: the constant family
+of `constant_dependence_literal_adapted`. -/
+theorem constant_dependence_single_adapted : PaperSpec.constant_dependence_single_adapted := by
+  intro T hT α β₁ β₂ L κ κ₁ κ₂
+  obtain ⟨C, hC, hall⟩ := constant_dependence_literal_adapted T hT α β₁ β₂ L κ κ₁ κ₂
+  exact ⟨C, hC, fun n m d hn hm hd G hκ hκ₁ hκ₂ Ω m0 P hP 𝓕 ξ₀ gen hH had W hW =>
+    hall n m d hn hm hd G hκ hκ₁ hκ₂ Ω P 𝓕 ξ₀ gen hH had (fun _ => W) hW⟩
+
+/-- The equivalence of the estimator and the error with adapted coefficients, read literally
+with one driver: the constant family of `estimator_equivalent_to_error_literal_adapted`. -/
+theorem estimator_equivalent_to_error_single_adapted :
+    PaperSpec.estimator_equivalent_to_error_single_adapted := by
+  intro n m d hn hm hd T hT Ω m0 P hP 𝓕 ξ₀ gen G α β₁ β₂ L hH had W hW
+  exact estimator_equivalent_to_error_literal_adapted n m d hn hm hd T hT Ω P 𝓕 ξ₀ gen G α β₁
+    β₂ L hH had (fun _ => W) hW
+
 end MVFBSDE.Acceptance

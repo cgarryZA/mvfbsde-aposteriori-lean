@@ -2341,6 +2341,18 @@
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal_literal",
      "refute": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible",
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_literal_hypotheses"
+    },
+    {
+     "name": "as printed (drift term as in the proof), read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.stab_exp_single",
+     "refute": "MVFBSDE.Acceptance.stab_exp_single_admissible",
+     "witness": "MVFBSDE.Acceptance.stab_exp_single_hypotheses"
+    },
+    {
+     "name": "journal printing of the drift term, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.stab_exp_journal_single",
+     "refute": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible",
+     "witness": "MVFBSDE.Acceptance.stab_exp_journal_single_hypotheses"
     }
    ]
   },
@@ -3242,6 +3254,19 @@
      "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_adapted_hypotheses"
     },
     {
+     "name": "as printed, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_single",
+     "refute": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible",
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_single_adapted",
+     "corrects": "as printed, read literally (one driver on [0, T])",
+     "accept": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_adapted",
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_adapted_hypotheses"
+    },
+    {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted",
      "accept": "MVFBSDE.Acceptance.estimator_equivalent_to_error_adapted",
@@ -4070,6 +4095,19 @@
      "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_adapted_hypotheses"
     },
     {
+     "name": "as printed, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_single",
+     "refute": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible",
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_single_adapted",
+     "corrects": "as printed, read literally (one driver on [0, T])",
+     "accept": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_adapted",
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_adapted_hypotheses"
+    },
+    {
      "name": "with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_adapted",
      "accept": "MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted",
@@ -4109,6 +4147,19 @@
      "corrects": "as printed, read literally (driver per grid on [0, T])",
      "accept": "MVFBSDE.Acceptance.constant_dependence_literal_adapted",
      "witness": "MVFBSDE.Acceptance.constant_dependence_literal_adapted_hypotheses"
+    },
+    {
+     "name": "as printed, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.constant_dependence_single",
+     "refute": "MVFBSDE.Acceptance.constant_dependence_single_admissible",
+     "witness": "MVFBSDE.Acceptance.constant_dependence_single_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, read literally (one driver on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.constant_dependence_single_adapted",
+     "corrects": "as printed, read literally (one driver on [0, T])",
+     "accept": "MVFBSDE.Acceptance.constant_dependence_single_adapted",
+     "witness": "MVFBSDE.Acceptance.constant_dependence_single_adapted_hypotheses"
     },
     {
      "name": "with adapted coefficients",
