@@ -12,6 +12,9 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 PLACEHOLDER
 -/
 
+set_option synthInstance.maxHeartbeats 400000
+set_option synthInstance.maxSize 1024
+
 noncomputable section
 
 open MeasureTheory
@@ -310,92 +313,528 @@ def noiseOf {ι : Type} (τ lam : ℝ) (w : Vec d) (B : Triple n m d →L[ℝ] V
   (w, lastQ τ lam B S w,
     fun k => (Γ k, (Γ k).comp (mulVecAt w), (Γ k).comp (lastQ τ lam B S w), c k), F)
 
-/-- The linear map on `CellData` of the terms of `g` that depend on the state at the start of the
-last cell: `(γ, γ', γ'', v) ↦ γ X̂ + γ' Ĥ + γ'' θ`. -/
-def cellCoef (Xh : Vec n) (Hh : Mat n d) (θ : Triple n m d) : CellData n m d →L[ℝ] Vec m :=
-  (ContinuousLinearMap.apply ℝ (Vec m) Xh).comp (ContinuousLinearMap.fst ℝ _ _)
-  + (ContinuousLinearMap.apply ℝ (Vec m) Hh).comp
-      ((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
-  + (ContinuousLinearMap.apply ℝ (Vec m) θ).comp
-      ((ContinuousLinearMap.fst ℝ _ _).comp
-        ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _)))
+/-- The state at the start of the last cell that enters `lastCoef`: `(Ĥ, Z, θ, X̂, s)`, where
+`s` multiplies the constant terms. -/
+abbrev CellState (n m d : ℕ) : Type := Mat n d × Mat m d × Triple n m d × Vec n × ℝ
 
-/-- The last component `v` of a point of `CellData`. -/
-def cellConst : CellData n m d →L[ℝ] Vec m :=
-  (ContinuousLinearMap.snd ℝ _ _).comp
-    ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
+/-- The bilinear expression of the increment of `M` over the last cell, up to the terminal source
+and a term measurable at the start of the cell, in the state `q` at the start of the cell and the
+random data `p` on the cell, for the coefficients `κ` of `g`. -/
+def coefFun {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ) (κ : ι → ℝ)
+    (q : CellState n m d) (p : NoiseSpace n m d ι) : Vec m :=
+  (1 - lam) • Matrix.toEuclideanLin G (Mat.mulVecL q.1 p.1) - Mat.mulVecL q.2.1 p.1
+    + (1 - lam) • Matrix.toEuclideanLin G (p.2.1 q.2.2.1)
+    + lam • ∑ k, κ k • ((p.2.2.1 k).1 q.2.2.2.1 + (p.2.2.1 k).2.1 q.1
+        + (p.2.2.1 k).2.2.1 q.2.2.1 + q.2.2.2.2 • (p.2.2.1 k).2.2.2)
+    + (τ * lam) • p.2.2.2 q.2.2.1
 
-/-- The four projections of `NoiseSpace`. -/
-def nsW (ι : Type) : NoiseSpace n m d ι →L[ℝ] Vec d :=
-  ContinuousLinearMap.fst ℝ (Vec d)
-    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))
+section CoefFun
 
-/-- The second projection of `NoiseSpace`. -/
-def nsQ (ι : Type) : NoiseSpace n m d ι →L[ℝ] (Triple n m d →L[ℝ] Vec n) :=
-  (ContinuousLinearMap.fst ℝ (Triple n m d →L[ℝ] Vec n)
-    ((ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))).comp
-  (ContinuousLinearMap.snd ℝ (Vec d)
-    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m)))
+variable {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ) (κ : ι → ℝ)
 
-/-- The third projection of `NoiseSpace`, followed by the evaluation at `k`. -/
-def nsCell {ι : Type} (k : ι) : NoiseSpace n m d ι →L[ℝ] CellData n m d :=
-  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => CellData n m d) k).comp
-  ((ContinuousLinearMap.fst ℝ (ι → CellData n m d) (Triple n m d →L[ℝ] Vec m)).comp
-  ((ContinuousLinearMap.snd ℝ (Triple n m d →L[ℝ] Vec n)
-    ((ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))).comp
-  (ContinuousLinearMap.snd ℝ (Vec d)
-    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m)))))
+lemma coefFun_add_left (q q' : CellState n m d) (p : NoiseSpace n m d ι) :
+    coefFun G lam τ κ (q + q') p = coefFun G lam τ κ q p + coefFun G lam τ κ q' p := by
+  simp only [coefFun, Prod.fst_add, Prod.snd_add, map_add, add_apply, add_smul, smul_add,
+    Finset.sum_add_distrib]
+  abel
 
-/-- The fourth projection of `NoiseSpace`. -/
-def nsF (ι : Type) : NoiseSpace n m d ι →L[ℝ] (Triple n m d →L[ℝ] Vec m) :=
-  (ContinuousLinearMap.snd ℝ (ι → CellData n m d) (Triple n m d →L[ℝ] Vec m)).comp
-  ((ContinuousLinearMap.snd ℝ (Triple n m d →L[ℝ] Vec n)
-    ((ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))).comp
-  (ContinuousLinearMap.snd ℝ (Vec d)
-    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))))
+omit [Fintype ι] in
+lemma sum_smul_smul_comm [Fintype ι] {E : Type*} [AddCommGroup E] [Module ℝ E] (c : ℝ)
+    (v : ι → E) : ∑ k, κ k • (c • v k) = c • ∑ k, κ k • v k := by
+  rw [Finset.smul_sum]
+  exact Finset.sum_congr rfl fun k _ => smul_comm _ _ _
 
-@[simp] lemma nsW_apply (ι : Type) (p : NoiseSpace n m d ι) : nsW ι p = p.1 := rfl
-@[simp] lemma nsQ_apply (ι : Type) (p : NoiseSpace n m d ι) : nsQ ι p = p.2.1 := rfl
-@[simp] lemma nsCell_apply {ι : Type} (k : ι) (p : NoiseSpace n m d ι) :
-    nsCell k p = p.2.2.1 k := rfl
-@[simp] lemma nsF_apply (ι : Type) (p : NoiseSpace n m d ι) : nsF ι p = p.2.2.2 := rfl
+lemma coefFun_smul_left (c : ℝ) (q : CellState n m d) (p : NoiseSpace n m d ι) :
+    coefFun G lam τ κ (c • q) p = c • coefFun G lam τ κ q p := by
+  have hk : ∀ k, (p.2.2.1 k).1 (c • q).2.2.2.1 + (p.2.2.1 k).2.1 (c • q).1
+      + (p.2.2.1 k).2.2.1 (c • q).2.2.1 + (c • q).2.2.2.2 • (p.2.2.1 k).2.2.2
+      = c • ((p.2.2.1 k).1 q.2.2.2.1 + (p.2.2.1 k).2.1 q.1
+      + (p.2.2.1 k).2.2.1 q.2.2.1 + q.2.2.2.2 • (p.2.2.1 k).2.2.2) := fun k => by
+    simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_eq_mul, mul_smul, smul_add]
+  simp only [coefFun]
+  simp only [hk, sum_smul_smul_comm]
+  simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_apply]
+  module
 
-@[simp] lemma cellCoef_apply (Xh : Vec n) (Hh : Mat n d) (θ : Triple n m d)
-    (p : CellData n m d) : cellCoef Xh Hh θ p = p.1 Xh + p.2.1 Hh + p.2.2.1 θ := rfl
-@[simp] lemma cellConst_apply (p : CellData n m d) : cellConst p = p.2.2.2 := rfl
+lemma coefFun_add_right (q : CellState n m d) (p p' : NoiseSpace n m d ι) :
+    coefFun G lam τ κ q (p + p') = coefFun G lam τ κ q p + coefFun G lam τ κ q p' := by
+  simp only [coefFun, Prod.fst_add, Prod.snd_add, Pi.add_apply, map_add, add_apply, smul_add,
+    Finset.sum_add_distrib]
+  abel
 
-/-- The linear map on `NoiseSpace` that gives the increment of `M` over the last cell, up to the
-terminal source and a term measurable at the start of the cell, for the state
-`q = (Ĥ, Z, θ, X̂)` at the start of the cell and the coefficients `κ` of `g`. -/
-def lastCoef {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ) (κ : ι → ℝ)
-    (q : Mat n d × Mat m d × Triple n m d × Vec n) : NoiseSpace n m d ι →L[ℝ] Vec m :=
-  ((((1 - lam) • LiteralZero.matL G).comp (Mat.mulVecL q.1) - Mat.mulVecL q.2.1).comp (nsW ι)
-  + (((1 - lam) • LiteralZero.matL G).comp
-      (ContinuousLinearMap.apply ℝ (Vec n) q.2.2.1)).comp (nsQ ι))
-  + (lam • ∑ k, κ k • (cellCoef q.2.2.2 q.1 q.2.2.1 + cellConst).comp (nsCell k)
-  + (τ * lam) • (ContinuousLinearMap.apply ℝ (Vec m) q.2.2.1).comp (nsF ι))
+lemma coefFun_smul_right (c : ℝ) (q : CellState n m d) (p : NoiseSpace n m d ι) :
+    coefFun G lam τ κ q (c • p) = c • coefFun G lam τ κ q p := by
+  have hk : ∀ k, ((c • p).2.2.1 k).1 q.2.2.2.1 + ((c • p).2.2.1 k).2.1 q.1
+      + ((c • p).2.2.1 k).2.2.1 q.2.2.1 + q.2.2.2.2 • ((c • p).2.2.1 k).2.2.2
+      = c • ((p.2.2.1 k).1 q.2.2.2.1 + (p.2.2.1 k).2.1 q.1
+      + (p.2.2.1 k).2.2.1 q.2.2.1 + q.2.2.2.2 • (p.2.2.1 k).2.2.2) := fun k => by
+    simp only [Prod.smul_fst, Prod.smul_snd, Pi.smul_apply, smul_apply, smul_add]
+    rw [smul_comm q.2.2.2.2 c]
+  simp only [coefFun]
+  simp only [hk, sum_smul_smul_comm]
+  simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_apply]
+  module
 
-lemma lastCoef_apply {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ)
-    (κ : ι → ℝ) (q : Mat n d × Mat m d × Triple n m d × Vec n) (p : NoiseSpace n m d ι) :
-    lastCoef G lam τ κ q p =
-      (1 - lam) • Matrix.toEuclideanLin G (Mat.mulVec q.1 p.1) - Mat.mulVec q.2.1 p.1
-      + (1 - lam) • Matrix.toEuclideanLin G (p.2.1 q.2.2.1)
-      + (lam • ∑ k, κ k • ((p.2.2.1 k).1 q.2.2.2 + (p.2.2.1 k).2.1 q.1
-          + (p.2.2.1 k).2.2.1 q.2.2.1 + (p.2.2.1 k).2.2.2)
-      + (τ * lam) • p.2.2.2 q.2.2.1) := by
-  simp only [lastCoef, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
-    ContinuousLinearMap.sum_apply, nsW_apply, nsQ_apply, nsCell_apply, nsF_apply,
-    cellCoef_apply, cellConst_apply, ContinuousLinearMap.apply_apply, Mat.mulVecL_apply,
-    LiteralZero.matL_apply]
+/-- `coefFun` as a bilinear map. -/
+def coefLin : CellState n m d →ₗ[ℝ] NoiseSpace n m d ι →ₗ[ℝ] Vec m :=
+  LinearMap.mk₂ ℝ (coefFun G lam τ κ) (coefFun_add_left G lam τ κ) (coefFun_smul_left G lam τ κ)
+    (coefFun_add_right G lam τ κ) (coefFun_smul_right G lam τ κ)
 
-lemma continuous_lastCoef {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ)
-    (κ : ι → ℝ) : Continuous (lastCoef (d := d) G lam τ κ) := by
-  unfold lastCoef cellCoef
-  fun_prop
+/-- `coefFun` at a state `q` as a continuous linear map. -/
+def lastCoef (q : CellState n m d) : NoiseSpace n m d ι →L[ℝ] Vec m :=
+  LinearMap.toContinuousLinearMap (coefLin G lam τ κ q)
+
+@[simp] lemma lastCoef_apply (q : CellState n m d) (p : NoiseSpace n m d ι) :
+    lastCoef G lam τ κ q p = coefFun G lam τ κ q p := rfl
+
+lemma continuous_lastCoef : Continuous (lastCoef (d := d) G lam τ κ) := by
+  let L : CellState n m d →ₗ[ℝ] (NoiseSpace n m d ι →L[ℝ] Vec m) :=
+    (LinearMap.toContinuousLinearMap :
+        (NoiseSpace n m d ι →ₗ[ℝ] Vec m) ≃ₗ[ℝ] (NoiseSpace n m d ι →L[ℝ] Vec m)).toLinearMap
+      ∘ₗ coefLin (d := d) G lam τ κ
+  exact LinearMap.continuous_of_finiteDimensional (𝕜 := ℝ) (E := CellState n m d)
+    (F' := NoiseSpace n m d ι →L[ℝ] Vec m) L
+
+end CoefFun
 
 end AffinePerturbation
+
+
+section Instantiation
+
+variable {Ω : Type*} {m0 : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+  {𝓕 : Filtration ℝ m0}
+
+/-- A generator `gen` that differs from an adapted generator `gen₀` with (H.1)(2) and the part
+of (H.1)(3) on the coefficients by terms linear in the state with bounded random coefficients,
+`b = b₀ + B θ`, `σ = σ₀ + S θ`, `f = f₀ + F θ` almost surely, and whose terminal function is
+affine in the state with coefficients in a fixed finite family,
+`g(ω, x, ν) = ∑ₖ κₖ(ν) (Γₖ(ω) x + cₖ(ω))` almost surely, with bounded `Γₖ` and integrable `cₖ`.
+The coefficients `B`, `S`, `F`, `Γₖ`, `cₖ` need not be adapted. -/
+structure IsAffinePerturbation (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ)
+    (gen gen₀ : Generator Ω n m d) (L K : ℝ) {ι : Type} [Fintype ι]
+    (B : Ω → ℝ → Triple n m d →L[ℝ] Vec n) (S : Ω → ℝ → Triple n m d →L[ℝ] Mat n d)
+    (F : Ω → ℝ → Triple n m d →L[ℝ] Vec m) (Γ : ι → Ω → Vec n →L[ℝ] Vec m)
+    (c : ι → Ω → Vec m) : Prop where
+  adapted : gen₀.IsAdapted 𝓕 T
+  lipschitz : LipschitzH1 P T gen₀ L
+  integrable : CoeffIntegrability P 𝓕 T gen₀
+  meas_B : ∀ t, StronglyMeasurable fun ω => B ω t
+  meas_S : ∀ t, StronglyMeasurable fun ω => S ω t
+  meas_F : ∀ t, StronglyMeasurable fun ω => F ω t
+  meas_Γ : ∀ k, StronglyMeasurable (Γ k)
+  integrable_c : ∀ k, Integrable (c k) P
+  bound_B : ∀ ω t, ‖B ω t‖ ≤ K
+  bound_S : ∀ ω t, ‖S ω t‖ ≤ K
+  bound_F : ∀ ω t, ‖F ω t‖ ≤ K
+  bound_Γ : ∀ k ω, ‖Γ k ω‖ ≤ K
+  b_eq : ∀ᵐ ω ∂P, ∀ t θ μ, gen.b ω t θ μ = gen₀.b ω t θ μ + B ω t θ
+  σ_eq : ∀ᵐ ω ∂P, ∀ t θ μ, gen.σ ω t θ μ = gen₀.σ ω t θ μ + S ω t θ
+  f_eq : ∀ᵐ ω ∂P, ∀ t θ μ, gen.f ω t θ μ = gen₀.f ω t θ μ + F ω t θ
+  g_eq : ∀ ν ∈ P2 (Vec n), ∃ κ : ι → ℝ, ∀ᵐ ω ∂P, ∀ x,
+    gen.g ω x ν = ∑ k, κ k • (Γ k ω x + c k ω)
+
+/-- The random data `noiseOf` on the last cell `[t_{N-1}, T]` of `π_N`. -/
+def lastNoise {ι : Type} (T : ℝ) (N : ℕ) (lam : ℝ) (W : ℝ → Ω → Vec d)
+    (B : Ω → ℝ → Triple n m d →L[ℝ] Vec n) (S : Ω → ℝ → Triple n m d →L[ℝ] Mat n d)
+    (F : Ω → ℝ → Triple n m d →L[ℝ] Vec m) (Γ : ι → Ω → Vec n →L[ℝ] Vec m)
+    (c : ι → Ω → Vec m) (ω : Ω) : NoiseSpace n m d ι :=
+  noiseOf (stepSize T N) lam (W T ω - W (gridTime T N (N - 1)) ω) (B ω (gridTime T N (N - 1)))
+    (S ω (gridTime T N (N - 1))) (F ω (gridTime T N (N - 1))) (fun k => Γ k ω) (fun k => c k ω)
+
+omit [IsProbabilityMeasure P] in
+lemma mulVec_smul_left {k l : ℕ} (a : ℝ) (z : Mat k l) (w : Vec l) :
+    Mat.mulVec (a • z) w = a • Mat.mulVec z w := by
+  rw [← Mat.mulVecL_apply, map_smul, smul_apply, Mat.mulVecL_apply]
+
+lemma integrable_of_norm_le {E : Type*} [NormedAddCommGroup E] {f : Ω → E} {K : ℝ}
+    (hf : StronglyMeasurable f) (hK : ∀ ω, ‖f ω‖ ≤ K) : Integrable f P :=
+  Integrable.mono' (integrable_const K) hf.aestronglyMeasurable (ae_of_all _ hK)
+
+/-- The data `noiseOf` built from an integrable increment and bounded measurable coefficients,
+with integrable `cₖ`, is integrable. -/
+theorem integrable_noiseOf {ι : Type} [Fintype ι] (τ lam : ℝ) {K : ℝ} {w : Ω → Vec d}
+    {B : Ω → Triple n m d →L[ℝ] Vec n} {S : Ω → Triple n m d →L[ℝ] Mat n d}
+    {F : Ω → Triple n m d →L[ℝ] Vec m} {Γ : ι → Ω → Vec n →L[ℝ] Vec m} {c : ι → Ω → Vec m}
+    (hw : Integrable w P) (hwm : StronglyMeasurable w) (hB : StronglyMeasurable B)
+    (hS : StronglyMeasurable S) (hF : StronglyMeasurable F)
+    (hΓ : ∀ k, StronglyMeasurable (Γ k)) (hc : ∀ k, Integrable (c k) P)
+    (bB : ∀ ω, ‖B ω‖ ≤ K) (bS : ∀ ω, ‖S ω‖ ≤ K) (bF : ∀ ω, ‖F ω‖ ≤ K)
+    (bΓ : ∀ k ω, ‖Γ k ω‖ ≤ K) :
+    Integrable (fun ω => noiseOf τ lam (w ω) (B ω) (S ω) (F ω) (fun k => Γ k ω)
+      (fun k => c k ω)) P := by
+  set A := ‖(Mat.mulVecL (k := n) (l := d)).flip‖ with hA
+  have hA0 : 0 ≤ A := ContinuousLinearMap.opNorm_nonneg _
+  have hcont : Continuous fun p : Vec d × (Triple n m d →L[ℝ] Mat n d) =>
+      (mulVecAt (n := n) p.1).comp p.2 :=
+    (continuous_mulVecAt.comp continuous_fst).clm_comp continuous_snd
+  have hMm : StronglyMeasurable fun ω => (mulVecAt (n := n) (w ω)).comp (S ω) := by
+    have := hcont.comp_stronglyMeasurable (hwm.prodMk hS)
+    simpa only [Function.comp_def] using this
+  have hMb : ∀ ω, ‖(mulVecAt (n := n) (w ω)).comp (S ω)‖ ≤ A * ‖w ω‖ * K := fun ω =>
+    (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul (norm_mulVecAt_le _) (bS ω) (norm_nonneg _)
+        (mul_nonneg hA0 (norm_nonneg _)))
+  have hMi : Integrable (fun ω => (mulVecAt (n := n) (w ω)).comp (S ω)) P :=
+    Integrable.mono' ((hw.norm.const_mul A).mul_const K) hMm.aestronglyMeasurable
+      (ae_of_all _ hMb)
+  have hQm : StronglyMeasurable fun ω => lastQ τ lam (B ω) (S ω) (w ω) :=
+    (hB.const_smul (τ * lam)).add (hMm.const_smul lam)
+  have hQi : Integrable (fun ω => lastQ τ lam (B ω) (S ω) (w ω)) P :=
+    ((integrable_of_norm_le (P := P) hB bB).smul (τ * lam)).add (hMi.smul lam)
+  refine hw.prodMk (hQi.prodMk (Integrable.prodMk ?_ (integrable_of_norm_le (P := P) hF bF)))
+  refine Integrable.of_eval fun k => ?_
+  have h1 : Integrable (fun ω => (Γ k ω).comp (mulVecAt (n := n) (w ω))) P := by
+    have hc1 : Continuous fun p : (Vec n →L[ℝ] Vec m) × Vec d =>
+        p.1.comp (mulVecAt (n := n) p.2) :=
+      continuous_fst.clm_comp (continuous_mulVecAt.comp continuous_snd)
+    have hm1 : StronglyMeasurable fun ω => (Γ k ω).comp (mulVecAt (n := n) (w ω)) := by
+      have := hc1.comp_stronglyMeasurable ((hΓ k).prodMk hwm)
+      simpa only [Function.comp_def] using this
+    refine Integrable.mono' ((hw.norm.const_mul A).const_mul K) hm1.aestronglyMeasurable
+      (ae_of_all _ fun ω => ?_)
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul (bΓ k ω) (norm_mulVecAt_le _) (norm_nonneg _)
+        ((norm_nonneg _).trans (bΓ k ω)))
+  have h2 : Integrable (fun ω => (Γ k ω).comp (lastQ τ lam (B ω) (S ω) (w ω))) P := by
+    have hc2 : Continuous fun p : (Vec n →L[ℝ] Vec m) × (Triple n m d →L[ℝ] Vec n) =>
+        p.1.comp p.2 :=
+      continuous_fst.clm_comp continuous_snd
+    have hm2 : StronglyMeasurable fun ω => (Γ k ω).comp (lastQ τ lam (B ω) (S ω) (w ω)) := by
+      have := hc2.comp_stronglyMeasurable ((hΓ k).prodMk hQm)
+      simpa only [Function.comp_def] using this
+    refine Integrable.mono' (hQi.norm.const_mul K) hm2.aestronglyMeasurable
+      (ae_of_all _ fun ω => ?_)
+    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul (bΓ k ω) le_rfl (norm_nonneg _) ((norm_nonneg _).trans (bΓ k ω)))
+  exact (integrable_of_norm_le (P := P) (hΓ k) (bΓ k)).prodMk (h1.prodMk (h2.prodMk (hc k)))
+
+/-- On the last cell `[t_{N-1}, T]` of a grid, for a generator of the class
+`IsAffinePerturbation`, a literal solution of (2.3) at any `λ` for the sources
+`termSource N o ζ` has `M_T - M_{t_{N-1}} = ζ e_o + C + α(r)` almost surely, with `C` and the
+linear map `α` measurable for `𝓕_{t_{N-1}}` and `r = lastNoise …` a random variable that does
+not depend on `ζ` or on the solution. -/
+theorem lastCell_affinePerturbation {T : ℝ} (hT0 : 0 < T) {N : ℕ} (hN : 1 ≤ N)
+    {W : ℝ → Ω → Vec d} (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ lam : ℝ) (ξ₀ : Ω → Vec n)
+    {gen gen₀ : Generator Ω n m d} {L K : ℝ} {ι : Type} [Fintype ι]
+    {B : Ω → ℝ → Triple n m d →L[ℝ] Vec n} {S : Ω → ℝ → Triple n m d →L[ℝ] Mat n d}
+    {F : Ω → ℝ → Triple n m d →L[ℝ] Vec m} {Γ : ι → Ω → Vec n →L[ℝ] Vec m}
+    {c : ι → Ω → Vec m} (hcls : IsAffinePerturbation P 𝓕 T gen gen₀ L K B S F Γ c)
+    (o : Fin m) (ζ : Ω → ℝ) {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d}
+    {M : ℝ → Ω → Vec m} (hlit : Bridges.LiteralInSN P 𝓕 T N W X Y Z M)
+    (hs : SolvesLambda P T N G β₁ β₂ lam ξ₀ gen (LiteralZero.termSource N o ζ)
+      (Bridges.gridValues T N W) (Bridges.literalTuple T N X Y Z M)) :
+    ∃ (C : Ω → Vec m) (α : Ω → NoiseSpace n m d ι →L[ℝ] Vec m),
+      StronglyMeasurable[𝓕 (gridTime T N (N - 1))] C ∧ Integrable C P ∧
+      StronglyMeasurable[𝓕 (gridTime T N (N - 1))] α ∧
+      (fun ω => M T ω - M (gridTime T N (N - 1)) ω) =ᵐ[P]
+        (fun ω => ζ ω • EuclideanSpace.single o (1 : ℝ)) + C +
+          fun ω => α ω (lastNoise T N lam W B S F Γ c ω) := by
+  set a := gridTime T N (N - 1) with ha
+  set τ := stepSize T N with hτ
+  set u := Bridges.literalTuple T N X Y Z M with hu
+  have hTN : gridTime T N N = T := Bridges.gridTime_self hN
+  set i : Fin N := ⟨N - 1, by omega⟩ with hi_def
+  have hsucc : gridTime T N ((i.succ : Fin (N + 1)) : ℕ) = T := by
+    rw [← hTN, Fin.val_succ]; congr 1; simp only [i]; omega
+  have hcast : gridTime T N ((i.castSucc : Fin (N + 1)) : ℕ) = a := rfl
+  have hlast : gridTime T N ((Fin.last N : Fin (N + 1)) : ℕ) = T := hTN
+  have hi : gridTime T N (i : ℕ) = a := rfl
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have ha0 : 0 ≤ a := (gridTime_mem_Icc hT0.le hN (Nat.sub_le N 1)).1
+  have haT : a < T := by
+    have h1 : a = T - T / N := by
+      simp only [a, gridTime, stepSize]
+      rw [Nat.cast_sub hN, Nat.cast_one]
+      field_simp
+    rw [h1]
+    linarith [div_pos hT0 hN']
+  have haI : a ∈ Set.Icc 0 T := ⟨ha0, haT.le⟩
+  have hXa := hlit.X_L2 a haI
+  have hYa := hlit.Y_L2 a haI
+  have hZa := hlit.Z_L2 a haI
+  have huA : u.IsAdaptedL2 P 𝓕 T N := (hlit.inSN hT0.le hN).isAdaptedL2
+  obtain ⟨θ, hθ_def⟩ : ∃ θ : Ω → Triple n m d, θ = u.Θ i := ⟨_, rfl⟩
+  have hθ : MemL2At P (𝓕 a) θ := by
+    obtain ⟨hX', hY', hZ'⟩ := huA
+    rw [hθ_def]
+    exact ⟨stronglyMeasurable_tripleMk (hX' i.castSucc).1 (hY' i.castSucc).1 (hZ' i).1,
+      memLp_tripleMk (hX' i.castSucc).2 (hY' i.castSucc).2 (hZ' i).2⟩
+  have hba : MemL2At P (𝓕 a) fun ω => gen₀.b ω a (θ ω) (law P θ) := by
+    rw [hθ_def]
+    exact Reliability.coef_memL2 hT0 hN gen₀.b hcls.adapted.b
+      (fun t ht => hcls.lipschitz.ae.mono fun ω h => (h.1 t ht).1) hcls.integrable.b huA i
+  have hσa : MemL2At P (𝓕 a) fun ω => gen₀.σ ω a (θ ω) (law P θ) := by
+    rw [hθ_def]
+    exact Reliability.coef_memL2 hT0 hN gen₀.σ hcls.adapted.σ
+      (fun t ht => hcls.lipschitz.ae.mono fun ω h => (h.1 t ht).2.1) hcls.integrable.σ huA i
+  have hfa : MemL2At P (𝓕 a) fun ω => gen₀.f ω a (θ ω) (law P θ) := by
+    rw [hθ_def]
+    exact Reliability.coef_memL2 hT0 hN gen₀.f hcls.adapted.f
+      (fun t ht => hcls.lipschitz.ae.mono fun ω h => (h.1 t ht).2.2) hcls.integrable.f huA i
+  have hν : law P (u.X (Fin.last N)) ∈ P2 (Vec n) := by
+    have : u.X (Fin.last N) = X T := by
+      show X (gridTime T N ((Fin.last N : Fin (N + 1)) : ℕ)) = X T
+      rw [hlast]
+    rw [this]
+    exact law_mem_P2 (hlit.X_L2 T ⟨hT0.le, le_rfl⟩).2
+  obtain ⟨κ, hκ⟩ := hcls.g_eq _ hν
+  obtain ⟨Xh, hXh⟩ : ∃ Xh : Ω → Vec n, Xh = fun ω => X a ω + τ •
+      ((1 - lam) • β₁ • -Matrix.toEuclideanLin G.transpose (Y a ω)
+        + lam • gen₀.b ω a (θ ω) (law P θ)) := ⟨_, rfl⟩
+  obtain ⟨Hh, hHh⟩ : ∃ Hh : Ω → Mat n d, Hh = fun ω =>
+      (1 - lam) • β₁ • -Mat.leftMul G.transpose (Z a ω) + lam • gen₀.σ ω a (θ ω) (law P θ) :=
+    ⟨_, rfl⟩
+  have hXhm : MemL2At P (𝓕 a) Xh := by
+    rw [hXh]
+    exact hXa.add (((((hYa.toEuclideanLin G.transpose).neg.const_smul β₁).const_smul
+      (1 - lam)).add (hba.const_smul lam)).const_smul τ)
+  have hHhm : MemL2At P (𝓕 a) Hh := by
+    rw [hHh]
+    exact (((hZa.leftMul G.transpose).neg.const_smul β₁).const_smul (1 - lam)).add
+      (hσa.const_smul lam)
+  have hCm : MemL2At P (𝓕 a) fun ω => (1 - lam) • Matrix.toEuclideanLin G (Xh ω) - Y a ω
+      + τ • ((1 - lam) • β₂ • Matrix.toEuclideanLin G (X a ω)
+        + lam • gen₀.f ω a (θ ω) (law P θ)) :=
+    (((hXhm.toEuclideanLin G).const_smul (1 - lam)).sub hYa).add
+      (((((hXa.toEuclideanLin G).const_smul β₂).const_smul (1 - lam)).add
+        (hfa.const_smul lam)).const_smul τ)
+  refine ⟨fun ω => (1 - lam) • Matrix.toEuclideanLin G (Xh ω) - Y a ω
+      + τ • ((1 - lam) • β₂ • Matrix.toEuclideanLin G (X a ω) + lam • gen₀.f ω a (θ ω) (law P θ)),
+    fun ω => lastCoef G lam τ κ (Hh ω, Z a ω, θ ω, Xh ω, 1), hCm.1,
+    hCm.2.integrable one_le_two, ?_, ?_⟩
+  · exact (continuous_lastCoef G lam τ κ).comp_stronglyMeasurable
+      (hHhm.1.prodMk (hZa.1.prodMk (hθ.1.prodMk (hXhm.1.prodMk stronglyMeasurable_const))))
+  filter_upwards [hs.forward i, hs.backward i, hs.terminal, hκ, hcls.b_eq, hcls.σ_eq,
+    hcls.f_eq] with ω h1 h2 h3 h4 hb hσ hf
+  rw [hb, hσ] at h1
+  rw [hf] at h2
+  rw [h4] at h3
+  rw [← hθ_def] at h1 h2
+  simp only [increment_apply, hu, Bridges.literalTuple, Bridges.gridValues, hsucc, hcast,
+    hlast, hi, LiteralZero.termSource, add_zero, ← hτ] at h1 h2 h3
+  set ΔW := W T ω - W a ω with hΔW
+  set Q := lastQ τ lam (B ω a) (S ω a) ΔW with hQ
+  have hXT : X T ω = Xh ω + Mat.mulVec (Hh ω) ΔW + Q (θ ω) := by
+    have hX : X T ω = X a ω + (X T ω - X a ω) := by abel
+    rw [hX, h1, hQ, lastQ_apply, hXh, hHh]
+    simp only [Mat.mulVec_add_left, mulVec_smul_left, smul_add]
+    module
+  have hMinc : M T ω - M a ω = Y T ω - Y a ω
+      + τ • ((1 - lam) • β₂ • Matrix.toEuclideanLin G (X a ω)
+        + lam • (gen₀.f ω a (θ ω) (law P θ) + F ω a (θ ω)))
+      - Mat.mulVec (Z a ω) ΔW := by
+    rw [h2]; abel
+  simp only [Pi.add_apply]
+  rw [hMinc, h3, hXT]
+  simp only [lastCoef_apply, coefFun, lastNoise, noiseOf, Mat.mulVecL_apply,
+    ContinuousLinearMap.comp_apply, mulVecAt_apply, map_add, one_smul]
+  module
+
+/-- On a filtration with a driver `W` on `[0, T]` for the grid `π_N` and a driver `V` on `[0, T]`
+for the grid `π_{(r+2)N}`, `r` the dimension of `NoiseSpace n m d ι`, for every generator of the
+class `IsAffinePerturbation`, some admissible sources make (2.3) at `λ` without a solution in the
+solution space of Definition 2.1 on `[0, T]`, for every `λ`, `G`, `β₁`, `β₂` and initial value.
+The sources are terminal sources `ζ e_0`: by `lastCell_affinePerturbation` and
+`false_of_lastCell`. -/
+theorem not_forall_literal_solvable_affinePerturbation {T : ℝ} (hT0 : 0 < T) (hm : 0 < m)
+    (hd : 0 < d) {N : ℕ} (hN : 1 ≤ N) {ι : Type} [Fintype ι] {W V : ℝ → Ω → Vec d}
+    (hW : Bridges.IsContinuousDriver P 𝓕 T N W)
+    (hV : Bridges.IsContinuousDriver P 𝓕 T
+      ((N - 1) * (Module.finrank ℝ (NoiseSpace n m d ι) + 2)
+        + (Module.finrank ℝ (NoiseSpace n m d ι) + 2)) V)
+    (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ lam : ℝ) (ξ₀ : Ω → Vec n)
+    {gen gen₀ : Generator Ω n m d} {L K : ℝ}
+    {B : Ω → ℝ → Triple n m d →L[ℝ] Vec n} {S : Ω → ℝ → Triple n m d →L[ℝ] Mat n d}
+    {F : Ω → ℝ → Triple n m d →L[ℝ] Vec m} {Γ : ι → Ω → Vec n →L[ℝ] Vec m}
+    {c : ι → Ω → Vec m} (hcls : IsAffinePerturbation P 𝓕 T gen gen₀ L K B S F Γ c) :
+    ¬ ∀ s : Sources Ω n m d N, s.Admissible P 𝓕 T N →
+      ∃ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N W X Y Z M ∧
+        SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N W)
+          (Bridges.literalTuple T N X Y Z M) := by
+  intro hall
+  set o : Fin m := ⟨0, hm⟩
+  set a := gridTime T N (N - 1) with ha
+  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
+  have ha0 : 0 ≤ a := (gridTime_mem_Icc hT0.le hN (Nat.sub_le N 1)).1
+  have haT : a < T := by
+    have h1 : a = T - T / N := by
+      simp only [a, gridTime, stepSize]
+      rw [Nat.cast_sub hN, Nat.cast_one]
+      field_simp
+    rw [h1]
+    linarith [div_pos hT0 hN']
+  have hip : gridTime T N (N - 1 + 1) = T := by
+    rw [Nat.sub_add_cancel hN]; exact Bridges.gridTime_self hN
+  have hWT := hW.adaptedL2 T ⟨hT0.le, le_rfl⟩
+  have hWa := hW.adaptedL2 a ⟨ha0, haT.le⟩
+  have hr : Integrable (lastNoise T N lam W B S F Γ c) P :=
+    integrable_noiseOf (P := P) (stepSize T N) lam
+      ((hWT.2.sub hWa.2).integrable one_le_two)
+      ((hWT.1.mono (𝓕.le T)).sub (hWa.1.mono (𝓕.le a))) (hcls.meas_B a) (hcls.meas_S a)
+      (hcls.meas_F a) hcls.meas_Γ hcls.integrable_c (fun ω => hcls.bound_B ω a)
+      (fun ω => hcls.bound_S ω a) (fun ω => hcls.bound_F ω a) hcls.bound_Γ
+  refine false_of_lastCell hT0 hd hN hV o hr fun ζ hζ => ?_
+  obtain ⟨X, Y, Z, M, hlit, hsol⟩ := hall _ (LiteralZero.termSource_admissible o hζ)
+  obtain ⟨C, α, hC, hCi, hα, key⟩ :=
+    lastCell_affinePerturbation hT0 hN G β₁ β₂ lam ξ₀ hcls o ζ hlit hsol
+  exact ⟨M, C, α, hlit.martingale, fun t hat htT =>
+    hlit.step_M ⟨N - 1, by omega⟩ t ⟨hat, by rw [hip]; exact htT⟩, hC, hCi, hα, key⟩
+
+/-- The class `IsAffinePerturbation` contains the adapted generators with (H.1)(2), the part of
+(H.1)(3) on the coefficients and a terminal function affine in the state,
+`g(ω, x, ν) = Γ_ν x + c_ν + g(ω, 0, δ₀)` with `Γ_ν` linear and `c_ν` constant: take `gen₀ = gen`,
+no random linear part in `b`, `σ`, `f`, and for `g` a basis of the linear maps, a basis of
+`ℝ^m` and the random vector `g(·, 0, δ₀)`. -/
+theorem isAffinePerturbation_of_affine {T L : ℝ} {gen : Generator Ω n m d}
+    (had : gen.IsAdapted 𝓕 T) (hlip : LipschitzH1 P T gen L)
+    (hint : CoeffIntegrability P 𝓕 T gen)
+    (hg : ∀ ν ∈ P2 (Vec n), ∃ (Γ : Vec n →L[ℝ] Vec m) (c : Vec m), ∀ᵐ ω ∂P, ∀ x,
+      gen.g ω x ν = Γ x + c + gen.g ω 0 (Measure.dirac 0)) :
+    ∃ (K : ℝ) (ι : Type) (_ : Fintype ι) (Γ : ι → Ω → Vec n →L[ℝ] Vec m)
+      (c : ι → Ω → Vec m),
+      IsAffinePerturbation P 𝓕 T gen gen L K (fun _ _ => 0) (fun _ _ => 0) (fun _ _ => 0) Γ c := by
+  classical
+  set bL := Module.finBasis ℝ (Vec n →L[ℝ] Vec m)
+  set bV := Module.finBasis ℝ (Vec m)
+  set K : ℝ := ∑ j, ‖bL j‖ with hK
+  have hK0 : 0 ≤ K := Finset.sum_nonneg fun j _ => norm_nonneg _
+  let Γ : (Fin (Module.finrank ℝ (Vec n →L[ℝ] Vec m)) ⊕ Fin (Module.finrank ℝ (Vec m)) ⊕ Unit) →
+      Ω → Vec n →L[ℝ] Vec m := fun k _ => Sum.elim (fun j => bL j) (fun _ => 0) k
+  let c : (Fin (Module.finrank ℝ (Vec n →L[ℝ] Vec m)) ⊕ Fin (Module.finrank ℝ (Vec m)) ⊕ Unit) →
+      Ω → Vec m := fun k ω =>
+    Sum.elim (fun _ => 0) (Sum.elim (fun j => bV j) fun _ => gen.g ω 0 (Measure.dirac 0)) k
+  refine ⟨K, _, inferInstance, Γ, c, ?_⟩
+  refine
+    { adapted := had
+      lipschitz := hlip
+      integrable := hint
+      meas_B := fun _ => stronglyMeasurable_const
+      meas_S := fun _ => stronglyMeasurable_const
+      meas_F := fun _ => stronglyMeasurable_const
+      meas_Γ := fun k => stronglyMeasurable_const
+      integrable_c := fun k => ?_
+      bound_B := fun _ _ => by simpa using hK0
+      bound_S := fun _ _ => by simpa using hK0
+      bound_F := fun _ _ => by simpa using hK0
+      bound_Γ := fun k _ => ?_
+      b_eq := ae_of_all _ fun _ _ _ _ => by simp
+      σ_eq := ae_of_all _ fun _ _ _ _ => by simp
+      f_eq := ae_of_all _ fun _ _ _ _ => by simp
+      g_eq := fun ν hν => ?_ }
+  · rcases k with j | j | j
+    · exact integrable_zero _ _ _
+    · exact integrable_const _
+    · exact hint.g.2.integrable one_le_two
+  · rcases k with j | j
+    · exact Finset.single_le_sum (f := fun j => ‖bL j‖) (fun j _ => norm_nonneg _)
+        (Finset.mem_univ j)
+    · simpa using hK0
+  · obtain ⟨Γν, cν, hΓν⟩ := hg ν hν
+    refine ⟨Sum.elim (fun j => bL.repr Γν j) (Sum.elim (fun j => bV.repr cν j) fun _ => 1), ?_⟩
+    filter_upwards [hΓν] with ω hω x
+    rw [hω]
+    have h1 : ∑ j, bL.repr Γν j • bL j = Γν := bL.sum_repr Γν
+    have h2 : ∑ j, bV.repr cν j • bV j = cν := bV.sum_repr cν
+    have h1' : Γν x = ∑ j, bL.repr Γν j • bL j x := by
+      conv_lhs => rw [← h1]
+      simp [ContinuousLinearMap.sum_apply]
+    simp only [Fintype.sum_sum_type, Fintype.univ_unit, Finset.sum_singleton, Sum.elim_inl,
+      Sum.elim_inr, Γ, c, ContinuousLinearMap.zero_apply, add_zero, zero_add, one_smul]
+    rw [h1', h2]
+
+end Instantiation
 
 end LiteralGeneral
 
 end MVFBSDE
+
+namespace MVFBSDE.Acceptance
+
+/-- The hypothesis of Proposition 2.4 read literally (`PaperSpec.moc_bwd_imp_literal`) fails at
+every `λ` for the generators of `LiteralGeneral.IsAffinePerturbation`: on every space and
+filtration with a family `N ↦ W^N` of driving martingales on `[0, T]`, for every grid `π_N`,
+every `G`, `β₁`, `β₂` and initial value, and every generator that differs from an adapted
+generator with (H.1)(2) and the part of (H.1)(3) on the coefficients by terms linear in the state
+with bounded random coefficients and whose terminal function is
+`g(ω, x, ν) = ∑ₖ κₖ(ν) (Γₖ(ω) x + cₖ(ω))`, some admissible sources make (2.3) on the grid values
+of `W^N` without a solution in the solution space of Definition 2.1 on `[0, T]`. -/
+theorem moc_bwd_imp_literal_hypothesis_affinePerturbation :
+    ∀ (n m d : ℕ), 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+    ∀ (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen gen₀ : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ L K : ℝ) (ι : Type) [Fintype ι]
+      (B : Ω → ℝ → Triple n m d →L[ℝ] Vec n) (S : Ω → ℝ → Triple n m d →L[ℝ] Mat n d)
+      (F : Ω → ℝ → Triple n m d →L[ℝ] Vec m) (Γ : ι → Ω → Vec n →L[ℝ] Vec m)
+      (c : ι → Ω → Vec m),
+    LiteralGeneral.IsAffinePerturbation P 𝓕 T gen gen₀ L K B S F Γ c →
+    ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+    ∀ N : ℕ, 1 ≤ N → ∀ lam : ℝ,
+      ¬ ∀ s : Sources Ω n m d N, s.Admissible P 𝓕 T N →
+        ∃ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d)
+          (M : ℝ → Ω → Vec m),
+          Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M ∧
+          SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N (W N))
+            (Bridges.literalTuple T N X Y Z M) := by
+  intro n m d hm hd T hT Ω m0 P _ 𝓕 ξ₀ gen gen₀ G β₁ β₂ L K ι _ B S F Γ c hcls W hW N hN lam
+  exact LiteralGeneral.not_forall_literal_solvable_affinePerturbation hT hm hd hN (hW N hN)
+    (hW _ (by omega)) G β₁ β₂ lam ξ₀ hcls
+
+/-- Proposition 2.4 read literally (`PaperSpec.moc_bwd_imp_literal`) for the generators of
+`LiteralGeneral.IsAffinePerturbation`: the statement with this hypothesis added holds, with
+`N₀ = 1`, because its hypothesis on `λ₀` never holds
+(`moc_bwd_imp_literal_hypothesis_affinePerturbation`). -/
+theorem moc_bwd_imp_literal_of_affinePerturbation :
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+  ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+  ∀ (𝓕 : Filtration ℝ m0) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+    AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
+    (∃ (gen₀ : Generator Ω n m d) (L₀ K : ℝ) (ι : Type) (_ : Fintype ι)
+      (B : Ω → ℝ → Triple n m d →L[ℝ] Vec n) (S : Ω → ℝ → Triple n m d →L[ℝ] Mat n d)
+      (F : Ω → ℝ → Triple n m d →L[ℝ] Vec m) (Γ : ι → Ω → Vec n →L[ℝ] Vec m)
+      (c : ι → Ω → Vec m), LiteralGeneral.IsAffinePerturbation P 𝓕 T gen gen₀ L₀ K B S F Γ c) →
+  ∀ W : ℕ → ℝ → Ω → Vec d, (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧
+  ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+  ∀ lam₀ ∈ Set.Ico (0 : ℝ) 1,
+    (∀ s : Sources Ω n m d N, s.Admissible P 𝓕 T N →
+      (∃ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M ∧
+        SolvesLambda P T N G β₁ β₂ lam₀ ξ₀ gen s (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M)) ∧
+      ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m)
+        (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d)
+        (M' : ℝ → Ω → Vec m),
+        Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+        SolvesLambda P T N G β₁ β₂ lam₀ ξ₀ gen s (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X Y Z M) →
+        Bridges.LiteralInSN P 𝓕 T N (W N) X' Y' Z' M' →
+        SolvesLambda P T N G β₁ β₂ lam₀ ξ₀ gen s (Bridges.gridValues T N (W N))
+          (Bridges.literalTuple T N X' Y' Z' M') →
+        (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M')) →
+  ∃ c₀ ∈ Set.Ioo (0 : ℝ) 1,
+  ∀ lam ∈ Set.Icc lam₀ (lam₀ + c₀) ∩ Set.Icc 0 1,
+  ∀ s : Sources Ω n m d N, s.Admissible P 𝓕 T N →
+    (∃ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m),
+      Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M ∧
+      SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N (W N))
+        (Bridges.literalTuple T N X Y Z M)) ∧
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d) (M : ℝ → Ω → Vec m)
+      (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d)
+      (M' : ℝ → Ω → Vec m),
+      Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M →
+      SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N (W N))
+        (Bridges.literalTuple T N X Y Z M) →
+      Bridges.LiteralInSN P 𝓕 T N (W N) X' Y' Z' M' →
+      SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s (Bridges.gridValues T N (W N))
+        (Bridges.literalTuple T N X' Y' Z' M') →
+      (Bridges.literalTuple T N X Y Z M).AEEq P (Bridges.literalTuple T N X' Y' Z' M') := by
+  intro n m d _ hm hd T hT Ω m0 P hP 𝓕 ξ₀ gen G α β₁ β₂ L _ hcls W hW
+  obtain ⟨gen₀, L₀, K, ι, _, B, S, F, Γ, c, hcls⟩ := hcls
+  refine ⟨1, le_rfl, fun N hN _ lam₀ _ hyp => ?_⟩
+  exact (moc_bwd_imp_literal_hypothesis_affinePerturbation n m d hm hd T hT Ω m0 P hP 𝓕 ξ₀ gen
+    gen₀ G β₁ β₂ L₀ K ι B S F Γ c hcls W hW N hN lam₀ fun s hs => (hyp s hs).1).elim
+
+end MVFBSDE.Acceptance
