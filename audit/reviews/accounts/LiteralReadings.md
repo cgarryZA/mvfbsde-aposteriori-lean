@@ -41,8 +41,7 @@ these six `*_literal` clauses follows from the corresponding "as printed" clause
 `LiteralInSN.inSN` and `IsContinuousDriver.isDrivingMartingale` (an implication I have not stated
 in Lean), and refuting it refutes the printed claim under every reading of these two points that
 I know, except one: a single driving process serving every grid. That reading has its own
-clauses, `*_single`, for five of the six (see "One driver for every grid" below); Corollary 2.2
-with one driver is open. `wp_bwd_imp_literal` is different: its existence half asks for a literal solution,
+clauses, `*_single`, for all six (see "One driver for every grid" below). `wp_bwd_imp_literal` is different: its existence half asks for a literal solution,
 which is more than a grid one, so it does not follow from `wp_bwd_imp`; its refutation shows that
 no grid solution exists, hence no literal one.
 
@@ -137,19 +136,26 @@ driver of every refutation and witness below
   as the sources vanish. No `*_single_adapted` clause is stated for Proposition 2.1: its
   correction `stab_exp_corrected` is not a literal clause.
 
+- **Corollary 2.2.** `uniqueness_bwd_imp_single` (`MVFBSDE/PaperSpec/Section2Single.lean`),
+  refuted in `MVFBSDEContinuous/Acceptance/UniquenessSingle.lean`. The sign-walk counterexample
+  does not carry over (no single process has `|ΔW_i| = √τ_p` on both `π_2` and `π_3`), so the
+  generator `meanGateGen` uses the law argument: with `n = m = d = 1`, `G = 1`, `α = 1`,
+  `β₁ = 1/4`, `β₂ = 0`, `L = 4`, it is `b = −y + c·𝔼_μ[y]`, `σ = −z + s·𝔼_μ[y]`, `f = 0`,
+  `g = x`, where at a grid time `j/p` of a prime grid `p ≥ 2^22` the field `s` is a multiple of
+  `1/(p ΔB)` where `|ΔB| ≥ 8/p` and `c` is a constant on the complement, an event of probability
+  at most `1/256`. Monotonicity holds in mean because the drift term acts only on that small
+  event. On every such grid the zero tuple and the deterministic tuple with `Y = 1` both solve
+  (2.1) from `0`. Correction: `uniqueness_bwd_imp_single_adapted`, the literal adapted theorem
+  applied to the constant family. Only the measurability in `ω` at each time that the statement
+  asks is proved of `meanGateGen`; its joint measurability in `(ω, t)` is not yet proved, so
+  unlike the other refutations this one is not yet shown to lie in the paper's class in that
+  respect.
+
 The witnesses `*_single_hypotheses` and `*_single_adapted_hypotheses` show the hypotheses hold
 together at these instances. None of these clauses has been reviewed.
 
 ### What is not covered
 
-- **Corollary 2.2 with a single driving process serving every grid.** The sign-walk
-  counterexample has deterministic solutions because the generator reads `ΔW_i = ±√τ_p` on the
-  prime grids. With `|c| ≤ 1` and the covariance condition this forces `|ΔW_i| = √τ_p` almost
-  surely, and no single process has this on both `π_2` and `π_3` (`W_1 − W_0` would lie in
-  `{0, ±√2}` and in `{±1/√3, ±√3}`; this argument is not in Lean). A refutation with one driver
-  needs two different literal solutions of (2.1) with the same initial value on arbitrarily fine
-  grids; I have no such pair, and no proof that none exists. No clause is stated: under that
-  reading the corollary as printed is neither proved nor refuted.
 - **Lemma 2.3 and Proposition 2.4 read literally.** On the Brownian filtration the literal
   reading makes Lemma 2.3 false (`linear_existence_grid_not_literal`,
   `MVFBSDEContinuous/Bridges/LiteralBrownian.lean`: with `η = (ΔB_{N-1})²`, `G = I_1`, any

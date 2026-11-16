@@ -72,6 +72,7 @@ import MVFBSDE.Examples.PartitionCoin
 import MVFBSDE.PaperSpec.NonUniform
 import MVFBSDE.Acceptance.NonUniform
 import MVFBSDE.PaperSpec.PrintedGaps
+import MVFBSDE.PaperSpec.Section2Single
 import MVFBSDE.Acceptance.LiteralCorrections
 
 /-!

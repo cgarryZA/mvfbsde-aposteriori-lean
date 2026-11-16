@@ -78,7 +78,7 @@ lemma gate_ball_le {p : ℝ} (hp : 4194304 ≤ p) :
     rw [div_pow, div_le_iff₀ (by positivity)]
     have e : 2 * π * (1 / p) * p ^ 2 = 2 * π * p := by field_simp
     rw [e]
-    nlinarith [Real.pi_gt_three]
+    nlinarith [Real.two_le_pi]
   have hs : 4096 / p ≤ √(2 * π * (1 / p)) := Real.le_sqrt_of_sq_le key
   have hspos : 0 < √(2 * π * (1 / p)) := lt_of_lt_of_le (by positivity) hs
   have h2 : 4096 ≤ p * √(2 * π * (1 / p)) := by
@@ -198,14 +198,15 @@ lemma integral_gateMass_le (q : ℕ × ℕ) : ∫ ω, S.gateMass q ω ∂P ≤ 1
     have hPU : P U ≤ ENNReal.ofReal (1 / 256) := by
       have h1 : P U = gaussianReal 0 ⟨((q.2 : ℝ) + 1) / q.1 - (q.2 : ℝ) / q.1, by linarith⟩
           (Set.Ioo (-(8 / (q.1 : ℝ))) (8 / q.1)) := by
-        rw [← hmap, Measure.map_apply (S.measurable_cellInc q) measurableSet_Ioo]
-        rfl
+        have hmap' : P.map (S.cellInc q) = gaussianReal 0
+            ⟨((q.2 : ℝ) + 1) / q.1 - (q.2 : ℝ) / q.1, by linarith⟩ := hmap
+        rw [← hmap', Measure.map_apply (S.measurable_cellInc q) measurableSet_Ioo]
       rw [h1]
       refine (gaussianReal_Ioo_le_of_density (var_ne_zero hst) _).trans ?_
       refine ENNReal.ofReal_le_ofReal ?_
       have hbig : (4194304 : ℝ) ≤ q.1 := by exact_mod_cast hq.2
       have := gate_ball_le hbig
-      simp only [NNReal.coe_mk, hvar]
+      simp only [hvar]
       exact this
     have hPU' : P.real U ≤ 1 / 256 := by
       rw [Measure.real]
@@ -230,7 +231,8 @@ def meanGateGen : Generator Ω 1 1 1 where
   f _ _ _ _ := 0
   g _ x _ := x
 
-lemma meanGateGen_isMeasurable (T : ℝ) : (S.meanGateGen).IsMeasurable T where
+lemma meanGateGen_isMeasurable (T : ℝ) :
+    (S.meanGateGen).IsMeasurable (m0 := ‹MeasurableSpace Ω›) T where
   b t _ μ _ := by
     change Measurable fun p : Ω × Triple 1 1 1 =>
       -p.2.y + S.gateMass (primeCell t) p.1 • ∫ θ', θ'.y ∂μ
@@ -282,7 +284,7 @@ lemma meanGateGen_monotone (T : ℝ) : MonotonicityH1 P T S.meanGateGen 1 1 (1 /
   constants := meanGate_monotonicityConstants
   coeff t _ X₁ X₂ Y₁ Y₂ Z₁ Z₂ hX₁ hX₂ hY₁ hY₂ hZ₁ hZ₂ := by
     simp only [meanGateGen, Triple.y_mk, Triple.z_mk, Matrix.transpose_one,
-      toEuclideanLin_one_apply, Mat.leftMul_one, neg_zero, add_zero, sub_self, inner_zero_left,
+      toEuclideanLin_one_apply, Mat.leftMul_one, neg_zero, add_zero, inner_zero_left,
       integral_zero, zero_mul, sub_zero]
     rw [integral_y_law hX₁ hY₁ hZ₁, integral_y_law hX₂ hY₂ hZ₂]
     set c : Ω → ℝ := S.gateMass (primeCell t) with hc
@@ -362,8 +364,11 @@ lemma meanGateGen_monotone (T : ℝ) : MonotonicityH1 P T S.meanGateGen 1 1 (1 /
       have h3 : ‖oneMat (s ω * u 0)‖ * ‖Z₁ ω - Z₂ ω‖ ≤ 1 / 2 * ‖u‖ * ‖Z₁ ω - Z₂ ω‖ :=
         mul_le_mul_of_nonneg_right h2 (norm_nonneg _)
       nlinarith [sq_nonneg (‖u‖ - ‖Z₁ ω - Z₂ ω‖), norm_nonneg u, norm_nonneg (Z₁ ω - Z₂ ω)]
-    have hIA := integral_mono iA ((iY.const_mul _).add (iC.const_mul _)) hA
-    have hIB := integral_mono iB ((iZ.const_mul _).add (integrable_const _)) hB
+    have hIA := integral_mono iA (g := fun ω => -(3 / 4) * ‖Y₁ ω - Y₂ ω‖ ^ 2 + 4 * ‖u‖ ^ 2 * c ω)
+      ((iY.const_mul _).add (iC.const_mul _)) hA
+    have hIB := integral_mono iB
+      (g := fun ω => -(3 / 4) * ‖Z₁ ω - Z₂ ω‖ ^ 2 + 1 / 4 * ‖u‖ ^ 2)
+      ((iZ.const_mul _).add (integrable_const _)) hB
     rw [integral_add (iY.const_mul _) (iC.const_mul _), integral_const_mul,
       integral_const_mul] at hIA
     rw [integral_add (iZ.const_mul _) (integrable_const _), integral_const_mul,
@@ -380,6 +385,368 @@ lemma meanGateGen_monotone (T : ℝ) : MonotonicityH1 P T S.meanGateGen 1 1 (1 /
     simp only [meanGateGen, toEuclideanLin_one_apply, real_inner_self_eq_norm_sq, one_mul,
       le_refl]
 
+/-- (H.1)(2) for `meanGateGen S` with `L = 4`. -/
+lemma meanGateGen_lipschitz (T : ℝ) : LipschitzH1 P T S.meanGateGen 4 where
+  nonneg := by norm_num
+  ae := Filter.Eventually.of_forall fun ω => by
+    have hW : ∀ {E : Type} [NormedAddCommGroup E] [MeasurableSpace E] (μ₁ μ₂ : Measure E),
+        0 ≤ (wasserstein2 μ₁ μ₂).toReal := fun _ _ => ENNReal.toReal_nonneg
+    refine ⟨fun t _ => ⟨fun θ₁ θ₂ μ₁ h₁ μ₂ h₂ => ?_, fun θ₁ θ₂ μ₁ h₁ μ₂ h₂ => ?_,
+      fun θ₁ θ₂ μ₁ _ μ₂ _ => ?_⟩, fun x₁ x₂ ν₁ _ ν₂ _ => ?_⟩
+    · have hm := norm_integral_sub_le_wasserstein2 h₁ h₂ Triple.yL Triple.norm_y_le
+      simp only [Triple.yL_apply] at hm
+      have hy := Triple.norm_y_le (θ₁ - θ₂)
+      have hw := hW μ₁ μ₂
+      have hc0 := S.gateMass_nonneg (primeCell t) ω
+      have hc4 := S.gateMass_le (primeCell t) ω
+      simp only [meanGateGen]
+      have e : -θ₁.y + S.gateMass (primeCell t) ω • ∫ θ', θ'.y ∂μ₁
+          - (-θ₂.y + S.gateMass (primeCell t) ω • ∫ θ', θ'.y ∂μ₂)
+          = -(θ₁ - θ₂).y
+            + S.gateMass (primeCell t) ω • (∫ θ', θ'.y ∂μ₁ - ∫ θ', θ'.y ∂μ₂) := by
+        rw [Triple.y_sub, smul_sub]; abel
+      rw [e]
+      have h1 : ‖-(θ₁ - θ₂).y
+          + S.gateMass (primeCell t) ω • (∫ θ', θ'.y ∂μ₁ - ∫ θ', θ'.y ∂μ₂)‖
+          ≤ ‖θ₁ - θ₂‖ + 4 * (wasserstein2 μ₁ μ₂).toReal := by
+        refine (norm_add_le _ _).trans ?_
+        rw [norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc0]
+        exact add_le_add hy (mul_le_mul hc4 hm (norm_nonneg _) (by norm_num))
+      nlinarith [norm_nonneg (θ₁ - θ₂)]
+    · have hm := norm_integral_sub_le_wasserstein2 h₁ h₂ Triple.yL Triple.norm_y_le
+      simp only [Triple.yL_apply] at hm
+      have hz := Triple.norm_z_le (θ₁ - θ₂)
+      have hw := hW μ₁ μ₂
+      have hs := S.abs_gateSlope_le (primeCell t) ω
+      simp only [meanGateGen]
+      set a := ∫ θ', θ'.y ∂μ₁ with ha
+      set b := ∫ θ', θ'.y ∂μ₂ with hb
+      have e : -θ₁.z + oneMat (S.gateSlope (primeCell t) ω * a 0)
+          - (-θ₂.z + oneMat (S.gateSlope (primeCell t) ω * b 0))
+          = -(θ₁ - θ₂).z + oneMat (S.gateSlope (primeCell t) ω * (a - b) 0) := by
+        rw [Triple.z_sub, PiLp.sub_apply, mul_sub, ← oneMat_sub_eq]; abel
+      rw [e]
+      have h1 : ‖oneMat (S.gateSlope (primeCell t) ω * (a - b) 0)‖
+          ≤ 1 / 2 * (wasserstein2 μ₁ μ₂).toReal := by
+        rw [norm_oneMat_eq, abs_mul, ← norm_vecOne_eq (a - b)]
+        exact mul_le_mul hs hm (norm_nonneg _) (by norm_num)
+      have h2 : ‖-(θ₁ - θ₂).z + oneMat (S.gateSlope (primeCell t) ω * (a - b) 0)‖
+          ≤ ‖θ₁ - θ₂‖ + 1 / 2 * (wasserstein2 μ₁ μ₂).toReal := by
+        refine (norm_add_le _ _).trans ?_
+        rw [norm_neg]
+        exact add_le_add hz h1
+      nlinarith [norm_nonneg (θ₁ - θ₂)]
+    · have hw := hW μ₁ μ₂
+      simp only [meanGateGen, sub_self, norm_zero]
+      positivity
+    · have hw := hW ν₁ ν₂
+      simp only [meanGateGen]
+      nlinarith [norm_nonneg (x₁ - x₂)]
+
+/-- (H.1)(3) for the coefficients of `meanGateGen S`: at `(0, δ₀)` they vanish. -/
+lemma meanGateGen_coeffIntegrability (𝓕 : Filtration ℝ ‹MeasurableSpace Ω›) (T : ℝ) :
+    CoeffIntegrability P 𝓕 T S.meanGateGen where
+  b _ _ := by
+    simpa [meanGateGen, integral_dirac] using (memL2At_zero (P := P) (m := 𝓕 _) (E := Vec 1))
+  σ _ _ := by
+    simpa [meanGateGen, integral_dirac, oneMat] using
+      (memL2At_zero (P := P) (m := 𝓕 _) (E := Mat 1 1))
+  f _ _ := memL2At_zero
+  g := memL2At_zero
+
+/-- `meanGateGen S` satisfies (H.1) with `ξ₀ = 0`, `G = 1`, `α = 1`, `β₁ = 1/4`, `β₂ = 0`,
+`L = 4`. -/
+theorem meanGateGen_assumptionH1 :
+    AssumptionH1 P S.filtration 1 0 S.meanGateGen 1 1 (1 / 4) 0 4 where
+  measurable := S.meanGateGen_isMeasurable 1
+  monotone := S.meanGateGen_monotone 1
+  lipschitz := S.meanGateGen_lipschitz 1
+  integrable := ⟨memL2At_zero, S.meanGateGen_coeffIntegrability _ 1⟩
+
+end BrownianSetting
+
+/-! ### The two solutions -/
+
+/-- The values `x_0 = 0`, `x_1 = -1/p` and `x_i = i/p` for `i ≥ 2`. -/
+def gateX (p i : ℕ) : ℝ := if i = 0 then 0 else if i = 1 then -(1 / p) else i / p
+
+/-- The deterministic tuple on `π_p` with `X_i = gateX p i`, `Y = 1`, `Z = 0`, `M = 0`. -/
+def gateTuple {Ω : Type*} (p : ℕ) : Tuple Ω 1 1 1 p where
+  X i _ := oneVec (gateX p i)
+  Y _ _ := oneVec 1
+  Z _ _ := 0
+  M _ _ := 0
+
+lemma gateTuple_inSN {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsFiniteMeasure P]
+    (𝓕 : Filtration ℝ ‹MeasurableSpace Ω›) (p : ℕ) (W : Fin (p + 1) → Ω → Vec 1) :
+    InSN P 𝓕 1 p W (gateTuple p) := by
+  have h0 := zero_inSN (n := 1) (m := 1) (d := 1) P 𝓕 1 p W
+  exact ⟨fun _ => memL2At_const _, fun _ => memL2At_const _, h0.Z, h0.M, h0.M_zero,
+    h0.martingale, h0.orthogonal⟩
+
+namespace BrownianSetting
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+variable (S : BrownianSetting P 1)
+
+/-- On `π_p`, `p ≥ 2^22` prime, at every grid time `c(t_i) τ_p + s(t_i) ΔB_i` is the increment
+of `gateX p`: `-τ_p` at `i = 0`, `3 τ_p` at `i = 1`, `τ_p` beyond. -/
+lemma gate_step {p : ℕ} (hp : p.Prime) (hbig : 4194304 ≤ p) (i : Fin p) (ω : Ω) :
+    stepSize 1 p * (-1 + S.gateMass (primeCell (gridTime 1 p i)) ω)
+      + S.gateSlope (primeCell (gridTime 1 p i)) ω *
+        (S.B (gridTime 1 p ((i : ℕ) + 1)) ω - S.B (gridTime 1 p i) ω)
+      = gateX p ((i : ℕ) + 1) - gateX p i := by
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  have hτ : stepSize 1 p = 1 / p := rfl
+  by_cases hi : (i : ℕ) = 0
+  · have hz : gridTime 1 p (i : ℕ) = 0 := by rw [hi]; simp [gridTime]
+    have hng : ¬ IsGateCell (0, 0) := fun h => not_isPrimeCell_zero h.1
+    rw [hz, primeCell_zero]
+    simp only [gateMass, gateSlope, hng, false_and, if_false, hi, gateX, hτ]
+    simp
+  · have hcell : IsPrimeCell (p, i) := ⟨hp, Nat.pos_of_ne_zero hi, i.isLt⟩
+    have hg : IsGateCell (p, i) := ⟨hcell, hbig⟩
+    rw [gridTime_one_eq_div, gridTime_one_eq_div, primeCell_div hcell]
+    have hΔ : S.cellInc (p, i) ω
+        = S.B (((i : ℕ) + 1 : ℕ) / (p : ℝ)) ω - S.B ((i : ℕ) / (p : ℝ)) ω := by
+      simp [cellInc]
+    simp only [gateMass, gateSlope, hg, true_and, ← hΔ]
+    set Δ := S.cellInc (p, i) ω
+    have hX : gateX p ((i : ℕ) + 1) - gateX p i = (gateWeight i - 1) / p := by
+      unfold gateX gateWeight
+      by_cases h1 : (i : ℕ) = 1
+      · simp only [h1]; norm_num; field_simp; ring
+      · have h2 : (i : ℕ) + 1 ≠ 1 := by omega
+        simp only [hi, h1, h2, if_false, Nat.add_eq_zero_iff, one_ne_zero, and_false]
+        push_cast
+        field_simp
+        ring
+    rw [hX, hτ]
+    split_ifs with h1 h2 h2
+    · exact absurd h2 (not_le.2 h1)
+    · field_simp; ring
+    · have hΔ0 : Δ ≠ 0 := by
+        intro h0
+        rw [h0, abs_zero] at h2
+        have : (0 : ℝ) < 8 / p := by positivity
+        linarith
+      field_simp
+      ring
+    · exact absurd (le_of_not_gt h1) h2
+
+/-- On `π_p`, `p ≥ 2^22` prime, `gateTuple p` solves (2.1) for `meanGateGen S` with the initial
+value `0` and the Brownian driver. -/
+lemma gateTuple_solvesScheme {p : ℕ} (hp : p.Prime) (hbig : 4194304 ≤ p) :
+    SolvesScheme P 1 p 0 S.meanGateGen (Bridges.gridValues 1 p S.W) (gateTuple p) where
+  forward i := ae_of_all _ fun ω => by
+    have hlaw : law P ((gateTuple p : Tuple Ω 1 1 1 p).Θ i)
+        = Measure.dirac (Triple.mk (oneVec (gateX p i)) (oneVec 1) 0) := by
+      rw [show (gateTuple p : Tuple Ω 1 1 1 p).Θ i
+          = fun _ => Triple.mk (oneVec (gateX p i)) (oneVec 1) 0 from rfl, law_const]
+    rw [hlaw]
+    have h := S.gate_step hp hbig i ω
+    ext k
+    fin_cases k
+    simp [meanGateGen, gateTuple, Tuple.Θ, integral_dirac, increment, Bridges.gridValues,
+      mulVec_oneMat, BrownianSetting.B] at h ⊢
+    linarith
+  backward i := ae_of_all _ fun ω => by
+    simp [meanGateGen, gateTuple, increment]
+  initial := ae_of_all _ fun ω => by
+    simp [gateTuple, gateX]
+  terminal := ae_of_all _ fun ω => by
+    have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
+    have hp1 : p ≠ 1 := hp.one_lt.ne'
+    simp [meanGateGen, gateTuple, gateX, hp.ne_zero, hp1, hp0]
+
+/-- The zero tuple solves (2.1) for `meanGateGen S` with the initial value `0`, whatever the
+driver: its law is `δ₀`, at which the mean terms vanish. -/
+lemma zero_solvesScheme_meanGate (N : ℕ) (W : Fin (N + 1) → Ω → Vec 1) :
+    SolvesScheme P 1 N 0 S.meanGateGen W 0 where
+  forward i := ae_of_all _ fun ω => by
+    have hlaw : law P ((0 : Tuple Ω 1 1 1 N).Θ i) = Measure.dirac 0 := by
+      rw [show (0 : Tuple Ω 1 1 1 N).Θ i = fun _ => (0 : Triple 1 1 1) from
+        funext fun _ => Acceptance.tripleMk_zero, law_const]
+    rw [hlaw]
+    have h0 : (0 : Tuple Ω 1 1 1 N).Θ i ω = 0 := Acceptance.tripleMk_zero
+    rw [h0]
+    simp [meanGateGen, integral_dirac, increment, oneMat]
+  backward i := ae_of_all _ fun ω => by simp [meanGateGen, increment]
+  initial := ae_of_all _ fun ω => rfl
+  terminal := ae_of_all _ fun ω => rfl
+
+end BrownianSetting
+
+namespace BrownianSetting
+
+section Refutation
+
+variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+variable (S : BrownianSetting P 1)
+
+open Bridges in
+/-- No threshold `N₀` makes the scheme (2.1) for `meanGateGen S`, driven by the Brownian motion,
+uniquely solvable among the literal members of `𝒮_N` for all `N ≥ N₀`: on a prime grid `π_p` with
+`p ≥ max(N₀, 2^22)` the step extensions of the zero tuple and of `gateTuple p` are literal
+solutions from `ξ₀ = 0` whose values `Y_0` are `0` and `1`. -/
+lemma meanGate_not_unique {N₀ : ℕ}
+    (hall : ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ s : Sources Ω 1 1 1 N, s.Admissible P S.filtration 1 N →
+      ∀ ξ₀ : Ω → Vec 1, MemL2At P (S.filtration 0) ξ₀ →
+      ∀ (X : ℝ → Ω → Vec 1) (Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1) (M : ℝ → Ω → Vec 1)
+        (X' : ℝ → Ω → Vec 1) (Y' : ℝ → Ω → Vec 1) (Z' : ℝ → Ω → Mat 1 1)
+        (M' : ℝ → Ω → Vec 1),
+        LiteralInSN P S.filtration 1 N S.W X Y Z M →
+        SolvesLambda P 1 N 1 (1 / 4) 0 lam ξ₀ S.meanGateGen s (gridValues 1 N S.W)
+          (literalTuple 1 N X Y Z M) →
+        LiteralInSN P S.filtration 1 N S.W X' Y' Z' M' →
+        SolvesLambda P 1 N 1 (1 / 4) 0 lam ξ₀ S.meanGateGen s (gridValues 1 N S.W)
+          (literalTuple 1 N X' Y' Z' M') →
+        (literalTuple 1 N X Y Z M).AEEq P (literalTuple 1 N X' Y' Z' M')) : False := by
+  obtain ⟨p, hp₀, hp⟩ := Nat.exists_infinite_primes (N₀ + 4194304)
+  have hp1 : 1 ≤ p := hp.one_lt.le
+  obtain ⟨h0, e0⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hp1
+    (zero_inSN P S.filtration 1 p (S.gridW 1 p)) rfl S.W
+  obtain ⟨h1, e1⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hp1
+    (gateTuple_inSN P S.filtration p (S.gridW 1 p)) rfl S.W
+  have key := hall p hp1 (by omega) 1 ⟨zero_le_one, le_rfl⟩ 0
+    (Sources.zero_admissible _ _ _ _) 0 memL2At_zero _ _ _ _ _ _ _ _ h0
+    (by rw [e0]; exact solvesLambda_one_of_solvesScheme 1 _ _ (S.zero_solvesScheme_meanGate p _))
+    h1
+    (by rw [e1]; exact solvesLambda_one_of_solvesScheme 1 _ _
+          (S.gateTuple_solvesScheme hp (by omega)))
+  rw [e0, e1] at key
+  obtain ⟨ω, hω⟩ := (key.2.1 0).exists
+  have h := congrArg (fun v : Vec 1 => v 0) hω
+  simp [gateTuple] at h
+
+end Refutation
+
 end BrownianSetting
 
 end MVFBSDE
+
+namespace MVFBSDE.Acceptance
+
+open Bridges
+
+/-- Corollary 2.2 of arXiv v3 (Corollary 2.5 of the journal version) as printed, read literally
+with one driver, fails on the completed Wiener space with its augmented filtration: for
+`meanGateGen S` and the Brownian driver, on every prime grid `π_p` with `p ≥ 2^22`, the scheme
+(2.1) with the initial value `0` has the zero solution and the step extension of
+`gateTuple p`, both in the literal `𝒮_p`, whose values at `t_0` differ. -/
+theorem uniqueness_bwd_imp_single_admissible : ¬ PaperSpec.uniqueness_bwd_imp_single := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨N₀, -, hall⟩ := h 1 1 1 one_pos one_pos one_pos 1 one_pos Ω _ P inferInstance
+    S.filtration S.meanGateGen 1 1 (1 / 4) 0 4 (S.meanGateGen_isMeasurable 1)
+    (S.meanGateGen_monotone 1) (S.meanGateGen_lipschitz 1)
+    (S.meanGateGen_coeffIntegrability _ 1) S.W fun N _ => S.isContinuousDriver_W one_pos N
+  exact S.meanGate_not_unique hall
+
+/-- The generator `meanGateGen S` is not adapted: with adapted coefficients, Corollary 2.2 read
+literally holds (`uniqueness_bwd_imp_literal_adapted`, here for the constant family of
+Brownian drivers), and `meanGateGen S` violates its conclusion. -/
+theorem not_meanGateGen_isAdapted {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] (S : BrownianSetting P 1) :
+    ¬ S.meanGateGen.IsAdapted S.filtration 1 := by
+  intro had
+  obtain ⟨N₀, -, hall⟩ := uniqueness_bwd_imp_literal_adapted 1 1 1 one_pos one_pos one_pos 1
+    one_pos Ω _ P inferInstance S.filtration S.meanGateGen 1 1 (1 / 4) 0 4
+    (S.meanGateGen_isMeasurable 1) (S.meanGateGen_monotone 1) (S.meanGateGen_lipschitz 1)
+    (S.meanGateGen_coeffIntegrability _ 1) had (fun _ => S.W)
+    fun N _ => S.isContinuousDriver_W one_pos N
+  exact S.meanGate_not_unique hall
+
+/-- The hypotheses of Corollary 2.2 read literally with one driver, `uniqueness_bwd_imp_single`,
+hold together on the completed Wiener space: `meanGateGen S` satisfies (H.1) with the initial
+value `0` and is not adapted; the Brownian motion is a driver on `[0, 1]` for every grid; and on
+every prime grid `π_p` with `p ≥ 2^22`, so beyond every threshold, at `λ = 1` with zero sources,
+the step extensions of the zero tuple and of `gateTuple p` are literal solutions of (2.3) from
+`ξ₀ = 0`, and the two tuples differ. -/
+theorem uniqueness_bwd_imp_single_hypotheses :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      AssumptionH1 P S.filtration 1 0 S.meanGateGen 1 1 (1 / 4) 0 4 ∧
+      ¬ S.meanGateGen.IsAdapted S.filtration 1 ∧
+      (∀ N : ℕ, 1 ≤ N → IsContinuousDriver P S.filtration 1 N S.W) ∧
+      ∀ p : ℕ, p.Prime → 4194304 ≤ p →
+        (LiteralInSN P S.filtration 1 p S.W
+          (stepExtension 1 p (0 : Tuple Ω 1 1 1 p).X)
+          (stepExtension 1 p (0 : Tuple Ω 1 1 1 p).Y)
+          (stepExtension 1 p (Fin.snoc (0 : Tuple Ω 1 1 1 p).Z 0))
+          (stepExtension 1 p (0 : Tuple Ω 1 1 1 p).M) ∧
+        SolvesLambda P 1 p 1 (1 / 4) 0 1 0 S.meanGateGen 0 (gridValues 1 p S.W)
+          (0 : Tuple Ω 1 1 1 p)) ∧
+        (LiteralInSN P S.filtration 1 p S.W
+          (stepExtension 1 p (gateTuple p : Tuple Ω 1 1 1 p).X)
+          (stepExtension 1 p (gateTuple p : Tuple Ω 1 1 1 p).Y)
+          (stepExtension 1 p (Fin.snoc (gateTuple p : Tuple Ω 1 1 1 p).Z 0))
+          (stepExtension 1 p (gateTuple p : Tuple Ω 1 1 1 p).M) ∧
+        SolvesLambda P 1 p 1 (1 / 4) 0 1 0 S.meanGateGen 0 (gridValues 1 p S.W)
+          (gateTuple p)) ∧
+        ¬ (0 : Tuple Ω 1 1 1 p).AEEq P (gateTuple p) := by
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  refine ⟨Ω, _, P, inferInstance, S, S.meanGateGen_assumptionH1, not_meanGateGen_isAdapted S,
+    fun N _ => S.isContinuousDriver_W one_pos N, fun p hp hbig => ?_⟩
+  have hp1 : 1 ≤ p := hp.one_lt.le
+  obtain ⟨h0, -⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hp1
+    (zero_inSN P S.filtration 1 p (S.gridW 1 p)) rfl S.W
+  obtain ⟨h1, -⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hp1
+    (gateTuple_inSN P S.filtration p (S.gridW 1 p)) rfl S.W
+  refine ⟨⟨h0, solvesLambda_one_of_solvesScheme 1 _ _ (S.zero_solvesScheme_meanGate p _)⟩,
+    ⟨h1, solvesLambda_one_of_solvesScheme 1 _ _ (S.gateTuple_solvesScheme hp hbig)⟩, ?_⟩
+  intro hae
+  obtain ⟨ω, hω⟩ := (hae.2.1 0).exists
+  have h := congrArg (fun v : Vec 1 => v 0) hω
+  simp [gateTuple] at h
+
+/-- Corollary 2.2 with adapted coefficients, read literally with one driver: the constant family
+of `uniqueness_bwd_imp_literal_adapted`. -/
+theorem uniqueness_bwd_imp_single_adapted : PaperSpec.uniqueness_bwd_imp_single_adapted := by
+  intro n m d hn hm hd T hT Ω m0 P hP 𝓕 gen G α β₁ β₂ L hmeas hmono hlip hci had W hW
+  exact uniqueness_bwd_imp_literal_adapted n m d hn hm hd T hT Ω m0 P hP 𝓕 gen G α β₁ β₂ L
+    hmeas hmono hlip hci had (fun _ => W) hW
+
+/-- The hypotheses of Corollary 2.2 read literally with one driver and adapted coefficients,
+`uniqueness_bwd_imp_single_adapted`, hold together on the completed Wiener space:
+`cGrowthGenerator 0` satisfies the parts of (H.1) the corollary asks and is adapted; the
+Brownian motion is a driver on `[0, 1]` for every grid; on every grid, at `λ₀ = 1` with zero
+sources and the initial value `1`, the step extension of `unitTuple N` is a literal solution of
+(2.3). -/
+theorem uniqueness_bwd_imp_single_adapted_hypotheses :
+    ∃ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      (cGrowthGenerator (Ω := Ω) fun _ _ => 0).IsMeasurable (m0 := m0) 1 ∧
+      MonotonicityH1 P 1 (cGrowthGenerator fun _ _ => 0) 1 1 0 (3 / 4) ∧
+      LipschitzH1 P 1 (cGrowthGenerator fun _ _ => 0) 2 ∧
+      CoeffIntegrability P S.filtration 1 (cGrowthGenerator fun _ _ => 0) ∧
+      (cGrowthGenerator (Ω := Ω) fun _ _ => 0).IsAdapted S.filtration 1 ∧
+      (∀ N : ℕ, 1 ≤ N → IsContinuousDriver P S.filtration 1 N S.W) ∧
+      ∀ N : ℕ, 1 ≤ N →
+        (0 : Sources Ω 1 1 1 N).Admissible P S.filtration 1 N ∧
+        MemL2At P (S.filtration 0) unitInit ∧
+        LiteralInSN P S.filtration 1 N S.W
+          (stepExtension 1 N (unitTuple N : Tuple Ω 1 1 1 N).X)
+          (stepExtension 1 N (unitTuple N : Tuple Ω 1 1 1 N).Y)
+          (stepExtension 1 N (Fin.snoc (unitTuple N : Tuple Ω 1 1 1 N).Z 0))
+          (stepExtension 1 N (unitTuple N : Tuple Ω 1 1 1 N).M) ∧
+        SolvesLambda P 1 N 1 0 (3 / 4) 1 unitInit (cGrowthGenerator fun _ _ => 0) 0
+          (gridValues 1 N S.W)
+          (literalTuple 1 N (stepExtension 1 N (unitTuple N : Tuple Ω 1 1 1 N).X)
+            (stepExtension 1 N (unitTuple N : Tuple Ω 1 1 1 N).Y)
+            (stepExtension 1 N (Fin.snoc (unitTuple N : Tuple Ω 1 1 1 N).Z 0))
+            (stepExtension 1 N (unitTuple N : Tuple Ω 1 1 1 N).M)) := by
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  have H := cGrowthGenerator_assumptionH1 (c := fun (_ : Ω) (_ : ℝ) => (0 : ℝ))
+    (fun _ => measurable_const) (fun _ _ => by simp) P S.filtration 1
+  refine ⟨Ω, _, P, inferInstance, S, H.measurable, H.monotone, H.lipschitz, H.integrable.coeff,
+    cGrowthGenerator_zero_isAdapted _ 1, fun N _ => S.isContinuousDriver_W one_pos N,
+    fun N hN => ?_⟩
+  obtain ⟨h1, e1⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hN
+    (unitTuple_inSN P S.filtration N (S.gridW 1 N)) rfl S.W
+  refine ⟨Sources.zero_admissible _ _ _ _, memL2At_const _, h1, ?_⟩
+  rw [e1]
+  exact solvesLambda_one_of_solvesScheme 1 0 (3 / 4) (unitTuple_solvesScheme P _)
+
+end MVFBSDE.Acceptance

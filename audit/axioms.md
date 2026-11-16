@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `60335c913af4577129322b34bc64ca3933b27534` (with uncommitted changes to Lean inputs)
+- Commit: `b1805e060f27b7d3f42b6147ab24b1829459009e` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 201 rows (61 accept, 43 refute, 97 witness), 193 distinct declarations; 193 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 205 rows (62 accept, 44 refute, 99 witness), 197 distinct declarations; 197 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -56,6 +56,10 @@ says.
 | `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.uniqueness_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:uniqueness_bwd_imp` | as printed, read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:uniqueness_bwd_imp` | as printed, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients, read literally (one driver on [0, T]) | accept | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lem:linear_existence` | as printed | accept | `MVFBSDE.Acceptance.linear_existence` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lem:linear_existence` | as printed | witness | `MVFBSDE.Acceptance.linear_existence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.moc_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
