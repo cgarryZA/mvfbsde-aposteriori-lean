@@ -81,6 +81,8 @@ import MVFBSDEContinuous.Examples.GatedGrowth
 import MVFBSDEContinuous.Acceptance.Proposition41Printed
 import MVFBSDEContinuous.Examples.DriftClip
 import MVFBSDEContinuous.Acceptance.LemmaA3Printed
+import MVFBSDEContinuous.PaperSpec.AppendixA3Literal
+import MVFBSDEContinuous.Acceptance.LemmaA3Literal
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

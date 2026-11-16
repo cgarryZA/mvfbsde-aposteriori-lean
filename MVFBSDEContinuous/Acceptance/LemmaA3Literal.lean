@@ -18,8 +18,8 @@ adapted coefficients it holds (`a_prior_time_error_literal_adapted`).
 
 For a level `K ≥ 1` and `N = 64^K` the generator is `meanClipGen S K` in dimension one:
 `b = -y`, `σ = -z + c(ω, t) κ(𝔼_μ[y])`, `f = 0`, `g(x, ν) = 𝔼_ν[x]`, with `c` the field of level
-`K` alone and `κ` the clip to `[-1, 1]`. The coefficients see the backward component through
-its mean only, and the forward component only through the terminal mean.
+`K` alone and `κ` the clip to `[-1, 1]`. The driver and the terminal function see the forward
+component only through its mean, so the backward equation of the scheme has deterministic data.
 
 * (H.1) holds with `ξ₀ = 0`, `G = 1`, `α = 0`, `β₁ = 1/2`, `β₂ = 0`, `L = 1`, and (H.2) with the
   modulus `levelModulus`; the zero triple solves (1.1), so `R_π = 0`.

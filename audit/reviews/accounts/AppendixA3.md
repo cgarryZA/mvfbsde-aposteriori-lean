@@ -51,7 +51,16 @@ by term.
   which the order of the lemma's quantifiers allows; and the scheme solution has a nonzero grid
   martingale `M`. On the Brownian filtration a square-integrable martingale in continuous time
   that is strongly orthogonal to `W` is constant, so this refutation does not cover the reading
-  of `𝒮_N` with a martingale on `[0, T]`.
+  of `𝒮_N` with a martingale on `[0, T]`. That reading has its own clause,
+  `a_prior_time_error_literal` (`PaperSpec/AppendixA3Literal.lean`: the scheme solution is the
+  grid tuple of a `LiteralInSN` member for the Brownian motion, nothing else changed), refuted
+  in `Acceptance/LemmaA3Literal.lean` with a scheme solution whose `M` is `0`: the per-grid
+  generator `meanClipGen S K` has `b = −y`, `σ = −z + c·κ(𝔼_μ[y])`, `f = 0`, `g = 𝔼_ν[x]`, so
+  the backward equation has deterministic data and the anticipating part of `X` is never
+  absorbed by `M`; the zero triple solves (1.1), and on `π_{64^K}` the scheme has the solution
+  `X_i = −y* t_i − S_i`, `Y = y* = −𝔼S_N/2`, `Z = 0`. The generator is jointly measurable and
+  not adapted (`lemmaA3_literal_setting`). Correction: `a_prior_time_error_literal_adapted`.
+  Not reviewed.
 
 **The witness.** `a_prior_time_error_adapted_hypotheses` (and `a_prior_time_error_hypotheses`)
 is the instance of Proposition 4.1's witnesses: a complete space, a Brownian setting in dimension

@@ -11200,6 +11200,19 @@
      "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses"
+    },
+    {
+     "name": "as printed, read literally (scheme solution on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_literal",
+     "refute": "MVFBSDE.Acceptance.a_prior_time_error_literal_admissible",
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, read literally (scheme solution on [0, T])",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_literal_adapted",
+     "corrects": "as printed, read literally (scheme solution on [0, T])",
+     "accept": "MVFBSDE.Acceptance.a_prior_time_error_literal_adapted",
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_adapted_hypotheses"
     }
    ]
   },
