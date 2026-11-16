@@ -24,15 +24,16 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 
 ## Current state (16 November 2026)
 
-`machinechecked check` on `main` on 16 November: 18 claims "formal: accepted", 22 "refuted as
+`machinechecked check` on `main` on 16 November: 18 claims "formal: accepted", 21 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
-2 "refuted as printed", 3 "formal: proved, review pending" (two of them the claims of Remark 4.1,
+2 "refuted as printed", 1 "formal: open; some clauses proved" (the rate comparison (5.5), whose
+refutations are recorded as outside the parameter rule (5.7)), 3 "formal: proved, review pending" (two of them the claims of Remark 4.1,
 accepted until their finite-horizon clauses were added without a review); every clause has a proof or a refutation under its recorded reading (the README says which
 readings; open readings outside the inventory are listed there); 39 definitions "definition: reviewed", 1 "review pending", 16
 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
-`audit/reviews/proof-steps/`). 545 obligations: 481 definitions and 64 propositions without a
+`audit/reviews/proof-steps/`). 570 obligations: 501 definitions and 69 propositions without a
 current review (the clauses of the one-driver reading, of the printed nonuniform statements and
-of the finite horizon added 344). The README
+of the finite horizon and of the readings added on 16 November account for the rise from 201). The README
 has the table.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;

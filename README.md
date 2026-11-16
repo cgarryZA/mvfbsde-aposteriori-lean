@@ -21,10 +21,11 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
 | formal: accepted | 18 |
-| refuted as printed; corrected statement proved | 22 |
+| refuted as printed; corrected statement proved | 21 |
 | a printed variant refuted; corrected statement proved | 1 |
 | refuted as printed | 2 |
 | formal: proved, review pending | 3 |
+| formal: open; some clauses proved | 1 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
 | definition: not yet stated | 16 |
@@ -61,6 +62,8 @@ check` prints it):
   (`lq_true_error_output_ae`). All three let `K`, `Λ`, `P` be chosen freely and keep `K = 3`.
   With the paper's parameter rule (5.7), where `K` and `Λ` grow with `N`, simulations suggest
   the comparison holds (`audit/verify/rate55/`); that reading is neither proved nor refuted,
+  so the three refutations are recorded as outside the rule (5.7) and the claim reads "formal:
+  open; some clauses proved",
   nor are the readings in expectation or with high probability. Nothing here says anything
   about the reported experiments.
 
