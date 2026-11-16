@@ -117,9 +117,13 @@ has the table.
    in the law, which is derived from adaptedness at fixed laws and the Lipschitz condition
    (`Bridges/LawMeasurability.lean`, 16 November, by a countable approximation of `𝒫₂` in `W₂`
    with measurable indices). So the transfer's one hypothesis beyond the corrected statements
-   is joint measurability of `σ` with `𝒫₂` carrying the evaluation σ-algebra; that this is the
-   Borel σ-algebra of `W₂`, as the paper would have it, is true and not formalised (`W₂` has no
-   triangle inequality in the repository yet). It is needed because `SolvesMVFBSDE` asks the
+   is joint measurability of `σ`, and it may be taken with `𝒫₂` carrying the Borel σ-algebra
+   of `W₂`, the paper's printed measurability (`Bridges/WassersteinBorel.lean`, 16 November:
+   symmetry and the triangle inequality of `W₂` by gluing, and every `W₂`-open set of `𝒫₂` is
+   measurable for the evaluation σ-algebra;
+   `time_error_adapted.of_solvesMVFBSDEM2_isJointlyMeasurableLawσW2`). The hypothesis uses the
+   product of the Borel σ-algebras, which is the Borel σ-algebra of the product by
+   separability; that last identification is not formalised. It is needed because `SolvesMVFBSDE` asks the
    diffusion along the solution to be progressive at every point; stating Section 4 for
    `SolvesMVFBSDEM2` would remove it and is not done; Section 4 with adapted coefficients on a finite horizon, without an extension on the
    same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; clauses of the inventory
