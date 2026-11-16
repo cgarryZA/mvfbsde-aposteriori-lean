@@ -297,3 +297,5 @@ Each agent's feedback file is deleted once all its items are recorded here; git 
 - llm_claude-auditor-af.md, "Show the source lines around a passage, with comment lines marked" → skipped: duplicate of #620 (related #590)
 - llm_claude-auditor-af.md, "For a definition unit, list where its arguments' side conditions will come from" → commented on #692 (related #662, #689)
 - session of 14 November, "Linking a reviewed definition from a second entry voids its review without warning" → created #742 (related #736, #597, #616)
+- session of 16 November, "Numerical check of a monotonicity bound beside a refutation" → skipped: duplicate of #601 and its comments
+- session of 16 November, "Show that one hypothesis is strictly weaker than another by a witness" → skipped: covered by #716 and its comment
