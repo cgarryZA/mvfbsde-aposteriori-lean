@@ -176,6 +176,15 @@ together at these instances. None of these clauses has been reviewed.
   whose terminal function is affine in the state (randomness only in the additive term
   `g(ω, 0, δ₀)`), the hypothesis fails at every `λ`, so the clause holds vacuously
   (`moc_bwd_imp_literal_hypothesis_affine`, `moc_bwd_imp_literal_of_affine`; the class contains
-  `terminalGenerator S 1`, `moc_bwd_imp_literal_of_affine_hypotheses`). Outside that class
-  (non-adapted `b, σ, f`, or `g` not affine in `x`) the clause is neither proved nor refuted. No
-  inventory clause is added for it.
+  `terminalGenerator S 1`, `moc_bwd_imp_literal_of_affine_hypotheses`). A larger class is settled the same way
+  (`MVFBSDEContinuous/Acceptance/PrintedGapsGeneral.lean`, `IsAffinePerturbation`): `b, σ, f`
+  are those of an adapted generator plus bounded random linear maps of the state that need not
+  be adapted, and for each law `g` is a finite combination of random affine maps of `x`
+  (`moc_bwd_imp_literal_hypothesis_affinePerturbation`,
+  `moc_bwd_imp_literal_of_affinePerturbation`; it contains the first class,
+  `isAffinePerturbation_of_affine`). The argument needs the part of the last martingale
+  increment that does not come from the source to be bilinear in data known at `t_{N−1}` and a
+  fixed random vector of finite dimension. Outside the class the clause is neither proved nor
+  refuted: `g` nonlinear in `x` (even deterministic), a nonlinear non-adapted dependence of
+  `b, σ, f` on the state, or a random dependence on the law of infinite rank. No inventory
+  clause is added for it.

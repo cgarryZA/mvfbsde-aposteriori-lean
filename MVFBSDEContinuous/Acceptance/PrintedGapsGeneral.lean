@@ -9,7 +9,31 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 /-!
 # Proposition 2.4 read literally at `λ₀ > 0`: affine perturbations of adapted generators
 
-PLACEHOLDER
+Proposition 2.4 of arXiv v3 (Proposition 2.7 of the journal version) read literally,
+`PaperSpec.moc_bwd_imp_literal`, has a hypothesis that fails at `λ₀ = 0` for every generator
+(`Acceptance.moc_bwd_imp_literal_hypothesis_zero`) and at every `λ₀` for adapted generators whose
+terminal function is affine in the state with deterministic coefficients
+(`Acceptance.moc_bwd_imp_literal_hypothesis_affine`). This file shows that it fails at every `λ₀`
+for the generators of `LiteralGeneral.IsAffinePerturbation`: an adapted generator with (H.1)(2)
+and the part of (H.1)(3) on the coefficients, plus terms `B θ`, `S θ`, `F θ` in `b`, `σ`, `f`
+linear in the state with bounded random coefficients that need not be adapted, with a terminal
+function `g(ω, x, ν) = ∑ₖ κₖ(ν) (Γₖ(ω) x + cₖ(ω))` for a fixed finite family of random `Γₖ`,
+`cₖ`. The class contains the adapted generators with affine terminal function
+(`LiteralGeneral.isAffinePerturbation_of_affine`). For such generators the proposition read
+literally holds, its hypothesis being void (`Acceptance.moc_bwd_imp_literal_of_affinePerturbation`).
+Generators whose terminal function is not affine in the state, or whose coefficients depend on the
+state through non-adapted terms that are not linear, or on the law through random terms of
+infinite rank, are not covered here.
+
+* `LiteralGeneral.false_of_forall_rep`: for a process `U` with values in a space of dimension
+  `r` and a driver for the grid `π_{(r+2)N}`, not every `ζ ∈ L²(𝓕_T)` has `𝔼[ζ | 𝓕_t]` affine in
+  `U_t - U_{t_{N-1}}` on the last cell, with coefficients that do not depend on `t`.
+* `LiteralGeneral.false_of_lastCell`: no fixed integrable `r` makes the last increment of a
+  martingale constant on the last cell equal to `ζ e_o + C + α(r)`, with `C`, `α` measurable at
+  the start of the cell, for every `ζ ∈ L²(𝓕_T)`.
+* `LiteralGeneral.lastCell_affinePerturbation`: for the generators of the class, a literal
+  solution for the terminal source `ζ e_o` has such an increment, with
+  `r = LiteralGeneral.lastNoise …`, which depends on neither `ζ` nor the solution.
 -/
 
 set_option synthInstance.maxHeartbeats 400000
@@ -730,7 +754,8 @@ theorem isAffinePerturbation_of_affine {T L : ℝ} {gen : Generator Ω n m d}
   · rcases k with j | j
     · exact Finset.single_le_sum (f := fun j => ‖bL j‖) (fun j _ => norm_nonneg _)
         (Finset.mem_univ j)
-    · simpa using hK0
+    · show ‖(0 : Vec n →L[ℝ] Vec m)‖ ≤ K
+      simpa using hK0
   · obtain ⟨Γν, cν, hΓν⟩ := hg ν hν
     refine ⟨Sum.elim (fun j => bL.repr Γν j) (Sum.elim (fun j => bV.repr cν j) fun _ => 1), ?_⟩
     filter_upwards [hΓν] with ω hω x
@@ -738,11 +763,12 @@ theorem isAffinePerturbation_of_affine {T L : ℝ} {gen : Generator Ω n m d}
     have h1 : ∑ j, bL.repr Γν j • bL j = Γν := bL.sum_repr Γν
     have h2 : ∑ j, bV.repr cν j • bV j = cν := bV.sum_repr cν
     have h1' : Γν x = ∑ j, bL.repr Γν j • bL j x := by
-      conv_lhs => rw [← h1]
-      simp [ContinuousLinearMap.sum_apply]
+      have := congrArg (fun f : Vec n →L[ℝ] Vec m => f x) h1
+      simp only [sum_apply, smul_apply] at this
+      exact this.symm
     simp only [Fintype.sum_sum_type, Fintype.univ_unit, Finset.sum_singleton, Sum.elim_inl,
-      Sum.elim_inr, Γ, c, ContinuousLinearMap.zero_apply, add_zero, zero_add, one_smul]
-    rw [h1', h2]
+      Sum.elim_inr, Γ, c, zero_apply, add_zero, zero_add, one_smul]
+    rw [h1', h2, add_assoc]
 
 end Instantiation
 

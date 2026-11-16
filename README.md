@@ -56,7 +56,8 @@ check` prints it):
   and neither says anything about the reported experiments.
 
 Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
-space in continuous time, outside adapted generators with an affine terminal function; and
+space in continuous time, outside a class of generators that are affine perturbations of an
+adapted one (`audit/reviews/accounts/LiteralReadings.md`); and
 Proposition 2.4 with the threshold inherited from Proposition 2.1 (issue #19). The last two settled (14 November, issue
 #15) bound exact solutions of the scheme only. Proposition 4.1 is refuted as printed with a
 generator whose anticipating term is switched on by the Euler error of a deterministic drift, on
