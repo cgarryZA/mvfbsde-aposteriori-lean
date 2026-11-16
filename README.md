@@ -53,13 +53,16 @@ check` prints it):
   in dimension two (the scalar example is proved), (H.1) for the first example at `c_g = 0`
   (proved for `c_g > 0`), the mean formula where its expression is undefined for `c_g < 0`
   (proved for `c_g ≥ 0`).
-- *The rate comparison (5.5).* Refuted for approximations of the displayed form (5.3), with
-  weights that are not an output of the algorithm, and for outputs of the Picard iteration on
-  one realisation of the samples, of probability zero, with one sample and coefficients on the
-  unsampled bins that the least-squares loss leaves free. Neither settles the comparison for
-  almost every realisation, in expectation or with high probability, nor for a solver that
-  selects among minimisers (the minimum-norm one, say), and neither says anything about the
-  reported experiments.
+- *The rate comparison (5.5).* Refuted in three readings, each wider than the algorithm the
+  paper runs: for approximations of the displayed form (5.3), with weights that are not an
+  output; for outputs of the Picard iteration on one realisation of the samples; and for
+  outputs on an open set of realisations of Gaussian samples, whatever minimisers the
+  regression selects, which refutes the almost-sure reading with one constant
+  (`lq_true_error_output_ae`). All three let `K`, `Λ`, `P` be chosen freely and keep `K = 3`.
+  With the paper's parameter rule (5.7), where `K` and `Λ` grow with `N`, simulations suggest
+  the comparison holds (`audit/verify/rate55/`); that reading is neither proved nor refuted,
+  nor are the readings in expectation or with high probability. Nothing here says anything
+  about the reported experiments.
 
 Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
 space in continuous time, outside a class of generators that are affine perturbations of an

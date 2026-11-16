@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `9a96877246c009127b281d6d18c0c4b2a416c4da` (with uncommitted changes to Lean inputs)
+- Commit: `b7fe196516936da17416c89947b8ee7a2784563e` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 231 rows (75 accept, 44 refute, 112 witness), 223 distinct declarations; 223 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 239 rows (77 accept, 47 refute, 115 witness), 231 distinct declarations; 231 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -66,6 +66,8 @@ says.
 | `RSZ:prop:moc_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.moc_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with adapted coefficients, N_0 the threshold of Proposition 2.1 | accept | `MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with adapted coefficients, N_0 the threshold of Proposition 2.1 | witness | `MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants | refute | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients | accept | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -214,6 +216,8 @@ says.
 | `RSZ:sec5.1:Z-formula` | as printed | accept | `MVFBSDE.Acceptance.lq_Z` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:Z-formula` | as printed | witness | `MVFBSDE.Acceptance.lq_Z_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | as printed | refute | `MVFBSDE.Acceptance.lq_true_error_bounded_proper` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (every realisation of the samples) | refute | `MVFBSDE.Acceptance.lq_true_error_output_false` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (almost every realisation of Gaussian samples, some choice of minimisers, one constant) | refute | `MVFBSDE.Acceptance.lq_true_error_output_ae_false` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | corrected remainder, c_g >= 0 | accept | `MVFBSDE.Acceptance.lq_true_error_relative` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | corrected remainder, c_g >= 0 | witness | `MVFBSDE.Acceptance.lq_true_error_relative_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:euler-milstein` | statement | accept | `MVFBSDE.Acceptance.lq_euler_milstein` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -245,3 +249,7 @@ says.
 | `RSZ:lemma:a_prior_time_error` | as printed | witness | `MVFBSDE.Acceptance.a_prior_time_error_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | as printed, read literally (scheme solution on [0, T]) | refute | `MVFBSDE.Acceptance.a_prior_time_error_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | as printed, read literally (scheme solution on [0, T]) | witness | `MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | with adapted coefficients, read literally (scheme solution on [0, T]) | accept | `MVFBSDE.Acceptance.a_prior_time_error_literal_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | with adapted coefficients, read literally (scheme solution on [0, T]) | witness | `MVFBSDE.Acceptance.a_prior_time_error_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |

@@ -6975,7 +6975,8 @@
      "spec": "MVFBSDE.PaperSpec.lq_true_error",
      "refute": "MVFBSDE.Acceptance.lq_true_error_bounded_proper",
      "refutation_does_not_cover": [
-      "the outputs of the Picard iteration: the counterexample's weights are an approximation of the form (5.3) and not an output (lq_true_error_bounded_family_not_output); the clause for outputs is separate",
+      "the outputs of the Picard iteration: the counterexample's weights are an approximation of the form (5.3) and not an output (lq_true_error_bounded_family_not_output); the clauses for outputs are separate",
+      "the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3",
       "the accuracy of the reported experiments"
      ]
     },
@@ -6984,9 +6985,21 @@
      "spec": "MVFBSDE.PaperSpec.lq_true_error_output",
      "refute": "MVFBSDE.Acceptance.lq_true_error_output_false",
      "refutation_does_not_cover": [
-      "the reading for almost every realisation of the samples, in expectation or with high probability: the witness is one Picard update on one realisation, of probability zero, and the recursion as defined has no probability model of the samples",
-      "a regression that selects among least-squares minimisers (the minimum-norm one, say): the witness has one sample and three indicator functions, and its coefficients on the two unsampled bins are minimisers the loss leaves free",
-      "the parameter choices (5.7) and the reported experiments"
+      "the reading for almost every realisation of the samples: the witness is one Picard update on one realisation, of probability zero; the clause for almost every realisation is separate",
+      "a regression that selects among least-squares minimisers: the witness has one sample and its coefficients on the two unsampled bins are left free by the loss; the clause for almost every realisation covers every selection",
+      "the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3",
+      "the reported experiments"
+     ]
+    },
+    {
+     "name": "as printed, for outputs of the Picard iteration (almost every realisation of Gaussian samples, some choice of minimisers, one constant)",
+     "spec": "MVFBSDE.PaperSpec.lq_true_error_output_ae",
+     "refute": "MVFBSDE.Acceptance.lq_true_error_output_ae_false",
+     "refutation_does_not_cover": [
+      "the readings in expectation, with high probability, or almost surely with a constant that depends on the realisation: the failure is proved on an open box of realisations whose probability is positive and tends to zero as N grows",
+      "the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3",
+      "model parameters near the paper's: the witness has sigma = 1/100, K = 3 cells, 3 samples and one Picard iteration",
+      "the reported experiments"
      ]
     },
     {

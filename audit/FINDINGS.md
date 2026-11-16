@@ -236,7 +236,18 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     high probability, which the recursion's definition cannot state. The witness has one sample
     and three indicator functions: two bins are unsampled, their coefficients are left free by
     the loss, and the witness chooses them; a solver that selects the minimum-norm minimiser
-    would choose others. The paper prints an `argmin` relation, so this is a limit of scope. The first
+    would choose others. The paper prints an `argmin` relation, so this is a limit of scope.
+    A third clause removes both limits in part (`PaperSpec.lq_true_error_output_ae`,
+    `Acceptance.lq_true_error_output_ae_false`, `lq_true_error_output_open`): with independent
+    Gaussian increments, for every `C` there is `N` such that on an open box of realisations
+    every output, whatever minimisers are selected, violates the bound; three samples, one in
+    each of the `K = 3` cells at every interior time, pin every minimiser the scheme evaluates.
+    The box has positive probability, tending to zero with `N`, so readings in expectation or
+    with high probability are untouched; the witness has `σ = 1/100` and does not follow (5.7).
+    *Simulations* (`audit/verify/rate55/`): with the paper's parameters and the rule (5.7),
+    `N²(lhs − rhs)` stays bounded, so for the outputs the paper computes the comparison
+    appears to hold; with `K = 3` fixed it fails for typical samples. The refutations
+    therefore concern the statement read without (5.7). The first
     refutation therefore concerns the general comparison (5.5) over that approximation class,
     not the outputs of the algorithm, and it says nothing about the accuracy of the reported
     experiments. The surrounding text also describes that algorithm, so the narrower reading is
