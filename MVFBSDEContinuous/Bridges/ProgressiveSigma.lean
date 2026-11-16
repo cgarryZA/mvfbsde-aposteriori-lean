@@ -59,6 +59,7 @@ structure Generator.IsMeasurableLawσ (𝓕 : Filtration ℝ m0) (T : ℝ) (gen 
   joint : Measurable fun q : (Ω × ℝ) × (Triple n m d × P2Law n m d) =>
     (Set.Icc 0 T).indicator (fun s => gen.σ q.1.1 s q.2.1 q.2.2.1) q.1.2
 
+/-- The product σ-algebra is monotone in its first factor. -/
 lemma prod_le_prod_left' {α β : Type*} {m₁ m₂ : MeasurableSpace α} (h : m₁ ≤ m₂)
     (mβ : MeasurableSpace β) : m₁.prod mβ ≤ m₂.prod mβ :=
   sup_le_sup_right (MeasurableSpace.comap_mono h) _
@@ -173,14 +174,15 @@ lemma exists_not_measurableSet_subset_Icc {T : ℝ} (hT : 0 < T) :
 /-- The generator `gen` with its diffusion replaced, at laws outside `𝒫₂`, by `1_A(s) M`. -/
 def Generator.offP2 (gen : Generator Ω n m d) (A : Set ℝ) (M : Mat n d) : Generator Ω n m d :=
   { gen with
-    σ := fun ω s θ μ => if μ ∈ P2 (Triple n m d) then gen.σ ω s θ μ else A.indicator (fun _ => M) s }
+    σ := fun ω s θ μ =>
+      if μ ∈ P2 (Triple n m d) then gen.σ ω s θ μ else A.indicator (fun _ => M) s }
 
+/-- At laws in `𝒫₂`, the diffusion of `gen.offP2 A M` is that of `gen`. -/
 lemma Generator.offP2_σ_of_mem (gen : Generator Ω n m d) (A : Set ℝ) (M : Mat n d) {ω : Ω}
     {s : ℝ} {θ : Triple n m d} {μ : Measure (Triple n m d)} (hμ : μ ∈ P2 (Triple n m d)) :
     (gen.offP2 A M).σ ω s θ μ = gen.σ ω s θ μ := if_pos hμ
 
-/-- Changing the diffusion at laws outside `𝒫₂` keeps `Generator.IsMeasurableLawσ` and
-`Generator.IsAdapted`. -/
+/-- Changing the diffusion at laws outside `𝒫₂` keeps `Generator.IsMeasurableLawσ`. -/
 lemma Generator.IsMeasurableLawσ.offP2 {𝓕 : Filtration ℝ m0} {T : ℝ} {gen : Generator Ω n m d}
     (h : gen.IsMeasurableLawσ 𝓕 T) (A : Set ℝ) (M : Mat n d) :
     (gen.offP2 A M).IsMeasurableLawσ 𝓕 T := by
@@ -198,6 +200,7 @@ lemma Generator.IsMeasurableLawσ.offP2 {𝓕 : Filtration ℝ m0} {T : ℝ} {ge
       exact gen.offP2_σ_of_mem A M q.2.2.2
     rw [heq]; exact h.joint
 
+/-- Changing the diffusion at laws outside `𝒫₂` keeps `Generator.IsAdapted`. -/
 lemma Generator.IsAdapted.offP2 {𝓕 : Filtration ℝ m0} {T : ℝ} {gen : Generator Ω n m d}
     (h : gen.IsAdapted 𝓕 T) (A : Set ℝ) (M : Mat n d) : (gen.offP2 A M).IsAdapted 𝓕 T := by
   refine ⟨h.b, fun t ht μ hμ => ?_, h.f, h.g⟩
@@ -237,6 +240,26 @@ theorem Generator.not_isProgressiveσ_offP2 [Nonempty Ω] {𝓕 : Filtration ℝ
     · simp [hs]
     · simp [hs, hM.symm]
   exact hAm (hpre ▸ hm (measurableSet_singleton M))
+
+/-- `Generator.IsMeasurableLawσ` is strictly weaker than `Generator.IsProgressiveσ`: for `T > 0`
+and `n, d > 0`, every generator with `Generator.IsMeasurableLawσ` agrees, in its drift, driver,
+terminal function and in its diffusion at every law in `𝒫₂`, with a generator that has
+`Generator.IsMeasurableLawσ` and not `Generator.IsProgressiveσ`. -/
+theorem Generator.exists_isMeasurableLawσ_not_isProgressiveσ [Nonempty Ω]
+    {𝓕 : Filtration ℝ m0} {T : ℝ} (hT : 0 < T) (hn : 0 < n) (hd : 0 < d)
+    {gen : Generator Ω n m d} (hgen : gen.IsMeasurableLawσ 𝓕 T) :
+    ∃ gen' : Generator Ω n m d, gen'.b = gen.b ∧ gen'.f = gen.f ∧ gen'.g = gen.g ∧
+      (∀ ω s θ, ∀ μ ∈ P2 (Triple n m d), gen'.σ ω s θ μ = gen.σ ω s θ μ) ∧
+      gen'.IsMeasurableLawσ 𝓕 T ∧ ¬gen'.IsProgressiveσ 𝓕 T := by
+  obtain ⟨A, hA, hAm⟩ := exists_not_measurableSet_subset_Icc hT
+  set i : Fin n × Fin d := (⟨0, hn⟩, ⟨0, hd⟩)
+  set M : Mat n d := EuclideanSpace.single i 1
+  have hM : M ≠ 0 := by
+    intro h
+    have := congrArg (fun v : Mat n d => v i) h
+    simp [M] at this
+  exact ⟨gen.offP2 A M, rfl, rfl, rfl, fun ω s θ μ hμ => gen.offP2_σ_of_mem A M hμ,
+    hgen.offP2 A M, gen.not_isProgressiveσ_offP2 hT.le hA hAm hM⟩
 
 end Strict
 
