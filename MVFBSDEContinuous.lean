@@ -27,6 +27,8 @@ import MVFBSDEContinuous.Acceptance.Section5
 import MVFBSDEContinuous.Acceptance.Section5Rate
 import MVFBSDEContinuous.Examples5.LQEuler
 import MVFBSDEContinuous.Acceptance.Section5RateBounded
+import MVFBSDEContinuous.PaperSpec.Section5Output
+import MVFBSDEContinuous.Acceptance.Section5RateOutput
 import MVFBSDEContinuous.Examples5.LQRelative
 import MVFBSDEContinuous.Acceptance.Section5Relative
 import MVFBSDEContinuous.Acceptance.Section5Solutions

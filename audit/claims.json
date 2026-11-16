@@ -6840,6 +6840,11 @@
      "refute": "MVFBSDE.Acceptance.lq_true_error_bounded_proper"
     },
     {
+     "name": "as printed, for outputs of the Picard iteration (every realisation of the samples)",
+     "spec": "MVFBSDE.PaperSpec.lq_true_error_output",
+     "refute": "MVFBSDE.Acceptance.lq_true_error_output_false"
+    },
+    {
      "name": "corrected remainder, c_g >= 0",
      "spec": "MVFBSDE.PaperSpec.lq_true_error_relative",
      "accept": "MVFBSDE.Acceptance.lq_true_error_relative",

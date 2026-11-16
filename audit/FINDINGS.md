@@ -226,11 +226,14 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
 
     *Scope.* The counterexample's weights define an approximation of the displayed form (5.3);
     they are not an output of the paper's Picard/regression algorithm with a positive sample
-    size and at least one iteration: at the last iteration every `i = 0` regression target is
-    `−5 − 11/N`, so the coefficient `−5` has positive least-squares loss and the competitor
-    `−5 − 11/N` on the bin containing `x₀` has none (a hand calculation of the independent
-    review of 16 November, `audit/reviews/independent-correspondence-2026-11-16.md`, not in
-    Lean). The
+    size and at least one iteration (`lq_true_error_bounded_family_not_output`,
+    `Acceptance/Section5RateOutput.lean`: at the last iteration every `i = 0` regression target
+    is `−5 − 11/N`, so the coefficient `−5` has positive least-squares loss). The comparison
+    restricted to outputs is stated separately (`PaperSpec.lq_true_error_output`) and refuted
+    (`lq_true_error_output_false`) by one Picard update from the initial guess `1/K` on one
+    realisation of the samples, a realisation in their support with probability zero: this
+    settles the reading for every realisation, not for almost every one, which the recursion's
+    definition cannot state. The first
     refutation therefore concerns the general comparison (5.5) over that approximation class,
     not the outputs of the algorithm, and it says nothing about the accuracy of the reported
     experiments. The surrounding text also describes that algorithm, so the narrower reading is
