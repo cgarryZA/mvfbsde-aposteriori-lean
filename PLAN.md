@@ -24,13 +24,14 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 
 ## Current state (16 November 2026)
 
-`machinechecked check` on `main` on 16 November: 20 claims "formal: accepted", 22 "refuted as
+`machinechecked check` on `main` on 16 November: 18 claims "formal: accepted", 22 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
-2 "refuted as printed", 1 "formal: proved, review pending"; no printed claim is left open; 39 definitions "definition: reviewed", 1 "review pending", 16
+2 "refuted as printed", 3 "formal: proved, review pending" (two of them the claims of Remark 4.1,
+accepted until their finite-horizon clauses were added without a review); no printed claim is left open; 39 definitions "definition: reviewed", 1 "review pending", 16
 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
-`audit/reviews/proof-steps/`). 311 obligations: 260 definitions and 51 propositions without a
-current review (the clauses of the one-driver reading and of the printed nonuniform statements
-added 110). The README
+`audit/reviews/proof-steps/`). 545 obligations: 481 definitions and 64 propositions without a
+current review (the clauses of the one-driver reading, of the printed nonuniform statements and
+of the finite horizon added 344). The README
 has the table.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
@@ -105,7 +106,7 @@ has the table.
    Lemma 2.3 and the λ = 0 solvability, which justifies the grid reading; Theorem 2.5's literal
    clause is refuted with no correction. The omitted adaptedness is one omission with several
    affected statements.
-   Transfers merged on 14 November, none of them yet a clause of the inventory: progressive
+   Transfers merged on 14 November: progressive
    versions of `ℳ²` processes and the transfer of the paper's solutions with continuous `X, Y`
    (`Bridges/Progressive*.lean`, issue #14). Path continuity is no longer assumed
    (`Bridges/ProgressiveClosure.lean`, 16 November: an `ℳ²` solution has right-continuous

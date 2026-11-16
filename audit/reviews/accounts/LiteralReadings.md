@@ -171,4 +171,11 @@ together at these instances. None of these clauses has been reviewed.
   restriction to `λ₀ ∈ (0, 1)` (`moc_bwd_imp_literal_iff_pos`), where it is neither proved nor
   refuted: the argument at `λ₀ = 0` uses that the martingale increment on the last cell is affine
   in the driver, which fails once the generator enters. The outer hypotheses hold together
-  (`moc_bwd_imp_literal_hypotheses`). No inventory clause is added for it.
+  (`moc_bwd_imp_literal_hypotheses`). For `λ₀ > 0` one class is settled
+  (`MVFBSDEContinuous/Acceptance/PrintedGapsPositive.lean`): for a generator that is adapted and
+  whose terminal function is affine in the state (randomness only in the additive term
+  `g(ω, 0, δ₀)`), the hypothesis fails at every `λ`, so the clause holds vacuously
+  (`moc_bwd_imp_literal_hypothesis_affine`, `moc_bwd_imp_literal_of_affine`; the class contains
+  `terminalGenerator S 1`, `moc_bwd_imp_literal_of_affine_hypotheses`). Outside that class
+  (non-adapted `b, σ, f`, or `g` not affine in `x`) the clause is neither proved nor refuted. No
+  inventory clause is added for it.

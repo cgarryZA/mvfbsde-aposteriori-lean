@@ -21,11 +21,11 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
-| formal: accepted | 20 |
+| formal: accepted | 18 |
 | refuted as printed; corrected statement proved | 22 |
 | a printed variant refuted; corrected statement proved | 1 |
 | refuted as printed | 2 |
-| formal: proved, review pending | 1 |
+| formal: proved, review pending | 3 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
 | definition: not yet stated | 16 |
@@ -55,8 +55,10 @@ and the journal's, are refuted; its correction is recorded against arXiv's only)
 whose literal clause (solutions in the continuous-time solution space) is refuted with no
 correction, because existence there is in doubt even with adapted coefficients (issue #9). The
 mean of `Y` in Section 5.1 is refuted with its definedness made explicit (the integral of `η̄`
-diverges at a pole) and proved for `c_g ≥ 0` and where `η̄` has no pole. The claim "proved, review pending" is the Introduction's no-triple claim (its
-statement uses the definition of adaptedness, whose review waits on MachineChecked #639). The
+diverges at a pole) and proved for `c_g ≥ 0` and where `η̄` has no pole. The claims "proved, review pending" are the Introduction's no-triple claim (its
+statement uses the definition of adaptedness, whose review waits on MachineChecked #639) and the
+two claims of Remark 4.1, whose clauses on a finite horizon `[0, T]` are not reviewed yet (their
+clauses for the all-times setting are). The
 footnote on non-uniform grids (Theorems 3.1 and 3.2 on any partition) is refuted as printed and
 proved with adapted coefficients; neither clause is reviewed. Every printed proof step has a verdict promoted through MachineChecked's review
 protocol (blind AI reviewers of the author's family), besides an earlier non-blind reading
