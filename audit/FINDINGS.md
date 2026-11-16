@@ -225,7 +225,12 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     numerical solution, `c_g ≥ 0`) says.
 
     *Scope.* The counterexample's weights define an approximation of the displayed form (5.3);
-    they are not shown to be an output of the paper's Picard/regression algorithm. The
+    they are not an output of the paper's Picard/regression algorithm with a positive sample
+    size and at least one iteration: at the last iteration every `i = 0` regression target is
+    `−5 − 11/N`, so the coefficient `−5` has positive least-squares loss and the competitor
+    `−5 − 11/N` on the bin containing `x₀` has none (a hand calculation of the independent
+    review of 16 November, `audit/reviews/independent-correspondence-2026-11-16.md`, not in
+    Lean). The
     refutation therefore concerns the general comparison (5.5) over that approximation class,
     not the outputs of the algorithm, and it says nothing about the accuracy of the reported
     experiments. The surrounding text also describes that algorithm, so the narrower reading is

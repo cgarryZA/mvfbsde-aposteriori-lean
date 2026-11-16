@@ -45,8 +45,13 @@ by term.
   is infinite the bound holds trivially, as in the paper.
 - *Adaptedness.* (H.1) does not state it (`audit/FINDINGS.md`, item 1). The printed proof uses it
   (line 5683: `δb(t_i) ∈ L²(𝓕_{t_i})`; the orthogonality of `ΔM^π_i` to `σ(t_i, ·)ΔW_i`). The
-  clause as printed has no proof and no refutation; it is expected false for the same reason as
-  Proposition 2.1 as printed.
+  clause as printed is refuted (`a_prior_time_error_admissible`,
+  `MVFBSDEContinuous/Acceptance/LemmaA3Printed.lean`; account in `PrintedSection4.md`), with two
+  qualifications of scope: the generator is not adapted and is made for the challenged grid,
+  which the order of the lemma's quantifiers allows; and the scheme solution has a nonzero grid
+  martingale `M`. On the Brownian filtration a square-integrable martingale in continuous time
+  that is strongly orthogonal to `W` is constant, so this refutation does not cover the reading
+  of `𝒮_N` with a martingale on `[0, T]`.
 
 **The witness.** `a_prior_time_error_adapted_hypotheses` (and `a_prior_time_error_hypotheses`)
 is the instance of Proposition 4.1's witnesses: a complete space, a Brownian setting in dimension
