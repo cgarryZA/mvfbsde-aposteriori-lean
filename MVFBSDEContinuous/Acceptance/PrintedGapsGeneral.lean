@@ -325,35 +325,72 @@ def cellConst : CellData n m d →L[ℝ] Vec m :=
   (ContinuousLinearMap.snd ℝ _ _).comp
     ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
 
+/-- The four projections of `NoiseSpace`. -/
+def nsW (ι : Type) : NoiseSpace n m d ι →L[ℝ] Vec d :=
+  ContinuousLinearMap.fst ℝ (Vec d)
+    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))
+
+/-- The second projection of `NoiseSpace`. -/
+def nsQ (ι : Type) : NoiseSpace n m d ι →L[ℝ] (Triple n m d →L[ℝ] Vec n) :=
+  (ContinuousLinearMap.fst ℝ (Triple n m d →L[ℝ] Vec n)
+    ((ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))).comp
+  (ContinuousLinearMap.snd ℝ (Vec d)
+    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m)))
+
+/-- The third projection of `NoiseSpace`, followed by the evaluation at `k`. -/
+def nsCell {ι : Type} (k : ι) : NoiseSpace n m d ι →L[ℝ] CellData n m d :=
+  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => CellData n m d) k).comp
+  ((ContinuousLinearMap.fst ℝ (ι → CellData n m d) (Triple n m d →L[ℝ] Vec m)).comp
+  ((ContinuousLinearMap.snd ℝ (Triple n m d →L[ℝ] Vec n)
+    ((ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))).comp
+  (ContinuousLinearMap.snd ℝ (Vec d)
+    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m)))))
+
+/-- The fourth projection of `NoiseSpace`. -/
+def nsF (ι : Type) : NoiseSpace n m d ι →L[ℝ] (Triple n m d →L[ℝ] Vec m) :=
+  (ContinuousLinearMap.snd ℝ (ι → CellData n m d) (Triple n m d →L[ℝ] Vec m)).comp
+  ((ContinuousLinearMap.snd ℝ (Triple n m d →L[ℝ] Vec n)
+    ((ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))).comp
+  (ContinuousLinearMap.snd ℝ (Vec d)
+    ((Triple n m d →L[ℝ] Vec n) × (ι → CellData n m d) × (Triple n m d →L[ℝ] Vec m))))
+
+@[simp] lemma nsW_apply (ι : Type) (p : NoiseSpace n m d ι) : nsW ι p = p.1 := rfl
+@[simp] lemma nsQ_apply (ι : Type) (p : NoiseSpace n m d ι) : nsQ ι p = p.2.1 := rfl
+@[simp] lemma nsCell_apply {ι : Type} (k : ι) (p : NoiseSpace n m d ι) :
+    nsCell k p = p.2.2.1 k := rfl
+@[simp] lemma nsF_apply (ι : Type) (p : NoiseSpace n m d ι) : nsF ι p = p.2.2.2 := rfl
+
+@[simp] lemma cellCoef_apply (Xh : Vec n) (Hh : Mat n d) (θ : Triple n m d)
+    (p : CellData n m d) : cellCoef Xh Hh θ p = p.1 Xh + p.2.1 Hh + p.2.2.1 θ := rfl
+@[simp] lemma cellConst_apply (p : CellData n m d) : cellConst p = p.2.2.2 := rfl
+
 /-- The linear map on `NoiseSpace` that gives the increment of `M` over the last cell, up to the
 terminal source and a term measurable at the start of the cell, for the state
 `q = (Ĥ, Z, θ, X̂)` at the start of the cell and the coefficients `κ` of `g`. -/
 def lastCoef {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ) (κ : ι → ℝ)
     (q : Mat n d × Mat m d × Triple n m d × Vec n) : NoiseSpace n m d ι →L[ℝ] Vec m :=
-  (((1 - lam) • LiteralZero.matL G).comp (Mat.mulVecL q.1) - Mat.mulVecL q.2.1).comp
-      (ContinuousLinearMap.fst ℝ _ _)
-  + (((1 - lam) • LiteralZero.matL G).comp (ContinuousLinearMap.apply ℝ (Vec n) q.2.2.1)).comp
-      ((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _))
-  + lam • ∑ k, κ k • ((cellCoef q.2.2.2 q.1 q.2.2.1 + cellConst).comp
-      ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => CellData n m d) k).comp
-        ((ContinuousLinearMap.fst ℝ _ _).comp
-          ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _)))))
-  + (τ * lam) • (ContinuousLinearMap.apply ℝ (Vec m) q.2.2.1).comp
-      ((ContinuousLinearMap.snd ℝ _ _).comp
-        ((ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _)))
+  ((((1 - lam) • LiteralZero.matL G).comp (Mat.mulVecL q.1) - Mat.mulVecL q.2.1).comp (nsW ι)
+  + (((1 - lam) • LiteralZero.matL G).comp
+      (ContinuousLinearMap.apply ℝ (Vec n) q.2.2.1)).comp (nsQ ι))
+  + (lam • ∑ k, κ k • (cellCoef q.2.2.2 q.1 q.2.2.1 + cellConst).comp (nsCell k)
+  + (τ * lam) • (ContinuousLinearMap.apply ℝ (Vec m) q.2.2.1).comp (nsF ι))
 
 lemma lastCoef_apply {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ)
     (κ : ι → ℝ) (q : Mat n d × Mat m d × Triple n m d × Vec n) (p : NoiseSpace n m d ι) :
     lastCoef G lam τ κ q p =
       (1 - lam) • Matrix.toEuclideanLin G (Mat.mulVec q.1 p.1) - Mat.mulVec q.2.1 p.1
       + (1 - lam) • Matrix.toEuclideanLin G (p.2.1 q.2.2.1)
-      + lam • ∑ k, κ k • ((p.2.2.1 k).1 q.2.2.2 + (p.2.2.1 k).2.1 q.1
+      + (lam • ∑ k, κ k • ((p.2.2.1 k).1 q.2.2.2 + (p.2.2.1 k).2.1 q.1
           + (p.2.2.1 k).2.2.1 q.2.2.1 + (p.2.2.1 k).2.2.2)
-      + (τ * lam) • p.2.2.2 q.2.2.1 := by
-  simp [lastCoef, cellCoef, cellConst, ContinuousLinearMap.sum_apply]
+      + (τ * lam) • p.2.2.2 q.2.2.1) := by
+  simp only [lastCoef, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
+    ContinuousLinearMap.sum_apply, nsW_apply, nsQ_apply, nsCell_apply, nsF_apply,
+    cellCoef_apply, cellConst_apply, ContinuousLinearMap.apply_apply, Mat.mulVecL_apply,
+    LiteralZero.matL_apply]
 
 lemma continuous_lastCoef {ι : Type} [Fintype ι] (G : Matrix (Fin m) (Fin n) ℝ) (lam τ : ℝ)
-    (κ : ι → ℝ) : Continuous (lastCoef (n := n) (d := d) G lam τ κ) := by
+    (κ : ι → ℝ) : Continuous (lastCoef (d := d) G lam τ κ) := by
   unfold lastCoef cellCoef
   fun_prop
 
