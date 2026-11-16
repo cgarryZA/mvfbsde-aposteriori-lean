@@ -146,10 +146,9 @@ driver of every refutation and witness below
   at most `1/256`. Monotonicity holds in mean because the drift term acts only on that small
   event. On every such grid the zero tuple and the deterministic tuple with `Y = 1` both solve
   (2.1) from `0`. Correction: `uniqueness_bwd_imp_single_adapted`, the literal adapted theorem
-  applied to the constant family. Only the measurability in `ω` at each time that the statement
-  asks is proved of `meanGateGen`; its joint measurability in `(ω, t)` is not yet proved, so
-  unlike the other refutations this one is not yet shown to lie in the paper's class in that
-  respect.
+  applied to the constant family. The generator lies in the paper's class: it is jointly measurable and
+  not adapted on the completed Wiener space (`uniqueness_bwd_imp_single_setting`,
+  `MVFBSDEContinuous/Acceptance/UniquenessSingleSetting.lean`).
 
 The witnesses `*_single_hypotheses` and `*_single_adapted_hypotheses` show the hypotheses hold
 together at these instances. None of these clauses has been reviewed.

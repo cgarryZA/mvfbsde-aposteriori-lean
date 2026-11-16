@@ -431,4 +431,365 @@ theorem isItoIntegrand_σ_of_isMeasurableLawσ {𝓕 : Filtration ℝ m0}
 
 end Progressive
 
+section Transfer
+
+open MVFBSDE.ItoStep MVFBSDE.PathReg
+
+variable {P : Measure Ω} [IsProbabilityMeasure P]
+
+/-- The Itô integral at a time of `[0, T]` is square integrable. -/
+lemma BrownianSetting.memLp_itoIntegral (S : BrownianSetting P d) {T : ℝ} {k : ℕ}
+    {H : ℝ → Ω → Mat k d} (hH : IsItoIntegrand P S.filtration T H) {t : ℝ}
+    (ht : t ∈ Set.Icc 0 T) : MemLp (S.itoIntegral hH t) 2 P := by
+  have h1 := meanSq_itoIntegral_sub_le S hH le_rfl ht.1 ht.2
+  have heq : (fun ω => S.itoIntegral hH t ω - S.itoIntegral hH 0 ω) =ᵐ[P] S.itoIntegral hH t := by
+    filter_upwards [itoIntegral_zero_ae S hH] with ω hω
+    simp [hω]
+  refine memLp_of_meanSq_lt_top (measurable_itoIntegral S hH t).aestronglyMeasurable ?_
+  rw [← meanSq_congr_ae heq]
+  refine h1.trans_lt (ENNReal.mul_lt_top (by simp) ?_)
+  exact lt_of_le_of_lt (lintegral_mono fun ω => lintegral_mono_set
+    (Set.Icc_subset_Icc le_rfl ht.2)) hH.sq_integrable
+
+/-- Under (H.1) and (H.2), for a solution `(X, Y, Z)` of (1.1) in the paper's class,
+`𝔼 ∫_0^T |b(s, Θ_s, ℙ_{Θ_s})|² ds` and `𝔼 ∫_0^T |f(s, Θ_s, ℙ_{Θ_s})|² ds` are finite. -/
+lemma SolvesMVFBSDEM2.lintegral_drift_driver_lt_top {S : BrownianSetting P d} {T : ℝ}
+    (hT : 0 < T) {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ}
+    {α β₁ β₂ L : ℝ} (hH : AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L)
+    {ρ : ℝ≥0∞ → ℝ≥0∞} (hρ : TimeRegularity P T gen ρ) {X : ℝ → Ω → Vec n}
+    {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d} (h : SolvesMVFBSDEM2 S T ξ₀ gen X Y Z) :
+    (∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.b ω s (tripleProcess X Y Z s ω)
+      (law P (tripleProcess X Y Z s))‖ₑ ^ 2 ∂volume ∂P < ∞) ∧
+    ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.f ω s (tripleProcess X Y Z s ω)
+      (law P (tripleProcess X Y Z s))‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+  set 𝓕 := S.filtration with h𝓕
+  have hL : 0 ≤ L := hH.lipschitz.nonneg
+  obtain ⟨Z₁, hZ₁, hZ₁ae'⟩ := h.Z_mem.exists_isItoIntegrand_ae_eq
+  have hZ₁ae : AeEqOn P T Z₁ Z := hZ₁ae'
+  have hgb : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
+      ∀ μ ∈ P2 (Triple n m d), ‖gen.b ω t θ μ - gen.b ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
+      ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.b ω t) := by
+    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).1, fun t ht => (hl.1 t ht).1⟩
+  have hgf : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
+      ∀ μ ∈ P2 (Triple n m d), ‖gen.f ω t θ μ - gen.f ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
+      ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.f ω t) := by
+    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).2.2, fun t ht => (hl.1 t ht).2.2⟩
+  obtain ⟨rb, hrb, βb, hβbm, hβbi, hbb⟩ := exists_coeff_bound hL hρ.monotone hρ.map_zero
+    hρ.continuousAt_zero hT hgb
+    (fun t ht => (hH.integrable.coeff.b t ht).1.mono (𝓕.le t))
+    (fun t ht => (hH.integrable.coeff.b t ht).2)
+  obtain ⟨rf, hrf, βf, hβfm, hβfi, hbf⟩ := exists_coeff_bound hL hρ.monotone hρ.map_zero
+    hρ.continuousAt_zero hT hgf
+    (fun t ht => (hH.integrable.coeff.f t ht).1.mono (𝓕.le t))
+    (fun t ht => (hH.integrable.coeff.f t ht).2)
+  have hΘn := (lintegral_tripleExt_lt_top h.X_mem h.Y_mem hZ₁).ne
+  have hb1 := lintegral_coeff_sq_le hbb hβbm h.X_mem h.Y_mem hZ₁ le_rfl le_rfl
+  have hf1 := lintegral_coeff_sq_le hbf hβfm h.X_mem h.Y_mem hZ₁ le_rfl le_rfl
+  have hbe := hZ₁ae.coeff (X := X) (Y := Y) gen.b h.Z_mem.measurable hZ₁.measurable
+  have hfe := hZ₁ae.coeff (X := X) (Y := Y) gen.f h.Z_mem.measurable hZ₁.measurable
+  have hcongr : ∀ {F : Type _} [NormedAddCommGroup F] {U V : ℝ → Ω → F}, AeEqOn P T U V →
+      ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖V s ω‖ₑ ^ 2 ∂volume ∂P
+        = ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖U s ω‖ₑ ^ 2 ∂volume ∂P := fun hUV =>
+    lintegral_congr_ae (hUV.mono fun ω hω => lintegral_congr_ae (hω.mono fun s hs => by
+      simp only [hs]))
+  have hrb' := hrb.ne
+  have hrf' := hrf.ne
+  have hβbi' := hβbi.ne
+  have hβfi' := hβfi.ne
+  refine ⟨?_, ?_⟩
+  · rw [hcongr hbe]
+    refine hb1.trans_lt (lt_top_iff_ne_top.2 ?_)
+    finiteness
+  · rw [hcongr hfe]
+    refine hf1.trans_lt (lt_top_iff_ne_top.2 ?_)
+    finiteness
+
+/-- Under (H.1) and (H.2), for a solution `(X, Y, Z)` of (1.1) in the paper's class, `X_t` and
+`Y_t` are square integrable at every `t ∈ [0, T]`. -/
+lemma SolvesMVFBSDEM2.memLp_X_Y {S : BrownianSetting P d} {T : ℝ}
+    (hT : 0 < T) {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ}
+    {α β₁ β₂ L : ℝ} (hH : AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L)
+    {ρ : ℝ≥0∞ → ℝ≥0∞} (hρ : TimeRegularity P T gen ρ) {X : ℝ → Ω → Vec n}
+    {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d} (h : SolvesMVFBSDEM2 S T ξ₀ gen X Y Z) :
+    (∀ t ∈ Set.Icc 0 T, MemLp (X t) 2 P) ∧ ∀ t ∈ Set.Icc 0 T, MemLp (Y t) 2 P := by
+  set 𝓕 := S.filtration with h𝓕
+  have hL : 0 ≤ L := hH.lipschitz.nonneg
+  obtain ⟨hbint, hfint⟩ := h.lintegral_drift_driver_lt_top hT hH hρ
+  have hspecσ := h.σ_mem.exists_isItoIntegrand_ae_eq.choose_spec
+  have hspecZ := h.Z_mem.exists_isItoIntegrand_ae_eq.choose_spec
+  have hIσ : ∀ t, S.itoIntegralM2 h.σ_mem t = S.itoIntegral hspecσ.1 t := fun t => rfl
+  have hIZ : ∀ t, S.itoIntegralM2 h.Z_mem t = S.itoIntegral hspecZ.1 t := fun t => rfl
+  have hξ : MemLp ξ₀ 2 P := hH.integrable.init.2
+  have hξm : AEStronglyMeasurable ξ₀ P := hξ.1
+  have hX2 : ∀ t ∈ Set.Icc 0 T, MemLp (X t) 2 P := by
+    intro t ht
+    set D : Ω → Vec n := fun ω => ∫ s in Set.Icc 0 t, gen.b ω s (tripleProcess X Y Z s ω)
+      (law P (tripleProcess X Y Z s)) with hDdef
+    have hI2 := S.memLp_itoIntegral hspecσ.1 ht
+    have hDae : D =ᵐ[P] fun ω => X t ω - ξ₀ ω - S.itoIntegral hspecσ.1 t ω := by
+      filter_upwards [h.forward t ht] with ω hω
+      rw [hω, hIσ]
+      simp only [hDdef]
+      abel
+    have hDm : AEStronglyMeasurable D P :=
+      ((((h.X_mem.adapted t ht).mono (𝓕.le t)).aestronglyMeasurable.sub hξm).sub
+        hI2.1).congr hDae.symm
+    have hDsq : meanSq P D < ∞ := by
+      refine (meanSq_setIntegral_le (a := 0) (b := t) h.b_integrable le_rfl ht.2).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_)
+      exact lt_of_le_of_lt (lintegral_mono fun ω => lintegral_mono_set
+        (Set.Icc_subset_Icc le_rfl ht.2)) hbint
+    have hD2 : MemLp D 2 P := memLp_of_meanSq_lt_top hDm hDsq
+    refine ((hξ.add hD2).add hI2).ae_eq ?_
+    filter_upwards [h.forward t ht] with ω hω
+    rw [hω, hIσ]
+    rfl
+  refine ⟨hX2, fun t ht => ?_⟩
+  have hTI : T ∈ Set.Icc 0 T := ⟨hT.le, le_rfl⟩
+  have hXT := hX2 T hTI
+  have hν : law P (X T) ∈ P2 (Vec n) := law_mem_P2 hXT
+  set w : ℝ := (wasserstein2 (law P (X T)) (Measure.dirac 0)).toReal with hw
+  set gT : Ω → Vec m := fun ω => gen.g ω (X T ω) (law P (X T)) with hgTdef
+  have hgTm : AEStronglyMeasurable gT P := by
+    have h1 := hH.measurable.g _ hν
+    exact (h1.comp (measurable_id.prodMk
+      ((h.X_mem.adapted T hTI).mono (𝓕.le T)).measurable)).aestronglyMeasurable
+  have hg0 : MemLp (fun ω => gen.g ω 0 (Measure.dirac 0)) 2 P := hH.integrable.coeff.g.2
+  have hgT2 : MemLp gT 2 P := by
+    refine (hg0.norm.add ((hXT.norm.add (memLp_const w)).const_mul L)).of_le hgTm ?_
+    filter_upwards [hH.lipschitz.ae] with ω hω
+    have hlip := hω.2 (X T ω) 0 (law P (X T)) hν (Measure.dirac 0) dirac_zero_mem_P2
+    have hw0 : 0 ≤ w := ENNReal.toReal_nonneg
+    have hpos : 0 ≤ ‖gen.g ω 0 (Measure.dirac 0)‖ + L * (‖X T ω‖ + w) := by positivity
+    simp only [Pi.add_apply, Real.norm_eq_abs, abs_of_nonneg hpos]
+    calc ‖gT ω‖ = ‖(gT ω - gen.g ω 0 (Measure.dirac 0)) + gen.g ω 0 (Measure.dirac 0)‖ := by
+          rw [sub_add_cancel]
+      _ ≤ ‖gT ω - gen.g ω 0 (Measure.dirac 0)‖ + ‖gen.g ω 0 (Measure.dirac 0)‖ :=
+          norm_add_le _ _
+      _ ≤ L * (‖X T ω - 0‖ + w) + ‖gen.g ω 0 (Measure.dirac 0)‖ := by gcongr
+      _ = ‖gen.g ω 0 (Measure.dirac 0)‖ + L * (‖X T ω‖ + w) := by rw [sub_zero]; ring
+  set F : Ω → Vec m := fun ω => ∫ s in Set.Icc t T, gen.f ω s (tripleProcess X Y Z s ω)
+    (law P (tripleProcess X Y Z s)) with hFdef
+  have hIT := S.memLp_itoIntegral hspecZ.1 hTI
+  have hIt := S.memLp_itoIntegral hspecZ.1 ht
+  have hFae : F =ᵐ[P] fun ω => Y t ω - gT ω
+      + (S.itoIntegral hspecZ.1 T ω - S.itoIntegral hspecZ.1 t ω) := by
+    filter_upwards [h.backward t ht] with ω hω
+    rw [hω, hIZ, hIZ]
+    simp only [hFdef, hgTdef]
+    abel
+  have hFm : AEStronglyMeasurable F P :=
+    ((((h.Y_mem.adapted t ht).mono (𝓕.le t)).aestronglyMeasurable.sub hgTm).add
+      (hIT.1.sub hIt.1)).congr hFae.symm
+  have hFsq : meanSq P F < ∞ := by
+    refine (meanSq_setIntegral_le (a := t) (b := T) h.f_integrable ht.1 le_rfl).trans_lt
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_)
+    exact lt_of_le_of_lt (lintegral_mono fun ω => lintegral_mono_set
+      (Set.Icc_subset_Icc ht.1 le_rfl)) hfint
+  have hF2 : MemLp F 2 P := memLp_of_meanSq_lt_top hFm hFsq
+  refine ((hgT2.add hF2).sub (hIT.sub hIt)).ae_eq ?_
+  filter_upwards [h.backward t ht] with ω hω
+  rw [hω, hIZ, hIZ]
+  rfl
+
+/-- A solution `(X, Y, Z)` of (1.1) in the paper's class, under (H.1), (H.2) and
+`Generator.IsMeasurableLawσ`, has modifications `X'` of `X` and `Y'` of `Y` on `[0, T]` and a
+version `Z'` of `Z` (equal to it `dt ⊗ dP`-almost everywhere on `[0, T]`) such that
+`(X', Y', Z')` solves `SolvesMVFBSDE`. -/
+theorem SolvesMVFBSDEM2.exists_modification_solvesMVFBSDE_of_isMeasurableLawσ
+    {S : BrownianSetting P d} {T : ℝ} (hT : 0 < T) {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d}
+    {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ L : ℝ}
+    (hH : AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L) {ρ : ℝ≥0∞ → ℝ≥0∞}
+    (hρ : TimeRegularity P T gen ρ) (hgen : gen.IsMeasurableLawσ S.filtration T)
+    {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m} {Z : ℝ → Ω → Mat m d}
+    (h : SolvesMVFBSDEM2 S T ξ₀ gen X Y Z) :
+    ∃ (X' : ℝ → Ω → Vec n) (Y' : ℝ → Ω → Vec m) (Z' : ℝ → Ω → Mat m d),
+      (∀ t ∈ Set.Icc 0 T, X' t =ᵐ[P] X t) ∧ (∀ t ∈ Set.Icc 0 T, Y' t =ᵐ[P] Y t) ∧
+      AeEqOn P T Z' Z ∧ SolvesMVFBSDE S T ξ₀ gen X' Y' Z' := by
+  have hT0 := hT.le
+  obtain ⟨hX2, hY2⟩ := h.memLp_X_Y hT hH hρ
+  obtain ⟨X', hX'ad, hX'rc, hX'ae⟩ := h.exists_rightCont_X hT0
+  obtain ⟨Y', hY'ad, hY'rc, hY'ae⟩ := h.exists_rightCont_Y hT0
+  obtain ⟨Z₁, hZ₁, hZ₁ae'⟩ := h.Z_mem.exists_isItoIntegrand_ae_eq
+  have hZ₁ae : AeEqOn P T Z₁ Z := hZ₁ae'
+  -- `Z₁` set to zero at the times where it is not square integrable
+  set Gs : Set ℝ := {s | ∫⁻ ω, ‖extendByZero T Z₁ s ω‖ₑ ^ 2 ∂P < ∞} with hGsdef
+  have hmeasG : Measurable fun s => ∫⁻ ω, ‖extendByZero T Z₁ s ω‖ₑ ^ 2 ∂P :=
+    (hZ₁.measurable.enorm.pow_const 2).lintegral_prod_left'
+  have hGs : MeasurableSet Gs := measurableSet_lt hmeasG measurable_const
+  have hGae : ∀ᵐ s ∂volume.restrict (Set.Icc 0 T), s ∈ Gs := by
+    have hint := lintegral_meanSq_lt_top' (P := P) hZ₁.measurable hZ₁.sq_integrable
+    have heq : ∀ s ∈ Set.Icc 0 T, meanSq P (Z₁ s) = ∫⁻ ω, ‖extendByZero T Z₁ s ω‖ₑ ^ 2 ∂P := by
+      intro s hs; simp [meanSq, extendByZero, Set.indicator_of_mem hs]
+    have hint' : ∫⁻ s in Set.Icc 0 T, ∫⁻ ω, ‖extendByZero T Z₁ s ω‖ₑ ^ 2 ∂P < ∞ := by
+      rwa [← setLIntegral_congr_fun measurableSet_Icc heq]
+    filter_upwards [ae_lt_top hmeasG hint'.ne] with s hs using hs
+  set Z' : ℝ → Ω → Mat m d := fun s ω => Gs.indicator (fun s => Z₁ s ω) s with hZ'def
+  have hZ' : IsItoIntegrand P S.filtration T Z' := by
+    refine ⟨?_, fun t ht => ?_, ?_⟩
+    · have heq : (fun p : Ω × ℝ => extendByZero T Z' p.2 p.1) =
+          (Prod.snd ⁻¹' Gs).indicator fun p : Ω × ℝ => extendByZero T Z₁ p.2 p.1 := by
+        funext p
+        by_cases h1 : p.2 ∈ Set.Icc 0 T <;> by_cases h2 : p.2 ∈ Gs <;>
+          simp [extendByZero, hZ'def, h1, h2]
+      rw [heq]
+      exact hZ₁.measurable.indicator (measurable_snd hGs)
+    · have heq : (fun p : Ω × ℝ => (Set.Icc 0 t).indicator (fun s => Z' s p.1) p.2) =
+          (Prod.snd ⁻¹' Gs).indicator
+            fun p : Ω × ℝ => (Set.Icc 0 t).indicator (fun s => Z₁ s p.1) p.2 := by
+        funext p
+        by_cases h1 : p.2 ∈ Set.Icc 0 t <;> by_cases h2 : p.2 ∈ Gs <;>
+          simp [hZ'def, h1, h2]
+      rw [heq]
+      letI : MeasurableSpace Ω := S.filtration t
+      exact (hZ₁.progressive t ht).indicator (measurable_snd hGs)
+    · refine lt_of_le_of_lt (lintegral_mono fun ω => lintegral_mono fun s => ?_) hZ₁.sq_integrable
+      by_cases h2 : s ∈ Gs
+      · simp [hZ'def, h2]
+      · simp [hZ'def, h2]
+  have hZae : AeEqOn P T Z' Z := by
+    filter_upwards [hZ₁ae] with ω hω
+    filter_upwards [hω, hGae] with s h1 h2
+    simp only [hZ'def, Set.indicator_of_mem h2, h1]
+  have hZ'2 : ∀ s ∈ Set.Icc 0 T, MemLp (Z' s) 2 P := by
+    intro s hs
+    by_cases h2 : s ∈ Gs
+    · have heq : Z' s = fun ω => extendByZero T Z₁ s ω := by
+        funext ω; simp [hZ'def, extendByZero, Set.indicator_of_mem h2, Set.indicator_of_mem hs]
+      rw [heq]
+      exact memLp_of_meanSq_lt_top
+        (hZ₁.measurable.comp measurable_prodMk_right).aestronglyMeasurable h2
+    · have heq : Z' s = fun _ => 0 := by
+        funext ω; simp [hZ'def, Set.indicator_of_notMem h2]
+      rw [heq]
+      exact memLp_const 0
+  -- the modified triple
+  have hXp : ProgressiveOn S.filtration T X' :=
+    progressiveOn_of_rightContinuous hX'ad fun ω t ht => hX'rc ω t ht.1
+  have hYp : ProgressiveOn S.filtration T Y' :=
+    progressiveOn_of_rightContinuous hY'ad fun ω t ht => hY'rc ω t ht.1
+  have hXm := hXp.measurable_extendByZero hT0
+  have hYm := hYp.measurable_extendByZero hT0
+  have hXe : AeEqOn P T X' X := aeEqOn_of_forall_ae_eq hXm h.X_mem.measurable hX'ae
+  have hYe : AeEqOn P T Y' Y := aeEqOn_of_forall_ae_eq hYm h.Y_mem.measurable hY'ae
+  have hP2 : ∀ s ∈ Set.Icc 0 T, law P (tripleProcess X' Y' Z' s) ∈ P2 (Triple n m d) :=
+    fun s hs => law_mem_P2 (memLp_tripleMk ((hX2 s hs).ae_eq (hX'ae s hs).symm)
+      ((hY2 s hs).ae_eq (hY'ae s hs).symm) (hZ'2 s hs))
+  have hlaw := law_tripleProcess_ae_eq hX'ae hY'ae h.Z_mem.measurable hZ'.measurable hZae
+  have hb := AeEqOn.coeff₃ gen.b hXe hYe hZae hlaw
+  have hσ := AeEqOn.coeff₃ gen.σ hXe hYe hZae hlaw
+  have hf := AeEqOn.coeff₃ gen.f hXe hYe hZae hlaw
+  have hsqX : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖X' s ω‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    calc ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖X' s ω‖ₑ ^ 2 ∂volume ∂P
+        = ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖X s ω‖ₑ ^ 2 ∂volume ∂P :=
+          lintegral_congr_ae (hXe.mono fun ω hω => lintegral_congr_ae (hω.mono fun s hs => by
+            simp only [hs]))
+      _ < ∞ := h.X_mem.sq_integrable
+  have hsqY : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Y' s ω‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    calc ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Y' s ω‖ₑ ^ 2 ∂volume ∂P
+        = ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Y s ω‖ₑ ^ 2 ∂volume ∂P :=
+          lintegral_congr_ae (hYe.mono fun ω hω => lintegral_congr_ae (hω.mono fun s hs => by
+            simp only [hs]))
+      _ < ∞ := h.Y_mem.sq_integrable
+  have hsqσ : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.σ ω s (tripleProcess X' Y' Z' s ω)
+      (law P (tripleProcess X' Y' Z' s))‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    calc ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.σ ω s (tripleProcess X' Y' Z' s ω)
+          (law P (tripleProcess X' Y' Z' s))‖ₑ ^ 2 ∂volume ∂P
+        = ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.σ ω s (tripleProcess X Y Z s ω)
+          (law P (tripleProcess X Y Z s))‖ₑ ^ 2 ∂volume ∂P :=
+          lintegral_congr_ae (hσ.mono fun ω hω => lintegral_congr_ae (hω.mono fun s hs => by
+            simp only [hs]))
+      _ < ∞ := h.σ_mem.sq_integrable
+  have hσ' := isItoIntegrand_σ_of_isMeasurableLawσ
+    (fun s hs h0 => S.measurableSet_filtration_zero_of_null hs h0) hgen hρ hXp hYp
+    hZ'.progressive hP2 hsqσ
+  have hXT : X' T =ᵐ[P] X T := hX'ae T ⟨hT0, le_rfl⟩
+  have hlawT : law P (X' T) = law P (X T) := Measure.map_congr hXT
+  refine ⟨X', Y', Z', hX'ae, hY'ae, hZae, ⟨⟨hX'ad, hXm, hsqX⟩, ⟨hY'ad, hYm, hsqY⟩, hZ', hσ',
+    ?_, ?_, fun t ht => ?_, fun t ht => ?_⟩⟩
+  · filter_upwards [h.b_integrable, hb] with ω h1 h2
+    exact h1.congr (h2.mono fun s hs => hs.symm)
+  · filter_upwards [h.f_integrable, hf] with ω h1 h2
+    exact h1.congr (h2.mono fun s hs => hs.symm)
+  · filter_upwards [hX'ae t ht, h.forward t ht, S.itoIntegralM2_ae_eq h.σ_mem hσ' hσ ht, hb]
+      with ω h0 h1 h2 h3
+    rw [h0, h1, h2, integral_congr_ae (ae_restrict_of_ae_restrict_of_subset
+      (Set.Icc_subset_Icc le_rfl ht.2) h3)]
+  · have hTI : T ∈ Set.Icc 0 T := ⟨hT0, le_rfl⟩
+    filter_upwards [hY'ae t ht, h.backward t ht, S.itoIntegralM2_ae_eq h.Z_mem hZ' hZae ht,
+      S.itoIntegralM2_ae_eq h.Z_mem hZ' hZae hTI, hf, hXT] with ω h0 h1 h2 h3 h4 h5
+    rw [h0, h1, h2, h3, hlawT, h5, integral_congr_ae (ae_restrict_of_ae_restrict_of_subset
+      (Set.Icc_subset_Icc ht.1 le_rfl) h4)]
+
+end Transfer
+
+namespace PaperSpec
+
+/-- Proposition 4.1 (Proposition 4.2 of the journal version) with adapted coefficients, as
+`time_error_adapted` states it, holds for every solution of (1.1) in the paper's class, for
+generators with `Generator.IsMeasurableLawσ`. -/
+theorem time_error_adapted.of_solvesMVFBSDEM2_isMeasurableLawσ (H : time_error_adapted) :
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+      gen.IsMeasurableLawσ S.filtration T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDEM2 S T ξ₀ gen X Y Z →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ u : Tuple Ω n m d N, IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+        errGrid P S.filtration T N X Y Z u.X u.Y u.Z + meanSq P (u.M (Fin.last N))
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z) := by
+  intro n m d hn hm hd T hT Ω _ P _ S ξ₀ gen G α β₁ β₂ L hH1 hAd hgen ρ hρ X Y Z hsol
+  obtain ⟨X', Y', Z', hX, hY, hZ, hsol'⟩ :=
+    hsol.exists_modification_solvesMVFBSDE_of_isMeasurableLawσ hT hH1 hρ hgen
+  obtain ⟨C, hC, N₀, hN⟩ := H n m d hn hm hd T hT Ω P S ξ₀ gen G α β₁ β₂ L hH1 hAd ρ hρ X' Y'
+    Z' hsol'
+  refine ⟨C, hC, N₀, fun N h1 h2 u hu => ?_⟩
+  have := hN N h1 h2 u hu
+  rwa [errGrid_congr_modification _ hT.le h1 hX hY, errGrid_congr _ hT.le hZ,
+    pathRegularity_congr_modification _ hT.le hX hY, pathRegularity_congr _ hT.le hZ] at this
+
+/-- The corrected Theorem 4.2 (Theorem 4.3 of the journal version) with adapted coefficients, as
+`a_posterior_conts_errGrid_adapted` states it, holds for every solution of (1.1) in the paper's
+class, for generators with `Generator.IsMeasurableLawσ`. -/
+theorem a_posterior_conts_errGrid_adapted.of_solvesMVFBSDEM2_isMeasurableLawσ
+    (H : a_posterior_conts_errGrid_adapted) :
+    ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+      gen.IsMeasurableLawσ S.filtration T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDEM2 S T ξ₀ gen X Y Z →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      ∀ (Xh : Fin (N + 1) → Ω → Vec n) (Yh : Fin (N + 1) → Ω → Vec m) (Zh : Fin N → Ω → Mat m d),
+        InSN0 P S.filtration T N (S.gridW T N) (Tuple.ofTriple Xh Yh Zh) →
+        errGrid P S.filtration T N X Y Z Xh Yh Zh
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)) ∧
+        estimator P T N ξ₀ gen (S.gridW T N) (Tuple.ofTriple Xh Yh Zh)
+          ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
+            + pathRegularity P S.filtration T N X Y Z
+            + errGrid P S.filtration T N X Y Z Xh Yh Zh) := by
+  intro n m d hn hm hd T hT Ω _ P _ S ξ₀ gen G α β₁ β₂ L hH1 hAd hgen ρ hρ X Y Z hsol
+  obtain ⟨X', Y', Z', hX, hY, hZ, hsol'⟩ :=
+    hsol.exists_modification_solvesMVFBSDE_of_isMeasurableLawσ hT hH1 hρ hgen
+  obtain ⟨C, hC, N₀, hN⟩ := H n m d hn hm hd T hT Ω P S ξ₀ gen G α β₁ β₂ L hH1 hAd ρ hρ X' Y'
+    Z' hsol'
+  refine ⟨C, hC, N₀, fun N h1 h2 Xh Yh Zh hin => ?_⟩
+  have := hN N h1 h2 Xh Yh Zh hin
+  rwa [errGrid_congr_modification _ hT.le h1 hX hY, errGrid_congr _ hT.le hZ,
+    pathRegularity_congr_modification _ hT.le hX hY, pathRegularity_congr _ hT.le hZ] at this
+
+end PaperSpec
+
 end MVFBSDE

@@ -98,8 +98,7 @@ has the table.
    others: Sections 2–3 with one driver per grid, a
    martingale on `[0, T]` (`PrintedRefutationsLiteral.lean`, issue #8), and with one process driving
    every grid, the Brownian motion (`PrintedRefutationsSingle.lean`, 15 November; Corollary 2.2 in
-   `UniquenessSingle.lean`, 16 November, with a generator that depends on the law, whose joint
-   measurability in `(ω, t)` is still to be proved; reviews owed), Section 4 and Lemma A.2 with a generator that reads the current
+   `UniquenessSingle.lean`, 16 November, with a generator that depends on the law; reviews owed), Section 4 and Lemma A.2 with a generator that reads the current
    increment on shrinking windows (`Section4Printed*.lean`, `LemmaA2Printed.lean`; verified in
    `audit/verify/`). The literal continuous-time solution space (issue #9) is refuted for
    Lemma 2.3 and the λ = 0 solvability, which justifies the grid reading; Theorem 2.5's literal
