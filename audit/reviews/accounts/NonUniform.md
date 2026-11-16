@@ -88,6 +88,16 @@ proof is a parallel one (about 3,100 lines), not a generalisation from which the
 theorems are derived. `reliable_uniform_of_nonuniform` shows the statement implies the uniform
 adapted Theorem 3.2.
 
+### The printed clauses
+
+`nonuniform_error_efficient`, `nonuniform_error_reliable` (`MVFBSDE/PaperSpec/PrintedGaps.lean`)
+are the adapted statements without `gen.IsAdapted 𝓕 T`. Each implies the uniform printed theorem
+(`error_efficient_discrete_exp_of_nonuniform`, `error_reliable_discrete_exp_of_nonuniform`), so
+the refutations of Theorems 3.1 and 3.2 as printed refute them
+(`nonuniform_error_efficient_admissible`, `nonuniform_error_reliable_admissible`,
+`MVFBSDEContinuous/Acceptance/PrintedGaps.lean`). Their witnesses are the adapted ones without
+the adaptedness conjunct. Not reviewed.
+
 ### Witnesses
 
 `nonuniform_error_efficient_adapted_hypotheses`, `nonuniform_error_reliable_adapted_hypotheses`:

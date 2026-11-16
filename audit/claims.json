@@ -1148,14 +1148,28 @@
    "scope_reviewed": false,
    "clauses": [
     {
+     "name": "Theorem 3.1 on a partition, as printed",
+     "spec": "MVFBSDE.PaperSpec.nonuniform_error_efficient",
+     "refute": "MVFBSDE.Acceptance.nonuniform_error_efficient_admissible",
+     "witness": "MVFBSDE.Acceptance.nonuniform_error_efficient_hypotheses"
+    },
+    {
      "name": "Theorem 3.1 on a partition, with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.nonuniform_error_efficient_adapted",
+     "corrects": "Theorem 3.1 on a partition, as printed",
      "accept": "MVFBSDE.Acceptance.nonuniform_error_efficient_adapted",
      "witness": "MVFBSDE.Acceptance.nonuniform_error_efficient_adapted_hypotheses"
     },
     {
+     "name": "Theorem 3.2 on a partition, as printed",
+     "spec": "MVFBSDE.PaperSpec.nonuniform_error_reliable",
+     "refute": "MVFBSDE.Acceptance.nonuniform_error_reliable_admissible",
+     "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_hypotheses"
+    },
+    {
      "name": "Theorem 3.2 on a partition, with adapted coefficients",
      "spec": "MVFBSDE.PaperSpec.nonuniform_error_reliable_adapted",
+     "corrects": "Theorem 3.2 on a partition, as printed",
      "accept": "MVFBSDE.Acceptance.nonuniform_error_reliable_adapted",
      "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_adapted_hypotheses"
     }

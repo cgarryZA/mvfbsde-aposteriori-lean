@@ -62,8 +62,15 @@ same-space extension is claimed.
 
 Not done: witnesses for the `_on` statements (a non-degenerate one needs the restriction of a
 `BrownianSetting` to `[0, T]` and the transfer of its solution, not formalised); inventory
-clauses for them (they are not in `audit/claims.json`); the printed (non-adapted) clauses,
-Remark 4.1 and Lemma A.3 on `[0, T]`.
+clauses for them (they are not in `audit/claims.json`); the printed (non-adapted) clauses and
+Lemma A.3 on `[0, T]`.
+
+Remark 4.1 on `[0, T]`: `rmkR_vanishing_on`, `rmkR_rate_decoupling_on`
+(`PaperSpec/Section4HorizonRemark.lean`, `Acceptance/Section4HorizonRemark.lean`), the printed
+statements with `BrownianSettingOn` and `SolvesMVFBSDEOn`, no hypothesis added. The proof moves
+the solution to the enlarged space and applies versions of the all-times results that assume
+only (H.1)(2), (H.1)(3) and (H.2) (`rmkR_vanishing_of_lipschitz`,
+`rmkR_rate_decoupling_of_lipschitz`), as the monotonicity condition does not transfer.
 
 ### Integrability readings (issue #10)
 

@@ -52,6 +52,7 @@ import MVFBSDEContinuous.Bridges.BrownianExtension
 import MVFBSDEContinuous.Bridges.ProgressiveVersion
 import MVFBSDEContinuous.Bridges.ProgressiveTransfer
 import MVFBSDEContinuous.Bridges.ProgressiveSolution
+import MVFBSDEContinuous.Bridges.ProgressiveClosure
 import MVFBSDEContinuous.Examples.ProgressiveTerminal
 import MVFBSDEContinuous.Horizon.Setting
 import MVFBSDEContinuous.Horizon.Pullback
@@ -61,6 +62,9 @@ import MVFBSDEContinuous.Horizon.ItoTransfer
 import MVFBSDEContinuous.Horizon.Quantities
 import MVFBSDEContinuous.PaperSpec.Section4Horizon
 import MVFBSDEContinuous.Acceptance.Section4Horizon
+import MVFBSDEContinuous.PaperSpec.Section4HorizonRemark
+import MVFBSDEContinuous.Acceptance.Section4HorizonRemark
+import MVFBSDEContinuous.Acceptance.PrintedGaps
 import MVFBSDEContinuous.Bridges.IntegrabilityReading
 import MVFBSDEContinuous.Bridges.IntegrabilityWitnesses
 import MVFBSDEContinuous.Examples.DetectorDrive

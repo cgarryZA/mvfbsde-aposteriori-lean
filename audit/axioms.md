@@ -5,18 +5,22 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `791aa9cb1823884375c109527da60b5d4e0954a5` (with uncommitted changes to Lean inputs)
+- Commit: `60335c913af4577129322b34bc64ca3933b27534` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 197 rows (61 accept, 41 refute, 95 witness), 189 distinct declarations; 189 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 201 rows (61 accept, 43 refute, 97 witness), 193 distinct declarations; 193 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
 | `RSZ:intro:no-triple-solution` | as printed | accept | `MVFBSDE.Acceptance.intro_no_triple_solution` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.1 on a partition, as printed | refute | `MVFBSDE.Acceptance.nonuniform_error_efficient_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.1 on a partition, as printed | witness | `MVFBSDE.Acceptance.nonuniform_error_efficient_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:footnote-nonuniform` | Theorem 3.1 on a partition, with adapted coefficients | accept | `MVFBSDE.Acceptance.nonuniform_error_efficient_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:footnote-nonuniform` | Theorem 3.1 on a partition, with adapted coefficients | witness | `MVFBSDE.Acceptance.nonuniform_error_efficient_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.2 on a partition, as printed | refute | `MVFBSDE.Acceptance.nonuniform_error_reliable_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:intro:footnote-nonuniform` | Theorem 3.2 on a partition, as printed | witness | `MVFBSDE.Acceptance.nonuniform_error_reliable_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:footnote-nonuniform` | Theorem 3.2 on a partition, with adapted coefficients | accept | `MVFBSDE.Acceptance.nonuniform_error_reliable_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:footnote-nonuniform` | Theorem 3.2 on a partition, with adapted coefficients | witness | `MVFBSDE.Acceptance.nonuniform_error_reliable_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:intro:W2-coupling-bound` | as printed | accept | `MVFBSDE.Acceptance.w2_coupling_bound` | `propext`, `Classical.choice`, `Quot.sound` |

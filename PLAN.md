@@ -81,9 +81,9 @@ has the table.
    and a numerical check of each mechanism in `audit/verify/`. No reviewer has read them. The
    refutation of Lemma A.3 uses a generator that depends on the grid, which the order of its
    quantifiers allows; a reviewer should confirm that order against the paper.
-3. **The footnote on non-uniform grids** (`RSZ:intro:footnote-nonuniform`), with no clause:
-   that the results extend to non-uniform grids. State Theorems 3.1 and 3.2 on a general grid
-   and prove them.
+3. **The footnote on non-uniform grids** (`RSZ:intro:footnote-nonuniform`): Theorems 3.1 and
+   3.2 on a partition are proved with adapted coefficients and, as printed, refuted through the
+   uniform ones (`PrintedGaps.lean`, 16 November; review owed).
 4. **Translation bridges.** Each reading choice of `audit/READINGS.md` that can be proved
    equivalent to the paper's wording is proved so in Lean.
 5. **Reviews of the statements added on 13 November** (Remark 2.1, the Introduction's
@@ -106,10 +106,13 @@ has the table.
    affected statements.
    Transfers merged on 14 November, none of them yet a clause of the inventory: progressive
    versions of `ℳ²` processes and the transfer of the paper's solutions with continuous `X, Y`
-   (`Bridges/Progressive*.lean`, issue #14; that every solution has continuous `X, Y` is not
-   proved); Section 4 with adapted coefficients on a finite horizon, without an extension on the
+   (`Bridges/Progressive*.lean`, issue #14). Path continuity is no longer assumed
+   (`Bridges/ProgressiveClosure.lean`, 16 November: an `ℳ²` solution has right-continuous
+   modifications of `X, Y` that leave the error and the estimator unchanged); the transfer still
+   assumes `Generator.IsProgressiveσ`, which the paper's "measurable" does not give; Section 4 with adapted coefficients on a finite horizon, without an extension on the
    same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; no witness yet, and the
-   printed clauses, Remark 4.1 and Lemma A.3 are not restated there); the `ℳ²` reading of
+   printed clauses and Lemma A.3 are not restated there; Remark 4.1 is, in
+   `Section4HorizonRemark.lean`, 16 November); the `ℳ²` reading of
    (H.1)(3) and its relation to the pointwise one (`Bridges/IntegrabilityReading.lean`, issue
    #10).
 8. **Smaller items.** Sixteen definition entries are "not yet stated". Three of them restate

@@ -154,6 +154,16 @@ together at these instances. None of these clauses has been reviewed.
   reading makes Lemma 2.3 false (`linear_existence_grid_not_literal`,
   `MVFBSDEContinuous/Bridges/LiteralBrownian.lean`: with `η = (ΔB_{N-1})²`, `G = I_1`, any
   `β₁, β₂` and any generator, (2.3) at `λ = 0` has a grid solution and no literal one). This is
-  why the grid reading is kept for the existence claims; no `*_literal` clause is stated for
-  Lemma 2.3 or Proposition 2.4, whose literal hypothesis at `λ₀ = 0` already fails there, so the
-  refutation `moc_bwd_imp_admissible` concerns the grid reading only.
+  why the grid reading is kept for the existence claims, and the refutation
+  `moc_bwd_imp_admissible` concerns the grid reading only. The literal reading of Proposition 2.4
+  is stated, outside the inventory, as `moc_bwd_imp_literal` (`MVFBSDE/PaperSpec/PrintedGaps.lean`),
+  in the style of the other `*_literal` clauses. Its hypothesis, unique literal solvability at
+  `λ₀`, fails at `λ₀ = 0` on every space and filtration carrying a family of drivers, for every
+  `N ≥ 1`, `G`, `β₁`, `β₂`, initial value and generator (`moc_bwd_imp_literal_hypothesis_zero`,
+  `MVFBSDEContinuous/Acceptance/PrintedGaps.lean`: a source built from an increment of a finer
+  driver inside the last cell has no literal solution). So the literal Lemma 2.3 is false in
+  every such setting, the clause holds only vacuously at `λ₀ = 0`, and it is equivalent to its
+  restriction to `λ₀ ∈ (0, 1)` (`moc_bwd_imp_literal_iff_pos`), where it is neither proved nor
+  refuted: the argument at `λ₀ = 0` uses that the martingale increment on the last cell is affine
+  in the driver, which fails once the generator enters. The outer hypotheses hold together
+  (`moc_bwd_imp_literal_hypotheses`). No inventory clause is added for it.
