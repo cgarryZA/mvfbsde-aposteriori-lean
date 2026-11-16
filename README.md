@@ -44,8 +44,9 @@ check` prints it):
   independent failures of the estimates.
 - *Formulas that fail as printed with adapted coefficients too.* The bound of the estimator by
   `ERR` in Theorem 4.2, for arbitrary admissible approximations: an endpoint term, with
-  deterministic adapted coefficients; the other inequalities are proved, and the bound holds
-  for the Euler outputs of Remark 4.3 (the corrected clauses there). And the claim that the
+  deterministic adapted coefficients; the other inequalities are proved. The counterexample is an
+  arbitrary admissible approximation; whether the bound holds when the approximation is
+  restricted (to outputs of the Euler scheme, say) is not formalised. And the claim that the
   Cucker–Smale example with `β = 0` satisfies (H.1): this concerns that claim only, not the
   model, its solvability or the experiments.
 - *Examples read in a wider domain than the one intended.* The Bernoulli example of Remark 2.1

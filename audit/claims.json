@@ -4312,7 +4312,7 @@
      "refutation_does_not_cover": [
       "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
       "a defect of the dependence of the constant on the dimensions: the clause fails through the bound by ERR alone",
-      "the bound for outputs of the Euler scheme (Remark 4.3): the counterexample is an arbitrary admissible approximation"
+      "the bound for a restricted class of approximations (outputs of the Euler scheme, say), which is not formalised: the counterexample is an arbitrary admissible approximation"
      ]
     },
     {
@@ -5285,7 +5285,7 @@
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
      "refutation_does_not_cover": [
       "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
-      "the bound for outputs of the Euler scheme (Remark 4.3): the counterexample is an arbitrary admissible approximation"
+      "the bound for a restricted class of approximations (outputs of the Euler scheme, say), which is not formalised: the counterexample is an arbitrary admissible approximation"
      ]
     },
     {
@@ -5378,7 +5378,7 @@
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
      "refutation_does_not_cover": [
       "the bound of the estimator by the grid error ERR_pi: the counterexample concerns the endpoint term of ERR",
-      "the bound for outputs of the Euler scheme (Remark 4.3): the counterexample is an arbitrary admissible approximation"
+      "the bound for a restricted class of approximations (outputs of the Euler scheme, say), which is not formalised: the counterexample is an arbitrary admissible approximation"
      ]
     },
     {
