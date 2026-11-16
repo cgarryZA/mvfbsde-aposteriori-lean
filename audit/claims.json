@@ -1151,7 +1151,11 @@
      "name": "Theorem 3.1 on a partition, as printed",
      "spec": "MVFBSDE.PaperSpec.nonuniform_error_efficient",
      "refute": "MVFBSDE.Acceptance.nonuniform_error_efficient_admissible",
-     "witness": "MVFBSDE.Acceptance.nonuniform_error_efficient_hypotheses"
+     "witness": "MVFBSDE.Acceptance.nonuniform_error_efficient_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "nonuniform analogues of results other than Theorem 3.1"
+     ]
     },
     {
      "name": "Theorem 3.1 on a partition, with adapted coefficients",
@@ -1164,7 +1168,11 @@
      "name": "Theorem 3.2 on a partition, as printed",
      "spec": "MVFBSDE.PaperSpec.nonuniform_error_reliable",
      "refute": "MVFBSDE.Acceptance.nonuniform_error_reliable_admissible",
-     "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_hypotheses"
+     "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "nonuniform analogues of results other than Theorem 3.2"
+     ]
     },
     {
      "name": "Theorem 3.2 on a partition, with adapted coefficients",
@@ -1668,7 +1676,10 @@
      "name": "the Bernoulli example, as printed",
      "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp",
      "refute": "MVFBSDE.Acceptance.rmk21_bernoulli_prp",
-     "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_hypotheses",
+     "refutation_does_not_cover": [
+      "the scalar example (dimension one) and the claim that the representation property gives M = 0: the counterexample has two independent two-valued coordinates in dimension two"
+     ]
     },
     {
      "name": "the Bernoulli example in dimension one",
@@ -2329,13 +2340,19 @@
      "name": "as printed (drift term as in the proof)",
      "spec": "MVFBSDE.PaperSpec.stab_exp",
      "refute": "MVFBSDE.Acceptance.stab_exp_admissible",
-     "witness": "MVFBSDE.Acceptance.stab_exp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.stab_exp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed (drift term as in the proof), read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.stab_exp_literal",
      "refute": "MVFBSDE.Acceptance.stab_exp_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.stab_exp_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.stab_exp_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -2348,25 +2365,37 @@
      "name": "journal printing of the drift term",
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal",
      "refute": "MVFBSDE.Acceptance.stab_exp_journal_admissible",
-     "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "journal printing of the drift term, read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal_literal",
      "refute": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.stab_exp_journal_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.stab_exp_journal_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed (drift term as in the proof), read literally (one driver on [0, T])",
      "spec": "MVFBSDE.PaperSpec.stab_exp_single",
      "refute": "MVFBSDE.Acceptance.stab_exp_single_admissible",
-     "witness": "MVFBSDE.Acceptance.stab_exp_single_hypotheses"
+     "witness": "MVFBSDE.Acceptance.stab_exp_single_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "journal printing of the drift term, read literally (one driver on [0, T])",
      "spec": "MVFBSDE.PaperSpec.stab_exp_journal_single",
      "refute": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible",
-     "witness": "MVFBSDE.Acceptance.stab_exp_journal_single_hypotheses"
+     "witness": "MVFBSDE.Acceptance.stab_exp_journal_single_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     }
    ]
   },
@@ -2437,13 +2466,19 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp",
      "refute": "MVFBSDE.Acceptance.uniqueness_bwd_imp_admissible",
-     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp_literal",
      "refute": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -2463,7 +2498,10 @@
      "name": "as printed, read literally (one driver on [0, T])",
      "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp_single",
      "refute": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_admissible",
-     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_hypotheses"
+     "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -2606,7 +2644,12 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp",
      "refute": "MVFBSDE.Acceptance.moc_bwd_imp_admissible",
-     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading in which N_0 is the threshold of Proposition 2.1 for the same generator: the clause quantifies a fresh threshold, and the stability of Proposition 2.1 is not shown for the counterexample's generator (issue #19)",
+      "the reading of the solution space in continuous time (moc_bwd_imp_literal, outside the inventory)"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -2619,7 +2662,11 @@
      "name": "dependence of the constants",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence",
      "refute": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_admissible",
-     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading in which N_0 is the threshold of Proposition 2.1 for the same generator (issue #19)"
+     ]
     },
     {
      "name": "dependence of the constants, with adapted coefficients",
@@ -2929,13 +2976,19 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp",
      "refute": "MVFBSDE.Acceptance.wp_bwd_imp_admissible",
-     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_literal",
      "refute": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -3265,13 +3318,19 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error",
      "refute": "MVFBSDE.Acceptance.estimator_equivalent_to_error_admissible",
-     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_hypotheses"
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_literal",
      "refute": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -3284,7 +3343,10 @@
      "name": "as printed, read literally (one driver on [0, T])",
      "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_single",
      "refute": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible",
-     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_hypotheses"
+     "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -3347,7 +3409,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp",
      "refute": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible",
-     "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -4006,7 +4071,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.auxiliary_inSN",
      "refute": "MVFBSDE.Acceptance.auxiliary_inSN",
-     "witness": "MVFBSDE.Acceptance.auxiliary_inSN_hypotheses"
+     "witness": "MVFBSDE.Acceptance.auxiliary_inSN_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -4106,13 +4174,19 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp",
      "refute": "MVFBSDE.Acceptance.error_reliable_discrete_exp_admissible",
-     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_hypotheses"
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_literal",
      "refute": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -4125,7 +4199,10 @@
      "name": "as printed, read literally (one driver on [0, T])",
      "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_single",
      "refute": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible",
-     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_hypotheses"
+     "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -4160,13 +4237,19 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.constant_dependence",
      "refute": "MVFBSDE.Acceptance.constant_dependence_admissible",
-     "witness": "MVFBSDE.Acceptance.constant_dependence_hypotheses"
+     "witness": "MVFBSDE.Acceptance.constant_dependence_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
      "spec": "MVFBSDE.PaperSpec.constant_dependence_literal",
      "refute": "MVFBSDE.Acceptance.constant_dependence_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.constant_dependence_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.constant_dependence_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -4179,7 +4262,10 @@
      "name": "as printed, read literally (one driver on [0, T])",
      "spec": "MVFBSDE.PaperSpec.constant_dependence_single",
      "refute": "MVFBSDE.Acceptance.constant_dependence_single_admissible",
-     "witness": "MVFBSDE.Acceptance.constant_dependence_single_hypotheses"
+     "witness": "MVFBSDE.Acceptance.constant_dependence_single_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -4199,7 +4285,10 @@
      "name": "Proposition 4.1, as printed",
      "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence",
      "refute": "MVFBSDE.Acceptance.time_error_constant_dependence_admissible",
-     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses"
+     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "Proposition 4.1, with adapted coefficients",
@@ -4219,7 +4308,11 @@
      "name": "Theorem 4.2, as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence",
      "refute": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence",
-     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses"
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses",
+     "refutation_does_not_cover": [
+      "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
+      "a defect of the dependence of the constant on the dimensions: the clause fails through the bound by ERR alone"
+     ]
     },
     {
      "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR",
@@ -4239,7 +4332,10 @@
      "name": "Corollary 4.3, as printed",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence",
      "refute": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_admissible",
-     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses"
+     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "Corollary 4.3, with adapted coefficients",
@@ -5147,7 +5243,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.time_error",
      "refute": "MVFBSDE.Acceptance.time_error_admissible",
-     "witness": "MVFBSDE.Acceptance.time_error_hypotheses"
+     "witness": "MVFBSDE.Acceptance.time_error_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -5182,7 +5281,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts",
      "refute": "MVFBSDE.Acceptance.a_posterior_conts",
-     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
+     "refutation_does_not_cover": [
+      "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only"
+     ]
     },
     {
      "name": "with adapted coefficients, without the bound by ERR",
@@ -5219,7 +5321,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.efficient_T",
      "refute": "MVFBSDE.Acceptance.efficient_T_admissible",
-     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -5268,7 +5373,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.reliable_T",
      "refute": "MVFBSDE.Acceptance.reliable_T",
-     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
+     "refutation_does_not_cover": [
+      "the bound of the estimator by the grid error ERR_pi: the counterexample concerns the endpoint term of ERR"
+     ]
     },
     {
      "name": "with ERR_pi and adapted coefficients",
@@ -5318,7 +5426,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid",
      "refute": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_admissible",
-     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses"
+     "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -5992,7 +6103,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.deep_bsde",
      "refute": "MVFBSDE.Acceptance.deep_bsde_admissible",
-     "witness": "MVFBSDE.Acceptance.deep_bsde_hypotheses"
+     "witness": "MVFBSDE.Acceptance.deep_bsde_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -6126,7 +6240,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmk43_euler",
      "refute": "MVFBSDE.Acceptance.rmk43_euler_admissible",
-     "witness": "MVFBSDE.Acceptance.rmk43_euler_hypotheses"
+     "witness": "MVFBSDE.Acceptance.rmk43_euler_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -6203,7 +6320,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.rmk43_loss",
      "refute": "MVFBSDE.Acceptance.rmk43_loss_admissible",
-     "witness": "MVFBSDE.Acceptance.rmk43_loss_hypotheses"
+     "witness": "MVFBSDE.Acceptance.rmk43_loss_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -6412,7 +6532,10 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_H1",
-     "refute": "MVFBSDE.Acceptance.lq_H1"
+     "refute": "MVFBSDE.Acceptance.lq_H1",
+     "refutation_does_not_cover": [
+      "the model with c_g > 0: the counterexample is at c_g = 0, where the printed constants violate alpha + beta_1 > 0"
+     ]
     },
     {
      "name": "with c_g > 0",
@@ -6526,7 +6649,10 @@
      "spec": "MVFBSDE.PaperSpec.lq_mean_Y_defined",
      "witness": "MVFBSDE.Acceptance.lq_mean_Y_defined_hypotheses",
      "refute": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg",
-     "reason": "at c_g = -4 a solution exists and the integral of eta-bar diverges at its pole"
+     "reason": "at c_g = -4 a solution exists and the integral of eta-bar diverges at its pole",
+     "refutation_does_not_cover": [
+      "a wrong finite value of the mean formula, or the model with c_g >= 0: the counterexample is the undefinedness of the printed expression at a pole, for c_g < 0"
+     ]
     },
     {
      "name": "restricted to c_g >= 0",
@@ -6837,12 +6963,20 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lq_true_error",
-     "refute": "MVFBSDE.Acceptance.lq_true_error_bounded_proper"
+     "refute": "MVFBSDE.Acceptance.lq_true_error_bounded_proper",
+     "refutation_does_not_cover": [
+      "the outputs of the Picard iteration: the counterexample's weights are an approximation of the form (5.3) and not an output (lq_true_error_bounded_family_not_output); the clause for outputs is separate",
+      "the accuracy of the reported experiments"
+     ]
     },
     {
      "name": "as printed, for outputs of the Picard iteration (every realisation of the samples)",
      "spec": "MVFBSDE.PaperSpec.lq_true_error_output",
-     "refute": "MVFBSDE.Acceptance.lq_true_error_output_false"
+     "refute": "MVFBSDE.Acceptance.lq_true_error_output_false",
+     "refutation_does_not_cover": [
+      "the reading for almost every realisation of the samples, or with high probability: the witness is one Picard update on one realisation, of probability zero, and the recursion as defined has no probability model of the samples",
+      "the parameter choices (5.7) and the reported experiments"
+     ]
     },
     {
      "name": "corrected remainder, c_g >= 0",
@@ -7631,7 +7765,10 @@
     {
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.cs_linear_H1_H2",
-     "refute": "MVFBSDE.Acceptance.cs_linear_H1_H2"
+     "refute": "MVFBSDE.Acceptance.cs_linear_H1_H2",
+     "refutation_does_not_cover": [
+      "the existence of a solution of (5.8), or the estimates under Lipschitz assumptions alone: the counterexample concerns (H.1)(1) only"
+     ]
     },
     {
      "name": "corrected: (H.2) holds and (H.1) fails",
@@ -8155,7 +8292,10 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform",
      "refute": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_admissible",
-     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses"
+     "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -11192,7 +11332,11 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.a_prior_time_error",
      "refute": "MVFBSDE.Acceptance.a_prior_time_error_admissible",
-     "witness": "MVFBSDE.Acceptance.a_prior_time_error_hypotheses"
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally"
+     ]
     },
     {
      "name": "with adapted coefficients",
@@ -11205,7 +11349,10 @@
      "name": "as printed, read literally (scheme solution on [0, T])",
      "spec": "MVFBSDE.PaperSpec.a_prior_time_error_literal",
      "refute": "MVFBSDE.Acceptance.a_prior_time_error_literal_admissible",
-     "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses"
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (scheme solution on [0, T])",

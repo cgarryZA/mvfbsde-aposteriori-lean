@@ -12,8 +12,7 @@ A Lean 4 + Mathlib formalisation, in progress, of
 The paper's statements are stated in Lean as printed, under `MVFBSDE.PaperSpec`: the
 discrete part (Sections 2–3, Appendix A.1) on Mathlib alone, Sections 4–5 and Appendix A.2 in
 the library `MVFBSDEContinuous` on LevyStochCalc's Brownian motion and Itô integral. Where a
-printed statement is false it is refuted beside a corrected statement. The exception is
-the footnote on non-uniform grids, not yet stated. The claim inventory
+printed statement is false it is refuted beside a corrected statement. The claim inventory
 (`audit/claims.json`) lists 302 claims of arXiv v3: its numbered statements, definitions and
 standing settings, the claims of its running text, and 122 steps of its proofs.
 
@@ -33,7 +32,32 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
 citations of the literature, 14 empirical).
 
-Every printed claim is proved or refuted as printed. The last two settled (14 November, issue
+Every clause of the inventory has a proof or a refutation in Lean, under the reading the clause
+records. "Refuted as printed" means refuted under that reading, and the readings fall into four
+groups (the inventory lists beside each refutation what it does not cover, and `machinechecked
+check` prints it):
+
+- *One omission, many statements.* (H.1) does not say that the coefficients are adapted. Most
+  refutations use jointly measurable coefficients that are not adapted. They show that the
+  printed list of hypotheses is not sufficient; read with adaptedness as a convention, each of
+  these statements is the clause "with adapted coefficients", which is proved. These are not
+  independent failures of the estimates.
+- *Formulas that fail as printed whatever the convention.* The bound of the estimator by `ERR`
+  in Theorem 4.2 (an endpoint term; the counterexample has deterministic adapted coefficients;
+  the other inequalities are proved) and the claim that the Cucker–Smale example with `β = 0`
+  satisfies (H.1).
+- *Examples read in a wider domain than the one intended.* The Bernoulli example of Remark 2.1
+  in dimension two (the scalar example is proved), (H.1) for the first example at `c_g = 0`
+  (proved for `c_g > 0`), the mean formula where its expression is undefined for `c_g < 0`
+  (proved for `c_g ≥ 0`).
+- *The rate comparison (5.5).* Refuted for approximations of the displayed form (5.3), with
+  weights that are not an output of the algorithm, and for outputs of the Picard iteration on
+  one realisation of the samples. Neither settles the comparison for almost every realisation,
+  and neither says anything about the reported experiments.
+
+Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
+space in continuous time, outside adapted generators with an affine terminal function; and
+Proposition 2.4 with the threshold inherited from Proposition 2.1 (issue #19). The last two settled (14 November, issue
 #15) bound exact solutions of the scheme only. Proposition 4.1 is refuted as printed with a
 generator whose anticipating term is switched on by the Euler error of a deterministic drift, on
 the grids where the scheme still has an adapted solution

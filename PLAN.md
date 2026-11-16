@@ -27,7 +27,8 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 `machinechecked check` on `main` on 16 November: 18 claims "formal: accepted", 22 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
 2 "refuted as printed", 3 "formal: proved, review pending" (two of them the claims of Remark 4.1,
-accepted until their finite-horizon clauses were added without a review); no printed claim is left open; 39 definitions "definition: reviewed", 1 "review pending", 16
+accepted until their finite-horizon clauses were added without a review); every clause has a proof or a refutation under its recorded reading (the README says which
+readings; open readings outside the inventory are listed there); 39 definitions "definition: reviewed", 1 "review pending", 16
 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
 `audit/reviews/proof-steps/`). 545 obligations: 481 definitions and 64 propositions without a
 current review (the clauses of the one-driver reading, of the printed nonuniform statements and
