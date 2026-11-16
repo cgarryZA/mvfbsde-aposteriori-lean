@@ -78,7 +78,7 @@ lemma measurable_atGrid {E : Type*} [Zero E] [MeasurableSpace E] {T : ℝ} {N : 
   · simp only [atGrid, dif_pos h]; exact hF _
   · simp only [atGrid, dif_neg h]; exact measurable_const
 
-lemma law_const {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] {P : Measure Ω}
+lemma law_const_dirac {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] {P : Measure Ω}
     [IsProbabilityMeasure P] (c : E) : law P (fun _ : Ω => c) = Measure.dirac c := by
   simp [law, Measure.map_const]
 
@@ -107,7 +107,7 @@ lemma meanSq_lip_const_le {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace 
     meanSq P (fun ω => φ ω θ (law P fun _ => θ) - φ ω 0 (Measure.dirac 0))
       ≤ ENNReal.ofReal (4 * L ^ 2 * ‖θ‖ ^ 2) := by
   have h := meanSq_sub_le_of_isLipschitzW2 hφ (memLp_const θ) (memLp_const (0 : E)) (P := P)
-  rw [law_const (0 : E)] at h
+  rw [law_const_dirac (0 : E)] at h
   refine h.trans_eq ?_
   rw [show (fun _ : Ω => θ - (0 : E)) = fun _ => θ by simp, meanSq_const, enorm_sq_eq_ofReal,
     ← ENNReal.ofReal_mul (by positivity)]
@@ -218,13 +218,13 @@ lemma zero_solvesLambda_zeroSources [IsProbabilityMeasure P] {T : ℝ} {N : ℕ}
     (W : Fin (N + 1) → Ω → Vec d) :
     SolvesLambda P T N G β₁ β₂ 1 0 gen (zeroSources T N gen) W 0 where
   forward i := ae_of_all _ fun ω => by
-    simp [zero_Θ, law_const, zeroSources]
+    simp [zero_Θ, law_const_dirac, zeroSources]
   backward i := ae_of_all _ fun ω => by
-    simp [zero_Θ, law_const, zeroSources]
+    simp [zero_Θ, law_const_dirac, zeroSources]
   initial := ae_of_all _ fun _ => rfl
   terminal := ae_of_all _ fun ω => by
     have h0 : (0 : Tuple Ω n m d N).X (Fin.last N) = fun _ => 0 := rfl
-    simp [h0, law_const, zeroSources]
+    simp [h0, law_const_dirac, zeroSources]
 
 end Construction
 
