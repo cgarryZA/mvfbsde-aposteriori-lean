@@ -239,6 +239,38 @@ The next useful work is focused:
 No new core Lean repair is justified by the inspected evidence. This review supports the
 formalisation's substantial mathematical progress while preserving these concrete limits.
 
+
+## Later changes inspected at 52e14e2
+
+Main advanced to `52e14e29ee43a6154f1e40043857e5fc3e800542` while this report was being
+prepared. The six paper-first reviews above remain pinned to `9a96877`; this paragraph records
+a separate coordinating review of the subsequent diff.
+
+The three later commits add finite-horizon witnesses and 13 inventory clauses, consolidate
+the duplicated Remark 4.1 proofs, and import a positive-parameter literal-continuation result
+for an affine subclass. The latest inventory has **119 clauses in the same 46 formal groups**,
+all with acceptance or refutation links. Its axiom report covers all linked names: **231 rows,
+223 distinct declarations**, all reported within the same three-axiom trust base. Its header
+still records a revision with uncommitted Lean inputs.
+
+The latest plan reports **545 review obligations (481 definitions, 64 propositions)**, and
+18 “formal: accepted” plus three “formal: proved, review pending”; the refutation-group counts
+are unchanged. The increase is newly linked material awaiting review, not new mathematical
+counterexamples or failed proofs.
+
+[`PrintedGapsPositive.lean`](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedGapsPositive.lean)
+now proves that the literal continuation premise is impossible at every lambda for adapted
+generators whose terminal function is affine in the state, with its random part confined to
+the additive origin term. Its continuation implication is therefore vacuously true for that
+class. The theorem explicitly retains those hypotheses: it does not settle nonadapted
+generators or general nonlinear terminal functions. Section 2 above remains an open general
+scope question, now narrowed by this subclass result.
+
+The new finite-horizon clauses and witnesses correct the earlier absence of those inventory
+links. Their addition does not discharge the joint-law measurability obligation. This late
+inspection checked the diff, declaration interfaces and inventory/axiom linkage; it is not a
+fresh blind review or a build of the new proof files.
+
 [inventory]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/claims.json
 [axioms]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/axioms.md
 [plan]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/PLAN.md
