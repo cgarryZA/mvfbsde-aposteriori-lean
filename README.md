@@ -42,18 +42,23 @@ check` prints it):
   printed list of hypotheses is not sufficient; read with adaptedness as a convention, each of
   these statements is the clause "with adapted coefficients", which is proved. These are not
   independent failures of the estimates.
-- *Formulas that fail as printed whatever the convention.* The bound of the estimator by `ERR`
-  in Theorem 4.2 (an endpoint term; the counterexample has deterministic adapted coefficients;
-  the other inequalities are proved) and the claim that the Cucker–Smale example with `β = 0`
-  satisfies (H.1).
+- *Formulas that fail as printed with adapted coefficients too.* The bound of the estimator by
+  `ERR` in Theorem 4.2, for arbitrary admissible approximations: an endpoint term, with
+  deterministic adapted coefficients; the other inequalities are proved, and the bound holds
+  for the Euler outputs of Remark 4.3 (the corrected clauses there). And the claim that the
+  Cucker–Smale example with `β = 0` satisfies (H.1): this concerns that claim only, not the
+  model, its solvability or the experiments.
 - *Examples read in a wider domain than the one intended.* The Bernoulli example of Remark 2.1
   in dimension two (the scalar example is proved), (H.1) for the first example at `c_g = 0`
   (proved for `c_g > 0`), the mean formula where its expression is undefined for `c_g < 0`
   (proved for `c_g ≥ 0`).
 - *The rate comparison (5.5).* Refuted for approximations of the displayed form (5.3), with
   weights that are not an output of the algorithm, and for outputs of the Picard iteration on
-  one realisation of the samples. Neither settles the comparison for almost every realisation,
-  and neither says anything about the reported experiments.
+  one realisation of the samples, of probability zero, with one sample and coefficients on the
+  unsampled bins that the least-squares loss leaves free. Neither settles the comparison for
+  almost every realisation, in expectation or with high probability, nor for a solver that
+  selects among minimisers (the minimum-norm one, say), and neither says anything about the
+  reported experiments.
 
 Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
 space in continuous time, outside a class of generators that are affine perturbations of an

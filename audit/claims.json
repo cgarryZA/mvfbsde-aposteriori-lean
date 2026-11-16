@@ -4311,7 +4311,8 @@
      "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses",
      "refutation_does_not_cover": [
       "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
-      "a defect of the dependence of the constant on the dimensions: the clause fails through the bound by ERR alone"
+      "a defect of the dependence of the constant on the dimensions: the clause fails through the bound by ERR alone",
+      "the bound for outputs of the Euler scheme (Remark 4.3): the counterexample is an arbitrary admissible approximation"
      ]
     },
     {
@@ -5283,7 +5284,8 @@
      "refute": "MVFBSDE.Acceptance.a_posterior_conts",
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
      "refutation_does_not_cover": [
-      "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only"
+      "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
+      "the bound for outputs of the Euler scheme (Remark 4.3): the counterexample is an arbitrary admissible approximation"
      ]
     },
     {
@@ -5375,7 +5377,8 @@
      "refute": "MVFBSDE.Acceptance.reliable_T",
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
      "refutation_does_not_cover": [
-      "the bound of the estimator by the grid error ERR_pi: the counterexample concerns the endpoint term of ERR"
+      "the bound of the estimator by the grid error ERR_pi: the counterexample concerns the endpoint term of ERR",
+      "the bound for outputs of the Euler scheme (Remark 4.3): the counterexample is an arbitrary admissible approximation"
      ]
     },
     {
@@ -6974,7 +6977,8 @@
      "spec": "MVFBSDE.PaperSpec.lq_true_error_output",
      "refute": "MVFBSDE.Acceptance.lq_true_error_output_false",
      "refutation_does_not_cover": [
-      "the reading for almost every realisation of the samples, or with high probability: the witness is one Picard update on one realisation, of probability zero, and the recursion as defined has no probability model of the samples",
+      "the reading for almost every realisation of the samples, in expectation or with high probability: the witness is one Picard update on one realisation, of probability zero, and the recursion as defined has no probability model of the samples",
+      "a regression that selects among least-squares minimisers (the minimum-norm one, say): the witness has one sample and three indicator functions, and its coefficients on the two unsampled bins are minimisers the loss leaves free",
       "the parameter choices (5.7) and the reported experiments"
      ]
     },
@@ -7767,7 +7771,7 @@
      "spec": "MVFBSDE.PaperSpec.cs_linear_H1_H2",
      "refute": "MVFBSDE.Acceptance.cs_linear_H1_H2",
      "refutation_does_not_cover": [
-      "the existence of a solution of (5.8), or the estimates under Lipschitz assumptions alone: the counterexample concerns (H.1)(1) only"
+      "the model (5.8) itself, the existence of its solution, the estimates under Lipschitz assumptions alone, or the experiments: the counterexample concerns the claimed (H.1)(1) only"
      ]
     },
     {

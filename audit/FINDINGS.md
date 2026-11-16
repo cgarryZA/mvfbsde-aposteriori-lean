@@ -232,8 +232,11 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
     restricted to outputs is stated separately (`PaperSpec.lq_true_error_output`) and refuted
     (`lq_true_error_output_false`) by one Picard update from the initial guess `1/K` on one
     realisation of the samples, a realisation in their support with probability zero: this
-    settles the reading for every realisation, not for almost every one, which the recursion's
-    definition cannot state. The first
+    settles the reading for every realisation, not for almost every one, in expectation or with
+    high probability, which the recursion's definition cannot state. The witness has one sample
+    and three indicator functions: two bins are unsampled, their coefficients are left free by
+    the loss, and the witness chooses them; a solver that selects the minimum-norm minimiser
+    would choose others. The paper prints an `argmin` relation, so this is a limit of scope. The first
     refutation therefore concerns the general comparison (5.5) over that approximation class,
     not the outputs of the algorithm, and it says nothing about the accuracy of the reported
     experiments. The surrounding text also describes that algorithm, so the narrower reading is
