@@ -139,10 +139,22 @@ a second generator whose diffusion reads the sign of the current Brownian increm
 deterministic solution growing like `(1 + 1/K)^i`, against the zero solution), so that
 counterexample does not reach this reading. The same construction defeats the printed estimate
 for the adapted `constDrift` (`stabilityFrom_fails_adapted`): Proposition 2.1 as printed fails
-through its second generator alone, which the printed statement does not ask to be adapted. No
-generator is known to satisfy `StabilityFrom`, so the reading may be vacuous. A threshold for
-stability against the same generator only, which the continuation argument uses, is not
-examined.
+through its second generator alone, which the printed statement does not ask to be adapted. The reading is
+settled on two classes (`MVFBSDEContinuous/Acceptance/InheritedVacuity.lean`). On a space with
+"cheap" drivers on arbitrarily fine grids (`HasCheapDrivers`: a unit increment can be produced
+from `ΔW_i` at a mean-square cost of order `τ^{-3/2}`; drivers with `|ΔW_i|² ≥ cτ`, such as
+sign walks, are cheap, and every Brownian setting has them) `StabilityFrom` fails for every
+generator with (H.1)(2) and (H.1)(3) (`not_stabilityFrom_of_hasCheapDrivers`,
+`BrownianSetting.not_stabilityFrom`), so the clause holds vacuously; and for adapted generators
+it is the proved correction (`moc_bwd_imp_inherited_of_adapted_or_cheap`; the dependence clause
+on the cheap class only, `moc_bwd_imp_dependence_inherited_of_cheap`). The hypothesis is not
+unsatisfiable in general: on a space carrying no driving martingale `StabilityFrom` holds
+(`exists_stabilityFrom`, the one-point space), where the conclusion is vacuous too. Open: a
+generator that is not adapted on a space that carries a driver for the given grid and has no
+cheap drivers with one constant on arbitrarily fine grids (drivers on finitely many grids only,
+or drivers whose increments vanish with high probability); and, for the dependence clause, every
+instance without cheap drivers. A threshold for stability against the same generator only,
+which the continuation argument uses, is not examined.
 
 **Constants.** `moc_bwd_imp` has `c₀` where printed: after `N`, `W` and `λ₀`. The dependence
 clause states the printed "depending only on" in the uniform order: `c₀` chosen from

@@ -67,8 +67,10 @@ adapted one (`audit/reviews/accounts/LiteralReadings.md`); and
 Proposition 2.4 as printed with the threshold inherited from Proposition 2.1 (issue #19):
 with adapted coefficients it is proved; as printed its hypothesis, the estimate of Proposition
 2.1 from some threshold, fails for the counterexample's generator and also for an adapted one
-(the printed estimate lets the second generator be non-adapted), so the reading may be vacuous
-and is neither proved nor refuted. The last two settled (14 November, issue
+(the printed estimate lets the second generator be non-adapted), and on every Brownian setting
+(more generally wherever a unit increment can be made cheaply from the driver's increments on
+arbitrarily fine grids) for every generator, so the reading holds vacuously there; it is
+neither proved nor refuted for non-adapted generators on spaces without such drivers. The last two settled (14 November, issue
 #15) bound exact solutions of the scheme only. Proposition 4.1 is refuted as printed with a
 generator whose anticipating term is switched on by the Euler error of a deterministic drift, on
 the grids where the scheme still has an adapted solution
