@@ -6978,6 +6978,16 @@
       "the outputs of the Picard iteration: the counterexample's weights are an approximation of the form (5.3) and not an output (lq_true_error_bounded_family_not_output); the clauses for outputs are separate",
       "the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3",
       "the accuracy of the reported experiments"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the parameter rule (5.7) for K, Lambda and P"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the parameter rule (5.7) for K, Lambda and P",
+       "state": "not-addressed"
+      }
      ]
     },
     {
@@ -6989,6 +6999,16 @@
       "a regression that selects among least-squares minimisers: the witness has one sample and its coefficients on the two unsampled bins are left free by the loss; the clause for almost every realisation covers every selection",
       "the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3",
       "the reported experiments"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the parameter rule (5.7) for K, Lambda and P"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the parameter rule (5.7) for K, Lambda and P",
+       "state": "not-addressed"
+      }
      ]
     },
     {
@@ -7000,6 +7020,16 @@
       "the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3",
       "model parameters near the paper's: the witness has sigma = 1/100, K = 3 cells, 3 samples and one Picard iteration",
       "the reported experiments"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the parameter rule (5.7) for K, Lambda and P"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the parameter rule (5.7) for K, Lambda and P",
+       "state": "not-addressed"
+      }
      ]
     },
     {
