@@ -114,7 +114,12 @@ has the table.
    `Generator.IsProgressiveσ` the transfer assumes the strictly weaker
    `Generator.IsMeasurableLawσ` (`Bridges/ProgressiveSigma.lean`): `σ` jointly measurable in all
    arguments at laws in `𝒫₂`, which is the paper's printed measurability, and adapted jointly
-   in the law, which the paper does not print. It is needed because `SolvesMVFBSDE` asks the
+   in the law, which is derived from adaptedness at fixed laws and the Lipschitz condition
+   (`Bridges/LawMeasurability.lean`, 16 November, by a countable approximation of `𝒫₂` in `W₂`
+   with measurable indices). So the transfer's one hypothesis beyond the corrected statements
+   is joint measurability of `σ` with `𝒫₂` carrying the evaluation σ-algebra; that this is the
+   Borel σ-algebra of `W₂`, as the paper would have it, is true and not formalised (`W₂` has no
+   triangle inequality in the repository yet). It is needed because `SolvesMVFBSDE` asks the
    diffusion along the solution to be progressive at every point; stating Section 4 for
    `SolvesMVFBSDEM2` would remove it and is not done; Section 4 with adapted coefficients on a finite horizon, without an extension on the
    same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; clauses of the inventory
