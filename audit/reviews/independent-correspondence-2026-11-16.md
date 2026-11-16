@@ -1,309 +1,319 @@
-# Independent paper-first correspondence review, 16 November 2026
+# Independent correspondence and refutation review, 16 November 2026
 
-Reviewed repository: `cgarryZA/mvfbsde-aposteriori-lean`, commit
-`9a96877246c009127b281d6d18c0c4b2a416c4da`. Paper: Reisinger, Stockinger and Zhang,
-arXiv:2007.07731v3; statement numbers below use that version.
+Reviewed repository: `cgarryZA/mvfbsde-aposteriori-lean`, latest audited commit
+`52e14e29ee43a6154f1e40043857e5fc3e800542`. Statement numbers refer to
+Reisinger, Stockinger and Zhang, arXiv:2007.07731v3, except where the journal is named.
 
 ## Assessment
 
-The inspected core formalisation is substantially supported by this review. Six fresh
-paper-first reviewers found no new blocking mathematical mismatch in their assigned core
-definitions, statements and selected proof paths. They independently confirmed the endpoint
-obstruction in Theorem 4.2 and the failure of the Cucker–Smale example to satisfy literal H.1.
+The development contains substantial mathematical work, including valid negative results.
+The inspected counterexamples generally withstand checks of their actual equations, usual
+probability settings, joint measurability, integrability, quantifier order and fixed-model
+requirements. This review found no reason to discard those mathematical constructions.
 
-An unqualified claim that the entire paper is fully checked remains premature. The inventory
-is linked throughout, but the source-to-solution measurability transfer retains an explicit
-premise, a separately stated literal continuation reading is open at positive parameters,
-and several refutations depend on stated readings of the paper. Formal review obligations and
-independent build evidence remain outstanding.
+That does not justify treating every unqualified **“refuted as printed”** label as a settled
+refutation of the strongest reasonable reading of the paper. The principal conclusions are:
 
-A faithful proof of a printed claim's negation counts as a completed mathematical disposition
-of that claim. The concern here is whether the precise claim and its domain match the paper,
-not whether a false printed formula has a positive proof.
+- Withdraw the unqualified paper-refutation label for **(5.5)**. The linked counterexample
+  refutes an arbitrary-approximation extension; it cannot be an output of the Picard/regression
+  algorithm in the surrounding passage. That algorithm-output reading remains unresolved.
+- Qualify the two **Proposition 2.4 continuation** labels pending a bridge to the stability
+  threshold inherited from Proposition 2.1. Their standalone grid negations are supported.
+- Most remaining negative results concern **one omitted coefficient-adaptedness condition**.
+  They are valid under the explicit hypothesis list, but do not defeat the conventional
+  adapted-generator interpretation. Their scope should travel with each verdict.
+- The **Theorem 4.2 endpoint inequality** and **Cucker–Smale H.1 claim** withstand the
+  paper-favouring readings tested here. The journal additionally has a locally repairable
+  drift-source parenthesis error, whose mechanism must be distinguished from its linked proofs.
 
-## Method and coverage
+Many qualifications already appear in README, FINDINGS and the review accounts. The problem
+is partly that bare inventory labels and completion summaries lose them. This review does
+not allege that the repository has concealed its interpretive choices.
 
-Each reviewer began in a fresh context with only the original paper and an assigned scope.
-Each saved an interpretation before receiving the repository location and pinned source.
-The initial readings remained unchanged. Source comparison preceded consultation of prior
-accounts where those accounts were consulted. The coordinating reviewer then reconciled
-overlapping findings and checked the inventory, axiom report and CI state.
+## Method, coverage and limits
 
-These are AI reviews, not human reviews. This is a supplemental source review, outside the
-MachineChecked review/promotion protocol. No markers were written or promoted. No Lean build,
-kernel replay or fresh `machinechecked check` was executed in this environment. The review
-did not recursively re-audit every imported stochastic-calculus lemma or reproduce experiments.
+An initial six-reviewer pass examined the core formalisation at `9a96877`, followed by a
+coordinating review of subsequent changes. A second, fresh six-reviewer pass at `52e14e2`
+examined **every current refutation link: 44 links across 25 claim groups**. Its assignments
+were stability/uniqueness (9), existence/continuation/PRP (5), discrete estimators (13),
+continuous estimates (11), appendix (2), and examples (4).
 
-| Review area | Main comparisons | Result and limit |
+In the second pass each reviewer began with the original PDF and a scope, without prior
+conversation, source, inventory or audit conclusions. Each saved its paper reading before
+receiving the repository and locked revision. Those initial readings remained unchanged.
+Source comparisons preceded consultation of prior explanatory accounts. The coordinating
+reviewer reconciled recommendations and checked that all 44 exact specification/negation
+pairs were represented once, with none omitted or duplicated.
+
+This is **paper-first supplemental AI review**, not human review or an official MachineChecked
+blind promotion. Once source comparison began, declaration names, docstrings and assigned
+clause descriptions revealed the formalisation's chosen readings. These are not six votes
+on every individual clause: each reviewer had a separate scope, with coordinating checks.
+No Lean build, kernel replay or fresh `machinechecked check` was run in this environment.
+Imported libraries were inspected at relevant interfaces, not recursively re-audited.
+Experiments were not reproduced. No proof, statement or status marker is changed by this report.
+
+The independent readings distinguished explicit hypotheses from conventional adaptedness,
+the grid martingale problem from a full-time step-process reading, ordinary defined integrals
+from Lean totalisation, and algorithm outputs from arbitrary arrays. The initial paper reading
+of (5.5) already selected the algorithm domain before the counterexample was disclosed.
+The endpoint mechanism was also identified directly from the paper before source inspection.
+
+The journal comparison used the version of record, DOI `10.1093/imanum/drad060`, from
+[Oxford's repository](https://ora.ox.ac.uk/objects/uuid%3A486b4aed-af89-43ad-868e-9dd96111f37b/files/rf1881n15v).
+Its SHA-256 is `7d7a166e038219fc69245aa527be1061e8b315ea52cdccbb79a27a7a1a5657cf`;
+the supplied arXiv PDF's is `7af4298f0227cdf8829955d5cf0b8b09ceab04a7d1af100fe9eb8d59d361ec1f`.
+No copy of either paper is added to the repository.
+
+## 1. (5.5): a counterexample outside the algorithm-output domain
+
+**Action:** [#18](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/18).
+Preserve the broad-family Lean theorem, but withdraw its unqualified attribution to the
+locally stated algorithm-output claim.
+
+The paper's pp. 19–20 introduce the rate comparison in the Picard/regression procedure.
+`PaperSpec.lq_true_error` instead quantifies arbitrary deterministic indicator weights for
+each N. The repository already defines `IsPicardUpdate` and `IsPicardIteration`, but the
+rate specification does not require them. FINDINGS and READINGS acknowledge the broader
+reading. The latest independent paper-first reading gives the local algorithm context priority.
+
+The broad-family counterexample is mathematically real. It uses a proper interval [0,2],
+a genuine Brownian solution, fixed bounded fields and arbitrarily large N; its mixed error
+term is genuinely of order N⁻¹. It does not rely on a degenerate interval or an undefined value.
+The problem is its membership in the paper's locally described output class.
+
+Take its parameters x₀=T=cα=1, cₓ=4, h̄=3, c_g=2, and final fields yhatᵢ=−5,
+zhatᵢ=0 for i<N. Let N≥2, sample size Λ≥1 and number of Picard iterations P≥1.
+At the last iteration every training path starts at Xhat₀=1. Since the updated yhat₁ field
+is identically −5, every time-zero regression target is
+
+    −5 + (4 + 3(−5))/N = −5 − 11/N.
+
+The proposed yhat₀=−5 has least-squares loss Λ(11/N)²>0. Changing the coefficient of the
+indicator bin containing 1 to the target gives loss zero. The counterexample's basis permits
+that competitor. Hence these particular fields cannot be the output of the specified exact
+regression update, for any initial guess, training paths or positive final iteration.
+
+This nonmembership calculation is mathematical review evidence, not a newly compiled Lean
+lemma. It does not establish the algorithm-output rate as true. That proposition needs its
+own faithful statement and proof or admissible counterexample. The general mixed-term bound
+and the wider-family negation remain useful results.
+
+## 2. Proposition 2.4: retain the inherited threshold property
+
+**Action:** [#19](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/19).
+Qualify both the continuation and its constant-dependence refutation.
+
+The printed proposition selects N₀ from Proposition 2.1. `PaperSpec.moc_bwd_imp` and
+`moc_bwd_imp_dependence` replace that reference by a fresh existential threshold. The account
+expressly records the choice. A reading that requires an actual stability threshold for the
+same generator carries a property not automatically retained by that replacement.
+
+The counterexample is not a vacuity trick. Its proof establishes existence and uniqueness
+for **every forcing** at λ₀=0, for all sufficiently large grids. It then shows that no positive
+continuation step works for the fixed future-drift generator. The all-source base uses the
+linear existence theorem and adapted comparison-generator uniqueness for the λ=0 equation.
+
+What is missing from this proof path is the full Proposition 2.1 stability property for that
+counterexample generator. The comparison generator's uniqueness threshold is not that
+property. Either prove the inherited stability property for the witness and connect it to
+the refutation, or label the negative result as the standalone/fresh-threshold reading.
+Nothing here proves that the particular future-drift generator actually lacks stability.
+
+This is distinct from the full-time solution-space alternative in [#9](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/9).
+In that alternative, failure of the all-forcing premise at λ₀=0 makes the zero branch vacuously
+true, not a refutation of continuation. `PrintedGapsPositive.lean` now also eliminates that
+premise at every λ for an **adapted affine-terminal subclass**. It does not settle arbitrary
+nonlinear terminal functions or nonadapted positive-parameter cases.
+
+## 3. Literal omissions and conventional readings
+
+**Action:** [#20](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/20).
+Carry these qualifications into clause names, exported verdicts and completion summaries.
+
+**Adaptedness.** The written coefficient assumptions do not explicitly impose adaptedness at
+every state/law argument, although the proofs use it. The refutations exploit that omission.
+They establish the insufficiency of an exhaustive literal hypothesis list. They do not
+refute the intended theorems under the conventional adapted-generator interpretation, for
+which the development supplies positive results. Count this once as an omitted assumption,
+not as many independent estimator or well-posedness failures.
+
+The source review found the major admissibility repairs substantive: completed usual
+settings, genuinely jointly measurable fields, actual solutions, arbitrary-coupling H.1,
+fixed generators before thresholds, full-time driver extensions, and separate fixed-Brownian
+constructions. In particular the single-driver uniqueness example does not wrongly assume
+independence of its arbitrary H.1 test states. Its mean-law terms are estimated for all coupled
+L² inputs; the two deterministic candidate tuples satisfy the actual equations. Its defect
+relative to the intended model is precisely anticipation.
+
+**A.3.** Its negation additionally uses a nonzero **grid martingale**, formed from centered
+absolute Brownian increments. It does not belong to the literal full-time Brownian S_N class.
+The ε/constant order and model dependence in the uniform specification were checked; no
+quantifier-order defect was established. A.2 uses M=0 and has no additional martingale issue.
+The stale A.3 account paragraph saying neither proof nor refutation exists should be updated.
+
+**Bernoulli.** The negative example concerns independent two-valued coordinates in dimension
+two. It leaves the ordinary scalar Bernoulli example and PRP⇒M=0 intact. The dimensional
+reading should appear in the label itself.
+
+**Scalar example and poles.** The c_g=0 H.1 counterexample identifies an omitted strict
+positivity requirement in the displayed scalar parameter list. The positive-terminal-penalty
+model and experimental c_g=0.3 survive. The mean-Y example at c_g=−4 supplies a genuine
+solution, but its ratio has a nonremovable pole and the printed integral is undefined.
+It is not an equality between well-defined quantities giving a wrong finite answer. That
+definedness result concerns the unrestricted negative-cost extension, outside the strongest
+positive-cost reading. The inspected negative results did not use a totalised integral alone.
+
+**Nonuniform and conjunction scope.** The two partition refutations cover the Section 3
+bounds by uniform specialization; they do not dispose of every possible Section 2–4 analogue.
+A negation of a package of inequalities need only defeat one conjunct. Neither a package
+negation nor a constant-dependence consequence should be counted as another independent defect.
+
+## 4. Findings that survive the stronger readings
+
+**Theorem 4.2 endpoint bound.** ERR ignores terminal X/Y array values, whereas the estimator
+uses them. The actual counterexample lies in the usual Brownian setting, with deterministic
+adapted coefficients and a genuine exact solution. An admissible approximation can have
+ERR=Rπ=0 but positive residual. Thus the reverse bound of the estimator by ERR fails at the
+printed generality of every S_N⁰ triple. This survives adding adaptedness and the intended
+grid convention. The theorem-package and constant-package negations are consequences of this
+one failed inequality, not independent failures of all their conjuncts. Bounds using ERRπ
+and suitable restrictions to algorithm outputs are separate, recoverable statements.
+
+**Cucker–Smale.** At β=0 the literal H.1 claim fails for every admissible full-rank G, using
+legitimate deterministic state and Z variations. The independent check also examined the
+uncentered reduced velocity system; simply dropping positions does not recover H.1.
+H.2 and global Lipschitz properties survive. This does not prove that the model lacks a
+solution or that its experiments are inaccurate. Conditional efficiency under Theorem 3.1
+does not require the failed monotonicity premise.
+
+**Journal source parenthesis.** The journal's Proposition 2.4 (arXiv Proposition 2.1) puts the
+drift-source difference inside the λ factor. Its own scheme and appendix put that source
+outside. This is a genuine, local typesetting failure with an elementary adapted witness:
+on ordinary augmented Brownian space, take T=G=α=β₁=L=1, β₂=0, b=−y, σ=−z, f=0, g=x,
+λ=0, and zero data except drift source φ=1 versus zero. For every N the solutions are
+(X_i=t_i/2,Y_i=1/2,Z=M=0) and zero. The printed RHS is zero while the stability LHS is 1/2.
+Moving the parenthesis repairs this example.
+
+However, **all three currently linked journal admissible negations use λ=1**, identical
+generators and zero sources. Their mechanism is anticipation, not the parenthesis. The
+separate λ=0 `Acceptance.stab_exp_journal` uses the wider formal coin setting. No paper-class
+λ=0 endpoint performing the deterministic transfer was found in the inspected paths.
+Do not attribute the specific typo mechanism to a different linked proof. The mathematical
+witness above is independently checked review evidence, not a new Lean certification.
+
+## 5. Remaining completion obligations
+
+The earlier core review remains relevant. The joint-law measurability transfer in
+[#14](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/14) still assumes
+`IsMeasurableLawσ` in its M² wrappers. The natural bridge uses the paper's joint measurability,
+separability of the finite-dimensional state/P² domain, Lipschitz continuity and adapted
+sections. The required Borel/evaluation sigma-field and null-set identifications must be
+connected formally. This is not evidence of a substantive restriction beyond the intended
+adapted model, but raw section measurability cannot silently replace the printed joint premise.
+
+Finite-horizon solution transfers, integrability bridges, witnesses and the consolidated
+Remark 4.1 proofs address former objections. Their existence does not discharge that joint-law
+bridge. The positive-parameter full-time continuation alternative remains limited as above.
+
+At the latest pin the inventory has **119 clauses in 46 formal groups**, all linked to a
+proof or negation. The committed axiom record has **231 rows: 75 acceptance, 44 refutation,
+112 witness**, covering **223 distinct declarations**, reporting only `propext`,
+`Classical.choice` and `Quot.sound`. Its header still refers to a revision with uncommitted
+Lean inputs. This is inspected repository evidence, not an independently regenerated report.
+
+PLAN reports 18 accepted groups, 22 refuted with a correction proved, one printed variant
+refuted with a correction proved, two refuted, and three proved/review pending. It reports
+545 review obligations (481 definitions, 64 propositions). Those are review units, not 545
+missing proofs. The reviewed CI records contain no executed build steps and supply no
+independent successful build; they do not establish a Lean compilation failure.
+
+For an unqualified completion claim, faithful scope and checked proofs/negations need to be
+accompanied by the representation bridges, current correspondence reviews and reproducible
+clean-revision build/axiom evidence. Complete inventory linkage alone cannot settle a locally
+intended reading excluded from that inventory.
+
+## 6. Complete refutation-link disposition
+
+The following table covers every refutation link at the pin. Specification names have prefix
+`MVFBSDE.PaperSpec.`; negation names have prefix `MVFBSDE.Acceptance.`. Links point to the
+reviewed specification and proof source. The action concerns **paper attribution**, not
+whether to delete the negative theorem:
+
+- **Keep:** the stated negative finding survives the strongest relevant conventional reading
+  tested here, with its exact mathematical scope retained.
+- **Qualify:** the negation is supported in its declared literal/alternative domain; the label
+  must identify that domain or the unresolved bridge.
+- **Withdraw:** withdraw the unqualified paper-refutation attribution; retain the wider-domain
+  Lean theorem and separately settle the locally intended claim.
+
+These are 44 links, not 44 independent paper errors. Three Keep rows share the endpoint
+mechanism. The table uses one action vocabulary across reviewers; “keep the literal theorem
+but add the adaptedness qualification” is consistently classified as Qualify.
+
+| Specification suffix | Linked negation suffix | Action and scope |
 |---|---|---|
-| Section 2 | H.1, scheme, stability, uniqueness, linear construction, continuation, driver and martingale readings | Corrected grid statements and principal proof paths supported; literal Proposition 2.4 has a remaining positive-parameter branch. |
-| Section 3 and nonuniform estimates | Residuals, auxiliary tuple, both bounds, constant dependence, partition specialization | No new discrepancy in inspected results; nonuniform coverage is the Section 3 estimator bounds. |
-| Continuous definitions and bridges | Brownian filtration, laws, M², Itô solution predicate, conditional averages, finite-horizon and representative transfers | Existing bridges resolve several former objections; the joint-law measurability interface still needs its source-side derivation. |
-| Section 4 | Proposition 4.1, Theorem 4.2, Corollary 4.3, Remark 4.3, constant dependence, counterexamples | Main inspected constructions preserve solution membership and quantifier order; literal and adapted statements remain distinct. |
-| Appendix and Remark 4.1 | A.2/A.3 estimates, epsilon dependence, regularity, A.3 counterexample | No epsilon-order defect found; A.3 counterexample requires the grid-martingale reading. |
-| Section 5 | Models, explicit fields and domains, hybrid recursion, regression, rate comparison, reduction and terminal losses | No new substantive mismatch with the qualified account; the rate counterexample is proved below not to be a positive-sample Picard output. |
+| [stab_exp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L41) | [stab_exp_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L410) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [stab_exp_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L438) | [stab_exp_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L110) | **Qualify.** Nonadapted coefficients; full-time driver/solution-space bridge checked. |
+| [stab_exp_journal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L116) | [stab_exp_journal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L434) | **Qualify.** Nonadapted coefficients; linked proof at lambda=1 does not isolate the parenthesis typo. |
+| [stab_exp_journal_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L482) | [stab_exp_journal_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L139) | **Qualify.** Nonadapted coefficients; linked proof at lambda=1 does not isolate the parenthesis typo. |
+| [stab_exp_single](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L603) | [stab_exp_single_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsSingle.lean#L320) | **Qualify.** Nonadapted coefficients; one fixed Brownian driver and actual admissible tuples. |
+| [stab_exp_journal_single](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L646) | [stab_exp_journal_single_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsSingle.lean#L348) | **Qualify.** Nonadapted coefficients; linked proof at lambda=1 does not isolate the parenthesis typo. |
+| [uniqueness_bwd_imp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L153) | [uniqueness_bwd_imp_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L569) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [uniqueness_bwd_imp_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L526) | [uniqueness_bwd_imp_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L170) | **Qualify.** Nonadapted coefficients; full-time driver/solution-space bridge checked. |
+| [uniqueness_bwd_imp_single](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2Single.lean#L27) | [uniqueness_bwd_imp_single_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/UniquenessSingle.lean#L638) | **Qualify.** Nonadapted coefficients; one fixed Brownian driver and actual admissible tuples. |
+| [rmk21_bernoulli_prp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L397) | [rmk21_bernoulli_prp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/Acceptance/Section2.lean#L347) | **Qualify.** Independent two-valued coordinates, d=2; scalar example unaffected. |
+| [moc_bwd_imp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L210) | [moc_bwd_imp_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L475) | **Qualify.** Grid reading, nonadapted coefficients, fresh threshold; inherited stability bridge pending. |
+| [moc_bwd_imp_dependence](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L262) | [moc_bwd_imp_dependence_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L493) | **Qualify.** Same continuation mechanism and threshold qualification. |
+| [wp_bwd_imp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L315) | [wp_bwd_imp_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L460) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [wp_bwd_imp_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section2.lean#L552) | [wp_bwd_imp_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L376) | **Qualify.** Nonadapted coefficients; full-time driver/solution-space bridge checked. |
+| [nonuniform_error_efficient](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/PrintedGaps.lean#L40) | [nonuniform_error_efficient_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedGaps.lean#L83) | **Qualify.** Nonadapted coefficients; Section 3 partition bound only. |
+| [nonuniform_error_reliable](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/PrintedGaps.lean#L56) | [nonuniform_error_reliable_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedGaps.lean#L90) | **Qualify.** Nonadapted coefficients; Section 3 partition bound only. |
+| [estimator_equivalent_to_error](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L132) | [estimator_equivalent_to_error_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L387) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [estimator_equivalent_to_error_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L267) | [estimator_equivalent_to_error_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L87) | **Qualify.** Nonadapted coefficients; full-time driver/solution-space bridge checked. |
+| [estimator_equivalent_to_error_single](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L400) | [estimator_equivalent_to_error_single_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsSingle.lean#L152) | **Qualify.** Nonadapted coefficients; one fixed Brownian driver and actual admissible tuples. |
+| [error_efficient_discrete_exp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L41) | [error_efficient_discrete_exp_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/Acceptance/Section3.lean#L216) | **Qualify.** Measurable Lipschitz coefficients without adaptedness; genuine finite-coin example. |
+| [auxiliary_inSN](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L162) | [auxiliary_inSN](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/Acceptance/Section3.lean#L195) | **Qualify.** Missing coefficient adaptedness; reconstructed process need not be adapted. |
+| [error_reliable_discrete_exp](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L68) | [error_reliable_discrete_exp_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L357) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [error_reliable_discrete_exp_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L221) | [error_reliable_discrete_exp_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L45) | **Qualify.** Nonadapted coefficients; full-time driver/solution-space bridge checked. |
+| [error_reliable_discrete_exp_single](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L356) | [error_reliable_discrete_exp_single_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsSingle.lean#L110) | **Qualify.** Nonadapted coefficients; one fixed Brownian driver and actual admissible tuples. |
+| [constant_dependence](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L98) | [constant_dependence_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutations.lean#L371) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [constant_dependence_literal](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L243) | [constant_dependence_literal_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsLiteral.lean#L66) | **Qualify.** Nonadapted coefficients; full-time driver/solution-space bridge checked. |
+| [constant_dependence_single](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/Section3.lean#L377) | [constant_dependence_single_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedRefutationsSingle.lean#L131) | **Qualify.** Nonadapted coefficients; one fixed Brownian driver and actual admissible tuples. |
+| [time_error_constant_dependence](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L459) | [time_error_constant_dependence_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Proposition41Printed.lean#L741) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [a_posterior_conts_constant_dependence](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L500) | [a_posterior_conts_constant_dependence](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Dependence.lean#L192) | **Keep.** Endpoint inequality defeats the package; no independent dimension defect. |
+| [deep_bsde_constant_dependence](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L561) | [deep_bsde_constant_dependence_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Printed.lean#L1070) | **Qualify.** Same nonadapted Euler trial mechanism; not a separate constant defect. |
+| [time_error](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L45) | [time_error_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Proposition41Printed.lean#L729) | **Qualify.** Explicit hypothesis list without all-input coefficient adaptedness. |
+| [a_posterior_conts](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L81) | [a_posterior_conts](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Refutations.lean#L268) | **Keep.** Endpoint inequality defeats one of four conjuncts. |
+| [efficient_T](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L137) | [efficient_T_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Printed.lean#L636) | **Qualify.** Nonadapted coefficients; this is the ERR-by-estimator direction. |
+| [reliable_T](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L176) | [reliable_T](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Refutations.lean#L254) | **Keep.** Estimator bounded by ERR fails for free terminal array values, even with adapted coefficients. |
+| [a_posterior_conts_errGrid](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L215) | [a_posterior_conts_errGrid_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Printed.lean#L654) | **Qualify.** Nonadapted coefficients; attacks error-by-residual conjunct. |
+| [deep_bsde](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L264) | [deep_bsde_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Printed.lean#L1050) | **Qualify.** Actual Euler trial output, but coefficients read future increments. |
+| [rmk43_euler](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L349) | [rmk43_euler_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4Printed.lean#L1095) | **Qualify.** Actual Euler trial; nonadapted generator convention remains decisive. |
+| [rmk43_loss](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section4.lean#L401) | [rmk43_loss_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section4PrintedLoss.lean#L392) | **Qualify.** Fixed nonadapted generator and actual solution; intended adapted result unaffected. |
+| [lemma_stab_a_priori_exp_uniform](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDE/PaperSpec/AppendixA.lean#L33) | [lemma_stab_a_priori_exp_uniform_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/LemmaA2Printed.lean#L73) | **Qualify.** Nonadapted coefficients, M=0; epsilon/constant order supported. |
+| [a_prior_time_error](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/AppendixA3.lean#L58) | [a_prior_time_error_admissible](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/LemmaA3Printed.lean#L1444) | **Qualify.** Nonadapted coefficients and grid M; not full-time Brownian S_N. |
+| [lq_H1](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section5.lean#L53) | [lq_H1](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section5.lean#L37) | **Qualify.** Omitted c_g>0 in parameter list; positive-cost model unaffected. |
+| [lq_mean_Y_defined](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section5.lean#L151) | [lq_mean_Y_defined_neg_cg](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section5Poles.lean#L108) | **Qualify.** Undefined negative-cost representation with a real solution; not a wrong finite value. |
+| [lq_true_error](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section5.lean#L199) | [lq_true_error_bounded_proper](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section5RateBounded.lean#L786) | **Withdraw.** Wider arbitrary-weight family; counterexample cannot be a positive Picard output. |
+| [cs_linear_H1_H2](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/PaperSpec/Section5.lean#L301) | [cs_linear_H1_H2](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/Section5.lean#L165) | **Keep.** H.1 fails for every admissible G at beta=0; H.2 and conditional efficiency survive. |
 
-The inspection is strongest at statement interfaces, definitions, counterexample admissibility,
-quantifier order and principal proof constructions. It is not a line-by-line certification of
-every supporting proof. Literature and empirical scope exclusions do not become formal theorems
-through this review.
+## Review trace
 
-## Mechanical evidence at the pin
+The second pass's six initial paper-reading records were fixed before source access. Their
+SHA-256 values below identify those unchanged working records; hashes alone are not a
+machine-checked blindness certificate. The substantive readings and reconciled conclusions
+are recorded above instead of adding six repetitive audit bundles to the repository.
 
-The [inventory] contains 46 formal claim groups with 106 clauses. Every such clause has an
-acceptance or refutation link. This is complete linkage of the inventoried targets; it does
-not establish semantic completeness of every sentence or plausible reading of the paper.
+| Paper-first scope | Initial reading SHA-256 |
+|---|---|
+| Stability | `953e8a5872adfb8b3df74a5d77d1a6a0b81cb24c8a900b4a4f20a81e943f8de6` |
+| Existence | `bd5f169b81f718942000893f4c7ddc75fbcdf2fbed7ac58ce8596ff381e6620d` |
+| Estimator | `bd9f5a97dd3e8604e41bafce6ff16d30309d50b99dbd2903812e876c31f7ee6e` |
+| Continuous | `7a6bbc3405358cc1ddfe3b6dcc047c6324b5942b75c078c6d9cfdca64745c5a0` |
+| Appendix | `f87d7e585b94f1608481b65110c5b9d3be4096515cd86587fc623c734ebea126` |
+| Examples | `2188be3b0efec6d2d2baa317c7c7d256652bc10536fc711f27d64d650bc98932` |
 
-The [axiom report][axioms] contains 205 linked rows: 62 acceptance, 44 refutation and 99 witness
-rows, covering 197 distinct declarations. Its name set covers the current inventory links and
-reports only `propext`, `Classical.choice` and `Quot.sound`. Its header identifies
-`9fddc42614292e8e48b0942d180a4716c0ecb802` with uncommitted Lean changes. The report should be
-regenerated from the final clean revision for an independently reproducible release record.
-
-A textual scan of the 11 Lean files changed since `8bec3a43` found no explicit `sorry`,
-`admit`, custom `axiom`, `native_decide`, `implemented_by` or `unsafe` occurrence.
-This is a limited source scan, not a replacement for transitive axiom checking or compilation.
-
-The [plan] reports MachineChecked's statuses as 20 “formal: accepted”, 22 “refuted as printed;
-corrected statement proved”, one “a printed variant refuted; corrected statement proved”, two
-“refuted as printed”, and one “formal: proved, review pending”. It reports 311 review obligations:
-260 definitions and 51 propositions. Those are review units, not 311 missing mathematical proofs.
-The recorded promoted reviews are by AI models of the author's family, not human reviewers.
-
-[CI run 43880835477](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/actions/runs/43880835477)
-at the reviewed pin has a failed paper-guard job with no executed steps and a skipped
-MachineChecked job, also with no steps. It supplies no independent build result; it does not
-show a Lean compilation failure.
-
-## 1. Finish the source-to-solution measurability bridge
-
-**Status:** known formal correspondence obligation, narrowed by the present review.
-Tracked by [#14](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/14).
-
-The core [generator predicates][generator] give measurability at fixed time and law, and
-adaptedness at fixed law. The newer [`IsMeasurableLawσ` predicate][sigma] asks for joint
-measurability on the P² law domain and adapted joint measurability in state and law. The
-[modification theorem][modification] and [M² estimate wrappers][sigmawrappers] still assume it.
-
-That is not a demonstrated substantive extra restriction on the paper's intended adapted
-class. The paper's measurability preamble is genuinely joint. In finite dimensions, state
-times P² with W₂ is separable. Lipschitz continuity in state and law, adapted sections and a
-countable dense set give the standard route to joint adapted measurability. Completion and
-ambient joint measurability handle the common exceptional sample-point null set.
-
-The formal work still needs to connect those facts: encode the paper-facing joint measurability
-with its P² Borel structure; identify that sigma-field with the measure-evaluation sigma-field
-used by the implementation; derive the required adapted joint measurability or prove a
-suitable null-set modification and invariance lemma.
-
-**Recommended next step:** prove that bridge before redesigning all Section 4 statements.
-It is a standard mathematical route, but the missing topology/measurability infrastructure may
-take substantial Lean work. Raw section measurability alone should not be silently substituted
-for the paper's joint premise.
-
-Other former domain objections are already addressed. The [H.2 integrability bridge][integrability]
-relates product-M² and pointwise coefficient integrability. The [finite-horizon Itô transfer][finitehorizon]
-constructs adapted approximations and identifies the integral; [finite-horizon estimates][horizonbounds]
-then transfer actual solutions. Continuous paths and an S² norm should not be imposed merely
-because the paper says M².
-
-## 2. Keep literal Proposition 2.4 visibly open where it is open
-
-**Status:** known coverage decision, not a newly discovered incorrect Lean theorem.
-Relevant to [#7](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/7) and the
-grid/full-time reading discussion in [#9](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/issues/9).
-
-The [literal proposition][literal] uses the full-time solution-space interpretation.
-The [zero-parameter result][zeropremise] rules out its all-forcing solvability premise at
-λ₀ = 0. The [subsequent equivalence][positivebranch] reduces the remaining implication to
-0 < λ₀ < 1. Its positive branch invokes the positive-parameter implication as an assumption;
-it does not discharge that implication.
-
-A false premise at zero makes that branch vacuously true. It neither refutes nor proves the
-remaining positive-parameter continuation assertion. The corrected grid theorem and its
-separate literal-H.1 refutation remain valid results for their declared grid interpretation.
-
-**Action:** either settle the positive branch, or explicitly delimit the formalisation's
-chosen interpretation and list this literal alternative as unresolved. A broad completion
-claim must not use “no inventoried claim open” to erase an already identified open alternative
-that was left out of the inventory. This does not require formalising every imaginable reading.
-
-## 3. Preserve the precise scope of Lemma A.3
-
-**Status:** supported refutation under a declared reading; one stale account paragraph.
-
-The [A.3 specification][a3spec] puts ∀ epsilon > 0 before ∃ C. The later problem/grid
-quantifiers allow the refutation to choose its generator for the challenged grid. The feared
-epsilon/constant quantifier-order mismatch was not found.
-
-The [counterexample martingale][a3mart] sums centered absolute Brownian increments. Symmetry
-provides conditional orthogonality to the Brownian increments. The actual discrete equations,
-exact solution and error estimates are connected in the source; the [final refutation][a3refute]
-is not merely a contradiction between assigned error numbers.
-
-It uses a nonadapted generator and a nonzero **grid** martingale. On the Brownian filtration,
-a full-time square-integrable martingale strongly orthogonal to W is constant. Therefore this
-witness does not refute the alternate full-time-martingale interpretation of S_N. Its scope
-should accompany “refuted as printed” summaries, rather than appear only in a distant reading
-ledger. The adapted grid result is separately proved by a valid alternative route.
-
-The [Appendix A.3 account][a3account] still says neither proof nor refutation exists. Update
-that paragraph to reference the existing refutation and these two qualifications. This is
-documentation staleness, not a defect in the Lean theorem.
-
-## 4. Equation (5.5): the displayed-family refutation does not settle algorithm outputs
-
-**Status:** known scope qualification with new supporting mathematical evidence.
-
-The [rate specification][ratespec] quantifies arbitrary deterministic indicator weights for
-each N. Its [bounded counterexample][ratecounter] belongs to the displayed approximation
-construction (5.3), on a genuine interval. The proof handles arbitrarily large N and the maximum
-over grid points. The cross-term obstruction is real: squared reference error O(N⁻²) leaves
-a mixed term of scale O(N⁻¹ sqrt(rhs)) unless the approximation's own error has an extra rate.
-
-The [findings account][rateaccount] and [reading row 69][ratereading] already distinguish this
-from actual Picard/regression outputs. The following strengthens that qualification for the
-particular counterexample, without alleging a new formalisation defect.
-
-Take its parameters x₀ = T = cα = 1, cₓ = 4, h̄ = 3, c_g = 2, and final fields yhatᵢ = −5,
-zhatᵢ = 0 for i < N. Let N ≥ 2, sample size Λ ≥ 1 and number of Picard iterations P ≥ 1.
-At the last iteration every training path starts at Xhat₀ = 1 and the updated yhat₁ field
-is identically −5. The [paper-matching regression definition][hybrid] therefore gives every
-i = 0 regression target the value
-
-    −5 + (4 − 15)/N = −5 − 11/N.
-
-The proposed yhat₀ = −5 has least-squares loss Λ(11/N)² > 0. Changing the coefficient of the
-indicator bin containing x = 1 to −5 − 11/N gives loss zero. The counterexample's three-bin
-basis on [0,2] permits that competitor. Hence the proposed fields cannot be the output of any
-such positive-sample, positive-iteration Picard regression.
-
-**Consequence:** the counterexample settles the broad approximation-family reading. It does
-not settle (5.5) restricted to algorithm outputs or invalidate the experimental rates. The
-algorithm-output statement remains unproved and unrefuted by this counterexample. The new
-nonmembership calculation is mathematical review evidence, not a newly compiled Lean lemma.
-
-A small documentation improvement is to replace “not shown to be an output” by “this particular
-family cannot be a positive-sample output”, with the calculation above. The existing broad-family
-Lean theorem need not change.
-
-## Other checks and scope qualifications
-
-- **Discrete proofs:** the [Section 2][section2] and [Section 3][section3] statements preserve
-  the joint laws, cumulative residuals, maxima outside expectations, rectangular-rank regimes
-  and parameter dependence. The [stability constants][stability] and [continuation construction][continuation]
-  provide actual proof routes, rather than assuming the target estimate or nonlinear existence.
-- **Single-driver Corollary 2.2:** a focused follow-up checked the [final construction][single]:
-  one Brownian driver and one law-dependent generator precede N₀; the prime grid is chosen
-  afterward. Joint measurability includes the law argument, H.1 is checked on arbitrary coupled
-  L² variables, and zero plus a deterministic nonzero tuple are actual solutions. Their M and
-  MW* vanish on the entire interval, so the full-time martingale reading is satisfied. No new gap
-  was found in this construction. Other imported foundations were inspected at their interfaces.
-- **Section 4 endpoint finding:** the [error definitions][error] match the printed endpoint
-  ranges. The [complete-Brownian counterexample][endpoint] violates estimator ≤ C times ERR
-  even for deterministic adapted coefficients. The reviewers found the endpoint mechanism
-  from the paper before seeing the source. This does not refute the repaired grid-error bounds.
-- **New continuous counterexamples:** the [Proposition 4.1 refutation][p41] fixes one generator
-  before C and N₀, supplies genuine exact/discrete solutions and handles fine grids. Inspected
-  Section 4 refutations use M = 0, so the A.3 martingale qualification does not invalidate them.
-  The [separate dependence proofs][dependence] retain the dimension-uniform order of constants.
-  Refuting a conjunction of bounds must not be described as refuting every conjunct individually.
-- **Nonuniform grids:** [positive partition estimates][nonuniform] and [printed refutations][nonuniformprinted]
-  cover the Section 3 bounds. They do not by themselves establish nonuniform analogues of all
-  Section 2–4 results. The [nonuniform account][nonuniformaccount] declares this restricted scope.
-- **Cucker–Smale:** the [literal H.1 refutation][cs] is independently supported by bounded test
-  variables. Constant diffusion and z-independent coefficients force β₁ = 0; the terminal map
-  vanishes on deterministic states, forcing α = 0, contrary to α + β₁ > 0. This does not establish
-  nonexistence or invalidate conditional efficiency under Lipschitz assumptions.
-- **Section 5 poles:** [definedness and conditional solution arguments][poles] distinguish an
-  undefined ratio/integral representation from a wrong equality between well-defined quantities.
-  A counterexample using a totalised Lean integral alone would be insufficient. The intended
-  terminal-cost domain remains a reading qualification.
-- **Literature and numerics:** the cited regularity result excluded as literature and the
-  empirical claims were not re-established here. No new error is alleged in those excluded targets.
-
-## Completion criterion and next actions
-
-For the declared scope, completion should mean faithful statements with checked proofs or
-checked negations, justified representation bridges, current correspondence reviews and a
-reproducible build/axiom record. It need not mean proving false formulas or copying every
-printed proof step into Lean.
-
-The next useful work is focused:
-
-1. Prove the joint-law measurability bridge under the paper-facing hypotheses.
-2. Settle or explicitly delimit the positive-parameter literal continuation alternative.
-3. Keep the A.3, algorithm-output and nonuniform qualifications adjacent to status claims.
-4. Complete the formal review queue and regenerate build/axiom evidence from a clean pin.
-
-No new core Lean repair is justified by the inspected evidence. This review supports the
-formalisation's substantial mathematical progress while preserving these concrete limits.
-
-
-## Later changes inspected at 52e14e2
-
-Main advanced to `52e14e29ee43a6154f1e40043857e5fc3e800542` while this report was being
-prepared. The six paper-first reviews above remain pinned to `9a96877`; this paragraph records
-a separate coordinating review of the subsequent diff.
-
-The three later commits add finite-horizon witnesses and 13 inventory clauses, consolidate
-the duplicated Remark 4.1 proofs, and import a positive-parameter literal-continuation result
-for an affine subclass. The latest inventory has **119 clauses in the same 46 formal groups**,
-all with acceptance or refutation links. Its axiom report covers all linked names: **231 rows,
-223 distinct declarations**, all reported within the same three-axiom trust base. Its header
-still records a revision with uncommitted Lean inputs.
-
-The latest plan reports **545 review obligations (481 definitions, 64 propositions)**, and
-18 “formal: accepted” plus three “formal: proved, review pending”; the refutation-group counts
-are unchanged. The increase is newly linked material awaiting review, not new mathematical
-counterexamples or failed proofs.
-
-[`PrintedGapsPositive.lean`](https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/52e14e29ee43a6154f1e40043857e5fc3e800542/MVFBSDEContinuous/Acceptance/PrintedGapsPositive.lean)
-now proves that the literal continuation premise is impossible at every lambda for adapted
-generators whose terminal function is affine in the state, with its random part confined to
-the additive origin term. Its continuation implication is therefore vacuously true for that
-class. The theorem explicitly retains those hypotheses: it does not settle nonadapted
-generators or general nonlinear terminal functions. Section 2 above remains an open general
-scope question, now narrowed by this subclass result.
-
-The new finite-horizon clauses and witnesses correct the earlier absence of those inventory
-links. Their addition does not discharge the joint-law measurability obligation. This late
-inspection checked the diff, declaration interfaces and inventory/axiom linkage; it is not a
-fresh blind review or a build of the new proof files.
-
-[inventory]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/claims.json
-[axioms]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/axioms.md
-[plan]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/PLAN.md
-[section2]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/PaperSpec/Section2.lean
-[section3]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/PaperSpec/Section3.lean
-[stability]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/StabilityTheorem.lean#L269-L315
-[continuation]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/Continuation.lean#L819-L998
-[generator]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/Generator.lean#L53-L77
-[sigma]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Bridges/ProgressiveSigma.lean#L48-L61
-[modification]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Bridges/ProgressiveSigma.lean#L625-L634
-[sigmawrappers]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Bridges/ProgressiveSigma.lean#L757-L815
-[integrability]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Bridges/IntegrabilityReading.lean#L71-L101
-[finitehorizon]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Horizon/ItoTransfer.lean#L101-L189
-[horizonbounds]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/Section4Horizon.lean#L81-L180
-[literal]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/PaperSpec/PrintedGaps.lean#L75-L116
-[zeropremise]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/PrintedGaps.lean#L545-L560
-[positivebranch]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/PrintedGaps.lean#L565-L617
-[error]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Error.lean#L35-L85
-[endpoint]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/Section4Refutations.lean#L223-L278
-[p41]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/Proposition41Printed.lean#L691-L751
-[dependence]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/Section4Dependence.lean#L109-L187
-[a3spec]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/PaperSpec/AppendixA3.lean#L58-L61
-[a3mart]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/LemmaA3Printed.lean#L774-L815
-[a3refute]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/LemmaA3Printed.lean#L1444-L1502
-[a3account]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/reviews/accounts/AppendixA3.md#L46-L49
-[nonuniform]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDE/Acceptance/NonUniform.lean#L36-L80
-[nonuniformprinted]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/PrintedGaps.lean#L47-L91
-[nonuniformaccount]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/reviews/accounts/NonUniform.md
-[hybrid]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Examples5/Hybrid.lean#L72-L115
-[ratespec]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/PaperSpec/Section5.lean#L190-L224
-[ratecounter]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/Section5RateBounded.lean#L721-L794
-[rateaccount]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/FINDINGS.md#L227-L232
-[ratereading]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/audit/READINGS.md#L79
-[cs]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Examples5/CuckerSmale.lean#L171-L235
-[poles]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/Section5Poles.lean#L40-L136
-[single]: https://github.com/cgarryZA/mvfbsde-aposteriori-lean/blob/9a96877246c009127b281d6d18c0c4b2a416c4da/MVFBSDEContinuous/Acceptance/UniquenessSingleSetting.lean#L95-L153
+The changes requested by this report are tracked in #18, #19 and #20; existing #7, #9 and #14
+cover the broader completion, solution-space and measurability questions. No automatic
+MachineChecked promotion is inferred from this supplemental review.
