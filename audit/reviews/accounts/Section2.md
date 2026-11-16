@@ -127,6 +127,23 @@ expected refutation) the strong reading would be vacuously true. Recorded as REA
 (here and in Propositions 2.1, Corollary 2.2, Theorem 2.5) is chosen before the driving
 martingale, uniformly over the drivers on `π_N`, is row 38.
 
+The strong reading is stated outside the inventory's printed clauses
+(`MVFBSDE/PaperSpec/Section2Inherited.lean`): `StabilityFrom P 𝓕 T gen G β₁ β₂ N₀ C` is the
+body of `stab_exp` after its two existentials (`stab_exp_iff`, by `Iff.rfl`), and
+`moc_bwd_imp_inherited` is `moc_bwd_imp` for every `N₀` and `C` with `StabilityFrom`. With
+adapted coefficients it is proved and is a clause (`moc_bwd_imp_inherited_adapted`, with a
+witness on the coin space). As printed it is neither proved nor refuted: its hypothesis fails
+at the counterexample of `moc_bwd_imp_admissible` (`moc_bwd_imp_inherited_futureDrift`,
+`MVFBSDEContinuous/Acceptance/PrintedRefutationsInherited.lean`: on the grids with `K²` steps
+a second generator whose diffusion reads the sign of the current Brownian increment has a
+deterministic solution growing like `(1 + 1/K)^i`, against the zero solution), so that
+counterexample does not reach this reading. The same construction defeats the printed estimate
+for the adapted `constDrift` (`stabilityFrom_fails_adapted`): Proposition 2.1 as printed fails
+through its second generator alone, which the printed statement does not ask to be adapted. No
+generator is known to satisfy `StabilityFrom`, so the reading may be vacuous. A threshold for
+stability against the same generator only, which the continuation argument uses, is not
+examined.
+
 **Constants.** `moc_bwd_imp` has `c₀` where printed: after `N`, `W` and `λ₀`. The dependence
 clause states the printed "depending only on" in the uniform order: `c₀` chosen from
 `n, m, T, G, α, β₁, β₂, L` before `d`, the space, `ξ₀`, the generator, `N₀`, `N`, `W` and

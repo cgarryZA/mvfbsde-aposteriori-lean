@@ -2647,7 +2647,7 @@
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "the reading in which N_0 is the threshold of Proposition 2.1 for the same generator: the clause quantifies a fresh threshold, and the stability of Proposition 2.1 is not shown for the counterexample's generator (issue #19)",
+      "the reading in which N_0 is the threshold of Proposition 2.1 for the same generator: the clause quantifies a fresh threshold, and the estimate of Proposition 2.1 as printed holds from no threshold for the counterexample's generator (moc_bwd_imp_inherited_futureDrift), so that reading (moc_bwd_imp_inherited, outside the inventory) holds vacuously there and is neither proved nor refuted in general (issue #19)",
       "the reading of the solution space in continuous time (moc_bwd_imp_literal, outside the inventory)"
      ]
     },
@@ -2657,6 +2657,13 @@
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, N_0 the threshold of Proposition 2.1",
+     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted",
+     "witness": "MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted_hypotheses"
     },
     {
      "name": "dependence of the constants",
