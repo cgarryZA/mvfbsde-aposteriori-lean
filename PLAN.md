@@ -108,8 +108,13 @@ has the table.
    versions of `ℳ²` processes and the transfer of the paper's solutions with continuous `X, Y`
    (`Bridges/Progressive*.lean`, issue #14). Path continuity is no longer assumed
    (`Bridges/ProgressiveClosure.lean`, 16 November: an `ℳ²` solution has right-continuous
-   modifications of `X, Y` that leave the error and the estimator unchanged); the transfer still
-   assumes `Generator.IsProgressiveσ`, which the paper's "measurable" does not give; Section 4 with adapted coefficients on a finite horizon, without an extension on the
+   modifications of `X, Y` that leave the error and the estimator unchanged); in place of
+   `Generator.IsProgressiveσ` the transfer assumes the strictly weaker
+   `Generator.IsMeasurableLawσ` (`Bridges/ProgressiveSigma.lean`): `σ` jointly measurable in all
+   arguments at laws in `𝒫₂`, which is the paper's printed measurability, and adapted jointly
+   in the law, which the paper does not print. It is needed because `SolvesMVFBSDE` asks the
+   diffusion along the solution to be progressive at every point; stating Section 4 for
+   `SolvesMVFBSDEM2` would remove it and is not done; Section 4 with adapted coefficients on a finite horizon, without an extension on the
    same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; no witness yet, and the
    printed clauses and Lemma A.3 are not restated there; Remark 4.1 is, in
    `Section4HorizonRemark.lean`, 16 November); the `ℳ²` reading of

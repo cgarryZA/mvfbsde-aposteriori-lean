@@ -25,7 +25,8 @@ modifications of `ProgressiveClosure`.
 may be changed at laws outside `𝒫₂` into a function that is not measurable in time.
 
 * `Generator.IsMeasurableLawσ`, `Generator.IsProgressiveσ.isMeasurableLawσ`,
-  `Generator.not_isProgressiveσ_offP2`.
+  `Generator.exists_isMeasurableLawσ_not_isProgressiveσ`.
+* `SolvesMVFBSDEM2.memLp_X_Y`: under (H.1) and (H.2), `X_t, Y_t ∈ L²` at every `t ∈ [0, T]`.
 * `isItoIntegrand_σ_of_isMeasurableLawσ`: along progressive processes with laws in `𝒫₂`, the
   evaluated diffusion is an Itô integrand.
 * `SolvesMVFBSDEM2.exists_modification_solvesMVFBSDE_of_isMeasurableLawσ`: a solution in the

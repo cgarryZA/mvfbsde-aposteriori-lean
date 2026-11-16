@@ -55,6 +55,7 @@ import MVFBSDEContinuous.Bridges.ProgressiveVersion
 import MVFBSDEContinuous.Bridges.ProgressiveTransfer
 import MVFBSDEContinuous.Bridges.ProgressiveSolution
 import MVFBSDEContinuous.Bridges.ProgressiveClosure
+import MVFBSDEContinuous.Bridges.ProgressiveSigma
 import MVFBSDEContinuous.Examples.ProgressiveTerminal
 import MVFBSDEContinuous.Horizon.Setting
 import MVFBSDEContinuous.Horizon.Pullback
