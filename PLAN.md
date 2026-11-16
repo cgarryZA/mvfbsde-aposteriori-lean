@@ -116,7 +116,8 @@ has the table.
    in the law, which the paper does not print. It is needed because `SolvesMVFBSDE` asks the
    diffusion along the solution to be progressive at every point; stating Section 4 for
    `SolvesMVFBSDEM2` would remove it and is not done; Section 4 with adapted coefficients on a finite horizon, without an extension on the
-   same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; no witness yet, and the
+   same space (`Horizon/`, `PaperSpec/Section4Horizon.lean`, issue #13; clauses of the inventory
+   with witnesses since 16 November, reviews owed; the
    printed clauses and Lemma A.3 are not restated there; Remark 4.1 is, in
    `Section4HorizonRemark.lean`, 16 November); the `ℳ²` reading of
    (H.1)(3) and its relation to the pointwise one (`Bridges/IntegrabilityReading.lean`, issue

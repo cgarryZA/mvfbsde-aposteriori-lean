@@ -67,6 +67,7 @@ import MVFBSDEContinuous.PaperSpec.Section4Horizon
 import MVFBSDEContinuous.Acceptance.Section4Horizon
 import MVFBSDEContinuous.PaperSpec.Section4HorizonRemark
 import MVFBSDEContinuous.Acceptance.Section4HorizonRemark
+import MVFBSDEContinuous.Acceptance.Section4HorizonWitnesses
 import MVFBSDEContinuous.Acceptance.PrintedGaps
 import MVFBSDEContinuous.Bridges.IntegrabilityReading
 import MVFBSDEContinuous.Bridges.IntegrabilityWitnesses

@@ -4209,6 +4209,13 @@
      "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_hypotheses"
     },
     {
+     "name": "Proposition 4.1, with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_on",
+     "corrects": "Proposition 4.1, as printed",
+     "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_on",
+     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_on_hypotheses"
+    },
+    {
      "name": "Theorem 4.2, as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence",
      "refute": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence",
@@ -4222,6 +4229,13 @@
      "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_hypotheses"
     },
     {
+     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_on",
+     "corrects": "Theorem 4.2, as printed",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_on",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_on_hypotheses"
+    },
+    {
      "name": "Corollary 4.3, as printed",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence",
      "refute": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_admissible",
@@ -4233,6 +4247,13 @@
      "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted",
      "corrects": "Corollary 4.3, as printed",
      "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_hypotheses"
+    },
+    {
+     "name": "Corollary 4.3, with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_on",
+     "corrects": "Corollary 4.3, as printed",
+     "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on_hypotheses"
     }
    ]
   },
@@ -4988,6 +5009,12 @@
      "spec": "MVFBSDE.PaperSpec.rmkR_vanishing",
      "accept": "MVFBSDE.Acceptance.rmkR_vanishing",
      "witness": "MVFBSDE.Acceptance.rmkR_vanishing_hypotheses"
+    },
+    {
+     "name": "as printed, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing_on",
+     "accept": "MVFBSDE.Acceptance.rmkR_vanishing_on",
+     "witness": "MVFBSDE.Acceptance.rmkR_vanishing_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5048,6 +5075,12 @@
      "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling",
      "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling",
      "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_hypotheses"
+    },
+    {
+     "name": "as printed, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling_on",
+     "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling_on",
+     "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5122,6 +5155,13 @@
      "accept": "MVFBSDE.Acceptance.time_error_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.time_error_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.time_error_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.time_error_adapted_on",
+     "witness": "MVFBSDE.Acceptance.time_error_adapted_on_hypotheses"
     }
    ]
   },
@@ -5150,6 +5190,13 @@
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, without the bound by ERR, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted_on",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_adapted_on_hypotheses"
     }
    ]
   },
@@ -5180,6 +5227,13 @@
      "accept": "MVFBSDE.Acceptance.efficient_T_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.efficient_T_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.efficient_T_adapted_on",
+     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5222,6 +5276,13 @@
      "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
+    },
+    {
+     "name": "with ERR_pi and adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_on",
+     "witness": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5265,6 +5326,13 @@
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_on",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5932,6 +6000,13 @@
      "accept": "MVFBSDE.Acceptance.deep_bsde_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.deep_bsde_adapted_on",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_on_hypotheses"
     }
    ]
   },
@@ -6059,6 +6134,13 @@
      "accept": "MVFBSDE.Acceptance.rmk43_euler_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.rmk43_euler_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.rmk43_euler_adapted_on",
+     "witness": "MVFBSDE.Acceptance.rmk43_euler_adapted_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6129,6 +6211,13 @@
      "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted",
      "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted_on",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted_on",
+     "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_on_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",

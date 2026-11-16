@@ -23,6 +23,11 @@ solution of (1.1) under (H.1) and (H.2).
   linear growth of `b, σ` give `sup_t 𝔼|X_t|² < ∞` and `𝔼|X_t - X_s|² ≤ C |t - s|`; the fields
   carry this to `Y_t = 𝒰(t, X_t, ℙ_{X_t})`, and to `Z` through the adapted values
   `𝒱(t_i, X_{t_i}, ℙ_{X_{t_i}})` on each cell.
+
+Of (H.1), both arguments use only the Lipschitz condition (H.1)(2) and the integrability
+(H.1)(3), together with (H.2); they are stated under these hypotheses alone
+(`rmkR_vanishing_of_lipschitz`, `rmkR_rate_decoupling_of_lipschitz`), and the two statements
+follow.
 -/
 
 noncomputable section
@@ -96,30 +101,36 @@ theorem tendsto_sum_regZ {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} (hT 
 
 end Vanishing
 
-/-- Remark 4.1 (Remark 4.1 of the journal version), the vanishing of the path regularity: under
-(H.1) and (H.2), `R_π(X, Y, Z) → 0` as `N → ∞` for a solution `(X, Y, Z)` of (1.1). -/
-theorem rmkR_vanishing : PaperSpec.rmkR_vanishing := by
-  intro n m d hn hm hd T hT Ω mΩ P hP S ξ₀ gen G α β₁ β₂ L hH ρ hρ X Y Z hsol
+/-- The vanishing of the path regularity of Remark 4.1 in a `BrownianSetting`, under the Lipschitz
+condition (H.1)(2), the integrability (H.1)(3) and (H.2): `R_π(X, Y, Z) → 0` as `N → ∞` for a
+solution `(X, Y, Z)` of (1.1). -/
+theorem rmkR_vanishing_of_lipschitz {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type}
+    [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] (S : BrownianSetting P d)
+    {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {L : ℝ} (hLip : LipschitzH1 P T gen L)
+    (hInt : IntegrabilityH1 P S.filtration T ξ₀ gen) {ρ : ℝ≥0∞ → ℝ≥0∞}
+    (hρ : TimeRegularity P T gen ρ) {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m}
+    {Z : ℝ → Ω → Mat m d} (hsol : SolvesMVFBSDE S T ξ₀ gen X Y Z) :
+    Tendsto (fun N : ℕ => pathRegularity P S.filtration T N X Y Z) atTop (𝓝 0) := by
   set 𝓕 := S.filtration with h𝓕
-  have hL : 0 ≤ L := hH.lipschitz.nonneg
+  have hL : 0 ≤ L := hLip.nonneg
   have hgb : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.b ω t θ μ - gen.b ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.b ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).1, fun t ht => (hl.1 t ht).1⟩
   have hgf : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.f ω t θ μ - gen.f ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.f ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).2.2, fun t ht => (hl.1 t ht).2.2⟩
   obtain ⟨rb, hrb, βb, hβbm, hβbi, hbb⟩ := exists_coeff_bound hL hρ.monotone hρ.map_zero
     hρ.continuousAt_zero hT hgb
-    (fun t ht => (hH.integrable.coeff.b t ht).1.mono (𝓕.le t))
-    (fun t ht => (hH.integrable.coeff.b t ht).2)
+    (fun t ht => (hInt.coeff.b t ht).1.mono (𝓕.le t))
+    (fun t ht => (hInt.coeff.b t ht).2)
   obtain ⟨rf, hrf, βf, hβfm, hβfi, hbf⟩ := exists_coeff_bound hL hρ.monotone hρ.map_zero
     hρ.continuousAt_zero hT hgf
-    (fun t ht => (hH.integrable.coeff.f t ht).1.mono (𝓕.le t))
-    (fun t ht => (hH.integrable.coeff.f t ht).2)
+    (fun t ht => (hInt.coeff.f t ht).1.mono (𝓕.le t))
+    (fun t ht => (hInt.coeff.f t ht).2)
   set c := ENNReal.ofReal (4 * L ^ 2) with hc
   set Θn := ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖tripleExt T X Y Z (ω, s)‖ₑ ^ 2 ∂volume ∂P with hΘn
   have hΘn_lt : Θn < ∞ := lintegral_tripleExt_lt_top hsol.X_mem hsol.Y_mem hsol.Z_mem
@@ -157,9 +168,11 @@ theorem rmkR_vanishing : PaperSpec.rmkR_vanishing := by
   set Gσ : Ω × ℝ → ℝ≥0∞ := fun p => ‖extendByZero T (fun s ω => gen.σ ω s
     (tripleProcess X Y Z s ω) (law P (tripleProcess X Y Z s))) p.2 p.1‖ₑ ^ 2 with hGσ
   set GZ : Ω × ℝ → ℝ≥0∞ := fun p => ‖extendByZero T Z p.2 p.1‖ₑ ^ 2 with hGZ
-  have hσS := tendsto_smallSup (P := P) (T := T) (G := Gσ) (hsol.σ_mem.measurable.enorm.pow_const 2)
+  have hσS := tendsto_smallSup (P := P) (T := T) (G := Gσ)
+    (hsol.σ_mem.measurable.enorm.pow_const 2)
     (by rw [hGσ, ← lintegral_Icc_extendByZero _ le_rfl le_rfl]; exact hsol.σ_mem.sq_integrable)
-  have hZS := tendsto_smallSup (P := P) (T := T) (G := GZ) (hsol.Z_mem.measurable.enorm.pow_const 2)
+  have hZS := tendsto_smallSup (P := P) (T := T) (G := GZ)
+    (hsol.Z_mem.measurable.enorm.pow_const 2)
     (by rw [hGZ, ← lintegral_Icc_extendByZero _ le_rfl le_rfl]; exact hsol.Z_mem.sq_integrable)
   -- the supremum part
   have hsup : ∀ N : ℕ, 1 ≤ N → regSup P T N X Y
@@ -209,6 +222,12 @@ theorem rmkR_vanishing : PaperSpec.rmkR_vanishing := by
       ((eventually_ge_atTop 1).mono fun N hN => hsup N hN)
   have hZT := tendsto_sum_regZ hT hsol.Z_mem (P := P)
   simpa [pathRegularity_eq] using hsupT.add hZT
+
+/-- Remark 4.1 (Remark 4.1 of the journal version), the vanishing of the path regularity: under
+(H.1) and (H.2), `R_π(X, Y, Z) → 0` as `N → ∞` for a solution `(X, Y, Z)` of (1.1). -/
+theorem rmkR_vanishing : PaperSpec.rmkR_vanishing := by
+  intro n m d hn hm hd T hT Ω mΩ P hP S ξ₀ gen G α β₁ β₂ L hH ρ hρ X Y Z hsol
+  exact rmkR_vanishing_of_lipschitz hT S hH.lipschitz hH.integrable hρ hsol
 
 section Rate
 
@@ -301,33 +320,48 @@ lemma meanSq_field_sub_le {G : Type*} [NormedAddCommGroup G]
 
 end Rate
 
-/-- Remark 4.1 (Remark 4.1 of the journal version), the rate under decoupling fields: under
-(H.1) and (H.2), for a solution `(X, Y, Z)` of (1.1) with decoupling fields `𝒰, 𝒱` that are
-`1/2`-Hölder in time and Lipschitz in the state and the law, `R_π(X, Y, Z) = O(τ_N)`. -/
-theorem rmkR_rate_decoupling : PaperSpec.rmkR_rate_decoupling := by
-  intro n m d hn hm hd T hT Ω mΩ P hP S ξ₀ gen G α β₁ β₂ L hH ρ hρ X Y Z hsol U V hUY hVZ
-    ⟨K₁, hK₁⟩ ⟨K₂, hK₂⟩
+/-- The rate of Remark 4.1 under decoupling fields in a `BrownianSetting`, under the Lipschitz
+condition (H.1)(2), the integrability (H.1)(3) and (H.2): for a solution `(X, Y, Z)` of (1.1) with
+decoupling fields `𝒰, 𝒱` that are `1/2`-Hölder in time and Lipschitz in the state and the law,
+`R_π(X, Y, Z) = O(τ_N)`. -/
+theorem rmkR_rate_decoupling_of_lipschitz {n m d : ℕ} {T : ℝ} (hT : 0 < T) {Ω : Type}
+    [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] (S : BrownianSetting P d)
+    {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d} {L : ℝ} (hLip : LipschitzH1 P T gen L)
+    (hInt : IntegrabilityH1 P S.filtration T ξ₀ gen) {ρ : ℝ≥0∞ → ℝ≥0∞}
+    (hρ : TimeRegularity P T gen ρ) {X : ℝ → Ω → Vec n} {Y : ℝ → Ω → Vec m}
+    {Z : ℝ → Ω → Mat m d} (hsol : SolvesMVFBSDE S T ξ₀ gen X Y Z)
+    {U : ℝ → Vec n → Measure (Vec n) → Vec m} {V : ℝ → Vec n → Measure (Vec n) → Mat m d}
+    (hUY : ∀ t ∈ Set.Icc 0 T, Y t =ᵐ[P] fun ω => U t (X t ω) (law P (X t)))
+    (hVZ : ∀ t ∈ Set.Icc 0 T, Z t =ᵐ[P] fun ω => V t (X t ω) (law P (X t)))
+    {K₁ : ℝ} (hK₁ : ∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ x : Vec n, ∀ μ ∈ P2 (Vec n),
+      ‖U t x μ - U s x μ‖ ≤ K₁ * |t - s| ^ (1 / 2 : ℝ) ∧
+        ‖V t x μ - V s x μ‖ ≤ K₁ * |t - s| ^ (1 / 2 : ℝ))
+    {K₂ : ℝ} (hK₂ : ∀ t ∈ Set.Icc 0 T, ∀ x x' : Vec n, ∀ μ ∈ P2 (Vec n), ∀ μ' ∈ P2 (Vec n),
+      ‖U t x μ - U t x' μ'‖ ≤ K₂ * (‖x - x'‖ + (wasserstein2 μ μ').toReal) ∧
+        ‖V t x μ - V t x' μ'‖ ≤ K₂ * (‖x - x'‖ + (wasserstein2 μ μ').toReal)) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+      pathRegularity P S.filtration T N X Y Z ≤ ENNReal.ofReal (C * stepSize T N) := by
   set 𝓕 := S.filtration with h𝓕
-  have hL : 0 ≤ L := hH.lipschitz.nonneg
+  have hL : 0 ≤ L := hLip.nonneg
   have hT0 : (0 : ℝ) ∈ Set.Icc 0 T := ⟨le_rfl, hT.le⟩
   have hgb : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.b ω t θ μ - gen.b ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.b ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).1, fun t ht => (hl.1 t ht).1⟩
   have hgσ : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ θ : Triple n m d,
       ∀ μ ∈ P2 (Triple n m d), ‖gen.σ ω t θ μ - gen.σ ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) ∧
       ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.σ ω t) := by
-    filter_upwards [hρ.ae, hH.lipschitz.ae] with ω h2 hl
+    filter_upwards [hρ.ae, hLip.ae] with ω h2 hl
     exact ⟨fun t ht s hs θ μ hμ => (h2 t ht s hs θ μ hμ).2.1, fun t ht => (hl.1 t ht).2.1⟩
   obtain ⟨rb, hrb, βb, hβbm, hβbi, hbb⟩ := exists_coeff_bound hL hρ.monotone hρ.map_zero
     hρ.continuousAt_zero hT hgb
-    (fun t ht => (hH.integrable.coeff.b t ht).1.mono (𝓕.le t))
-    (fun t ht => (hH.integrable.coeff.b t ht).2)
+    (fun t ht => (hInt.coeff.b t ht).1.mono (𝓕.le t))
+    (fun t ht => (hInt.coeff.b t ht).2)
   obtain ⟨rσ, hrσ, βσ, hβσm, hβσi, hbσ⟩ := exists_coeff_bound hL hρ.monotone hρ.map_zero
     hρ.continuousAt_zero hT hgσ
-    (fun t ht => (hH.integrable.coeff.σ t ht).1.mono (𝓕.le t))
-    (fun t ht => (hH.integrable.coeff.σ t ht).2)
+    (fun t ht => (hInt.coeff.σ t ht).1.mono (𝓕.le t))
+    (fun t ht => (hInt.coeff.σ t ht).2)
   set c := ENNReal.ofReal (4 * L ^ 2) with hc
   set Θn := ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖tripleExt T X Y Z (ω, s)‖ₑ ^ 2 ∂volume ∂P with hΘn
   have hΘn' : Θn ≠ ∞ := (lintegral_tripleExt_lt_top hsol.X_mem hsol.Y_mem hsol.Z_mem).ne
@@ -344,7 +378,7 @@ theorem rmkR_rate_decoupling : PaperSpec.rmkR_rate_decoupling := by
   have hbT : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.b ω s (tripleProcess X Y Z s ω)
       (law P (tripleProcess X Y Z s))‖ₑ ^ 2 ∂volume ∂P ≤ Kb := by
     simpa using lintegral_coeff_sq_le hbb hβbm hsol.X_mem hsol.Y_mem hsol.Z_mem le_rfl le_rfl
-  have hξ₀ : MemLp ξ₀ 2 P := hH.integrable.init.2
+  have hξ₀ : MemLp ξ₀ 2 P := hInt.init.2
   have hξ₀' : meanSq P ξ₀ ≠ ∞ := (meanSq_lt_top_of_memLp hξ₀).ne
   set CX := 2 * (2 * meanSq P ξ₀ + 2 * ((d : ℝ≥0∞) * Sn)) + 2 * (ENNReal.ofReal T * Kb)
     with hCX_def
@@ -626,5 +660,13 @@ theorem rmkR_rate_decoupling : PaperSpec.rmkR_rate_decoupling := by
           _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith)
     _ = ENNReal.ofReal ((Ctot.toReal + 1) * stepSize T N) := by
         rw [← ENNReal.ofReal_mul (hτ0 N hN).le, mul_comm]
+
+/-- Remark 4.1 (Remark 4.1 of the journal version), the rate under decoupling fields: under
+(H.1) and (H.2), for a solution `(X, Y, Z)` of (1.1) with decoupling fields `𝒰, 𝒱` that are
+`1/2`-Hölder in time and Lipschitz in the state and the law, `R_π(X, Y, Z) = O(τ_N)`. -/
+theorem rmkR_rate_decoupling : PaperSpec.rmkR_rate_decoupling := by
+  intro n m d hn hm hd T hT Ω mΩ P hP S ξ₀ gen G α β₁ β₂ L hH ρ hρ X Y Z hsol U V hUY hVZ
+    ⟨K₁, hK₁⟩ ⟨K₂, hK₂⟩
+  exact rmkR_rate_decoupling_of_lipschitz hT S hH.lipschitz hH.integrable hρ hsol hUY hVZ hK₁ hK₂
 
 end MVFBSDE.Acceptance

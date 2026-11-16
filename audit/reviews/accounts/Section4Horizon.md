@@ -60,10 +60,13 @@ estimator and `R_π` are the same (`estimator_compFst`, `pathRegularity_extend`)
 it does not transfer to the extension (a triple on `Ω × Ω'` need not be a function of `Ω`). No
 same-space extension is claimed.
 
-Not done: witnesses for the `_on` statements (a non-degenerate one needs the restriction of a
-`BrownianSetting` to `[0, T]` and the transfer of its solution, not formalised); inventory
-clauses for them (they are not in `audit/claims.json`); the printed (non-adapted) clauses and
-Lemma A.3 on `[0, T]`.
+Witnesses (`Acceptance/Section4HorizonWitnesses.lean`): `BrownianSetting.restrict S T` is the
+restriction of an all-times setting to `[0, T]`, with the same filtration at every `t ≤ T`
+(`restrict_filtration`), and `SolvesMVFBSDE.restrict` transfers a solution. Each `_on`
+statement has a witness `*_on_hypotheses`, the `T = 1` instance read in `S.restrict 1`. The
+`_on` statements are clauses of the inventory ("…, on a finite horizon [0, T]"), not reviewed.
+
+Not done: the printed (non-adapted) clauses and Lemma A.3 on `[0, T]`.
 
 Remark 4.1 on `[0, T]`: `rmkR_vanishing_on`, `rmkR_rate_decoupling_on`
 (`PaperSpec/Section4HorizonRemark.lean`, `Acceptance/Section4HorizonRemark.lean`), the printed
