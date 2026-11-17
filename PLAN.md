@@ -195,7 +195,9 @@ Everything goes through MachineChecked's full assessment (`machinechecked.toml`)
 2. **Review.** A reviewer agent in a separate session runs `machinechecked review`: `read`,
    `lock` (its reading of the paper), `show` (the Lean, only now), `decide`, `author`, `submit`,
    `export`. Brief: `tools/orchestration/briefs/REVIEW.md`. One built checkout can serve several
-   reviewers at once, each under its own `MACHINECHECKED_REVIEWER`.
+   reviewers at once, each under its own `MACHINECHECKED_REVIEWER`. A reviewer without Lean
+   runs the same steps in a clone, against `review-snapshot/` (kept current by `machinechecked
+   build`; the paper's text is left out and read from arXiv, checked against its digests).
 3. **Promotion.** The maintainer runs `machinechecked review promote --accept-same-family --yes
    REPORT.json`. It archives the report under `audit/reviews/reports/` and writes the marker.
 4. `machinechecked check` then gives the claim's status. Commit and push.
