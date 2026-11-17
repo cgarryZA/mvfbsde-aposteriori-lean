@@ -40,3 +40,36 @@ root = "mft_fbsde_revision.tex"
 published = "arXiv:2007.07731v3"
 note = "The journal version (doi:10.1093/imanum/drad060) is this version after copy-editing: the same mathematics under other statement numbers."
 publish = { pdf = false, source_text = false, lean = true, reviews = true }
+
+# The journal's statement numbers (paper/README.md): a citation followed by "of the journal
+# version" is checked against this map, not against arXiv v3. Every numbered statement of
+# arXiv v3 is listed but Lemmas A.1–A.3, whose numbers are the same in both.
+[[paper.numbering]]
+name = "journal"
+qualifier = "of the journal version"
+identifier = "doi:10.1093/imanum/drad060"
+complete = true
+[paper.numbering.map]
+"Remark 2.1" = "Remark 2.1"
+"Remark 2.2" = "Remark 2.2"
+"Definition 2.1" = "Definition 2.3"
+"Proposition 2.1" = "Proposition 2.4"
+"Corollary 2.2" = "Corollary 2.5"
+"Lemma 2.3" = "Lemma 2.6"
+"Proposition 2.4" = "Proposition 2.7"
+"Theorem 2.5" = "Theorem 2.8"
+"Theorem 3.1" = "Theorem 3.1"
+"Theorem 3.2" = "Theorem 3.2"
+"Remark 3.1" = "Remark 3.3"
+"Remark 4.1" = "Remark 4.1"
+"Proposition 4.1" = "Proposition 4.2"
+"Theorem 4.2" = "Theorem 4.3"
+"Remark 4.2" = "Remark 4.4"
+"Corollary 4.3" = "Corollary 4.5"
+"Remark 4.3" = "Remark 4.6"
+
+# The review snapshot kept in the repository: what a reviewer without Lean reads. `build`
+# keeps it current. The paper's text is left out (`source_text = false`); the review steps
+# read each passage from the arXiv source and check it against its digest.
+[review]
+snapshot = "review-snapshot"

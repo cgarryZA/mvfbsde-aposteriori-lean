@@ -16,8 +16,9 @@ and only then shows the Lean. Do not work around it.
 Until you have locked your reading of a unit, you must not have seen its Lean or anything
 anyone recorded about it. So, for the whole task:
 
-- Do not open any file under `MVFBSDE/`, `audit/reviews/`, `audit/READINGS.md`, or the Lean
-  sources anywhere, and do not run `machinechecked compare`, `inspect`, `check` or `view`.
+- Do not open any file under `MVFBSDE/`, `audit/reviews/`, `audit/READINGS.md`,
+  `review-snapshot/` (it holds the Lean and the author's accounts), or the Lean sources
+  anywhere, and do not run `machinechecked compare`, `inspect`, `check` or `view`.
   The only way you look at Lean is `machinechecked review show UNIT`, after `lock`.
 - Do not open `tools/orchestration/briefs/DESIGN.md`, `audit/notes/`, `$S/rsz/verify/` or other
   agents' feedback files: they hold other people's interpretations.
@@ -37,6 +38,13 @@ tools/orchestration/lrun lake build
 tools/orchestration/lrun machinechecked build        # builds the review queue (several minutes)
 machinechecked review status --json        # the open units, in order
 ```
+
+**Without Lean** (a clone of the repository, with Python and `pip install machinechecked`):
+skip the two build lines and run the steps from the clone's root. They read
+`review-snapshot/`, which `machinechecked build` keeps current, and keep your work in
+`.machinechecked-review/`. The snapshot leaves out the paper's text: the steps download the
+arXiv v3 source and check every passage against its digest. If arXiv cannot be reached, a step
+is refused with kind `paper-source` and says what to give it.
 
 Your prompt says which units are yours (by claim id or by a rule). Review only those.
 
