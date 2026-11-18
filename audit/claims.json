@@ -6060,10 +6060,29 @@
    "source_region": {
     "end_line": 2637
    },
-   "scope": "literature",
-   "scope_note": "Remark 4.1 asserts for the paper's setting, when b and sigma do not depend on Z, that the path regularity is of first order under (H.1) and (H.2), from a cited paper (Malliavin calculus). Not stated as a clause: the content is the cited theorem. What is proved around it: if Z has bounded second moments and first-order L2 time regularity (ZSecondMomentBound, ZL2TimeRegularity, the two cited properties), the path regularity is at most C times the step (rmkR_rate_of_zRegularity, with a witness). Read against the cited paper, its time-regularity result asks sigma to be 1/2-Hoelder in time, which (H.2) with an arbitrary modulus does not give; a counterexample to the remark's attribution is suspected and not formalised (check of 18 November 2026 by an agent, not reviewed).",
+   "scope": "formal",
+   "scope_note": "Remark 4.1 asserts for the paper's setting, citing another paper, that when b and sigma do not depend on Z or its law the path regularity is of first order under (H.1) and (H.2). It is an assertion about the paper's own setting, so it is a claim of the inventory (coverage audit of 18 November 2026).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_cited",
+     "refute": "MVFBSDE.Acceptance.rmkR_rate_cited_false",
+     "reason": "Refuted inside the paper's assumptions: (H.1) allows random coefficients, and with b = sigma = 0, f = x and the adapted random terminal function g = x + zeta, where zeta is the stochastic integral of t^(-1/4), the solution has Z_t = t^(-1/4), whose distance from constants on the first cell makes the path regularity at least of order the square root of the step (rmkR_rate_cited_false_setting: complete space, augmented right-continuous filtration, coefficients jointly measurable and adapted, (H.1), (H.2)). The cited theorem assumes deterministic coefficients.",
+     "refutation_does_not_cover": [
+      "deterministic coefficients: the cited theorem then also needs sigma to be 1/2-Hoelder in time, which (H.2) does not give; a counterexample with deterministic coefficients (sigma a lacunary series that is only alpha-Hoelder, alpha < 1/2) is verified on paper and not formalised (audit/notes/z-regularity-design-2026-11-18.md)",
+      "the remark's other route to the rate, through decoupling fields, which is proved (rmkR_rate_decoupling)"
+     ]
+    },
+    {
+     "name": "given bounded second moments and first-order L2 time regularity of Z",
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_of_zRegularity",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.rmkR_rate_of_zRegularity",
+     "witness": "MVFBSDE.Acceptance.rmkR_rate_of_zRegularity_hypotheses",
+     "reason": "The rate follows from the two properties of Z that the cited theorem supplies under its own hypotheses (deterministic coefficients, sigma 1/2-Hoelder in time and depending on the law through the (X, Y)-marginal, an initial value with a moment above 2, a Lipschitz decoupling field for Y). Those two properties are hypotheses here; they are not derived in Lean."
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "1331d2f9be208b540f7466179c84afa6fbabbd289cfe964308a360341815ffe5",

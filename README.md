@@ -126,10 +126,13 @@ is checked must be qualified by these until they are settled:
   theorem for the paper's filtration and a solution theory for the linear system. Every
   Section 4 clause assumes a solution.
 - *The first-order rate of the path regularity* in Remark 4.1 when `b` and `σ` do not depend
-  on `Z`, taken from a cited paper. Proved: the rate follows from two properties of `Z`
-  (bounded second moments, first-order `L²` time regularity; `rmkR_rate_of_zRegularity`). Not
-  in Lean: those two properties, which are the cited theorem. The cited result asks more of `σ`
-  than (H.2) gives; this has not been reviewed.
+  on `Z`, taken from a cited paper "under (H.1)–(H.2)". Refuted as printed, inside the paper's
+  assumptions, with an adapted random terminal function (`rmkR_rate_cited_false`); the cited
+  theorem assumes deterministic coefficients and a `σ` that is ½-Hölder in time, and a
+  counterexample with deterministic coefficients is verified on paper only. Proved in its
+  place: the rate follows from two properties of `Z` (bounded second moments, first-order `L²`
+  time regularity; `rmkR_rate_of_zRegularity`). Those two properties, which are the cited
+  theorem, are not derived in Lean.
 - *The rate comparison (5.5) with the parameter rule (5.7)*, a special case of the claim above:
   stated, neither proved nor refuted.
 
