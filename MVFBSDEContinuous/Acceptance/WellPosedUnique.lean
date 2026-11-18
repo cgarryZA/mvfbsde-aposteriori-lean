@@ -278,6 +278,19 @@ theorem fbsde_unique_timeRegular : PaperSpec.fbsde_unique_timeRegular := by
     rw [← hFeq Z ω t htm, ← hFeq Z' ω t htm]
     exact h1
 
+/-- The hypotheses of `fbsde_unique_timeRegular` hold together, with one solution taken twice, at
+the instance of `time_error_adapted_paperAE_hypotheses`. -/
+theorem fbsde_unique_timeRegular_hypotheses :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      AssumptionH1 P (S.restrict 1).filtration 1 0 (terminalGenerator S 1) 1 0 1 0 1 ∧
+      (terminalGenerator S 1).IsAdapted (S.restrict 1).filtration 1 ∧
+      (terminalGenerator S 1).SigmaMeasurableW2 1 ∧
+      TimeRegularity P 1 (terminalGenerator S 1) (fun _ => 0) ∧
+      PaperSolutionAE (S.restrict 1) 0 (terminalGenerator S 1) (termX S) (termY S) termZ := by
+  obtain ⟨Ω, _, P, _, S, -, h1, ha, hσ, h2, h3, -⟩ := time_error_adapted_paperAE_hypotheses
+  exact ⟨Ω, _, P, _, S, h1, ha, hσ, h2, h3⟩
+
 end Acceptance
 
 end MVFBSDE

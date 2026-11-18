@@ -105,6 +105,8 @@ import MVFBSDEContinuous.PaperSpec.Section5Standing
 import MVFBSDEContinuous.Acceptance.Section5Standing
 import MVFBSDEContinuous.PaperSpec.Remarks
 import MVFBSDEContinuous.Acceptance.Remarks
+import MVFBSDEContinuous.PaperSpec.WellPosed
+import MVFBSDEContinuous.Acceptance.WellPosedUnique
 import MVFBSDEContinuous.PaperSpec.Section5Rule57
 import MVFBSDEContinuous.Acceptance.Section5Rule57
 import MVFBSDEContinuous.Bridges.IntegrabilityReading
