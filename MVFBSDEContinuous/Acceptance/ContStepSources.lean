@@ -131,7 +131,8 @@ lemma memL2At_shift_η {G : Matrix (Fin m) (Fin n) ℝ} {L : ℝ} (hL : 0 ≤ L)
 /-- **The shifted sources are admissible up to versions.** Under the hypotheses of
 `cont_step`, for admissible sources `src`, `δ ∈ ℝ`, an `ℳ²` triple `(x, y, z)` and
 `ξ ∈ L²(𝓕_T)`, there are admissible sources whose drift, diffusion and driver sources agree
-`P ⊗ dt`-almost everywhere on `Ω × [0, T]` with `φ + δ (b(Θ) + β₁ G^* y)`, `ψ + δ (σ(Θ) + β₁ G^* z)`,
+`P ⊗ dt`-almost everywhere on `Ω × [0, T]` with `φ + δ (b(Θ) + β₁ G^* y)`,
+`ψ + δ (σ(Θ) + β₁ G^* z)`,
 `γ + δ (f(Θ) - β₂ G x)`, and whose terminal source is `η + δ (g(ξ, ℙ_ξ) - G ξ)`. -/
 theorem exists_shifted_sources {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ L : ℝ}
     (hH : AssumptionH1 P S.filtration T 0 gen G α β₁ β₂ L)

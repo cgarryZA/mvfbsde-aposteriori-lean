@@ -180,7 +180,8 @@ lemma dist_shift_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [No
     (hx : InM2 P 𝓕 T x) (hy : InM2 P 𝓕 T y) (hz : InM2 P 𝓕 T z)
     (hx' : InM2 P 𝓕 T x') (hy' : InM2 P 𝓕 T y') (hz' : InM2 P 𝓕 T z') :
     distM2 P T U U' ≤ ENNReal.ofReal (2 * δ ^ 2) * (ENNReal.ofReal (4 * L ^ 2)
-      * (distM2 P T x x' + distM2 P T y y' + distM2 P T z z') + ENNReal.ofReal c * distM2 P T w w') := by
+      * (distM2 P T x x' + distM2 P T y y' + distM2 P T z z')
+        + ENNReal.ofReal c * distM2 P T w w') := by
   have hb := lintegral_alongSol_sub_le hL hlip hx hy hz hx' hy' hz'
   unfold distM2 at hb ⊢
   calc _ = ∫⁻ p, ‖δ • ((alongSol P φ x y z p.2 p.1 - alongSol P φ x' y' z' p.2 p.1)
@@ -422,6 +423,22 @@ lemma norm_smul_clm_sub_sq_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace 
   rw [← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (A.le_opNorm _) 2
 
+/-- `s'` is the shift of the sources `src` by `δ` along the input `(x, y, z, ξ)`: its drift,
+diffusion and driver sources are `P ⊗ dt`-almost everywhere on `Ω × [0, T]` equal to
+`φ + δ (b(Θ) + β₁ G^* y)`, `ψ + δ (σ(Θ) + β₁ G^* z)`, `γ + δ (f(Θ) - β₂ G x)`, and its terminal
+source is `η + δ (g(ξ, ℙ_ξ) - G ξ)`. -/
+structure IsShift (P : Measure Ω) (T : ℝ) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ δ : ℝ) (src s' : ContSources Ω n m d)
+    (x : ℝ → Ω → Vec n) (y : ℝ → Ω → Vec m) (z : ℝ → Ω → Mat m d) (ξ : Ω → Vec n) :
+    Prop where
+  φ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s'.φ p.2 p.1 = src.φ p.2 p.1
+    + δ • (alongSol P gen.b x y z p.2 p.1 + β₁ • Matrix.toEuclideanLin G.transpose (y p.2 p.1))
+  ψ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s'.ψ p.2 p.1 = src.ψ p.2 p.1
+    + δ • (alongSol P gen.σ x y z p.2 p.1 + β₁ • Mat.leftMul G.transpose (z p.2 p.1))
+  γ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s'.γ p.2 p.1 = src.γ p.2 p.1
+    + δ • (alongSol P gen.f x y z p.2 p.1 - β₂ • Matrix.toEuclideanLin G (x p.2 p.1))
+  η : s'.η = fun ω => src.η ω + δ • (gen.g ω (ξ ω) (law P ξ) - Matrix.toEuclideanLin G (ξ ω))
+
 /-- **The distance of two shifted sources.** For the shifted sources of two inputs
 `(x, y, z, ξ)`, `(x', y', z', ξ')` with one `δ`,
 `distSrc ≤ 2 δ² · 4 M · (D(x, x') + D(y, y') + D(z, z') + 𝔼|ξ - ξ'|²)`. -/
@@ -431,30 +448,22 @@ theorem distSrc_shift_le {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ L : ℝ} 
     (hlf : ∀ᵐ ω ∂P, ∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.f ω t))
     (hlg : ∀ᵐ ω ∂P, IsLipschitzW2 L (gen.g ω))
     (hgm : ∀ ν ∈ P2 (Vec n), Measurable fun p : Ω × Vec n => gen.g p.1 p.2 ν)
-    (src : ContSources Ω n m d) (δ : ℝ) {s₁ s₂ : ContSources Ω n m d} {ξ ξ' : Ω → Vec n}
-    (h1φ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s₁.φ p.2 p.1 = src.φ p.2 p.1
-      + δ • (alongSol P gen.b x y z p.2 p.1
-        + β₁ • Matrix.toEuclideanLin G.transpose (y p.2 p.1)))
-    (h2φ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s₂.φ p.2 p.1 = src.φ p.2 p.1
-      + δ • (alongSol P gen.b x' y' z' p.2 p.1
-        + β₁ • Matrix.toEuclideanLin G.transpose (y' p.2 p.1)))
-    (h1ψ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s₁.ψ p.2 p.1 = src.ψ p.2 p.1
-      + δ • (alongSol P gen.σ x y z p.2 p.1 + β₁ • Mat.leftMul G.transpose (z p.2 p.1)))
-    (h2ψ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s₂.ψ p.2 p.1 = src.ψ p.2 p.1
-      + δ • (alongSol P gen.σ x' y' z' p.2 p.1 + β₁ • Mat.leftMul G.transpose (z' p.2 p.1)))
-    (h1γ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s₁.γ p.2 p.1 = src.γ p.2 p.1
-      + δ • (alongSol P gen.f x y z p.2 p.1 - β₂ • Matrix.toEuclideanLin G (x p.2 p.1)))
-    (h2γ : ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), s₂.γ p.2 p.1 = src.γ p.2 p.1
-      + δ • (alongSol P gen.f x' y' z' p.2 p.1 - β₂ • Matrix.toEuclideanLin G (x' p.2 p.1)))
-    (h1η : s₁.η = fun ω => src.η ω + δ • (gen.g ω (ξ ω) (law P ξ)
-      - Matrix.toEuclideanLin G (ξ ω)))
-    (h2η : s₂.η = fun ω => src.η ω + δ • (gen.g ω (ξ' ω) (law P ξ')
-      - Matrix.toEuclideanLin G (ξ' ω)))
+    {src s₁ s₂ : ContSources Ω n m d} {δ : ℝ} {ξ ξ' : Ω → Vec n}
+    (h₁ : IsShift P T gen G β₁ β₂ δ src s₁ x y z ξ)
+    (h₂ : IsShift P T gen G β₁ β₂ δ src s₂ x' y' z' ξ')
     (hx : InM2 P 𝓕 T x) (hy : InM2 P 𝓕 T y) (hz : InM2 P 𝓕 T z)
     (hx' : InM2 P 𝓕 T x') (hy' : InM2 P 𝓕 T y') (hz' : InM2 P 𝓕 T z')
     (hξ : MemLp ξ 2 P) (hξ' : MemLp ξ' 2 P) :
     distSrc P T s₁ s₂ ≤ ENNReal.ofReal (2 * δ ^ 2) * (4 * ENNReal.ofReal (contM G d β₁ β₂ L)
       * (distM2 P T x x' + distM2 P T y y' + distM2 P T z z' + distL2 P ξ ξ')) := by
+  have h1φ := h₁.φ
+  have h2φ := h₂.φ
+  have h1ψ := h₁.ψ
+  have h2ψ := h₂.ψ
+  have h1γ := h₁.γ
+  have h2γ := h₂.γ
+  have h1η := h₁.η
+  have h2η := h₂.η
   set Gt' : Vec m →L[ℝ] Vec n := LinearMap.toContinuousLinearMap
     (Matrix.toEuclideanLin G.transpose) with hGt'
   set Gz' : Mat m d →L[ℝ] Mat n d := Mat.leftMulL G.transpose with hGz'
@@ -472,7 +481,7 @@ theorem distSrc_shift_le {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ L : ℝ} 
     (c := (β₁ * ‖Gz'‖) ^ 2) (by positivity) h1ψ h2ψ
     (fun s ω => norm_smul_clm_sub_sq_le Gz' β₁ _ _) (aemeasurable_sub_sq hz hz')
     hx hy hz hx' hy' hz'
-  have hγ := dist_shift_le hL hlf δ (a := src.γ)
+  have hγ := dist_shift_le hL hlf δ (a := src.γ) (U := s₁.γ) (U' := s₂.γ)
     (ℓ := fun s ω => -(β₂ • Matrix.toEuclideanLin G (x s ω)))
     (ℓ' := fun s ω => -(β₂ • Matrix.toEuclideanLin G (x' s ω)))
     (c := (β₂ * ‖G'‖) ^ 2) (by positivity)
@@ -503,11 +512,12 @@ theorem distSrc_shift_le {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ L : ℝ} 
   have hC4 : ENNReal.ofReal (‖G'‖ ^ 2) ≤ M' :=
     hM (by unfold contM; linarith [hpos.1, hpos.2.1, hpos.2.2.1, hpos.2.2.2.1, hpos.2.2.2.2])
   have h3 : ∀ {C : ℝ≥0∞}, C ≤ M' → 3 * A + C ≤ 4 * M' := fun hC =>
-    (add_le_add (mul_le_mul_left' hA 3) hC).trans (le_of_eq (by ring))
+    (add_le_add (by gcongr : 3 * A ≤ 3 * M') hC).trans (le_of_eq (by ring))
   have h4 : A + ENNReal.ofReal (‖G'‖ ^ 2) ≤ 4 * M' :=
     (add_le_add hA hC4).trans (by
       rw [← two_mul]
-      exact mul_le_mul_right' (by norm_num) _)
+      gcongr
+      norm_num)
   unfold distSrc
   calc _ ≤ c2 * (A * D3 + ENNReal.ofReal ((β₁ * ‖Gt'‖) ^ 2) * distM2 P T y y')
         + c2 * (A * D3 + ENNReal.ofReal ((β₁ * ‖Gz'‖) ^ 2) * distM2 P T z z')
@@ -522,11 +532,8 @@ theorem distSrc_shift_le {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ L : ℝ} 
         ring
     _ ≤ c2 * ((4 * M') * distM2 P T x x' + (4 * M') * distM2 P T y y'
         + (4 * M') * distM2 P T z z' + (4 * M') * distL2 P ξ ξ') := by
-        gcongr c2 * (?_ * _ + ?_ * _ + ?_ * _ + ?_ * _)
-        · exact h3 hC3
-        · exact h3 hC1
-        · exact h3 hC2
-        · exact h4
+        gcongr c2 * (?_ * _ + ?_ * _ + ?_ * _ + ?_ * _) <;>
+          first | exact h3 hC3 | exact h3 hC1 | exact h3 hC2
     _ = _ := by
         simp only [D3]
         ring
