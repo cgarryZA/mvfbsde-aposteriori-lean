@@ -1,0 +1,104 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.uniqueness_bwd_imp_literal_adapted",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-11dc76d68d91",
+  "evidence": "11dc76d68d915c97846982620e0d7ed21e1c0a9d40d7875c2104c3e4debd8ee7",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.uniqueness_bwd_imp_literal_adapted",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:cor:uniqueness_bwd_imp",
+   "paper": "RSZ",
+   "number": "Corollary 2.2",
+   "kind": "corollary"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:cor:uniqueness_bwd_imp",
+    "number": "Corollary 2.2",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1290,
+     "label": "cor:uniqueness_bwd_imp",
+     "page": 7,
+     "page_end": 8,
+     "position": "exact",
+     "sha256": "8b9366b3e05fceca66247f8b71e48f425ea74c78dd9eb050331702f5faf29790"
+    },
+    "available": true,
+    "text": "\\l{cor:uniqueness_bwd_imp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then there exists $N_0\\in \\sN$ such that it holds for all $N\\in \\sN\\cap[N_0,\\infty)$, $\\lambda_0\\in [0,1]$, $(\\phi,\\psi,\\gamma)\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\eta\\in L^2(\\cF_T;\\sR^m)$, $\\xi_0\\in L^2(\\cF_0;\\sR^n)$ that \\eqref{eq:MV-fbsde_exp_lambda} with $\\lambda=\\lambda_0$ admits at most one solution in $\\cS_N$.",
+    "quality": "LaTeX source",
+    "complete": true
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Bridges.IsContinuousDriver",
+   "def:MVFBSDE.Bridges.IsMartingaleOn",
+   "def:MVFBSDE.Bridges.IsStepProcess",
+   "def:MVFBSDE.Bridges.LiteralInSN",
+   "def:MVFBSDE.Bridges.gridValues",
+   "def:MVFBSDE.Bridges.literalTuple",
+   "def:MVFBSDE.Generator.IsAdapted"
+  ]
+ }
+}

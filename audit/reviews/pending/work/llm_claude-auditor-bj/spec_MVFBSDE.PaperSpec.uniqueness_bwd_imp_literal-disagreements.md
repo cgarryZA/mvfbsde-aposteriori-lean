@@ -1,0 +1,11 @@
+# Disagreements with the author's account: spec:MVFBSDE.PaperSpec.uniqueness_bwd_imp_literal
+- Standing assumptions. The author's readings (rows 1 and 42 of the deviations list) agree that a
+  refutation counts against the printed claim only if built on a complete space with a complete,
+  right-continuous filtration, and row 42 says that for statements where the space comes before
+  exists N_0 this is still open. The account of this clause names the witness and records only
+  the adaptedness scope ("not addressed" for adapted coefficients); it does not say that the
+  witness space and filtration meet the usual conditions. Until a Lean statement of the witness
+  shows them (as is done for Theorem 3.1), the refutation refutes the encoding, not the printed
+  claim. This is the sole basis of my verdict on this point.
+- I agree with the account that the counterexample (non-adapted, jointly measurable coefficients)
+  shows the printed hypothesis list of (H.1) insufficient, not the paper's intended claim.
