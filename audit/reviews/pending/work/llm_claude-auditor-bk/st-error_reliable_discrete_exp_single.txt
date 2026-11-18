@@ -1,0 +1,33 @@
+∀ (n m d : ℕ), 0 < n →
+0 < m →
+0 < d →
+∀ (T : ℝ), 0 < T →
+∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (𝓕 : MeasureTheory.Filtration ℝ m0) (ξ₀ : Ω →
+MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ), MVFBSDE.AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L →
+∀ (W : ℝ →
+Ω →
+MVFBSDE.Vec d), (∀ (N : ℕ), 1 ≤ N →
+MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N W) →
+∃ (C : ℝ), 0 < C ∧
+∃ (N₀ : ℕ), ∀ (N : ℕ), 1 ≤ N →
+N₀ ≤ N →
+∀ (Xa : ℝ →
+Ω →
+MVFBSDE.Vec n) (Ya : ℝ →
+Ω →
+MVFBSDE.Vec m) (Za : ℝ →
+Ω →
+MVFBSDE.Mat m d) (Ma : ℝ →
+Ω →
+MVFBSDE.Vec m), MVFBSDE.Bridges.LiteralInSN P 𝓕 T N W Xa Ya Za Ma →
+∀ (X : ℝ →
+Ω →
+MVFBSDE.Vec n) (Y : ℝ →
+Ω →
+MVFBSDE.Vec m) (Z : ℝ →
+Ω →
+MVFBSDE.Mat m d) (M : ℝ →
+Ω →
+MVFBSDE.Vec m), MVFBSDE.Bridges.LiteralInSN P 𝓕 T N W X Y Z M →
+MVFBSDE.SolvesScheme P T N ξ₀ gen (MVFBSDE.Bridges.gridValues T N W) (MVFBSDE.Bridges.literalTuple T N X Y Z M) →
+MVFBSDE.errorSq P T N (MVFBSDE.Bridges.literalTuple T N Xa Ya Za Ma) (MVFBSDE.Bridges.literalTuple T N X Y Z M) ≤ ENNReal.ofReal C * MVFBSDE.estimator P T N ξ₀ gen (MVFBSDE.Bridges.gridValues T N W) (MVFBSDE.Bridges.literalTuple T N Xa Ya Za Ma)
