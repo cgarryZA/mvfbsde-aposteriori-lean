@@ -81,6 +81,23 @@ drift and driver integrable along it, which the equation needs to make sense; jo
 measurability of `σ`, which the paper prints for all coefficients; adaptedness, the standing
 assumption. Not reviewed.
 
+## The solution class after the blind review of 18 November
+
+A blind reviewer judged `PaperSolution` narrower than the paper's notion: the paper's `ℳ²`
+bounds `𝔼∫|Z_t|² dt`, so `𝔼|Z_t|²` may be infinite on a null set of times, where the law of the
+solution is outside `𝒫₂` and the Lean coefficient is unconstrained, while `PaperSolution.σ_mem`
+asks the diffusion along the solution to be adapted at every time. `PaperSolutionAE`
+(`Horizon/SolutionM2Weak.lean`) asks only that the diffusion along the solution agree `dt ⊗ dP`
+almost everywhere with a process in `ℳ²`; every other field is that of `PaperSolution`, and none
+reads a single time. Every `PaperSolutionAE` has a `Z'` equal to `Z` almost everywhere (and at
+every time where `Z_t ∈ L²`) with `PaperSolution X Y Z'` (`PaperSolutionAE.exists_paperSolution`,
+under (H.1), (H.2), adaptedness and the measurability of `σ`), and the quantities the statements
+conclude about do not change (`invariant_of_aeEqOn`). The clauses of the inventory "in the
+paper's setting" are the statements `<clause>_paperAE` (`PaperSpec/Section4PaperAE.lean`), each
+the `_paper` statement with `PaperSolution` replaced by `PaperSolutionAE`; the `_paper`
+statements remain as theorems. The clauses "on a finite horizon, progressive solution" are the
+intermediate statements for `SolvesMVFBSDEOn`, narrower than the paper's solution notion.
+
 ## Not done
 
 - Lemma A.3's literal clause for an `ℳ²` solution.

@@ -4643,7 +4643,7 @@
      "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_hypotheses"
     },
     {
-     "name": "Proposition 4.1, with adapted coefficients, on a finite horizon [0, T]",
+     "name": "Proposition 4.1, with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_on",
      "corrects": "Proposition 4.1, as printed",
      "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_on",
@@ -4651,10 +4651,10 @@
     },
     {
      "name": "Proposition 4.1, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_paperAE",
      "corrects": "Proposition 4.1, as printed",
-     "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paperAE_hypotheses"
     },
     {
      "name": "Theorem 4.2, as printed",
@@ -4676,7 +4676,7 @@
      "reason": "The printed bound of the estimator by ERR is omitted: ERR takes the maximum over times before T and does not read the approximation at the endpoint, while the estimator does, so the bound fails for an approximation that is exact before T and off at T (a_posterior_conts). The other printed inequalities are kept."
     },
     {
-     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, on a finite horizon [0, T]",
+     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_on",
      "corrects": "Theorem 4.2, as printed",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_on",
@@ -4685,10 +4685,10 @@
     },
     {
      "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_paperAE",
      "corrects": "Theorem 4.2, as printed",
-     "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paper_hypotheses",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE_hypotheses",
      "reason": "The printed bound of the estimator by ERR is omitted: ERR takes the maximum over times before T and does not read the approximation at the endpoint, while the estimator does, so the bound fails for an approximation that is exact before T and off at T (a_posterior_conts). The other printed inequalities are kept."
     },
     {
@@ -4719,7 +4719,7 @@
      "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_hypotheses"
     },
     {
-     "name": "Corollary 4.3, with adapted coefficients, on a finite horizon [0, T]",
+     "name": "Corollary 4.3, with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_on",
      "corrects": "Corollary 4.3, as printed",
      "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on",
@@ -4727,10 +4727,10 @@
     },
     {
      "name": "Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_paperAE",
      "corrects": "Corollary 4.3, as printed",
-     "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_hypotheses"
     }
    ]
   },
@@ -5488,16 +5488,16 @@
      "witness": "MVFBSDE.Acceptance.rmkR_vanishing_hypotheses"
     },
     {
-     "name": "as printed, on a finite horizon [0, T]",
+     "name": "as printed, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.rmkR_vanishing_on",
      "accept": "MVFBSDE.Acceptance.rmkR_vanishing_on",
      "witness": "MVFBSDE.Acceptance.rmkR_vanishing_on_hypotheses"
     },
     {
      "name": "as printed, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing_paper",
-     "accept": "MVFBSDE.Acceptance.rmkR_vanishing_paper",
-     "witness": "MVFBSDE.Acceptance.rmkR_vanishing_paper_hypotheses"
+     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing_paperAE",
+     "accept": "MVFBSDE.Acceptance.rmkR_vanishing_paperAE",
+     "witness": "MVFBSDE.Acceptance.rmkR_vanishing_paperAE_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5560,16 +5560,16 @@
      "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_hypotheses"
     },
     {
-     "name": "as printed, on a finite horizon [0, T]",
+     "name": "as printed, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling_on",
      "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling_on",
      "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_on_hypotheses"
     },
     {
      "name": "as printed, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling_paper",
-     "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paper",
-     "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paper_hypotheses"
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling_paperAE",
+     "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paperAE",
+     "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paperAE_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5660,7 +5660,7 @@
      "witness": "MVFBSDE.Acceptance.time_error_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.time_error_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.time_error_adapted_on",
@@ -5668,10 +5668,10 @@
     },
     {
      "name": "with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.time_error_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.time_error_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.time_error_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.time_error_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.time_error_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.time_error_adapted_paperAE_hypotheses"
     }
    ]
   },
@@ -5707,7 +5707,7 @@
      "reason": "The printed bound of the estimator by ERR is omitted: ERR takes the maximum over times before T and does not read the approximation at the endpoint, while the estimator does, so the bound fails for an approximation that is exact before T and off at T (a_posterior_conts). The other printed inequalities are kept."
     },
     {
-     "name": "with adapted coefficients, without the bound by ERR, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, without the bound by ERR, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted_on",
@@ -5716,10 +5716,10 @@
     },
     {
      "name": "with adapted coefficients, without the bound by ERR, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paper_hypotheses",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE_hypotheses",
      "reason": "The printed bound of the estimator by ERR is omitted: ERR takes the maximum over times before T and does not read the approximation at the endpoint, while the estimator does, so the bound fails for an approximation that is exact before T and off at T (a_posterior_conts). The other printed inequalities are kept."
     }
    ]
@@ -5767,7 +5767,7 @@
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.efficient_T_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.efficient_T_adapted_on",
@@ -5775,10 +5775,10 @@
     },
     {
      "name": "with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.efficient_T_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.efficient_T_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.efficient_T_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.efficient_T_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.efficient_T_adapted_paperAE_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -5828,7 +5828,7 @@
      "reason": "ERR is replaced by the grid error ERR_pi, which includes the endpoint: with ERR the printed bound fails (reliable_T)."
     },
     {
-     "name": "with ERR_pi and adapted coefficients, on a finite horizon [0, T]",
+     "name": "with ERR_pi and adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_on",
@@ -5837,10 +5837,10 @@
     },
     {
      "name": "with ERR_pi and adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paper_hypotheses",
+     "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE_hypotheses",
      "reason": "ERR is replaced by the grid error ERR_pi, which includes the endpoint: with ERR the printed bound fails (reliable_T)."
     }
    ],
@@ -5901,7 +5901,7 @@
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_on",
@@ -5909,10 +5909,10 @@
     },
     {
      "name": "with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6596,7 +6596,7 @@
      "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.deep_bsde_adapted_on",
@@ -6604,10 +6604,10 @@
     },
     {
      "name": "with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.deep_bsde_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.deep_bsde_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_paperAE_hypotheses"
     }
    ]
   },
@@ -6751,7 +6751,7 @@
      "witness": "MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.rmk43_euler_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.rmk43_euler_adapted_on",
@@ -6842,7 +6842,7 @@
      "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted_on",
@@ -6850,10 +6850,10 @@
     },
     {
      "name": "with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_paperAE_hypotheses"
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -11955,7 +11955,7 @@
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses"
     },
     {
-     "name": "with adapted coefficients, on a finite horizon [0, T]",
+     "name": "with adapted coefficients, on a finite horizon [0, T], progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_prior_time_error_adapted_on",
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted_on",
@@ -11963,10 +11963,10 @@
     },
     {
      "name": "with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])",
-     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_adapted_paper",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_adapted_paperAE",
      "corrects": "as printed",
-     "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paper",
-     "witness": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paper_hypotheses"
+     "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paperAE",
+     "witness": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paperAE_hypotheses"
     },
     {
      "name": "as printed, read literally (scheme solution on [0, T])",

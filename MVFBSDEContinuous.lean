@@ -75,6 +75,10 @@ import MVFBSDEContinuous.Acceptance.AppendixA3Horizon
 import MVFBSDEContinuous.Bridges.HorizonM2AppendixA3
 import MVFBSDEContinuous.PaperSpec.AppendixA3Paper
 import MVFBSDEContinuous.Acceptance.AppendixA3Paper
+import MVFBSDEContinuous.Horizon.SolutionM2Weak
+import MVFBSDEContinuous.Bridges.HorizonM2Weak
+import MVFBSDEContinuous.PaperSpec.Section4PaperAE
+import MVFBSDEContinuous.Acceptance.Section4PaperAE
 import MVFBSDEContinuous.Examples.ProgressiveTerminal
 import MVFBSDEContinuous.Horizon.Setting
 import MVFBSDEContinuous.Horizon.Pullback
