@@ -77,6 +77,7 @@ import MVFBSDE.PaperSpec.Section2Inherited
 import MVFBSDE.PaperSpec.Section2Justified
 import MVFBSDE.PaperSpec.Section2Original
 import MVFBSDE.PaperSpec.Section3Setting
+import MVFBSDE.PaperSpec.Section2Contraction
 import MVFBSDE.Acceptance.LiteralCorrections
 
 /-!

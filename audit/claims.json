@@ -2065,10 +2065,31 @@
    "source_region": {
     "end_line": 1061
    },
-   "scope": "expository",
-   "scope_note": "No precise class of equations is given, so there is nothing to state formally without inventing hypotheses; points to the cited papers.",
+   "scope": "formal",
+   "scope_note": "The remark says that (H.1) can be naturally satisfied by the linear equations that the maximum principle gives for linear-quadratic problems; it names no class and no conditions. Stated for the paper's own two instances (coverage audit of 18 November 2026).",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmk22_LQ_some",
+     "accept": "MVFBSDE.Acceptance.rmk22_LQ_some",
+     "reason": "The sentence is hedged (can be satisfied), so it is read as: some such equation satisfies (H.1). It is proved with the values of Section 5.1."
+    },
+    {
+     "name": "for the equation (5.1): exactly when c_g > 0",
+     "spec": "MVFBSDE.PaperSpec.rmk22_LQ_mfg_corrected",
+     "accept": "MVFBSDE.Acceptance.rmk22_LQ_mfg_corrected",
+     "witness": "MVFBSDE.Acceptance.rmk22_LQ_mfg_corrected_hypotheses",
+     "reason": "What holds for the first of the paper's two instances; it fails at c_g = 0 (rmk22_LQ_mfg)."
+    },
+    {
+     "name": "for the equation (5.8) with beta = 0: never",
+     "spec": "MVFBSDE.PaperSpec.rmk22_LQ_control_corrected",
+     "accept": "MVFBSDE.Acceptance.rmk22_LQ_control_corrected",
+     "witness": "MVFBSDE.Acceptance.rmk22_LQ_control_corrected_hypotheses",
+     "reason": "What holds for the second of the paper's two instances (rmk22_LQ_control)."
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "c8a7a67b822756ad2b8b0ef8c5ac0cce4249fb9cdcee90a890a8959cb1b216af",
@@ -2973,6 +2994,12 @@
    "clauses": [
     {
      "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted",
+     "accept": "MVFBSDE.Acceptance.moc_bwd_imp_original_adapted",
+     "reason": "The proposition in the solution space of Definition 2.1 on [0, T], for one grid and its driver, with adapted coefficients (the standing assumption), N_0 any threshold from which Proposition 2.1 holds with its constant C, and c_0 depending only on the constants. It is an implication and is proved whether or not its hypothesis can hold: no setting is known in which (2.3) is uniquely solvable in that space for all sources, and the hypothesis fails at lambda_0 = 0 on every Brownian setting (not_literalUniquelySolvable_zero_brownian) and at every lambda for adapted generators with an affine terminal function (not_literalUniquelySolvable_affine). The clauses with the martingale conditions at the grid times state the proposition where its hypothesis can hold (witnesses there). The statement with a family of drivers for every grid and a fresh threshold (moc_bwd_imp_literal_adapted) is not a clause: it is not the printed quantification."
+    },
+    {
+     "name": "with the martingale conditions at the grid times and a fresh threshold, without adaptedness",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp",
      "refute": "MVFBSDE.Acceptance.moc_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses",
@@ -3020,17 +3047,15 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients (martingale conditions at the grid times)",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_adapted",
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_adapted",
-     "corrects": "as printed",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses",
      "reason": "Two corrections. The coefficients are adapted, the paper's standing assumption. The solution space is the grid one: the martingale and orthogonality conditions of Definition 2.1 are asked at the grid times, not on all of [0, T]. For a claim of existence and uniqueness neither space gives a statement implying the other, and with the space on [0, T] the claim is false: on a Brownian filtration a martingale on [0, T] orthogonal to W is constant, so a terminal value revealed inside the last cell has no solution (wp_bwd_imp_literal_admissible; for the linear system at lambda = 0, moc_bwd_imp_literal_hypothesis_zero, on every space with a family of drivers). This clause takes a fresh threshold N_0 and does not state what c_0 depends on; the clause with N_0 and C those of Proposition 2.1 states both."
     },
     {
-     "name": "with adapted coefficients, N_0 the threshold of Proposition 2.1",
+     "name": "with adapted coefficients, N_0 the threshold of Proposition 2.1 (martingale conditions at the grid times)",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted",
-     "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted_hypotheses",
      "reason": "Two corrections. The coefficients are adapted, the paper's standing assumption. The solution space is the grid one: the martingale and orthogonality conditions of Definition 2.1 are asked at the grid times, not on all of [0, T]. For a claim of existence and uniqueness neither space gives a statement implying the other, and with the space on [0, T] the claim is false: on a Brownian filtration a martingale on [0, T] orthogonal to W is constant, so a terminal value revealed inside the last cell has no solution (wp_bwd_imp_literal_admissible; for the linear system at lambda = 0, moc_bwd_imp_literal_hypothesis_zero, on every space with a family of drivers). This clause ties N_0 to Proposition 2.1 and does not state what c_0 depends on; the dependence clause with N_0 and C those of Proposition 2.1 states both."
@@ -3098,12 +3123,6 @@
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_inherited_adapted",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_inherited_adapted_hypotheses",
      "reason": "Two corrections. The coefficients are adapted, the paper's standing assumption. The solution space is the grid one: the martingale and orthogonality conditions of Definition 2.1 are asked at the grid times, not on all of [0, T]. For a claim of existence and uniqueness neither space gives a statement implying the other, and with the space on [0, T] the claim is false: on a Brownian filtration a martingale on [0, T] orthogonal to W is constant, so a terminal value revealed inside the last cell has no solution (wp_bwd_imp_literal_admissible; for the linear system at lambda = 0, moc_bwd_imp_literal_hypothesis_zero, on every space with a family of drivers). This is the clause that states the proposition in full: N_0 any threshold from which Proposition 2.1 holds with its constant C, and c_0 depending only on the constants."
-    },
-    {
-     "name": "as printed, solution space of Definition 2.1 on [0, T], with adapted coefficients",
-     "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted",
-     "expect": "undecided",
-     "expect_reason": "With the space on [0, T] the hypothesis (unique solvability at lambda_0 for all sources) fails at lambda_0 = 0 for every generator, and at every lambda_0 for adapted generators in the class IsAffinePerturbation (affine terminal function, and more), so the clause holds there vacuously (moc_bwd_imp_literal_adapted_iff). For adapted generators outside that class (a terminal function not affine in the state) at lambda_0 > 0 it is neither proved nor refuted."
     }
    ]
   },
@@ -6923,10 +6942,23 @@
    "label": "eq:err_vanishing_R",
    "location": "mft_fbsde_revision.tex",
    "source_sha256": "f640529e5bae209479e3bae84d19622e31c92342c3aaa4ce1ad908510874f661",
-   "scope": "expository",
-   "scope_note": "interpretation; its checkable parts are bar_omega(tau_N) -> 0 (immediate from continuity of bar_omega at 0 with bar_omega(0) = 0) and the claims of Remark 4.1",
+   "scope": "formal",
+   "scope_note": "Remark 4.2: the modulus of (H.2) and the path regularity vanish as the step tends to zero. The first-order rates under unnamed structural conditions are not stated: the remark names no condition (the rate of the path regularity is Remark 4.1). (coverage audit of 18 November 2026)",
    "scope_reviewed": false,
-   "clauses": []
+   "clauses": [
+    {
+     "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.rmk42_rhs_vanishing",
+     "accept": "MVFBSDE.Acceptance.rmk42_rhs_vanishing",
+     "witness": "MVFBSDE.Acceptance.rmk42_rhs_vanishing_hypotheses"
+    },
+    {
+     "name": "the modulus alone",
+     "spec": "MVFBSDE.PaperSpec.rmk42_modulus_vanishing",
+     "accept": "MVFBSDE.Acceptance.rmk42_modulus_vanishing",
+     "witness": "MVFBSDE.Acceptance.rmk42_modulus_vanishing_hypotheses"
+    }
+   ]
   },
   {
    "id": "RSZ:sec4:deep-bsde-lead",
