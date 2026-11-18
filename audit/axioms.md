@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `b7fe196516936da17416c89947b8ee7a2784563e` (with uncommitted changes to Lean inputs)
+- Commit: `89d79fe7137c06dd74684c3d4fcbfd6495dc48c2`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 239 rows (77 accept, 47 refute, 115 witness), 231 distinct declarations; 231 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 244 rows (80 accept, 47 refute, 117 witness), 236 distinct declarations; 236 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -48,6 +48,7 @@ says.
 | `RSZ:thm:stab_exp` | as printed (drift term as in the proof), read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.stab_exp_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:stab_exp` | journal printing of the drift term, read literally (one driver on [0, T]) | refute | `MVFBSDE.Acceptance.stab_exp_journal_single_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:stab_exp` | journal printing of the drift term, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.stab_exp_journal_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:stab_exp` | with adapted coefficients, the constant depending only on the constants of (H.1) and T | accept | `MVFBSDE.Acceptance.stab_exp_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.uniqueness_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | as printed, read literally (driver per grid on [0, T]) | refute | `MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -72,6 +73,8 @@ says.
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients | accept | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients | witness | `MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients, N_0 and C those of Proposition 2.1 | accept | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_inherited_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients, N_0 and C those of Proposition 2.1 | witness | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_inherited_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:wp_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.wp_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:wp_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.wp_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:wp_bwd_imp` | as printed, read literally (driver per grid on [0, T]) | refute | `MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -213,6 +216,8 @@ says.
 | `RSZ:sec5.1:mean-Y` | restricted to c_g >= 0 | witness | `MVFBSDE.Acceptance.lq_mean_Y_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:mean-Y` | restricted to etabar has no pole | accept | `MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:mean-Y` | restricted to etabar has no pole | witness | `MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec5.1:mean-Y` | under (H.1) for the example | accept | `MVFBSDE.Acceptance.lq_mean_Y_defined_H1` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec5.1:mean-Y` | under (H.1) for the example | witness | `MVFBSDE.Acceptance.lq_mean_Y_defined_H1_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:Z-formula` | as printed | accept | `MVFBSDE.Acceptance.lq_Z` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:Z-formula` | as printed | witness | `MVFBSDE.Acceptance.lq_Z_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | as printed | refute | `MVFBSDE.Acceptance.lq_true_error_bounded_proper` | `propext`, `Classical.choice`, `Quot.sound` |
