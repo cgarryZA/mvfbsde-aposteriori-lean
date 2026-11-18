@@ -43,9 +43,10 @@ and uniqueness of the solution of (1.1) and the rate of the path regularity, bot
 the literature, and the accuracy of approximations built from increments that are not
 Brownian.
 
-Every clause of the inventory has a proof or a refutation in Lean, under the reading the clause
-records. "Refuted as printed" means refuted under that reading, and the readings fall into four
-groups (the inventory lists beside each refutation what it does not cover, and `machinechecked
+Every clause of the inventory but one has a proof or a refutation in Lean, under the reading the
+clause records; the exception is the rate comparison (5.5). The inventory does not cover every
+assertion of the paper (see "Not covered" below). "Refuted as printed" means refuted under the
+recorded reading, and the readings fall into four groups (the inventory lists beside each refutation what it does not cover, and `machinechecked
 check` prints it):
 
 - *One omission, many statements.* (H.1) does not say that the coefficients are adapted.
@@ -98,45 +99,32 @@ constants (`moc_bwd_imp_dependence_inherited_adapted`). The mean formula of Sect
 refutation is at `c_g = −4`, and (H.1) for the example forces `c_g > 0`
 (`lqGenerator_monotone_cg_pos`); under (H.1) the formula is proved (`lq_mean_Y_defined_H1`).
 
-Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
-space in continuous time, outside a class of generators that are affine perturbations of an
-adapted one (`audit/reviews/accounts/LiteralReadings.md`); and
-Proposition 2.4 as printed with the threshold inherited from Proposition 2.1 (issue #19):
-with adapted coefficients it is proved; as printed its hypothesis, the estimate of Proposition
-2.1 from some threshold, fails for the counterexample's generator and also for an adapted one
-(the printed estimate lets the second generator be non-adapted), and on every Brownian setting
-(more generally wherever a unit increment can be made cheaply from the driver's increments on
-arbitrarily fine grids) for every generator, so the reading holds vacuously there; it is
-neither proved nor refuted for non-adapted generators on spaces without such drivers. The last two settled (14 November, issue
-#15) bound exact solutions of the scheme only. Proposition 4.1 is refuted as printed with a
-generator whose anticipating term is switched on by the Euler error of a deterministic drift, on
-the grids where the scheme still has an adapted solution
-(`Acceptance/Proposition41Printed.lean`). Lemma A.3, whose constant comes before the generator
-and the grid, is refuted with a generator made for one grid and an explicit solution of the
-scheme with a nonzero martingale component (`Acceptance/LemmaA3Printed.lean`). Both are checked
-numerically in `audit/verify/proposition41-printed-refutation.md`; neither has been reviewed
-yet. The printed clauses that omit
-adaptedness are refuted on a complete probability space carrying a Brownian motion, its augmented
-filtration, and jointly measurable coefficients that are not adapted: in Sections 2–3 with one
-driver per grid, a martingale on `[0, T]`, and also with one driver for every grid (READINGS row 78, issue #8); in Section 4 and Appendix
-A.2 with one generator fixed before the constants, satisfying (H.1) and (H.2), and the Brownian
-driver (`audit/verify/section4-printed-refutations.md`, an adversarial check with a Monte Carlo).
-They refute the printed text read literally: (H.1) never states adaptedness, and read with
-adaptedness as a standing convention the paper's results are the proved corrections. A faithful
-review of a correction says "narrower", a verdict MachineChecked cannot promote yet
-(MachineChecked #639). The two "refuted as printed" are Proposition 2.1 (both printings, arXiv's
-and the journal's, are refuted; its correction is recorded against arXiv's only) and Theorem 2.5,
-whose literal clause (solutions in the continuous-time solution space) is refuted with no
-correction, because existence there is in doubt even with adapted coefficients (issue #9). The
-mean of `Y` in Section 5.1 is refuted with its definedness made explicit (the integral of `η̄`
-diverges at a pole) and proved for `c_g ≥ 0` and where `η̄` has no pole. The claims "proved, review pending" are the Introduction's no-triple claim (its
-statement uses the definition of adaptedness, whose review waits on MachineChecked #639) and the
-two claims of Remark 4.1, whose clauses on a finite horizon `[0, T]` are not reviewed yet (their
-clauses for the all-times setting are). The
-footnote on non-uniform grids (Theorems 3.1 and 3.2 on any partition) is refuted as printed and
-proved with adapted coefficients; neither clause is reviewed. Every printed proof step has a verdict promoted through MachineChecked's review
-protocol (blind AI reviewers of the author's family), besides an earlier non-blind reading
-(`audit/reviews/proof-steps/`).
+Proposition 2.4 is proved as printed, with adapted coefficients: in the solution space of
+Definition 2.1 on `[0, T]`, for one grid and its driver, with the threshold and the constant of
+Proposition 2.1 and a continuation length depending only on the constants
+(`moc_bwd_imp_original_adapted`). It is an implication, and no setting is known in which its
+hypothesis holds in that space; with the martingale conditions at the grid times it is proved
+with witnesses. Its refutations without adaptedness are outside the paper's assumptions.
+
+The two claims "refuted as printed" inside the paper's assumptions for a reason other than a
+formula are Lemma 2.3 and Theorem 2.5 (the solution space, above). Proposition 2.1's journal
+printing of the drift term fails at `λ₀ = 0` for any coefficients; the arXiv printing is the one
+proved. The mean of `Y` in Section 5.1 is proved under (H.1) for the example; its refutation at
+`c_g = −4`, where the printed expression has a pole, is outside (H.1).
+
+**Not covered.** No clause states these assertions of the paper, and a claim that every
+mathematical assertion is checked must be qualified by them until they are settled:
+existence and uniqueness of the solution of (1.1), which the paper takes from a cited theorem
+extended to a random initial value (every Section 4 clause assumes a solution); the first-order
+rate of the path regularity, which Remark 4.1 takes from the literature; and the accuracy of
+approximations built from increments that are not Brownian. `audit/verify/coverage-audit.json`
+checks the entries out of scope against the paper. The 124 printed proof steps are read, not
+formalised line by line, and the numerical experiments are not reproduced.
+
+**Reviews.** Every unit of the review queue of 18 November has a blind review through
+`machinechecked review` by an AI model of the author's family; none of those reports is promoted
+yet, and statements added since are being reviewed (`audit/reviews/pending/`). The reports keep
+their verdicts, including the adverse ones (`audit/reviews/pending/SUMMARY-2026-11-18.md`).
 `PLAN.md` lists what remains.
 
 **Who reviews.** Statements are written by an AI author and reviewed by AI reviewers of the same
