@@ -117,14 +117,13 @@ proved. The mean of `Y` in Section 5.1 is proved under (H.1) for the example; it
 **Not covered or only partly covered.** A claim that every mathematical assertion of the paper
 is checked must be qualified by these until they are settled:
 
-- *Existence and uniqueness of the solution of (1.1)*, which the paper asserts under (H.1) from
-  a cited theorem extended to a random initial value. It is a claim of the inventory, open.
-  Proved: uniqueness when (H.2) also holds (`fbsde_unique_timeRegular`: two solutions are both
-  close to the same solution of the scheme). Not proved: uniqueness without (H.2), and
-  existence; both need a stability estimate in continuous time (an Itô product rule the
-  stochastic-calculus library does not have), and existence also the martingale representation
-  theorem for the paper's filtration and a solution theory for the linear system. Every
-  Section 4 clause assumes a solution.
+- *Existence of the solution of (1.1)*, which the paper asserts under (H.1) from a cited
+  theorem extended to a random initial value. Uniqueness is proved under (H.1) alone
+  (`fbsde_unique_measurable`, from the finite-horizon energy identities of LevyStochCalc and
+  the monotonicity condition), with `b` and `f` jointly measurable as the preamble of (H.1)
+  prints. Existence is not proved: it needs the martingale representation theorem for the
+  paper's filtration, a solution theory for the linear system and a stability estimate for two
+  initial values. Every Section 4 clause assumes a solution.
 - *The first-order rate of the path regularity* in Remark 4.1 when `b` and `σ` do not depend
   on `Z`, taken from a cited paper "under (H.1)–(H.2)". Refuted as printed, inside the paper's
   assumptions, with an adapted random terminal function (`rmkR_rate_cited_false`); the cited

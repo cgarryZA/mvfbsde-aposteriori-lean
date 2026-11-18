@@ -108,6 +108,9 @@ import MVFBSDEContinuous.PaperSpec.Remarks
 import MVFBSDEContinuous.Acceptance.Remarks
 import MVFBSDEContinuous.PaperSpec.WellPosed
 import MVFBSDEContinuous.Acceptance.WellPosedUnique
+import MVFBSDEContinuous.Bridges.EnergyBridge
+import MVFBSDEContinuous.PaperSpec.WellPosedStability
+import MVFBSDEContinuous.Acceptance.WellPosedStability
 import MVFBSDEContinuous.PaperSpec.PathRate
 import MVFBSDEContinuous.Acceptance.PathRate
 import MVFBSDEContinuous.PaperSpec.PathRateCited
