@@ -86,11 +86,13 @@ Finish plan (issue #7): (1) conventions settled, and the positive proofs reviewe
 
 ## What is left
 
-1. **Corrections blocked on MachineChecked.** Every "with adapted coefficients" clause, the
-   Section 5 restrictions of the mean of `Y`, and `Generator.IsAdapted` are reviewed "narrower",
-   as a correction must be, and cannot be promoted (MachineChecked #639): this keeps 15 claims
-   "formal: open". The reports not promoted are kept under `audit/reviews/pending/`. The other
-   MachineChecked blockers are in the epic cgarryZA/mvfbsde-aposteriori-lean#6.
+1. **Promotion of the review reports.** The reports of the campaign of 18 November are under
+   `audit/reviews/pending/exports/`, with their verdicts ("faithful to the correction",
+   "narrower", "mismatched", "refutation not valid" included). MachineChecked #639 is closed and
+   the installed version promotes a correction's verdict. The maintainer promotes the current,
+   eligible reports with their actual verdicts; the reports of statements changed since
+   (reviewer `be`, and `bd`'s `PaperSolution`) are superseded and stay as history. The other
+   MachineChecked items are in the epic cgarryZA/mvfbsde-aposteriori-lean#6.
 2. **Reviews of the refutations of 14 November.** Proposition 4.1 and its constant clause
    (`Acceptance/Proposition41Printed.lean`) and Lemma A.3 (`Acceptance/LemmaA3Printed.lean`)
    are refuted as printed; their accounts are in `audit/reviews/accounts/PrintedSection4.md`
@@ -289,7 +291,8 @@ a claim about an algorithm's outputs. The main findings:
 
 - A definition that the paper does not print (`Generator.IsAdapted`, and any definition made
   for a corrected clause) has no passage to be reviewed against: its honest verdict against the
-  paper is "narrower", which cannot be promoted (MachineChecked #639).
+  paper is "narrower" or "faithful to the correction", which the current MachineChecked
+  promotes with that verdict.
 - Witness policy for statements of the form "for all large `N` and every driver": the concrete
   setting gives a driver for every `N`; say in each witness which quantified objects it covers.
 
