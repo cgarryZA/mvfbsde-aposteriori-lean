@@ -1155,7 +1155,8 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
       "nonuniform analogues of results other than Theorem 3.1",
-      "the reading in which the driving martingale is given with the setting, before the constants: the proposition quantifies the driver after C and the mesh bound, which is stronger than the printed claim; clauses with the driver first exist for the uniform theorems only (blind review of 18 November)"
+      "the reading in which the driving martingale is given with the setting, before the constants: the proposition quantifies the driver after C and the mesh bound, which is stronger than the printed claim; clauses with the driver first exist for the uniform theorems only (blind review of 18 November)",
+      "the reading in which the probability space, the filtration and the driving martingale are fixed before the constant: the counterexample builds them from the constant (quantifier survey, audit/verify/quantifier-survey.json)"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -2955,7 +2956,8 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients: under it the claim is the clause with adapted coefficients, which is proved",
       "the reading in which N_0 is the number of Proposition 2.1: the counterexample's generator satisfies the estimate of Proposition 2.1 from no threshold (moc_bwd_imp_inherited_futureDrift), so the counterexample is outside that reading; the reading itself (moc_bwd_imp_inherited, outside the inventory) is proved for adapted generators and on Brownian settings, where it holds vacuously, and is open otherwise (issue #19)",
-      "the reading of the solution space with martingales on [0, T]: unique solvability at lambda_0 = 0 is proved for the counterexample in the grid solution space only, and fails in the space on [0, T] (moc_bwd_imp_literal_hypothesis_zero); that reading (moc_bwd_imp_literal, outside the inventory) is open outside a class of generators"
+      "the reading of the solution space with martingales on [0, T]: unique solvability at lambda_0 = 0 is proved for the counterexample in the grid solution space only, and fails in the space on [0, T] (moc_bwd_imp_literal_hypothesis_zero); that reading (moc_bwd_imp_literal, outside the inventory) is open outside a class of generators",
+      "the reading with the driving martingales given as a family before the threshold: the proposition quantifies the driver after it, which is stronger; the counterexample's driver is the Brownian grid, a fixed family, so the same argument applies, and no statement in that order is written"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -3018,7 +3020,8 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients: under it the claim is the clause with adapted coefficients, which is proved",
       "the reading in which N_0 is the number of Proposition 2.1: the counterexample's generator satisfies the estimate of Proposition 2.1 from no threshold (moc_bwd_imp_inherited_futureDrift), so the counterexample is outside that reading; the reading itself (moc_bwd_imp_inherited, outside the inventory) is proved for adapted generators and on Brownian settings, where it holds vacuously, and is open otherwise (issue #19)",
-      "the reading of the solution space with martingales on [0, T]: unique solvability at lambda_0 = 0 is proved for the counterexample in the grid solution space only, and fails in the space on [0, T] (moc_bwd_imp_literal_hypothesis_zero); that reading (moc_bwd_imp_literal, outside the inventory) is open outside a class of generators"
+      "the reading of the solution space with martingales on [0, T]: unique solvability at lambda_0 = 0 is proved for the counterexample in the grid solution space only, and fails in the space on [0, T] (moc_bwd_imp_literal_hypothesis_zero); that reading (moc_bwd_imp_literal, outside the inventory) is open outside a class of generators",
+      "the reading with the driving martingales given as a family before the threshold and the constant: as for the first clause, no statement in that order is written"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -3393,7 +3396,8 @@
      "refute": "MVFBSDE.Acceptance.wp_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading with the driving martingales given as a family before the threshold: the counterexample's driver is a fixed family, and no statement in that order is written for the grid space"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -3957,7 +3961,8 @@
      "refute": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible",
      "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading in which the probability space, the filtration and the driving martingale are fixed before the constant: the counterexample chooses the number of steps from the constant and then the space, the filtration, the walk and the generator for that number (quantifier survey, audit/verify/quantifier-survey.json)"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -7242,7 +7247,8 @@
      "refute": "MVFBSDE.Acceptance.rmk43_euler_admissible",
      "witness": "MVFBSDE.Acceptance.rmk43_euler_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "a reading in which the grid is fixed before the constant: the counterexample's grid depends on the constant; the remark does not say which comes first"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -9486,7 +9492,8 @@
      "refute": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_admissible",
      "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "a reading in which the grid and epsilon_1 are fixed before the constant: the counterexample's grid and epsilon_1 depend on the constant, which the lemma's clause on what the constant depends on allows"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -12553,7 +12560,44 @@
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally"
+      "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally",
+      "the reading with the constant after the dimension and the space: that is the clause with the dimension, the space and the Brownian motion before the constant, refuted by the same counterexample at d = 1"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
+    },
+    {
+     "name": "as printed, the dimension, the space and the Brownian motion before the constant",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_setting",
+     "refute": "MVFBSDE.Acceptance.a_prior_time_error_setting_admissible",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally",
+      "the reading in which the generator and the grid are also fixed before the constant: the counterexample's generator and grid depend on the constant, which the lemma's clause on what the constant depends on allows"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -12609,7 +12653,43 @@
      "refute": "MVFBSDE.Acceptance.a_prior_time_error_literal_admissible",
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading with the constant after the dimension and the space: that is the clause with the dimension, the space and the Brownian motion before the constant, refuted by the same counterexample at d = 1"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
+    },
+    {
+     "name": "as printed, read literally (scheme solution on [0, T]), the dimension, the space and the Brownian motion before the constant",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_literal_setting",
+     "refute": "MVFBSDE.Acceptance.a_prior_time_error_literal_setting_admissible",
+     "refutation_does_not_cover": [
+      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
+      "the reading in which the generator and the grid are also fixed before the constant: the counterexample's generator and grid depend on the constant, which the lemma's clause on what the constant depends on allows"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
