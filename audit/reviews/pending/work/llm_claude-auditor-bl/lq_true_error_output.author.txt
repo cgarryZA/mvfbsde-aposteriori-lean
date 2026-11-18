@@ -1,0 +1,13 @@
+note: reviewing this project's build (.machinechecked/, release r-33ee58207426), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:eq:TrueError
+clause 2 of RSZ:eq:TrueError, “as printed, for outputs of the Picard iteration (every realisation of the samples)”: refuted-outside
+  the reason given: The text asserts (5.5) for a numerical solution of the algorithm without proof and before the parameter rule (5.7); it is scoped to that rule because the counterexample keeps K = 3 cells, which the experiments never use, and the reading with (5.7) is stated as a clause of its own.
+  refutation: MVFBSDE.Acceptance.lq_true_error_output_false
+
+Scope of the refutation of RSZ:eq:TrueError, as its author records it
+the refutation of “as printed, for outputs of the Picard iteration (every realisation of the samples)” does not cover the reading for almost every realisation of the samples: the witness is one Picard update on one realisation, of probability zero; the clause for almost every realisation is separate; a regression that selects among least-squares minimisers: the witness has one sample and its coefficients on the two unsampled bins are left free by the loss; the clause for almost every realisation covers every selection; the comparison for outputs computed with the parameter rule (5.7), K and Lambda growing with N: simulations (audit/verify/rate55) suggest it holds there; the witness keeps K = 3; the reported experiments
+the counterexample refuting “as printed, for outputs of the Picard iteration (every realisation of the samples)” and the paper's standing assumptions: the parameter choices of the experiments, (5.7), which the text introduces after (5.5): not addressed
+
+This proposition is refuted by MVFBSDE.Acceptance.lq_true_error_output_false: Lean checks that it proves the negation, so no proof of the proposition can follow.

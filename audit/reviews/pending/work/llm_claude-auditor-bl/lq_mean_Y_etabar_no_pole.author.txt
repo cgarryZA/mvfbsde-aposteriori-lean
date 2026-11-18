@@ -1,0 +1,9 @@
+note: reviewing this project's build (.machinechecked/, release r-33ee58207426), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:sec5.1:mean-Y
+clause 3 of RSZ:sec5.1:mean-Y, “restricted to etabar has no pole”: proved
+  corrects clause 1, “as printed, with its definedness”
+  the reason given: adds that the denominator of eta-bar does not vanish on [0, T]
+  proof: MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole
+  witness: MVFBSDE.Acceptance.lq_mean_Y_etabar_no_pole_hypotheses

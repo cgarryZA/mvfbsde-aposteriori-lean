@@ -1,0 +1,14 @@
+note: reviewing this project's build (.machinechecked/, release r-33ee58207426), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:sec5.1:mean-Y
+clause 1 of RSZ:sec5.1:mean-Y, “as printed, with its definedness”: refuted-outside
+  the reason given: at c_g = -4 a solution exists and the integral of eta-bar diverges at its pole
+  refutation: MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg
+  witness: MVFBSDE.Acceptance.lq_mean_Y_defined_hypotheses
+
+Scope of the refutation of RSZ:sec5.1:mean-Y, as its author records it
+the refutation of “as printed, with its definedness” does not cover a wrong finite value of the mean formula, or the model with c_g >= 0: the counterexample is the undefinedness of the printed expression at a pole, at c_g = -4; the reading in which the example is taken under (H.1): (H.1)(1) for the example forces c_g > 0 (lqGenerator_monotone_cg_pos), so the counterexample lies outside it; under (H.1) the formula is the clause 'under (H.1) for the example', which is proved
+the counterexample refuting “as printed, with its definedness” and the paper's standing assumptions: (H.1) for the example, which Section 5.1 asserts: not addressed
+
+This proposition is refuted by MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg: Lean checks that it proves the negation, so no proof of the proposition can follow.

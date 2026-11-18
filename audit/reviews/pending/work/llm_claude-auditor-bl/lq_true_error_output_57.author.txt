@@ -1,0 +1,6 @@
+note: reviewing this project's build (.machinechecked/, release r-33ee58207426), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:eq:TrueError
+clause 4 of RSZ:eq:TrueError, “for outputs with the parameter rule (5.7), almost every realisation of the samples”: open
+  the author expects it to be undecided: The paper asserts (5.5) without proof. For c_g >= 0 the clause follows from a rate C/N^2 for the output's own squared error (output_57_of_errorRate), which simulations indicate is false: the error has a floor from the two unbounded outer cells. Simulations of the comparison itself suggest it holds through a cancellation of cross terms (audit/verify/rate55); no proof and no counterexample is known.
