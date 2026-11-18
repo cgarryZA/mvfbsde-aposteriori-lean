@@ -315,17 +315,17 @@
   "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureCoupling S (non-adapted, jointly measurable, (H.1) with initial value 0); both generators equal, sign walk on a prime grid; dimensions n = m = d = 1"
  },
  "MVFBSDE.Acceptance.a_prior_time_error_admissible": {
-  "complete probability space": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
-  "the filtration contains the null sets": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
-  "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
-  "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
-  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator a3Gen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; dimensions n = m = d = 1"
+  "complete probability space": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator a3Gen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; dimensions n = m = d = 1 Non-adaptedness holds at every level K >= 1 (not_a3Gen_isAdapted_of_one_le, not_meanClipGen_isAdapted_of_one_le), which covers the level the refutation uses."
  },
  "MVFBSDE.Acceptance.a_prior_time_error_literal_admissible": {
-  "complete probability space": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
-  "the filtration contains the null sets": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
-  "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
-  "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
-  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator meanClipGen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; literal S_N via step extension with M = 0; dimensions n = m = d = 1"
+  "complete probability space": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator meanClipGen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; literal S_N via step extension with M = 0; dimensions n = m = d = 1 Non-adaptedness holds at every level K >= 1 (not_a3Gen_isAdapted_of_one_le, not_meanClipGen_isAdapted_of_one_le), which covers the level the refutation uses."
  }
 }

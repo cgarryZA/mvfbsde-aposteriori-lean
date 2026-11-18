@@ -114,6 +114,7 @@ import MVFBSDEContinuous.PaperSpec.AppendixA3Literal
 import MVFBSDEContinuous.Acceptance.LemmaA3Literal
 import MVFBSDEContinuous.PaperSpec.AppendixA3Dim
 import MVFBSDEContinuous.Acceptance.LemmaA3Dim
+import MVFBSDEContinuous.Acceptance.LemmaA3NotAdapted
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

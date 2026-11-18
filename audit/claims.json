@@ -12577,15 +12577,15 @@
       },
       {
        "assumption": "complete probability space",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all"
       },
       {
        "assumption": "the filtration contains the null sets",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all"
       },
       {
        "assumption": "right-continuous filtration",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting_all"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails.",
@@ -12644,15 +12644,15 @@
       },
       {
        "assumption": "complete probability space",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all"
       },
       {
        "assumption": "the filtration contains the null sets",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all"
       },
       {
        "assumption": "right-continuous filtration",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails.",
