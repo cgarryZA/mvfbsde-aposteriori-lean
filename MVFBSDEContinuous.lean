@@ -64,6 +64,8 @@ import MVFBSDEContinuous.Bridges.LawMeasurability
 import MVFBSDEContinuous.Bridges.WassersteinBorel
 import MVFBSDEContinuous.Bridges.WassersteinBorelProduct
 import MVFBSDEContinuous.Bridges.ProgressiveCorollaries
+import MVFBSDEContinuous.Bridges.HorizonM2
+import MVFBSDEContinuous.Bridges.HorizonM2Corollaries
 import MVFBSDEContinuous.Examples.ProgressiveTerminal
 import MVFBSDEContinuous.Horizon.Setting
 import MVFBSDEContinuous.Horizon.Pullback
