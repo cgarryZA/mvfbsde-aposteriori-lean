@@ -117,13 +117,13 @@ proved. The mean of `Y` in Section 5.1 is proved under (H.1) for the example; it
 **Not covered or only partly covered.** A claim that every mathematical assertion of the paper
 is checked must be qualified by these until they are settled:
 
-- *Existence of the solution of (1.1)*, which the paper asserts under (H.1) from a cited
-  theorem extended to a random initial value. Uniqueness is proved under (H.1) alone
-  (`fbsde_unique_measurable`, from the finite-horizon energy identities of LevyStochCalc and
-  the monotonicity condition), with `b` and `f` jointly measurable as the preamble of (H.1)
-  prints. Existence is not proved: it needs the martingale representation theorem for the
-  paper's filtration, a solution theory for the linear system and a stability estimate for two
-  initial values. Every Section 4 clause assumes a solution.
+- *Well-posedness of (1.1)*, which the paper asserts under (H.1) from a cited theorem extended
+  to a random initial value, is proved but not reviewed (`fbsde_wellposed_M2`): existence and
+  uniqueness under (H.1) with adapted coefficients, `b`, `σ`, `f` jointly measurable as the
+  preamble of (H.1) prints, and (H.1)(3) read in `ℳ²`. Existence is by the method of
+  continuation in continuous time; the paper gives no proof, so the route is the
+  formalisation's. The Itô integral and the martingale representation on the paper's filtration
+  come from LevyStochCalc. The Section 4 clauses still assume a solution rather than cite this.
 - *The first-order rate of the path regularity* in Remark 4.1 when `b` and `σ` do not depend
   on `Z`, taken from a cited paper "under (H.1)–(H.2)". Refuted as printed, inside the paper's
   assumptions, with an adapted random terminal function (`rmkR_rate_cited_false`); the cited

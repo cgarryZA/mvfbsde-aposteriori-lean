@@ -29,15 +29,14 @@ the paper. The refutations with non-adapted coefficients (37 links in 18 claims)
 scoped `outside-standing-assumptions`; the clauses with adapted coefficients are the paper's
 claims. 
 
-`machinechecked check` on `main` on 18 November: 13 claims "formal: accepted", 9 "formal: proved,
-review pending", 15 "formal: open as printed; corrected statement proved, review pending", 1
-"formal: open as printed; special case proved, review pending" (existence and uniqueness of the
-solution of (1.1): uniqueness proved under (H.1), existence open), 2 "formal: open; some clauses
+`machinechecked check` on `main` on 18 November: 13 claims "formal: accepted", 10 "formal: proved,
+review pending" (existence and uniqueness of the solution of (1.1) among them), 15 "formal: open
+as printed; corrected statement proved, review pending", 2 "formal: open; some clauses
 proved", 6 "refuted as printed; corrected statement proved" (Remark 4.1's cited rate among
 them), 1 "refuted as printed; corrected statement proved; other clauses open", 1 "refuted as
 printed; other clauses open" (the rate comparison (5.5)), 2 "a printed variant refuted" forms;
 39 definitions "definition: reviewed", 3 "review pending"; 210 out of scope. LevyStochCalc is
-pinned at `0193072`, which has the finite-horizon energy identities used for uniqueness; the
+pinned at `cf71949`, which has the finite-horizon energy identities used for uniqueness; the
 library's `master` is at `c44618f` (conditional cell projection of the control process). The
 reviews of 18 November are blind reviews by AI models of the author's family, none promoted
 (`audit/reviews/pending/`); the statements added since (the last three rounds) are not
