@@ -7505,15 +7505,15 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the parameter choices of the experiments, (5.7), which the text introduces after (5.5)"
+      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed"
      ],
      "class_lemmas": [
       {
-       "assumption": "the parameter choices of the experiments, (5.7), which the text introduces after (5.5)",
+       "assumption": "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
        "state": "not-addressed"
       }
      ],
-     "reason": "The text asserts (5.5) for a numerical solution of the algorithm without proof and before the parameter rule (5.7); it is scoped to that rule because the counterexample keeps K = 3 cells, which the experiments never use, and the reading with (5.7) is stated as a clause of its own."
+     "reason": "The reading of (5.5) is disputed and not settled (issue #18). One paper-first reading takes it as asserted for any approximation of the form (5.3) with fixed weights, the parameter rule (5.7) being introduced afterwards for the experiments: under it this refutation, at c_g = 2 where (H.1) holds, refutes the printed claim. Another takes it as a claim about the outputs of the algorithm as run: under it the refutation is outside the claim. The refutation is recorded as outside the second reading so that the claim is not reported as refuted while the reading is open; the paper gives no proof of (5.5)."
     },
     {
      "name": "as printed, for outputs of the Picard iteration (every realisation of the samples)",
@@ -7527,15 +7527,15 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the parameter choices of the experiments, (5.7), which the text introduces after (5.5)"
+      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed"
      ],
      "class_lemmas": [
       {
-       "assumption": "the parameter choices of the experiments, (5.7), which the text introduces after (5.5)",
+       "assumption": "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
        "state": "not-addressed"
       }
      ],
-     "reason": "The text asserts (5.5) for a numerical solution of the algorithm without proof and before the parameter rule (5.7); it is scoped to that rule because the counterexample keeps K = 3 cells, which the experiments never use, and the reading with (5.7) is stated as a clause of its own."
+     "reason": "The reading of (5.5) is disputed and not settled (issue #18). One paper-first reading takes it as asserted for any approximation of the form (5.3) with fixed weights, the parameter rule (5.7) being introduced afterwards for the experiments: under it this refutation, at c_g = 2 where (H.1) holds, refutes the printed claim. Another takes it as a claim about the outputs of the algorithm as run: under it the refutation is outside the claim. The refutation is recorded as outside the second reading so that the claim is not reported as refuted while the reading is open; the paper gives no proof of (5.5)."
     },
     {
      "name": "as printed, for outputs of the Picard iteration (almost every realisation of Gaussian samples, some choice of minimisers, one constant)",
@@ -7549,15 +7549,15 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the parameter choices of the experiments, (5.7), which the text introduces after (5.5)"
+      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed"
      ],
      "class_lemmas": [
       {
-       "assumption": "the parameter choices of the experiments, (5.7), which the text introduces after (5.5)",
+       "assumption": "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
        "state": "not-addressed"
       }
      ],
-     "reason": "The text asserts (5.5) for a numerical solution of the algorithm without proof and before the parameter rule (5.7); it is scoped to that rule because the counterexample keeps K = 3 cells, which the experiments never use, and the reading with (5.7) is stated as a clause of its own."
+     "reason": "The reading of (5.5) is disputed and not settled (issue #18). One paper-first reading takes it as asserted for any approximation of the form (5.3) with fixed weights, the parameter rule (5.7) being introduced afterwards for the experiments: under it this refutation, at c_g = 2 where (H.1) holds, refutes the printed claim. Another takes it as a claim about the outputs of the algorithm as run: under it the refutation is outside the claim. The refutation is recorded as outside the second reading so that the claim is not reported as refuted while the reading is open; the paper gives no proof of (5.5)."
     },
     {
      "name": "for outputs with the parameter rule (5.7), almost every realisation of the samples",

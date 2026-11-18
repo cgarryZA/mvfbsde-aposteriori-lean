@@ -63,8 +63,9 @@ check` prints it):
   in dimension two (the scalar example is proved), (H.1) for the first example at `c_g = 0`
   (proved for `c_g > 0`), the mean formula where its expression is undefined for `c_g < 0`
   (proved for `c_g ≥ 0`).
-- *The rate comparison (5.5).* The paper asserts it without proof, for a numerical solution of
-  the algorithm, before the parameter choices (5.7) of the experiments. It is open. With
+- *The rate comparison (5.5).* The paper asserts it without proof, before the parameter choices
+  (5.7) of the experiments. Its reading is disputed (any approximation of the form (5.3), or
+  the outputs of the algorithm as run; issue #18) and it is reported as open, not as refuted. With
   `K`, `Λ`, `P` free it is refuted in three readings, all with `K = 3` cells (arbitrary weights
   of the form (5.3); outputs on one realisation of the samples; outputs on an open set of
   realisations of Gaussian samples, whatever minimisers are selected); these are recorded as
