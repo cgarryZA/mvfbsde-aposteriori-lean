@@ -195,6 +195,89 @@ theorem SolvesMVFBSDEOn.tendsto_wasserstein2_law_X (hT : 0 < T) {G : Matrix (Fin
   rw [← ENNReal.toReal_pow]
   exact ENNReal.toReal_mono hfin hle
 
+section AllTimes
+
+variable {S' : BrownianSetting P d}
+
+/-- Under (H.1) and (H.2), for a solution of (1.1) in a `BrownianSetting` and `t ∈ [0, T]`,
+`𝔼|X_s - X_t|² → 0` as `s → t` in `[0, T]`. -/
+theorem SolvesMVFBSDE.tendsto_meanSq_X_sub (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ}
+    {α β₁ β₂ L : ℝ} (hH : AssumptionH1 P S'.filtration T ξ₀ gen G α β₁ β₂ L)
+    {ρ : ℝ≥0∞ → ℝ≥0∞} (hρ : TimeRegularity P T gen ρ) (h : SolvesMVFBSDE S' T ξ₀ gen X Y Z)
+    {t : ℝ} (ht : t ∈ Set.Icc 0 T) :
+    Tendsto (fun s => meanSq P (fun ω => X s ω - X t ω)) (𝓝[Set.Icc 0 T] t) (𝓝 0) := by
+  obtain ⟨hbint, -⟩ := h.solvesMVFBSDEM2.lintegral_drift_driver_lt_top hT hH hρ
+  set Eσ : Ω × ℝ → Mat n d := fun p => extendByZero T (fun s ω => gen.σ ω s
+    (tripleProcess X Y Z s ω) (law P (tripleProcess X Y Z s))) p.2 p.1 with hEσ
+  have hEσm : Measurable Eσ := h.σ_mem.measurable
+  have hEσI : ∀ a b : ℝ, 0 ≤ a → b ≤ T → ∫⁻ ω, ∫⁻ s in Set.Icc a b, ‖gen.σ ω s
+      (tripleProcess X Y Z s ω) (law P (tripleProcess X Y Z s))‖ₑ ^ 2 ∂volume ∂P
+      = ∫⁻ ω, ∫⁻ s in Set.Icc a b, ‖Eσ (ω, s)‖ₑ ^ 2 ∂volume ∂P := by
+    intro a b ha hb
+    refine lintegral_congr fun ω => setLIntegral_congr_fun measurableSet_Icc fun s hs => ?_
+    have hsI : s ∈ Set.Icc 0 T := ⟨ha.trans hs.1, hs.2.trans hb⟩
+    simp only [hEσ, extendByZero, Set.indicator_apply, if_pos hsI]
+  have hσfin : ∫⁻ ω, ∫⁻ r in Set.Icc 0 T, ‖Eσ (ω, r)‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    rw [← hEσI 0 T le_rfl le_rfl]
+    exact h.σ_mem.sq_integrable
+  have hA := tendsto_lintegral_Icc_min_max (hEσm.enorm.pow_const 2) hσfin ht
+  set Bb := ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.b ω s (tripleProcess X Y Z s ω)
+    (law P (tripleProcess X Y Z s))‖ₑ ^ 2 ∂volume ∂P with hBb
+  have hbound : ∀ s ∈ Set.Icc 0 T, meanSq P (fun ω => X s ω - X t ω)
+      ≤ 2 * ((d : ℝ≥0∞) * ∫⁻ ω, ∫⁻ r in Set.Icc (min s t) (max s t), ‖Eσ (ω, r)‖ₑ ^ 2
+          ∂volume ∂P) + 2 * (ENNReal.ofReal |s - t| * Bb) := by
+    intro s hs
+    have hle := PathReg.meanSq_X_sub_le S' h (le_min hs.1 ht.1) (min_le_max) (max_le hs.2 ht.2)
+    rw [hEσI _ _ (le_min hs.1 ht.1) (max_le hs.2 ht.2), max_sub_min_eq_abs'] at hle
+    have heq : meanSq P (fun ω => X s ω - X t ω)
+        = meanSq P (fun ω => X (max s t) ω - X (min s t) ω) := by
+      rcases le_total s t with hst | hst
+      · rw [max_eq_right hst, min_eq_left hst, meanSq_sub_comm]
+      · rw [max_eq_left hst, min_eq_right hst]
+    rw [heq]
+    refine hle.trans (add_le_add le_rfl ?_)
+    gcongr
+    exact lintegral_mono fun ω => lintegral_mono_set
+      (Set.Icc_subset_Icc (le_min hs.1 ht.1) (max_le hs.2 ht.2))
+  have hlim : Tendsto (fun s => 2 * ((d : ℝ≥0∞) * ∫⁻ ω, ∫⁻ r in Set.Icc (min s t) (max s t),
+      ‖Eσ (ω, r)‖ₑ ^ 2 ∂volume ∂P) + 2 * (ENNReal.ofReal |s - t| * Bb))
+      (𝓝[Set.Icc 0 T] t) (𝓝 0) := by
+    have h0 := tendsto_ofReal_abs_sub (Set.Icc 0 T) t
+    have h1 := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul hA
+      (Or.inr (ENNReal.natCast_ne_top d))) (Or.inr (ENNReal.ofNat_ne_top (n := 2)))
+    have h2 := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.mul_const h0 (Or.inr hbint.ne))
+      (Or.inr (ENNReal.ofNat_ne_top (n := 2)))
+    simpa using h1.add h2
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
+    (Eventually.of_forall fun _ => zero_le) ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs using hbound s hs
+
+/-- Under (H.1) and (H.2), for a solution of (1.1) in a `BrownianSetting` and `t ∈ [0, T]`,
+`𝒲₂(ℙ_{X_s}, ℙ_{X_t}) → 0` as `s → t` in `[0, T]`. -/
+theorem SolvesMVFBSDE.tendsto_wasserstein2_law_X (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ}
+    {α β₁ β₂ L : ℝ} (hH : AssumptionH1 P S'.filtration T ξ₀ gen G α β₁ β₂ L)
+    {ρ : ℝ≥0∞ → ℝ≥0∞} (hρ : TimeRegularity P T gen ρ) (h : SolvesMVFBSDE S' T ξ₀ gen X Y Z)
+    {t : ℝ} (ht : t ∈ Set.Icc 0 T) :
+    Tendsto (fun s => (wasserstein2 (law P (X s)) (law P (X t))).toReal) (𝓝[Set.Icc 0 T] t)
+      (𝓝 0) := by
+  have hX2 := (h.solvesMVFBSDEM2.memLp_X_Y hT hH hρ).1
+  have hB := h.tendsto_meanSq_X_sub hT hH hρ ht
+  have hlim : Tendsto (fun s => Real.sqrt (meanSq P (fun ω => X s ω - X t ω)).toReal)
+      (𝓝[Set.Icc 0 T] t) (𝓝 0) := by
+    have := (Real.continuous_sqrt.tendsto 0).comp
+      ((ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hB)
+    simpa [Function.comp_def] using this
+  refine squeeze_zero' (Eventually.of_forall fun _ => ENNReal.toReal_nonneg) ?_ hlim
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  have hfin : meanSq P (fun ω => X s ω - X t ω) ≠ ∞ :=
+    (meanSq_lt_top_of_memLp ((hX2 s hs).sub (hX2 t ht))).ne
+  have hle := wasserstein2_law_sq_le (hX2 s hs).1.aemeasurable (hX2 t ht).1.aemeasurable
+  refine Real.le_sqrt_of_sq_le ?_
+  rw [← ENNReal.toReal_pow]
+  exact ENNReal.toReal_mono hfin hle
+
+end AllTimes
+
 omit [IsProbabilityMeasure P] in
 /-- A field `1/2`-Hölder in time and Lipschitz in the state and the law, along a family of laws
 `μ_t ∈ 𝒫₂` continuous in `𝒲₂` on `[0, T]`, is jointly continuous:
