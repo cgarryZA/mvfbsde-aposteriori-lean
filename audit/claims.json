@@ -198,9 +198,19 @@
     "end_line": 380
    },
    "scope": "definition",
-   "scope_note": "Defines the object of Theorems 4.2/Proposition 4.1/Corollary 4.3. The solution concept is fixed only in Section 4 (lines 2373-2407: W Brownian, F the augmented filtration of W and F_0, coefficients satisfying (H.1), unique solution in M^2).",
+   "scope_note": "The equation (1.1) and its solution: the paper's setting is a BrownianSettingOn, a solution in M2 is a PaperSolutionAE, and SolvesMVFBSDEOn is the progressive class the proofs use. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.PaperSolutionAE",
+      "MVFBSDE.SolvesMVFBSDEOn",
+      "MVFBSDE.Bridges.BrownianSettingOn"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "39517cc6f923246463d4646a5d4f405f60e4ac9432f4b15df88bc008251c7ae6",
@@ -469,9 +479,17 @@
     "end_line": 533
    },
    "scope": "definition",
-   "scope_note": "Used as a definition by Theorem 4.2 (line 2764 'defined as in (1.2)'), Section 4 (line 2558) and all of Section 5. Section 3 (lines 1578-1584) states that (3.1) reduces to (1.2) when M^ = 0, on the uniform grid pi_N.",
+   "scope_note": "The estimator (1.2) as printed in the Introduction. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
+   "clauses": [
+    {
+     "name": "definition",
+     "spec": null,
+     "defs": [
+      "MVFBSDE.introEstimator"
+     ]
+    }
+   ],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "98502e168ecfa9938373a100aaed266e66514d85abd288d1da77ae688bb087c0",
@@ -944,10 +962,9 @@
    "source_region": {
     "end_line": 735
    },
-   "scope": "definition",
-   "scope_note": "Standing setting for the whole paper.",
+   "scope": "expository",
+   "scope_note": "Notation: the standing probability space. Its content is a convention of the statements (READINGS rows 1 and 42), not an object to define. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "a9236eca2e55a3a06563a2bb7ceb9c650d7cce8dae92b1a0e7ad328f5a75d353",
@@ -967,10 +984,9 @@
    "source_region": {
     "end_line": 740
    },
-   "scope": "definition",
-   "scope_note": "Fixes the modelling of numerical solutions: approximations built from extra simulated paths (e.g. regression samples) are F-adapted. Forward reference to (2.1).",
+   "scope": "expository",
+   "scope_note": "Notation: what the filtration contains (READINGS row 2). (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "39499503453f2106a01ef1fefa065f56a17a47d9471c9f1166eced5cac8af025",
@@ -991,10 +1007,9 @@
    "source_region": {
     "end_line": 746
    },
-   "scope": "definition",
-   "scope_note": "Convention.",
+   "scope": "expository",
+   "scope_note": "Notation: relations between random variables hold almost surely and componentwise. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "c21b5892b46abb6b481c3ebd7dfbe081bca3ffa4b3064a4cf1574627efedf67b",
@@ -1015,10 +1030,9 @@
    "source_region": {
     "end_line": 753
    },
-   "scope": "definition",
-   "scope_note": "Notation.",
+   "scope": "expository",
+   "scope_note": "Notation: index sets. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "9b3303b8dcc9b0447435ac580933b3d5838f345dc6b0e8a9d3f58dd3607794a6",
@@ -3752,10 +3766,9 @@
    "source_region": {
     "end_line": 1630
    },
-   "scope": "definition",
-   "scope_note": "Informal terminology; the formal content is the two inequalities.",
+   "scope": "expository",
+   "scope_note": "Terminology (efficient, reliable); the formal content is in RSZ:thm:error_efficient_discrete_exp and RSZ:thm:error_reliable_discrete_exp. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "952255f72b9a18809ec70b20a73f4aeb2b5f07cc3e6706b14601f46777b9e966",
@@ -9542,10 +9555,9 @@
    "source_region": {
     "end_line": 4323
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "proof-step",
+   "scope_note": "Notation of the proof of Lemma A.2; the interpolation is inside SolvesLambda. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "3dc9d02b5a991c865a57894cef6b2f5d37496dcc89d13d788e32d8a1b1833adf",
@@ -10845,10 +10857,9 @@
    "source_region": {
     "end_line": 4772
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:appA:proof:thm:stab_exp. The set-up of that proof. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "db846bdb905eac842ae8eae6811a605665bdb2a74cd1c9f82e4a5cbdf3e5c44d",
@@ -11976,10 +11987,9 @@
    "source_region": {
     "end_line": 5215
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:appA:proof:lem:linear_existence. The set-up of that proof. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "cc343e8d4469ec28db02d95dd62cb9b1bfd4bc19519c639e2930ffa8852c7340",
@@ -12069,10 +12079,9 @@
    "source_region": {
     "end_line": 5265
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:appA:proof:lem:linear_existence. The printed recursion is not stated in Lean; the proof of the lemma uses LinearScheme.rr and Pm in its place. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "6edca3da8e14d2787501a7efb8b61a307053da3153f5aff810786f1874d6de93",
@@ -12203,10 +12212,9 @@
    "source_region": {
     "end_line": 5314
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:appA:proof:lem:linear_existence. The printed construction is not stated in Lean; the proof uses Xs, Ys, Zs, Ms in its place. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "5e4de8ff0c2d19408f3278f2283ae70205377d387b1a926c6022750212d0b24c",
@@ -12471,10 +12479,9 @@
    "source_region": {
     "end_line": 5412
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:appA:proof:lem:linear_existence. The printed objects are not stated in Lean. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "4e5cc5af934905cc71da344bf4ef1e02c31be5f7be9164dc079c833fe52f87a1",
@@ -12687,10 +12694,9 @@
    "source_region": {
     "end_line": 5446
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:lemma:a_prior_time_error. These are that lemma's hypotheses, carried by its clauses. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "e8d34272db206c2e48164a4001f46f4124a0d4f9135bd6bf28d7d3c860e2d536",
@@ -12825,10 +12831,9 @@
    "source_region": {
     "end_line": 5579
    },
-   "scope": "definition",
-   "scope_note": "Defines an auxiliary quantity inside the proof; its completeness is checked under eq:DeltaGXY_N_conts.",
+   "scope": "proof-step",
+   "scope_note": "An object of the printed proof of Lemma A.3, which the Lean proof does not use and does not state. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "0cd21a5f2256c87630554c57e731c080b14d1e67f53b9fb16e98c9d6fd6c303c",
@@ -13530,10 +13535,9 @@
    "source_region": {
     "end_line": 5874
    },
-   "scope": "definition",
-   "scope_note": "",
+   "scope": "part-of",
+   "scope_note": "RSZ:appA2:proof:thm:time_error. The set-up of that proof. (coverage audit of 18 November 2026, audit/verify/coverage-audit.json)",
    "scope_reviewed": false,
-   "clauses": [],
    "source_hash_scheme": "tex-region-v1",
    "source_line_sha256": [
     "94b1f91458ef8821f6a345392186b80f01f0c93ea27f9918dab640fbf5017619",

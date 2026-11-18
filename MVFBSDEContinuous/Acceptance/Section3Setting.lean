@@ -192,7 +192,7 @@ lemma estimator_jump_ge (K' : ℕ) :
       ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_ofNat 8,
       ← ENNReal.ofReal_add (by positivity) (by norm_num)]
     exact ENNReal.ofReal_le_ofReal (by nlinarith [sq_nonneg (hx S K (64 ^ K - 1) ω - 4)])
-  exact (meanSq_tripX_ge S K').trans (h2.trans (add_le_add_right (mul_le_mul_left' hE 2) 8))
+  exact (meanSq_tripX_ge S K').trans (h2.trans (add_le_add (mul_le_mul_right hE 2) le_rfl))
 
 /-- For every `C > 0` there is a level `K` on which `ℰ(jumpTuple K) / C` exceeds the squared
 error of `jumpTuple K` against the zero solution. -/
@@ -203,7 +203,7 @@ theorem jump_not_efficient (C : ℝ) (hC : 0 < C) :
   refine ⟨K' + 1, fun hle => ?_⟩
   have h1 := hle.trans (errorSq_jumpTuple_zero_le (P := P) (K' + 1))
   rw [ENNReal.div_le_iff (by simp [hC]) ENNReal.ofReal_ne_top, one_mul] at h1
-  have h2 := (estimator_jump_ge S K').trans (add_le_add_right (mul_le_mul_left' h1 2) 8)
+  have h2 := (estimator_jump_ge S K').trans (add_le_add (mul_le_mul_right h1 2) le_rfl)
   rw [show 17 * ((2 * C + 8) / 17) = 2 * C + 8 by ring,
     ENNReal.ofReal_add (by positivity) (by norm_num), ENNReal.ofReal_mul (by norm_num),
     ENNReal.ofReal_ofNat, ENNReal.ofReal_ofNat] at hbig
@@ -226,7 +226,7 @@ theorem error_efficient_discrete_exp_setting_admissible :
   obtain ⟨K, hfail⟩ := jump_not_efficient S C hC
   exact hfail (hall 0 (levelGen S) (levelGen_assumptionH1 S).measurable
     (levelGen_assumptionH1 S).lipschitz (64 ^ K) (Nat.one_le_pow _ _ (by norm_num)) _
-    (jumpTuple_inSN S.filtration K _) 0
+    (jumpTuple_inSN (P := P) S.filtration K _) 0
     ⟨zero_inSN P S.filtration 1 _ _, levelGen_zero_solvesScheme S _⟩)
 
 /-- Theorem 3.1 as printed, with the setting, the initial value and the generator fixed first,
@@ -241,7 +241,7 @@ theorem error_efficient_discrete_exp_setting_fixed_admissible :
     (levelGen_assumptionH1 S).measurable (levelGen_assumptionH1 S).lipschitz
   obtain ⟨K, hfail⟩ := jump_not_efficient S C hC
   exact hfail (hall (64 ^ K) (Nat.one_le_pow _ _ (by norm_num)) _
-    (jumpTuple_inSN S.filtration K _) 0
+    (jumpTuple_inSN (P := P) S.filtration K _) 0
     ⟨zero_inSN P S.filtration 1 _ _, levelGen_zero_solvesScheme S _⟩)
 
 /-- Theorem 3.1 as printed, read literally with one driver, with the setting fixed first, fails
@@ -257,7 +257,7 @@ theorem error_efficient_discrete_exp_setting_single_admissible :
   obtain ⟨K, hfail⟩ := jump_not_efficient S C hC
   have hN1 : 1 ≤ 64 ^ K := Nat.one_le_pow _ _ (by norm_num)
   obtain ⟨ha, ea⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hN1
-    (jumpTuple_inSN S.filtration K (S.gridW 1 _)) rfl S.W
+    (jumpTuple_inSN (P := P) S.filtration K (S.gridW 1 _)) rfl S.W
   obtain ⟨h0, e0⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hN1
     (zero_inSN (n := 2) (m := 1) P S.filtration 1 (64 ^ K) (S.gridW 1 (64 ^ K))) rfl S.W
   have key := hall 0 (levelGen S) (levelGen_assumptionH1 S).measurable
@@ -279,7 +279,7 @@ theorem error_efficient_discrete_exp_setting_single_fixed_admissible :
   obtain ⟨K, hfail⟩ := jump_not_efficient S C hC
   have hN1 : 1 ≤ 64 ^ K := Nat.one_le_pow _ _ (by norm_num)
   obtain ⟨ha, ea⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hN1
-    (jumpTuple_inSN S.filtration K (S.gridW 1 _)) rfl S.W
+    (jumpTuple_inSN (P := P) S.filtration K (S.gridW 1 _)) rfl S.W
   obtain ⟨h0, e0⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hN1
     (zero_inSN (n := 2) (m := 1) P S.filtration 1 (64 ^ K) (S.gridW 1 (64 ^ K))) rfl S.W
   have key := hall (64 ^ K) hN1 _ _ _ _ ha _ _ _ _ h0
@@ -317,5 +317,81 @@ theorem error_efficient_discrete_exp_setting_literal_fixed_admissible :
     ¬ PaperSpec.error_efficient_discrete_exp_setting_literal_fixed := fun h =>
   error_efficient_discrete_exp_setting_single_fixed_admissible
     (error_efficient_discrete_exp_setting_single_fixed_of_literal_fixed h)
+
+/-! ### The instance -/
+
+/-- The counterexample of the statements of this file lies in the paper's class. The space is
+complete, every `𝔽_t` contains the null sets, `𝔽` is right-continuous and is the completed
+Brownian filtration; the coefficients of `levelGen S` are measurable jointly in
+`(ω, t, θ, μ)`, satisfy the measurability of (H.1) and (H.1)(2) with `L = 3`, and are not
+adapted; the Brownian motion is a driver on `[0, 1]` and on every grid; for every level `K ≥ 1`,
+`jumpTuple K` lies in `𝒮_{64^K}`, the zero tuple solves (2.1) with the initial value `0`, the
+squared error of `jumpTuple K` against it is at most `1`, and `(2^{K-2} 𝔼|G|)²` is at most twice
+the estimator of `jumpTuple K` plus `8`, with `𝔼|G| > 0`. One space, one filtration, one driver
+and one generator serve every grid. -/
+theorem error_efficient_discrete_exp_setting_admissible_setting :
+    ∃ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      P.IsComplete ∧
+      (∀ (t : ℝ) (A : Set Ω), MeasurableSet A → P A = 0 → MeasurableSet[S.filtration t] A) ∧
+      S.filtration.IsRightContinuous ∧
+      S.filtration = S.completedFiltration ∧
+      ((Measurable fun p : Ω × ℝ × Triple 2 1 1 × Measure (Triple 2 1 1) =>
+          (levelGen S).b p.1 p.2.1 p.2.2.1 p.2.2.2) ∧
+        (Measurable fun p : Ω × ℝ × Triple 2 1 1 × Measure (Triple 2 1 1) =>
+          (levelGen S).σ p.1 p.2.1 p.2.2.1 p.2.2.2) ∧
+        (Measurable fun p : Ω × ℝ × Triple 2 1 1 × Measure (Triple 2 1 1) =>
+          (levelGen S).f p.1 p.2.1 p.2.2.1 p.2.2.2) ∧
+        (Measurable fun p : Ω × Vec 2 × Measure (Vec 2) => (levelGen S).g p.1 p.2.1 p.2.2)) ∧
+      (levelGen S).IsMeasurable (m0 := m0) 1 ∧
+      LipschitzH1 P 1 (levelGen S) 3 ∧
+      ¬ (levelGen S).IsAdapted S.filtration 1 ∧
+      (∀ N : ℕ, IsDrivingMartingale P S.filtration 1 N (S.gridW 1 N)) ∧
+      (∀ N : ℕ, Bridges.IsContinuousDriver P S.filtration 1 N S.W) ∧
+      0 < gaussAbs ∧
+      ∀ K : ℕ, 1 ≤ K →
+        InSN P S.filtration 1 (64 ^ K) (S.gridW 1 (64 ^ K)) (jumpTuple K) ∧
+        IsSolution P S.filtration 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) 0 ∧
+        errorSq P 1 (64 ^ K) (jumpTuple K) 0 ≤ 1 ∧
+        (ENNReal.ofReal (2 ^ (K - 1) / 2) * gaussAbs) ^ 2 ≤
+          2 * estimator P 1 (64 ^ K) 0 (levelGen S) (S.gridW 1 (64 ^ K)) (jumpTuple K) + 8 := by
+  obtain ⟨Ω, _, P, _, S, hc⟩ := exists_complete_setting
+  refine ⟨Ω, _, P, _, S, hc, fun t _ hA h0 => S.measurableSet_filtration_of_null_ref t hA h0,
+    S.isRightContinuous_filtration, S.filtration_eq_completedFiltration,
+    hiddenGrowth_jointlyMeasurable S.measurable_levelSign_uncurry,
+    (levelGen_assumptionH1 S).measurable, (levelGen_assumptionH1 S).lipschitz,
+    not_levelGen_isAdapted S, fun N => S.isDrivingMartingale_gridW one_pos N,
+    fun N => S.isContinuousDriver_W one_pos N, gaussAbs_pos, fun K hK => ?_⟩
+  obtain ⟨K', rfl⟩ : ∃ K', K = K' + 1 := ⟨K - 1, by omega⟩
+  exact ⟨jumpTuple_inSN S.filtration _ _,
+    ⟨zero_inSN P S.filtration 1 _ _, levelGen_zero_solvesScheme S _⟩,
+    errorSq_jumpTuple_zero_le _, by simpa using estimator_jump_ge S K'⟩
+
+/-- The hypotheses of the statements of this file hold together on the completed Wiener space:
+the grid drivers `N ↦ S.gridW 1 N` and the driver `S.W` on `[0, 1]`, the generator `levelGen S`
+with (H.1)(2) at `L = 3` and its measurability, and, for every `N ≥ 1`, the zero tuple in `𝒮_N`
+and a solution of (2.1) with the initial value `0`, and its step extension in the literal
+`𝒮_N`, a solution of (2.1) on the grid values of `S.W`. -/
+theorem error_efficient_discrete_exp_setting_hypotheses :
+    ∃ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1),
+      (∀ N : ℕ, 1 ≤ N → IsDrivingMartingale P S.filtration 1 N (S.gridW 1 N)) ∧
+      (∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P S.filtration 1 N S.W) ∧
+      (levelGen S).IsMeasurable (m0 := m0) 1 ∧ LipschitzH1 P 1 (levelGen S) 3 ∧
+      ∀ N : ℕ, 1 ≤ N →
+        InSN P S.filtration 1 N (S.gridW 1 N) (0 : Tuple Ω 2 1 1 N) ∧
+        IsSolution P S.filtration 1 N 0 (levelGen S) (S.gridW 1 N) 0 ∧
+        ∃ (X : ℝ → Ω → Vec 2) (Y : ℝ → Ω → Vec 1) (Z : ℝ → Ω → Mat 1 1) (M : ℝ → Ω → Vec 1),
+          Bridges.LiteralInSN P S.filtration 1 N S.W X Y Z M ∧
+          SolvesScheme P 1 N 0 (levelGen S) (Bridges.gridValues 1 N S.W)
+            (Bridges.literalTuple 1 N X Y Z M) := by
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  refine ⟨Ω, _, P, _, S, fun N _ => S.isDrivingMartingale_gridW one_pos N,
+    fun N _ => S.isContinuousDriver_W one_pos N, (levelGen_assumptionH1 S).measurable,
+    (levelGen_assumptionH1 S).lipschitz, fun N hN => ⟨zero_inSN P S.filtration 1 _ _,
+      ⟨zero_inSN P S.filtration 1 _ _, levelGen_zero_solvesScheme S _⟩, ?_⟩⟩
+  obtain ⟨h0, e0⟩ := LiteralInSN.of_inSN_of_M_eq_zero one_pos hN
+    (zero_inSN (n := 2) (m := 1) P S.filtration 1 N (S.gridW 1 N)) rfl S.W
+  exact ⟨_, _, _, _, h0, by rw [e0]; exact levelGen_zero_solvesScheme S _⟩
 
 end MVFBSDE.Acceptance

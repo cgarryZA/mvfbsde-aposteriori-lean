@@ -1,0 +1,487 @@
+{
+ "part_of": [
+  {
+   "id": "RSZ:intro:abstract-estimator-equivalence",
+   "lines": "279-288",
+   "assertion": "The estimator is two-sidedly equivalent to the global L2 error between an arbitrary grid approximation and the solution of the forward Euler discretised MV-FBSDE.",
+   "declared_parent": "thm:error_efficient_discrete_exp + thm:error_reliable_discrete_exp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "error_efficient_discrete_exp_adapted (E/C <= errorSq) and error_reliable_discrete_exp_adapted (errorSq <= C E); the conjunction is also estimator_equivalent_to_error_adapted, a clause of a different entry (RSZ:sec3:estimator-equivalent-to-error)",
+   "note": "Only the 'with adapted coefficients' clauses carry it; the as-printed clauses are refuted outside the standing assumptions."
+  },
+  {
+   "id": "RSZ:intro:abstract-stability",
+   "lines": "290",
+   "assertion": "The Euler approximation of the MV-FBSDE is stable (the paper proves it).",
+   "declared_parent": "thm:stab_exp, thm:wp_bwd_imp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "stab_exp_adapted (the whole stability bound, for N >= N0)",
+   "note": "'of independent interest' is not mathematical."
+  },
+  {
+   "id": "RSZ:intro:abstract-continuous",
+   "lines": "291-297",
+   "assertion": "For fine grids the estimator measures the accuracy of approximations of the continuous MV-FBSDE.",
+   "declared_parent": "thm:a_posterior_conts (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "a_posterior_conts_adapted (and _on, _paperAE): conjuncts ERR <= C(R+E), ERR_pi <= C(R+E), E <= C(R+ERR_pi), for N >= N0",
+   "note": "The two-sided reading against ERR is false: reliable_T / a_posterior_conts as printed are refuted. Covered only in the ERR_pi reading for the lower bound."
+  },
+  {
+   "id": "RSZ:intro:abstract-justify-residual",
+   "lines": "299-302",
+   "assertion": "The estimates justify residual-based algorithms.",
+   "declared_parent": "cor:deep_bsde (no structured field; parent named only in scope_note prose)",
+   "verdict": "not a mathematical assertion",
+   "by": "its mathematical basis is deep_bsde_adapted (ERR <= C(R + terminal loss)) and efficient_T_adapted",
+   "note": "Interpretation."
+  },
+  {
+   "id": "RSZ:intro:ourwork-generality",
+   "lines": "479-494",
+   "assertion": "The estimator assesses approximations of (1.1) produced by any time stepping scheme, any conditional-expectation procedure and any discrete approximation of the Brownian increments.",
+   "declared_parent": "Theorems 3.1, 3.2, 4.2 (no structured field; parent named only in scope_note prose)",
+   "verdict": "partly covered",
+   "by": "error_efficient/reliable_discrete_exp_adapted quantify over every u-hat in S_N and every driving martingale W (arbitrary scheme and increments, against the discrete equation driven by that W)",
+   "missing": "Against the continuous equation (1.1), every Theorem 4.2 clause takes the driver to be the Brownian grid values (S.gridW); no clause covers approximations built with non-Brownian increments (e.g. Bernoulli or Gauss-Hermite) measured against (1.1). The paper does not prove that either."
+  },
+  {
+   "id": "RSZ:intro:claim-discrete-equivalence",
+   "lines": "557-565",
+   "assertion": "Under monotonicity, the estimator (1.2) bounds the squared L2 error against the explicit Euler scheme from above and below, with a constant independent of the step and of the approximation.",
+   "declared_parent": "Theorems 3.1, 3.2 (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "error_efficient_discrete_exp_adapted (C chosen before N and u-hat) + error_reliable_discrete_exp_adapted (C, N0 before N, u-hat), for the 4-tuple estimator (3.1); the passage's (1.2) is reached by estimator_reduces_to_intro (entry RSZ:sec3:estimator-reduces-to-intro)",
+   "note": "Upper bound only for N >= N0 (not said in the passage)."
+  },
+  {
+   "id": "RSZ:intro:claim-continuous-bounds",
+   "lines": "569-578",
+   "assertion": "The squared L2 error against the continuous solution is measured by (1.2) together with the path regularity of (X,Y,Z).",
+   "declared_parent": "thm:a_posterior_conts (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "a_posterior_conts_adapted (+_on, _paperAE) conjunct 1 (ERR <= C(omega-bar^2 + R_pi + E)); lower bound only with ERR_pi (conjunct 3)",
+   "note": "Same caveat as abstract-continuous: E <= C(R + ERR) is refuted."
+  },
+  {
+   "id": "RSZ:intro:path-regularity-vanishes",
+   "lines": "579-582",
+   "assertion": "R_pi -> 0 as the step tends to 0, and R_pi = O(tau) under structural conditions.",
+   "declared_parent": "rmk:R (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "rmkR_vanishing (+_on, _paperAE): Tendsto R_pi -> 0; rmkR_rate_decoupling (+_on, _paperAE): R_pi <= C tau_N under decoupling fields",
+   "note": "'certain structural conditions' is existential; the decoupling-field condition is one instance, which suffices."
+  },
+  {
+   "id": "RSZ:intro:justify-residual-min",
+   "lines": "583-594",
+   "assertion": "Smaller residuals mean more accurate solutions, which justifies residual minimisation (deep BSDE).",
+   "declared_parent": "Theorem 4.2 and Corollary 4.3 (prose only, no id)",
+   "verdict": "not a mathematical assertion",
+   "by": "its content is efficient_T_adapted / deep_bsde_adapted (error <= C(R + residual))",
+   "note": "Interpretation; 'more accurate' is only an upper bound."
+  },
+  {
+   "id": "RSZ:intro:global-bounds",
+   "lines": "645-659",
+   "assertion": "The estimator gives upper and lower bounds for the global L2 error over the whole grid, not only at t = 0.",
+   "declared_parent": "Theorems 3.1/3.2/4.2 (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "errorSq (max_i E|dX_i|^2+E|dY_i|^2 + sum E|dZ_i|^2 tau + E|dM_N|^2) in error_efficient/reliable_discrete_exp_adapted; errGrid/errCont in a_posterior_conts_adapted",
+   "note": "Applications (Nash equilibria, risk measures) are expository."
+  },
+  {
+   "id": "RSZ:intro:continuation-challenge",
+   "lines": "664-688",
+   "assertion": "(a) In discrete time the continuation method meets a product of drift terms on each subinterval that appears only in discrete time and cannot be controlled by monotonicity; (b) that term is O(max_i Delta_i); (c) hence well-posedness and stability for fine grids.",
+   "declared_parent": "thm:stab_exp proof / Lemma A.2 / Theorem 2.5 (no structured field; parent named only in scope_note prose)",
+   "verdict": "partly covered",
+   "by": "(b) on uniform grids: the C sum_i E[|dX_i|^2+|dY_i|^2+|dZ_i|^2] tau_N^2 term of StabAprioriEstimate in lemma_stab_a_priori_exp_adapted_uniform (entry lemma:stab_a_priori_exp, not named); (c): stab_exp_adapted, wp_bwd_imp_adapted",
+   "missing": "(a) 'only appears in discrete time' and 'cannot be controlled by the monotonicity condition' are informal, no clause and no example; (b) for non-uniform grids (max_i Delta_i) no clause states the a priori estimate on a partition (only Theorems 3.1/3.2 on a partition are clauses)."
+  },
+  {
+   "id": "RSZ:intro:general-martingale-challenge",
+   "lines": "690-709",
+   "assertion": "Well-posedness and stability hold for a general discrete driving martingale and general square-integrable perturbations; discrete martingales lack the PRP so the scheme is not well posed in triples; solutions augmented by a strongly orthogonal martingale are constructed via Kunita-Watanabe.",
+   "declared_parent": "rmk:predictable, def:MV-fbsde, lem:linear_existence, thm:stab_exp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "stab_exp_adapted and wp_bwd_imp_adapted (any IsDrivingMartingale, sources s.Admissible); rmk21_no_prp; intro_no_triple_solution (entry RSZ:intro:no-triple-solution, not named); linear_existence (existence with M in S_N)",
+   "note": "Scope note is stale: it calls the no-triple sub-claim informal with no example, but intro_no_triple_solution now states and proves it. Kunita-Watanabe is the method, not a claim."
+  },
+  {
+   "id": "RSZ:sec2:rmk22-role",
+   "lines": "1031-1036",
+   "assertion": "(H.1) gives stability under perturbation of coefficients (Prop. 2.1) and hence well-posedness of fully coupled (MV-)FBSDEs for any T.",
+   "declared_parent": "thm:stab_exp, thm:wp_bwd_imp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "stab_exp_adapted; wp_bwd_imp_adapted (every T > 0, N >= N0)",
+   "note": "Covered in the discrete reading the passage points to (Prop. 2.1). Read for continuous-time (MV-)FBSDEs, well-posedness for arbitrary T is the cited bensoussan2015 result; no clause."
+  },
+  {
+   "id": "RSZ:sec2:moc-intro",
+   "lines": "1353-1358",
+   "assertion": "Well-posedness of (2.3) at lambda0 extends to [lambda0, lambda0 + c] with c > 0 independent of lambda0.",
+   "declared_parent": "prop:moc_bwd_imp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "moc_bwd_imp_dependence_adapted (and _inherited_adapted): c0 is chosen before d, the space, the generator, N0, N and lambda0",
+   "note": "The main clause moc_bwd_imp_adapted does NOT carry it: there c0 is chosen after lambda0."
+  },
+  {
+   "id": "RSZ:sec3:efficiency-any-grid",
+   "lines": "1638-1640",
+   "assertion": "Theorem 3.1 holds on any time grid, provided the scheme has a solution in S_N.",
+   "declared_parent": "thm:error_efficient_discrete_exp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "nonuniform_error_efficient_adapted (every partition of [0,T], every solution on it) - a clause of RSZ:intro:footnote-nonuniform, not of the named claim",
+   "note": "The scope note says non-uniform grids cannot be stated; that is contradicted by the footnote entry's clauses. The named claim's clauses (uniform grid) do not carry 'any grid'."
+  },
+  {
+   "id": "RSZ:sec3:reliability-fine-grids",
+   "lines": "2091-2092",
+   "assertion": "The estimator is reliable for all sufficiently fine grids.",
+   "declared_parent": "thm:error_reliable_discrete_exp (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "error_reliable_discrete_exp_adapted (exists N0, all N >= N0)",
+   "note": ""
+  },
+  {
+   "id": "RSZ:sec4:err-estimable",
+   "lines": "2553-2562",
+   "assertion": "Both ERR_pi and ERR are bounded by omega-bar, the estimator and R_pi.",
+   "declared_parent": "thm:a_posterior_conts (no structured field; parent named only in scope_note prose)",
+   "verdict": "covered",
+   "by": "a_posterior_conts_adapted (+_on, _paperAE) conjuncts 1 and 2",
+   "note": "Read as upper bounds; the R_pi definition at the end of the passage is entry eq:L2_Regularity_proj."
+  },
+  {
+   "id": "RSZ:rmk:R",
+   "lines": "2593-2657 (by label)",
+   "assertion": "Remark 4.1: R_pi is the path regularity; it tends to 0 by dominated convergence; R_pi = O(tau) via Malliavin calculus when b, sigma do not depend on Z (cited); R_pi = O(tau) under 1/2-Hoelder/Lipschitz decoupling fields.",
+   "declared_parent": "'the three entries below' (positional; sec4:rmkR-vanishing, sec4:rmkR-rate-cited, sec4:rmkR-rate-decoupling)",
+   "verdict": "partly covered",
+   "by": "rmkR_vanishing*, rmkR_rate_decoupling*",
+   "missing": "The Malliavin-calculus rate (sec4:rmkR-rate-cited) is a literature entry with no clause; the claim that decoupling fields turn the forward equation into an MV-SDE with Lipschitz coefficients is an intermediate step, no clause."
+  },
+  {
+   "id": "RSZ:rmk:deep-bsde-practice",
+   "lines": "3145-3234",
+   "assertion": "Remark 4.3: the deep BSDE output is Euler-stable against the discrete solution, the terminal loss is controlled by how well the trial family approximates (Y_0, Z-bar), convergence analysis left open.",
+   "declared_parent": "'the three entries below' (positional; sec4:rmk43-euler, sec4:rmk43-loss, sec4:rmk43-outlook)",
+   "verdict": "covered",
+   "by": "rmk43_euler_adapted (+_on), rmk43_loss_adapted (+_on, _paperAE)",
+   "note": "rmk43-outlook is expository (no assertion). rmk43_euler has no _paperAE clause (it involves no continuous solution, but its setting is the all-times Brownian one or _on)."
+  },
+  {
+   "id": "RSZ:appA:proof:thm:stab_exp",
+   "lines": "4732-5206",
+   "assertion": "The proof of Proposition 2.1 (a priori estimates (A.7)-(A.12), two cases m<n / m>n).",
+   "declared_parent": "thm:stab_exp (no structured field; parent named only in scope_note prose)",
+   "verdict": "partly covered",
+   "by": "the conclusion: stab_exp_adapted",
+   "missing": "Its intermediate inequalities are 23 proof-step entries (out of scope); no clause states any of them."
+  },
+  {
+   "id": "RSZ:appA:proof:lem:linear_existence",
+   "lines": "5211-5418",
+   "assertion": "The proof of Lemma 2.3: reduction to a transformed system, discrete Riccati recursions with SPD solutions commuting with K, linear BSDeltaE via Kunita-Watanabe, explicit construction in both cases n>=m, m>=n.",
+   "declared_parent": "lem:linear_existence (no structured field; parent named only in scope_note prose)",
+   "verdict": "partly covered",
+   "by": "the conclusion: linear_existence (grid martingale conditions)",
+   "missing": "The printed constructions (P_i SPD and commuting with K; the processes of (A.15)/(A.16)) have no clause and no Lean counterpart: the Lean proof uses one construction (LinearScheme.rr, Pm, Xs, Ys, Zs, Ms). The as-printed Lemma 2.3 is refuted (literal [0,T] space)."
+  },
+  {
+   "id": "RSZ:appA2:proof:thm:time_error",
+   "lines": "5851-6077",
+   "assertion": "The proof of Proposition 4.1.",
+   "declared_parent": "thm:time_error (no structured field; parent named only in scope_note prose; the note still says 'Merge the proof field into thm:time_error')",
+   "verdict": "partly covered",
+   "by": "the conclusion: time_error_adapted (+_on, _paperAE)",
+   "missing": "Intermediate estimates are proof-step entries only."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "RSZ:eq:fbsde_conts_intro",
+   "object": "The continuous fully coupled MV-FBSDE (1.1) and what solves it (Brownian W, given xi_0, generator, marginal laws).",
+   "lean": "MVFBSDE.SolvesMVFBSDE (linked from RSZ:sec4:continuous-mvfbsde; all-times BrownianSetting) and, in the paper's setting on [0,T], MVFBSDE.PaperSolutionAE / SolvesMVFBSDEOn / Bridges.BrownianSettingOn, which NO definition entry links",
+   "used_by": "every Section 4 clause (time_error*, a_posterior_conts*, efficient_T*, reliable_T*, deep_bsde*, rmk43_loss*, rmkR_*), Lemma A.3 clauses, Section 5 example clauses",
+   "kind": "mathematical definition",
+   "restates_linked": "yes (PLAN item 8): SolvesMVFBSDE",
+   "disposition": "link to existing declaration MVFBSDE.PaperSolutionAE (with SolvesMVFBSDEOn, BrownianSettingOn): these are the paper's-setting definitions, used by 13-27 clauses and linked nowhere, so the link voids no existing review; keep SolvesMVFBSDE on sec4:continuous-mvfbsde. Alternative per PLAN: link SolvesMVFBSDE with a fresh review against both passages."
+  },
+  {
+   "id": "RSZ:eq:error_estimator_intro",
+   "object": "The a posteriori estimator (1.2) of a triple on a general grid pi.",
+   "lean": "MVFBSDE.introEstimator (MVFBSDE/IntroEstimator.lean); takes a grid t : Fin (N+1) -> R. Not linked from any definition entry (PLAN item 8 calls it 'already linked or reviewed elsewhere'; the inventory's defs lists do not contain it).",
+   "used_by": "estimator_reduces_to_intro, lq_error_estimate, cs_terminal, cs_terminal_3d; Theorem 4.2's '(1.2)' is encoded as estimator of Tuple.ofTriple, bridged by estimator_reduces_to_intro",
+   "kind": "mathematical definition",
+   "restates_linked": "no (introEstimator is linked nowhere)",
+   "disposition": "link to existing declaration MVFBSDE.introEstimator, with a fresh review of it against this passage; it is the only definition of four in-scope statements with no linked passage."
+  },
+  {
+   "id": "RSZ:intro:notation-probability-space",
+   "object": "Standing setting: T > 0, complete probability space, complete right-continuous filtration on [0,T].",
+   "lean": "binders (Omega, m0, P, F : Filtration R m0) in every statement; completeness and right-continuity not assumed (READINGS rows 1, 42); they appear only in refutation witnesses (e.g. intro_no_triple_solution)",
+   "used_by": "all statements, as binders",
+   "kind": "standing convention",
+   "restates_linked": "no",
+   "disposition": "out of scope: notation (standing convention), citing READINGS rows 1 and 42; universal statements are wider than the paper's, refutations are built in the complete/right-continuous class."
+  },
+  {
+   "id": "RSZ:intro:notation-filtration-content",
+   "object": "Remark that the filtration is larger than that of the noise and carries the simulated paths.",
+   "lean": "no condition; IsDrivingMartingale makes W adapted (READINGS row 2)",
+   "used_by": "none directly",
+   "kind": "modelling remark",
+   "restates_linked": "no",
+   "disposition": "out of scope: notation/expository (READINGS row 2); its only checkable content (F contains W's grid filtration) is implied by IsDrivingMartingale."
+  },
+  {
+   "id": "RSZ:intro:notation-componentwise-as",
+   "object": "Convention: vector/matrix (in)equalities hold componentwise P-a.s.",
+   "lean": "=ᵐ[P], ∀ᵐ ω in SolvesScheme, SolvesLambda, etc. (READINGS rows 25, 31)",
+   "used_by": "all equations, implicitly",
+   "kind": "convention",
+   "restates_linked": "no",
+   "disposition": "out of scope: notation."
+  },
+  {
+   "id": "RSZ:intro:notation-index-sets",
+   "object": "Index sets {0..N} and {0..N-1}.",
+   "lean": "Fin (N+1), Fin N",
+   "used_by": "all grid statements",
+   "kind": "notation",
+   "restates_linked": "no",
+   "disposition": "out of scope: notation."
+  },
+  {
+   "id": "RSZ:sec3:efficient-reliable-defs",
+   "object": "Informal meaning of 'efficient' and 'reliable' estimators.",
+   "lean": "none; the formal content is the inequalities of error_efficient_discrete_exp* (E/C <= err) and error_reliable_discrete_exp* (err <= C E)",
+   "used_by": "no statement uses the words",
+   "kind": "terminology",
+   "restates_linked": "no",
+   "disposition": "out of scope: notation/expository (the formal content is part of thm:error_efficient_discrete_exp and thm:error_reliable_discrete_exp)."
+  },
+  {
+   "id": "RSZ:appA:lemA2:notation",
+   "object": "Proof notation of Lemma A.2: interpolated coefficients b^lambda, sigma^lambda, f^lambda, g^lambda and h(t), h-hat(t), delta h(t), h-bar(t).",
+   "lean": "interpolation inside SolvesLambda (linked from eq:MV-fbsde_exp_lambda); h-hat, h-bar as printed in the statement inside StabAprioriEstimate (unlinked); delta h(t) has no counterpart",
+   "used_by": "no clause (the statement of Lemma A.2 defines its own h-hat, h-bar)",
+   "kind": "proof notation",
+   "restates_linked": "partly (SolvesLambda)",
+   "disposition": "out of scope: proof-step (notation of the proof of Lemma A.2)."
+  },
+  {
+   "id": "RSZ:appA:stab:setup",
+   "object": "Set-up of the proof of Proposition 2.1: same interpolation and difference notation, N0 large.",
+   "lean": "SolvesLambda for the interpolation; no declaration for the rest",
+   "used_by": "no clause",
+   "kind": "proof notation",
+   "restates_linked": "partly (SolvesLambda)",
+   "disposition": "out of scope: part of entry RSZ:appA:proof:thm:stab_exp (it lies inside that proof's region)."
+  },
+  {
+   "id": "RSZ:appA:linex:setup",
+   "object": "Notation S^n'_> (symmetric positive definite matrices) and the case split n>=m / n<=m in the proof of Lemma 2.3.",
+   "lean": "Mathlib Matrix.PosDef; the Lean proof does not split cases",
+   "used_by": "no clause",
+   "kind": "proof notation",
+   "restates_linked": "no",
+   "disposition": "out of scope: part of entry RSZ:appA:proof:lem:linear_existence."
+  },
+  {
+   "id": "RSZ:eq:riccati_n>m",
+   "object": "The semi-implicit discrete Riccati recursion P_i - P_{i+1} = (beta2 I - beta1 P_{i+1} K P_i) tau, P_N = I (case n>=m), with the claim that P_i is SPD and commutes with K.",
+   "lean": "NOT represented as printed: the Lean proof uses LinearScheme.rr / Pm = Riccati.D(r) G (MVFBSDE/LinearScheme.lean, RiccatiMatrix.lean), a different construction",
+   "used_by": "no clause",
+   "kind": "construction in a proof",
+   "restates_linked": "no",
+   "disposition": "out of scope: part of entry RSZ:appA:proof:lem:linear_existence (or proof-step), with a note naming LinearScheme.rr/Pm. Object absent from Lean (gap relative to the printed proof only)."
+  },
+  {
+   "id": "RSZ:eq:dX_n>m",
+   "object": "Construction of (X~, Y~, Z~, M~) from P_i and (p, q, m) in case n>=m.",
+   "lean": "NOT represented as printed; replaced by LinearScheme.Xs, Ys, Zs, Ms",
+   "used_by": "no clause",
+   "kind": "construction in a proof",
+   "restates_linked": "no",
+   "disposition": "out of scope: part of entry RSZ:appA:proof:lem:linear_existence, with a note naming the Lean construction. Object absent from Lean."
+  },
+  {
+   "id": "RSZ:appA:linex:defs-m>n",
+   "object": "Construction of (X~, Y~, Z~, M~) in case m>=n.",
+   "lean": "NOT represented as printed; one Lean construction serves both cases",
+   "used_by": "no clause",
+   "kind": "construction in a proof",
+   "restates_linked": "no",
+   "disposition": "out of scope: part of entry RSZ:appA:proof:lem:linear_existence. Object absent from Lean."
+  },
+  {
+   "id": "RSZ:appA2:grid-tuple",
+   "object": "The hypothesis block of Lemma A.3 itself (it lies inside the Lemma environment): (H.1)-(H.2), the continuous solution, Z-bar_i = (1/tau) E_i int Z, a scheme solution, the differences delta X, delta Y, delta Z.",
+   "lean": "zBar (linked from eq:error_T_N and eq:L2_Regularity_proj), SolvesMVFBSDE / PaperSolutionAE, IsSolution, the differences inside AprioriTimeErrorBound; also TimeError/GridTuple.gridTuple",
+   "used_by": "a_prior_time_error* clauses",
+   "kind": "hypotheses of a formal claim",
+   "restates_linked": "yes (PLAN item 8): zBar",
+   "disposition": "out of scope: part of entry RSZ:lemma:a_prior_time_error (these are that lemma's hypotheses, carried by its clauses' binders); linking zBar a second time would void its review (MachineChecked #742)."
+  },
+  {
+   "id": "RSZ:eq:Sigma_i_conts",
+   "object": "The remainder Sigma_i of (A.21): expectations of inner products of the increments of the drift, diffusion and driver differences over one cell.",
+   "lean": "NOT represented: the Lean proof of Lemma A.3 goes through a discrete form (MVFBSDEContinuous/LemmaA3/Main.lean) with no Sigma_i",
+   "used_by": "no clause",
+   "kind": "auxiliary quantity in a proof",
+   "restates_linked": "no",
+   "disposition": "out of scope: proof-step (read with eq:DeltaGXY_N_conts / eq:DeltaGXYZ_N_conts). Object absent from Lean (gap relative to the printed proof only)."
+  },
+  {
+   "id": "RSZ:appA2:time-error-setup",
+   "object": "Set-up of the proof of Proposition 4.1: the cadlag extension of Z-bar, N large with unique scheme solution, Theta, Theta-bar, differences and coefficient abbreviations.",
+   "lean": "gridTuple (X_{t_i}, Y_{t_i}, Z-bar_i, 0) in MVFBSDEContinuous/TimeError/GridTuple.lean (unlinked); the rest is proof notation",
+   "used_by": "no clause",
+   "kind": "proof notation",
+   "restates_linked": "no",
+   "disposition": "out of scope: part of entry RSZ:appA2:proof:thm:time_error (it lies inside that proof's region)."
+  }
+ ],
+ "flagged": [
+  {
+   "id": "RSZ:sec4:existence-uniqueness",
+   "scope": "literature",
+   "assertion": "(1.1) has a unique solution in M^2 for the paper's setting (random xi_0), obtained by 'extending' bensoussan2015 Theorem 2 with the representation theorem of jacod1987.",
+   "why": "Asserted for the paper's own setting by an unproved extension, not a cited result used as is; Proposition 4.1, Theorem 4.2 and Corollary 4.3 speak of 'the solution'. The Lean statements take any solution as a hypothesis (forall X Y Z, SolvesMVFBSDE -> ...), so existence/uniqueness is uncovered; the clauses are conditional on a solution existing.",
+   "uses": "The paper uses it as a hypothesis-free fact in Section 4; Lean replaces it by a hypothesis (PLAN 'Two libraries')."
+  },
+  {
+   "id": "RSZ:sec4:rmkR-rate-cited",
+   "scope": "literature",
+   "assertion": "If b and sigma do not depend on Z and its law, then under (H.1)-(H.2) R_pi = O(tau_N).",
+   "why": "Stated for the paper's own setting, attributed to reisinger2021, not used by any proof; no clause. It is one of the three parts of Remark 4.1, so rmk:R is not fully carried by clauses.",
+   "uses": "not used"
+  },
+  {
+   "id": "RSZ:sec2:rmk22-LQ",
+   "scope": "expository",
+   "assertion": "Linear MV-FBSDEs from the stochastic maximum principle for LQ control problems and mean field games satisfy (H.1), monotonicity coming from concavity of the Hamiltonian.",
+   "why": "A mathematical claim about a class of equations, uncovered. The paper's own LQ examples bear on it: (H.1) for (5.1) needs c_g > 0 (lq_H1 refuted, lq_H1_pos_cg), and (H.1) fails for the Cucker-Smale LQ case beta = 0 (cs_linear_H2_not_H1). 'can be naturally satisfied' is hedged, so it is not refuted, but it is not expository either.",
+   "uses": ""
+  },
+  {
+   "id": "RSZ:eq:err_vanishing_R",
+   "scope": "expository",
+   "assertion": "Remark 4.2: omega-bar(tau_N) and R_pi vanish as tau_N -> 0 and both admit first-order rates under structural conditions; hence the estimator measures accuracy for small steps.",
+   "why": "The R_pi parts are covered by Remark 4.1's clauses; omega-bar(tau_N) -> 0 and its rate are stated nowhere (the first is immediate from (H.2), the second is vague). Low severity.",
+   "uses": ""
+  },
+  {
+   "id": "RSZ:sec2:lemma23-commentary",
+   "scope": "expository",
+   "assertion": "The discrete (semi-implicit) Riccati equations of the proof of Lemma 2.3 have symmetric positive definite solutions (proved by induction); FBSDeltaE solutions, being constant on cells, cannot be obtained from differential Riccati equations.",
+   "why": "The SPD claim is a step of the printed proof, carried only by proof-step entries (eq:P_i_n>m); the Lean proof uses a different construction, so the printed Riccati claim is not in any clause or Lean declaration. Low severity: it is proof content.",
+   "uses": ""
+  }
+ ],
+ "literature_usage": [
+  {
+   "id": "RSZ:intro:smp-mfg-mfc",
+   "used": "no",
+   "note": "motivation"
+  },
+  {
+   "id": "RSZ:intro:master-equations",
+   "used": "no",
+   "note": "motivation"
+  },
+  {
+   "id": "RSZ:intro:challenges",
+   "used": "no",
+   "note": "attributed claims (e.g. Picard only for small T)"
+  },
+  {
+   "id": "RSZ:intro:estimator-extends-bender",
+   "used": "no",
+   "note": "comparison; 'evaluated by plain Monte Carlo' is practice"
+  },
+  {
+   "id": "RSZ:intro:related-aposteriori",
+   "used": "no",
+   "note": "literature"
+  },
+  {
+   "id": "RSZ:sec2:rmk21-kw",
+   "used": "yes, as a cited fact in Lemma 2.3's proof",
+   "note": "fine out of scope; the Lean proves Lemma 2.3 without it"
+  },
+  {
+   "id": "RSZ:sec2:rmk22-provenance",
+   "used": "no",
+   "note": "comparison of assumptions"
+  },
+  {
+   "id": "RSZ:sec2:rmk22-generalised",
+   "used": "no",
+   "note": "cited results + conjecture about continuous time"
+  },
+  {
+   "id": "RSZ:sec4:existence-uniqueness",
+   "used": "yes, as a fact in Section 4, but asserted for the paper's setting by an unproved extension",
+   "note": "FLAGGED"
+  },
+  {
+   "id": "RSZ:sec4:rmkR-rate-cited",
+   "used": "no",
+   "note": "FLAGGED: asserted for the paper's setting"
+  },
+  {
+   "id": "RSZ:sec5.1:model-origin",
+   "used": "no",
+   "note": "model origin"
+  },
+  {
+   "id": "RSZ:sec5.1:gobet-comparison",
+   "used": "no",
+   "note": "cited guidance + empirical comparison"
+  },
+  {
+   "id": "RSZ:sec5.1:footnote-decoupling",
+   "used": "no",
+   "note": "alternatives"
+  },
+  {
+   "id": "RSZ:sec5.2:model-origin",
+   "used": "no",
+   "note": "model origin"
+  },
+  {
+   "id": "RSZ:appA:lit:bielecki2015",
+   "used": "yes, as a cited fact in Lemma 2.3's proof",
+   "note": "fine out of scope"
+  }
+ ],
+ "unlinked_definitions_used_by_in_scope_specs": [
+  "introEstimator",
+  "BrownianSettingOn",
+  "SolvesMVFBSDEOn",
+  "PaperSolutionAE",
+  "Generator.SigmaMeasurableW2",
+  "errorSq",
+  "Tuple.AEEq",
+  "StabAprioriEstimate",
+  "specNorm",
+  "Partition/estimatorOn/errorSqOn/InSNOn/IsDrivingMartingaleOn/IsSolutionOn",
+  "LiteralInSN/IsContinuousDriver/gridValues/literalTuple",
+  "Section 5 helpers: lqEta, lqXi, lqEtaBar, lqEtaBarDen, lqXMS, eulerStep, milsteinStep, lqDrift, csReduced, IsCsRiccati, errGridAt"
+ ],
+ "uncovered_assertions": [
+  "Existence and uniqueness of the M^2 solution of (1.1) in the paper's setting (sec4:existence-uniqueness): Section 4 clauses are conditional on a solution.",
+  "R_pi = O(tau_N) via Malliavin calculus when b, sigma do not depend on Z (sec4:rmkR-rate-cited, part of Remark 4.1).",
+  "Estimator assesses approximations of (1.1) built with non-Brownian discrete increments (intro:ourwork-generality): Theorem 4.2 clauses take the Brownian grid driver only.",
+  "The discrete-time product term 'cannot be controlled by monotonicity' and 'appears only in discrete time' (intro:continuation-challenge); its O(max_i Delta_i) size on non-uniform grids.",
+  "(H.1) holds for linear MV-FBSDEs from LQ problems (sec2:rmk22-LQ).",
+  "omega-bar(tau_N) -> 0 and a first-order rate for it (Remark 4.2).",
+  "Continuous-time well-posedness for arbitrary T under (H.1) if sec2:rmk22-role is read for (1.1) (cited bensoussan2015).",
+  "The printed constructions of Lemma 2.3's proof (Riccati recursions with SPD solutions commuting with K; (A.15)/(A.16) processes) and Sigma_i of (A.21): no clause, no Lean object (proof content).",
+  "Intermediate estimates of the proofs of Prop. 2.1, Lemma 2.3, Prop. 4.1 (proof-step entries only, by design)."
+ ]
+}
