@@ -327,5 +327,26 @@
   "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all",
   "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_literal_setting_all",
   "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator meanClipGen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; literal S_N via step extension with M = 0; dimensions n = m = d = 1 Non-adaptedness holds at every level K >= 1 (not_a3Gen_isAdapted_of_one_le, not_meanClipGen_isAdapted_of_one_le), which covers the level the refutation uses."
+ },
+ "MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section2_original_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section2_original_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section2_original_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.section2_original_setting",
+  "note": "completed Wiener space, augmented filtration, sqGenerator S (adapted, random terminal value), Brownian grid drivers; n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.linear_existence_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section2_original_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section2_original_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section2_original_setting",
+  "jointly measurable coefficients": null,
+  "note": "the space part of section2_original_setting; the lemma assumes nothing of the generator (moc_bwd_imp_literal_hypothesis_zero holds for every generator); instance terminalGenerator S 1, N = 1"
+ },
+ "MVFBSDE.Acceptance.rmkR_rate_cited_false": {
+  "complete probability space": "MVFBSDE.Acceptance.rmkR_rate_cited_false_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.rmkR_rate_cited_false_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.rmkR_rate_cited_false_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.rmkR_rate_cited_false_setting",
+  "note": "completed Wiener space, augmented filtration, rcGenerator (adapted, random terminal function), solution with Z_t = t^(-1/4); n = m = d = 1, T = 1"
  }
 }
