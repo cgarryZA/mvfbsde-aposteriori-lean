@@ -2844,12 +2844,6 @@
    "clauses": [
     {
      "name": "as printed",
-     "spec": "MVFBSDE.PaperSpec.linear_existence",
-     "accept": "MVFBSDE.Acceptance.linear_existence",
-     "witness": "MVFBSDE.Acceptance.linear_existence_hypotheses"
-    },
-    {
-     "name": "as printed, solution space of Definition 2.1 on [0, T]",
      "spec": "MVFBSDE.PaperSpec.linear_existence_literal",
      "refute": "MVFBSDE.Acceptance.linear_existence_literal_admissible",
      "witness": "MVFBSDE.Acceptance.linear_existence_literal_hypotheses",
@@ -2857,6 +2851,14 @@
      "refutation_does_not_cover": [
       "the claim with the martingale conditions asked at the grid times, which is proved"
      ]
+    },
+    {
+     "name": "with the martingale conditions at the grid times",
+     "spec": "MVFBSDE.PaperSpec.linear_existence",
+     "accept": "MVFBSDE.Acceptance.linear_existence",
+     "witness": "MVFBSDE.Acceptance.linear_existence_hypotheses",
+     "corrects": "as printed",
+     "reason": "The solution space is the grid one: the martingale and orthogonality conditions of Definition 2.1 are asked at the grid times. With the space on [0, T] the lemma is false (the clause as printed)."
     }
    ]
   },
@@ -3376,6 +3378,17 @@
    "clauses": [
     {
      "name": "as printed",
+     "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted",
+     "refute": "MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible",
+     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_hypotheses",
+     "reason": "Inside the paper's standing assumptions: an adapted, jointly measurable generator satisfying (H.1) on a complete Wiener space with its augmented right-continuous filtration (section2_original_setting), whose terminal value is revealed inside the last cell, has no solution in the space of Definition 2.1 on [0, T] on any grid. So the theorem as printed fails through its solution space, and the corrected clause asks the martingale conditions at the grid times.",
+     "refutation_does_not_cover": [
+      "the theorem with the martingale conditions asked at the grid times, which is proved with adapted coefficients",
+      "deterministic coefficients: the generator's terminal function is random (adapted); a deterministic nonlinear terminal function is expected to fail in the same way and is not formalised"
+     ]
+    },
+    {
+     "name": "with the martingale conditions at the grid times, without adaptedness",
      "spec": "MVFBSDE.PaperSpec.wp_bwd_imp",
      "refute": "MVFBSDE.Acceptance.wp_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses",
@@ -3451,17 +3464,6 @@
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_adapted_hypotheses",
      "accept": "MVFBSDE.Acceptance.wp_bwd_imp_adapted",
      "reason": "Two corrections. The coefficients are adapted, the paper's standing assumption. The solution space is the grid one: the martingale and orthogonality conditions of Definition 2.1 are asked at the grid times, not on all of [0, T]. For a claim of existence and uniqueness neither space gives a statement implying the other, and with the space on [0, T] the claim is false: on a Brownian filtration a martingale on [0, T] orthogonal to W is constant, so a terminal value revealed inside the last cell has no solution (wp_bwd_imp_literal_admissible; for the linear system at lambda = 0, moc_bwd_imp_literal_hypothesis_zero, on every space with a family of drivers)."
-    },
-    {
-     "name": "as printed, solution space of Definition 2.1 on [0, T], with adapted coefficients",
-     "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted",
-     "refute": "MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible",
-     "witness": "MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_hypotheses",
-     "reason": "Inside the paper's standing assumptions: an adapted, jointly measurable generator satisfying (H.1) on a complete Wiener space with its augmented right-continuous filtration (section2_original_setting), whose terminal value is revealed inside the last cell, has no solution in the space of Definition 2.1 on [0, T] on any grid. So the theorem as printed fails through its solution space, and the corrected clause asks the martingale conditions at the grid times.",
-     "refutation_does_not_cover": [
-      "the theorem with the martingale conditions asked at the grid times, which is proved with adapted coefficients",
-      "deterministic coefficients: the generator's terminal function is random (adapted); a deterministic nonlinear terminal function is expected to fail in the same way and is not formalised"
-     ]
     }
    ]
   },
