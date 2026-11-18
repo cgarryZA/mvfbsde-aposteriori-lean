@@ -9,6 +9,22 @@ import MVFBSDEContinuous.Horizon.Quantities
 /-!
 # The rate of Remark 4.1 on `[0, T]` for solutions in the paper's class
 
+The rate claim of Remark 4.1 asks `Z_t = 𝒱(t, X_t, ℙ_{X_t})` almost surely at every `t`. For a
+solution in the paper's class (`SolvesMVFBSDEOnM2`) the version of `Z` given by
+`SolvesMVFBSDEOnM2.exists_modification_solvesMVFBSDEOn_of_isAdapted_w2` agrees with `Z` only
+`dt ⊗ dP`-almost everywhere. The version used here is `Z₂_s = 𝒱(s, X₁_s, ℙ_{X_s})`, with `X₁` a
+right-continuous modification of `X`: `t ↦ ℙ_{X_t}` is continuous in `𝒲₂` on `[0, T]`, so
+`(s, x) ↦ 𝒱(s, x, ℙ_{X_s})` is jointly continuous and `Z₂` is progressively measurable.
+
+* `SolvesMVFBSDEOn.meanSq_X_sub_le`: `𝔼|X_b - X_a|²` is bounded by the integrals of `|σ|²` and
+  `|b|²` over `[a, b]`, read in the extension of the space by independent noise.
+* `SolvesMVFBSDEOn.tendsto_meanSq_X_sub`, `SolvesMVFBSDEOn.tendsto_wasserstein2_law_X`: under
+  (H.1) and (H.2), `X` is continuous in `L²` on `[0, T]` and its law is continuous in `𝒲₂`.
+* `continuous_field_clampT`: a field `1/2`-Hölder in time and Lipschitz in the state and the law
+  is jointly continuous along a `𝒲₂`-continuous family of laws.
+* `PaperSpec.rmkR_rate_decoupling_on.of_solvesMVFBSDEOnM2`: the statement
+  `rmkR_rate_decoupling_on` with `SolvesMVFBSDEOn` replaced by `SolvesMVFBSDEOnM2`, and
+  `Generator.IsAdapted` and `Generator.IsJointlyMeasurableLawσW2` added.
 -/
 
 noncomputable section
@@ -337,8 +353,10 @@ theorem rmkR_rate_decoupling_on.of_solvesMVFBSDEOnM2 (H : rmkR_rate_decoupling_o
       have : Z₂ s = fun ω => FV (s, X₁ s ω) := funext (hZ₂F s hs)
       rw [this]
       exact (hFV.comp (continuous_const.prodMk continuous_id)).comp_aestronglyMeasurable hX1s.1
-    refine MemLp.of_le (g := fun ω => ‖V s 0 (μ s)‖ + |K₂| * ‖X₁ s ω‖)
-      ((memLp_const _).add (hX1s.norm.const_mul _)) hm (Eventually.of_forall fun ω => ?_)
+    have hg : MemLp ((fun _ => ‖V s 0 (μ s)‖) + fun ω => |K₂| * ‖X₁ s ω‖) 2 P :=
+      (memLp_const ‖V s 0 (μ s)‖).add (hX1s.norm.const_mul |K₂|)
+    refine MemLp.of_le hg hm (Eventually.of_forall fun ω => ?_)
+    simp only [Pi.add_apply]
     haveI := (hμ s hs).1
     have hl := (hK₂' s hs (X₁ s ω) 0 (μ s) (hμ s hs) (μ s) (hμ s hs)).2
     rw [wasserstein2_self, ENNReal.toReal_zero, add_zero, sub_zero] at hl

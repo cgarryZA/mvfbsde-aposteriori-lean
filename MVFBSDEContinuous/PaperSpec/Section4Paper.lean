@@ -17,8 +17,8 @@ is the statement `<name>_on` of `MVFBSDEContinuous.PaperSpec.Section4Horizon` or
 `MVFBSDEContinuous.PaperSpec.Section4HorizonRemark`, with the solutions of (1.1) on `[0, T]`
 taken in the paper's class (`PaperSolution` in place of `SolvesMVFBSDEOn`) and the hypothesis
 that `σ` is jointly measurable (`Generator.SigmaMeasurableW2`) added after adaptedness of the
-coefficients; for `rmkR_vanishing_paper`, `Generator.IsAdapted` is added as well. Nothing else
-changes.
+coefficients; for `rmkR_vanishing_paper` and `rmkR_rate_decoupling_paper`, `Generator.IsAdapted`
+is added as well. Nothing else changes.
 -/
 
 noncomputable section
@@ -312,5 +312,33 @@ def deep_bsde_constant_dependence_adapted_paper : Prop :=
           ≤ ENNReal.ofReal C * (ρ (ENNReal.ofReal (stepSize T N)) ^ 2
             + pathRegularity P S.filtration T N X Y Z
             + terminalLoss P T N ξ₀ gen (S.gridW N) c)
+
+/-- Remark 4.1, the rate under decoupling fields, with adapted coefficients (`Generator.IsAdapted`),
+in the paper's setting: a Brownian motion on `[0, T]`, its augmented filtration with an
+independent initial σ-algebra, a solution in `ℳ²` (`PaperSolution`), adapted coefficients, `σ`
+jointly measurable (`Generator.SigmaMeasurableW2`). It is the statement
+`rmkR_rate_decoupling_on` with `SolvesMVFBSDEOn` replaced by `PaperSolution` and
+`Generator.SigmaMeasurableW2` added, and `Generator.IsAdapted` added. -/
+def rmkR_rate_decoupling_paper : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+      gen.SigmaMeasurableW2 T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      PaperSolution S ξ₀ gen X Y Z →
+    ∀ (U : ℝ → Vec n → Measure (Vec n) → Vec m) (V : ℝ → Vec n → Measure (Vec n) → Mat m d),
+      (∀ t ∈ Set.Icc 0 T, Y t =ᵐ[P] fun ω => U t (X t ω) (law P (X t))) →
+      (∀ t ∈ Set.Icc 0 T, Z t =ᵐ[P] fun ω => V t (X t ω) (law P (X t))) →
+      (∃ K : ℝ, ∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ x : Vec n, ∀ μ ∈ P2 (Vec n),
+        ‖U t x μ - U s x μ‖ ≤ K * |t - s| ^ (1 / 2 : ℝ) ∧
+          ‖V t x μ - V s x μ‖ ≤ K * |t - s| ^ (1 / 2 : ℝ)) →
+      (∃ K : ℝ, ∀ t ∈ Set.Icc 0 T, ∀ x x' : Vec n, ∀ μ ∈ P2 (Vec n), ∀ μ' ∈ P2 (Vec n),
+        ‖U t x μ - U t x' μ'‖ ≤ K * (‖x - x'‖ + (wasserstein2 μ μ').toReal) ∧
+          ‖V t x μ - V t x' μ'‖ ≤ K * (‖x - x'‖ + (wasserstein2 μ μ').toReal)) →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+        pathRegularity P S.filtration T N X Y Z ≤ ENNReal.ofReal (C * stepSize T N)
 
 end MVFBSDE.PaperSpec
