@@ -1,0 +1,1 @@
+none. No author review is recorded; ledger rows 47-50 match my comparison (InM2, IsItoIntegrand, Ito integral row by row). The ledger names a right-continuous-version augmentation (row 59), which I could not see through show; it is consistent with my reading.

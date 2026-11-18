@@ -1,0 +1,1 @@
+none. No author review is recorded; ledger rows 44-45, 59, 61 match: d independent BMs, F_0 independent, augmentation (row 59 says of the right-continuous version), completeness of P not asked (row 61, broader). I took 'aug' by name since show does not expand it; row 59 confirms the intended meaning.

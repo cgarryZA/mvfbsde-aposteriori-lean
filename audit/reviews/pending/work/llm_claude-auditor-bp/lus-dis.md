@@ -1,0 +1,1 @@
+none. No author review is recorded; the ledger's account of sources by grid values (row 27) and of the literal space (rows 22, 78-79) matches my comparison. I note again that 'square integrable' is read pointwise in t (ledger row 18 calls this a substantive interpretation; I agree it is the only reading under which the hypothesis can hold).

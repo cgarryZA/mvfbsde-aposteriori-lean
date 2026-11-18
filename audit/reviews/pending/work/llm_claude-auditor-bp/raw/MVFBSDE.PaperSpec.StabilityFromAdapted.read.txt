@@ -1,0 +1,20 @@
+note: reviewing this project's build (.machinechecked/, release r-95bb4733dff7), not its review snapshot review-snapshot/
+a definition used by 2 claim(s); every one of their passages is included
+
+No passage is recorded as defining it (a definition claim of the inventory mapped to it): every passage below only uses it.
+
+Passages that use it (2), each abbreviated: `review read UNIT --full` prints them in full, and `--json` gives each whole:
+
+Proposition 2.4  [RSZ:prop:moc_bwd_imp]
+\l{prop:moc_bwd_imp} Suppose (H.\ref{assum:fbsde_discrete_exp}) holds, let $\b_1,\b_2$ and $G$ be the constants in (H.\ref{assum:fbsde_discrete_exp}\ref{item:monotone_exp}), $N_0\in \sN$ be the natural number in Proposition \ref{thm:stab_exp} and $N\in\sN\cap[ N_0,\infty)$. Assume further that there …
+  (LaTeX source; mft_fbsde_revision.tex:1360, page 8)
+  (abbreviated: 1160 characters)
+
+Proposition 2.1  [RSZ:thm:stab_exp]
+\l{thm:stab_exp} Suppose the generator $(b,\sigma,f,g)$ satisfies (H.\ref{assum:fbsde_discrete_exp}), and let $\b_1,\b_2$ and $G$ be the constants in (H.\ref{assum:fbsde_discrete_exp}\ref{item:monotone_exp}). Then there exists $N_0\in \sN$ and $C>0$ such that, for all $N\in \sN\cap[ N_0,\infty)$, $\ …
+  (LaTeX source; mft_fbsde_revision.tex:1203, page 7)
+  (abbreviated: 2058 characters)
+
+(not shown at this stage: lean; the Lean is shown after the reading is locked)
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)

@@ -1,0 +1,961 @@
+note: reviewing this project's build (.machinechecked/, release r-95bb4733dff7), not its review snapshot review-snapshot/
+a definition used by 2 claim(s); every one of their passages is included
+
+No passage is recorded as defining it (a definition claim of the inventory mapped to it): every passage below only uses it.
+
+Passages that use it (2):
+
+Proposition 2.4  [RSZ:prop:moc_bwd_imp]
+\l{prop:moc_bwd_imp} Suppose (H.\ref{assum:fbsde_discrete_exp}) holds, let $\b_1,\b_2$ and $G$ be the constants in (H.\ref{assum:fbsde_discrete_exp}\ref{item:monotone_exp}), $N_0\in \sN$ be the natural number in Proposition \ref{thm:stab_exp} and $N\in\sN\cap[ N_0,\infty)$. Assume further that there exists $\lambda_0\in [0,1)$ satisfying for any given $(\bar{\phi},\bar{\psi},\bar{\gamma})\in \cM^2(0,T; \sR^n\t \sR^{n\t d}\t \sR^m)$ and $\bar{\eta}\in L^2(\cF_T;\sR^m)$ that \eqref{eq:MV-fbsde_exp_lambda} with $\lambda=\lambda_0$ and $(\phi,\psi,\gamma,\eta)=(\bar{\phi},\bar{\psi},\bar{\gamma},\bar{\eta})$ admits a unique solution in $\cS_N$. Then there exists $c_0\in (0,1)$, depending only on the constants $T,L,G,\a,\b_1,\b_2$ in (H.\ref{assum:fbsde_discrete_exp}), such that it holds for all $\tilde{\lambda}\in [\lambda_0,\lambda_0+c_0]\cap [0,1]$, $(\bar{\phi},\bar{\psi},\bar{\gamma})\in \cM^2(0,T; \sR^n\t \sR^{n\t d}\t \sR^m)$ and $\bar{\eta}\in L^2(\cF_T;\sR^m)$ that \eqref{eq:MV-fbsde_exp_lambda} with $\lambda=\tilde{\lambda}$ and $(\phi,\psi,\gamma,\eta)=(\bar{\phi},\bar{\psi},\bar{\gamma},\bar{\eta})$ admits a unique solution in $\cS_N$.
+  (LaTeX source; mft_fbsde_revision.tex:1360, page 8)
+
+Proposition 2.1  [RSZ:thm:stab_exp]
+\l{thm:stab_exp} Suppose the generator $(b,\sigma,f,g)$ satisfies (H.\ref{assum:fbsde_discrete_exp}), and let $\b_1,\b_2$ and $G$ be the constants in (H.\ref{assum:fbsde_discrete_exp}\ref{item:monotone_exp}). Then there exists $N_0\in \sN$ and $C>0$ such that, for all $N\in \sN\cap[ N_0,\infty)$, $\lambda_0\in [0,1]$, all 4-tuples $(X,Y, Z, M)\in \cS_N$ satisfying \eqref{eq:MV-fbsde_exp_lambda} defined on $\pi_N$ with $\lambda=\lambda_0$, generator $(b,\sigma,f,g)$ and some $(\phi,\psi,\gamma)\in \cM^2(0,T; \sR^n\t \sR^{n\t d}\t \sR^m)$, $\eta\in L^2(\cF_T;\sR^m)$, $\xi_0\in L^2(\cF_0;\sR^n)$, and all 4-tuples $(\bar{X},\bar{Y}, \bar{Z}, \bar{M})\in \cS_N$ satisfying \eqref{eq:MV-fbsde_exp_lambda} defined on $\pi_N$ with $\lambda=\lambda_0$, another generator $(\bar{b},\bar{\sigma},\bar{f},\bar{g})$ satisfying (H.\ref{assum:fbsde_discrete_exp}\ref{item:integrable_exp}), and some $(\bar{\phi},\bar{\psi},\bar{\gamma})\in \cM^2(0,T; \sR^n\t \sR^{n\t d}\t \sR^m)$, $\bar{\eta}\in L^2(\cF_T;\sR^m)$, $\bar{\xi}_0\in L^2(\cF_0;\sR^m)$, \begin{align*} \begin{split} &\max_{i\in \cN} \left( \sE[|{X}_{i} -\bar{X}_{i}|^2] + \sE[|{Y}_{i} -\bar{Y}_{i}|^2] \right) + \sum_{i=0}^{N-1} \sE [ |{Z}_{i} -\bar{Z}_{i}|^2]\tau_N + \sE[|{M}_{N} -\bar{M}_{N}|^2] \\ &\le C\bigg\{ \sE[| \xi_{0}-\bar{\xi}_0|^2] + \sE[ |\lambda_0(g(\bar{X}_N,\sP_{\bar{X}_N})-\bar{g}(\bar{X}_N,\sP_{\bar{X}_N})) + \eta-\bar{\eta}|^2] \\ &\quad +\sum_{i=0}^{N-1} \bigg( \sE[|\lambda_0({f}(t_{i},\bar{\Theta}_i,\sP_{\bar{\Theta}_i})-\bar{f}(t_{i},\bar{\Theta}_i,\sP_{\bar{\Theta}_i}))+\gamma_i-\bar{\gamma}_i|^2]\tau_N \\ &\quad + \sE[|\lambda_0({b}(t_{i},\bar{\Theta}_{i},\sP_{\bar{\Theta}_{i}})-\bar{b}(t_{i},\bar{\Theta}_{i},\sP_{\bar{\Theta}_{i}})+ \phi_{i}- \bar{\phi}_{i}|^2]\tau_N \\ & \quad + \sE [|\lambda_0({\sigma}(t_i,\bar{\Theta}_i,\sP_{\bar{\Theta}_i})-\bar{\sigma}(t_i,\bar{\Theta}_i,\sP_{\bar{\Theta}_i}))+\psi_{i}-\bar{\psi}_{i}|^2]\tau_N \bigg) \bigg\}, \end{split} \end{align*} where $\bar{\Theta}_i\coloneqq (\bar{X}_i,\bar{Y}_i, \bar{Z}_i)$ for all $i\in \cN_{<N}$.
+  (LaTeX source; mft_fbsde_revision.tex:1203, page 7)
+
+MVFBSDE.PaperSpec.UniformStabilityAdapted  (def)
+  type : (n m : ℕ) → ℝ → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+  value: fun (n m : ℕ) (T : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L C : ℝ) =>
+  ∀ (d : ℕ),
+    0 < d →
+      ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω),
+        MeasureTheory.IsProbabilityMeasure P →
+          ∀ (𝓕 : MeasureTheory.Filtration ℝ m0) (gen : MVFBSDE.Generator Ω n m d),
+            MVFBSDE.Generator.IsMeasurable T gen →
+              MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂ →
+                MVFBSDE.LipschitzH1 P T gen L →
+                  MVFBSDE.CoeffIntegrability P 𝓕 T gen →
+                    MVFBSDE.Generator.IsAdapted 𝓕 T gen →
+                      ∃ (N₀ : ℕ), 1 ≤ N₀ ∧ MVFBSDE.PaperSpec.StabilityFromAdapted P 𝓕 T gen G β₁ β₂ N₀ C
+  defined, for (n : ℕ) (m : ℕ) (T : ℝ) (G : Matrix (Fin m) (Fin n) ℝ) (α : ℝ) (β₁ : ℝ) (β₂ : ℝ) (L : ℝ) (C : ℝ), as: ∀ (d : ℕ),
+  0 < d →
+    ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω),
+      MeasureTheory.IsProbabilityMeasure P →
+        ∀ (𝓕 : MeasureTheory.Filtration ℝ m0) (gen : MVFBSDE.Generator Ω n m d),
+          MVFBSDE.Generator.IsMeasurable T gen →
+            MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂ →
+              MVFBSDE.LipschitzH1 P T gen L →
+                MVFBSDE.CoeffIntegrability P 𝓕 T gen →
+                  MVFBSDE.Generator.IsAdapted 𝓕 T gen →
+                    ∃ (N₀ : ℕ), 1 ≤ N₀ ∧ MVFBSDE.PaperSpec.StabilityFromAdapted P 𝓕 T gen G β₁ β₂ N₀ C
+
+MVFBSDE.Generator  (inductive)
+  type : Type u_1 → ℕ → ℕ → ℕ → Type u_1
+  fields: b : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n (data) — The drift `b`.; σ : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d (data) — The diffusion coefficient `σ`.; f : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m (data) — The driver `f`.; g : Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m (data) — The terminal function `g`.
+
+MVFBSDE.Generator.IsMeasurable  (inductive)
+  type : {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → {n m d : ℕ} → ℝ → MVFBSDE.Generator Ω n m d → Prop
+  fields: b : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ; σ : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ; f : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ; g : ∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n), Measurable fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν
+
+MVFBSDE.MonotonicityH1  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → Prop
+  fields: constants : MVFBSDE.MonotonicityConstants G α β₁ β₂; coeff : ∀ t ∈ Set.Icc 0 T,
+  ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n) (Y₁ Y₂ : Ω → MVFBSDE.Vec m) (Z₁ Z₂ : Ω → MVFBSDE.Mat m d),
+    MeasureTheory.MemLp X₁ 2 P →
+      MeasureTheory.MemLp X₂ 2 P →
+        MeasureTheory.MemLp Y₁ 2 P →
+          MeasureTheory.MemLp Y₂ 2 P →
+            MeasureTheory.MemLp Z₁ 2 P →
+              MeasureTheory.MemLp Z₂ 2 P →
+                let Θ₁ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₁ ω) (Y₁ ω) (Z₁ ω);
+                let Θ₂ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₂ ω) (Y₂ ω) (Z₂ ω);
+                ∫ (ω : Ω),
+                        inner ℝ (gen.b ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.b ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                          ((Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)) ∂P +
+                      ∫ (ω : Ω),
+                        inner ℝ (gen.σ ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.σ ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                          (MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)) ∂P +
+                    ∫ (ω : Ω),
+                      inner ℝ (-gen.f ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) + gen.f ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                        ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P ≤
+                  -β₁ *
+                      (∫ (ω : Ω), ‖(Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)‖ ^ 2 ∂P +
+                        ∫ (ω : Ω), ‖MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)‖ ^ 2 ∂P) -
+                    β₂ * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P; terminal : ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n),
+  MeasureTheory.MemLp X₁ 2 P →
+    MeasureTheory.MemLp X₂ 2 P →
+      α * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P ≤
+        ∫ (ω : Ω),
+          inner ℝ (gen.g ω (X₁ ω) (MVFBSDE.law P X₁) - gen.g ω (X₂ ω) (MVFBSDE.law P X₂))
+            ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P
+
+MVFBSDE.LipschitzH1  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → ℝ → Prop
+  fields: nonneg : 0 ≤ L; ae : ∀ᵐ (ω : Ω) ∂P,
+  (∀ t ∈ Set.Icc 0 T,
+      MVFBSDE.IsLipschitzW2 L (gen.b ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.σ ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.f ω t)) ∧
+    MVFBSDE.IsLipschitzW2 L (gen.g ω)
+
+MVFBSDE.CoeffIntegrability  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Prop
+  fields: b : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.b ω t 0 (MeasureTheory.Measure.dirac 0); σ : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.σ ω t 0 (MeasureTheory.Measure.dirac 0); f : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.f ω t 0 (MeasureTheory.Measure.dirac 0); g : MVFBSDE.MemL2At P (↑𝓕 T) fun (ω : Ω) => gen.g ω 0 (MeasureTheory.Measure.dirac 0)
+
+MVFBSDE.Generator.IsAdapted  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {n m d : ℕ} → MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Prop
+  fields: b : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+    @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ; σ : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+    @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ; f : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+    @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ; g : ∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+  @Measurable _ _ ((↑𝓕 T).prod inferInstance) _ fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν
+
+MVFBSDE.PaperSpec.StabilityFromAdapted  (def)
+  type : {n m d : ℕ} →
+  {Ω : Type} →
+    {m0 : MeasurableSpace Ω} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℕ → ℝ → Prop
+  value: fun {n m d : ℕ} {Ω : Type} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0)
+    (T : ℝ) (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (β₁ β₂ : ℝ) (N₀ : ℕ) (C : ℝ) =>
+  ∀ (N : ℕ),
+    1 ≤ N →
+      N₀ ≤ N →
+        ∀ (W : Fin (N + 1) → Ω → MVFBSDE.Vec d),
+          MVFBSDE.IsDrivingMartingale P 𝓕 T N W →
+            ∀ lam ∈ Set.Icc 0 1,
+              ∀ (u : MVFBSDE.Tuple Ω n m d N) (s : MVFBSDE.Sources Ω n m d N) (ξ₀ : Ω → MVFBSDE.Vec n),
+                MVFBSDE.InSN P 𝓕 T N W u →
+                  MVFBSDE.Sources.Admissible P 𝓕 T N s →
+                    MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ →
+                      MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u →
+                        ∀ (u' : MVFBSDE.Tuple Ω n m d N) (gen' : MVFBSDE.Generator Ω n m d)
+                          (s' : MVFBSDE.Sources Ω n m d N) (ξ₀' : Ω → MVFBSDE.Vec n),
+                          MVFBSDE.InSN P 𝓕 T N W u' →
+                            MVFBSDE.Generator.IsMeasurable T gen' →
+                              MVFBSDE.CoeffIntegrability P 𝓕 T gen' →
+                                MVFBSDE.Generator.IsAdapted 𝓕 T gen' →
+                                  MVFBSDE.Sources.Admissible P 𝓕 T N s' →
+                                    MVFBSDE.MemL2At P (↑𝓕 0) ξ₀' →
+                                      MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀' gen' s' W u' →
+                                        MVFBSDE.errorSq P T N u u' ≤
+                                          ENNReal.ofReal C *
+                                            (((MVFBSDE.meanSq P fun (ω : Ω) => ξ₀ ω - ξ₀' ω) +
+                                                MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                  lam •
+                                                        (gen.g ω (u'.X (Fin.last N) ω)
+                                                            (MVFBSDE.law P (u'.X (Fin.last N))) -
+                                                          gen'.g ω (u'.X (Fin.last N) ω)
+                                                            (MVFBSDE.law P (u'.X (Fin.last N)))) +
+                                                      s.η ω -
+                                                    s'.η ω) +
+                                              ∑ i : Fin N,
+                                                ((MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                        lam •
+                                                              (gen.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                  (MVFBSDE.law P (u'.Θ i)) -
+                                                                gen'.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                  (MVFBSDE.law P (u'.Θ i))) +
+                                                            s.γ i ω -
+                                                          s'.γ i ω) *
+                                                      ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                    (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                        lam •
+                                                              (gen.b ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                  (MVFBSDE.law P (u'.Θ i)) -
+                                                                gen'.b ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                  (MVFBSDE.law P (u'.Θ i))) +
+                                                            s.φ i ω -
+                                                          s'.φ i ω) *
+                                                      ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                  (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                      lam •
+                                                            (gen.σ ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i)) -
+                                                              gen'.σ ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i))) +
+                                                          s.ψ i ω -
+                                                        s'.ψ i ω) *
+                                                    ENNReal.ofReal (MVFBSDE.stepSize T N)))
+  defined, for {n : ℕ} {m : ℕ} {d : ℕ} {Ω : Type} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (β₁ : ℝ) (β₂ : ℝ) (N₀ : ℕ) (C : ℝ), as: ∀ (N : ℕ),
+  1 ≤ N →
+    N₀ ≤ N →
+      ∀ (W : Fin (N + 1) → Ω → MVFBSDE.Vec d),
+        MVFBSDE.IsDrivingMartingale P 𝓕 T N W →
+          ∀ lam ∈ Set.Icc 0 1,
+            ∀ (u : MVFBSDE.Tuple Ω n m d N) (s : MVFBSDE.Sources Ω n m d N) (ξ₀ : Ω → MVFBSDE.Vec n),
+              MVFBSDE.InSN P 𝓕 T N W u →
+                MVFBSDE.Sources.Admissible P 𝓕 T N s →
+                  MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ →
+                    MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u →
+                      ∀ (u' : MVFBSDE.Tuple Ω n m d N) (gen' : MVFBSDE.Generator Ω n m d)
+                        (s' : MVFBSDE.Sources Ω n m d N) (ξ₀' : Ω → MVFBSDE.Vec n),
+                        MVFBSDE.InSN P 𝓕 T N W u' →
+                          MVFBSDE.Generator.IsMeasurable T gen' →
+                            MVFBSDE.CoeffIntegrability P 𝓕 T gen' →
+                              MVFBSDE.Generator.IsAdapted 𝓕 T gen' →
+                                MVFBSDE.Sources.Admissible P 𝓕 T N s' →
+                                  MVFBSDE.MemL2At P (↑𝓕 0) ξ₀' →
+                                    MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀' gen' s' W u' →
+                                      MVFBSDE.errorSq P T N u u' ≤
+                                        ENNReal.ofReal C *
+                                          (((MVFBSDE.meanSq P fun (ω : Ω) => ξ₀ ω - ξ₀' ω) +
+                                              MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                lam •
+                                                      (gen.g ω (u'.X (Fin.last N) ω)
+                                                          (MVFBSDE.law P (u'.X (Fin.last N))) -
+                                                        gen'.g ω (u'.X (Fin.last N) ω)
+                                                          (MVFBSDE.law P (u'.X (Fin.last N)))) +
+                                                    s.η ω -
+                                                  s'.η ω) +
+                                            ∑ i : Fin N,
+                                              ((MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                      lam •
+                                                            (gen.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i)) -
+                                                              gen'.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i))) +
+                                                          s.γ i ω -
+                                                        s'.γ i ω) *
+                                                    ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                  (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                      lam •
+                                                            (gen.b ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i)) -
+                                                              gen'.b ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i))) +
+                                                          s.φ i ω -
+                                                        s'.φ i ω) *
+                                                    ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                    lam •
+                                                          (gen.σ ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                              (MVFBSDE.law P (u'.Θ i)) -
+                                                            gen'.σ ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                              (MVFBSDE.law P (u'.Θ i))) +
+                                                        s.ψ i ω -
+                                                      s'.ψ i ω) *
+                                                  ENNReal.ofReal (MVFBSDE.stepSize T N)))
+
+MVFBSDE.Generator.mk  (ctor)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n) →
+      (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d) →
+        (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m) →
+          (Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m) → MVFBSDE.Generator Ω n m d
+
+MVFBSDE.Generator.IsMeasurable.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {T : ℝ} {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T,
+      ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ) →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ) →
+      (∀ t ∈ Set.Icc 0 T,
+          ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ) →
+        (∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n), Measurable fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν) →
+          MVFBSDE.Generator.IsMeasurable T gen
+
+MVFBSDE.MonotonicityH1.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ},
+  MVFBSDE.MonotonicityConstants G α β₁ β₂ →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n) (Y₁ Y₂ : Ω → MVFBSDE.Vec m) (Z₁ Z₂ : Ω → MVFBSDE.Mat m d),
+          MeasureTheory.MemLp X₁ 2 P →
+            MeasureTheory.MemLp X₂ 2 P →
+              MeasureTheory.MemLp Y₁ 2 P →
+                MeasureTheory.MemLp Y₂ 2 P →
+                  MeasureTheory.MemLp Z₁ 2 P →
+                    MeasureTheory.MemLp Z₂ 2 P →
+                      let Θ₁ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₁ ω) (Y₁ ω) (Z₁ ω);
+                      let Θ₂ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₂ ω) (Y₂ ω) (Z₂ ω);
+                      ∫ (ω : Ω),
+                              inner ℝ (gen.b ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.b ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                                ((Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)) ∂P +
+                            ∫ (ω : Ω),
+                              inner ℝ (gen.σ ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.σ ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                                (MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)) ∂P +
+                          ∫ (ω : Ω),
+                            inner ℝ (-gen.f ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) + gen.f ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                              ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P ≤
+                        -β₁ *
+                            (∫ (ω : Ω), ‖(Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)‖ ^ 2 ∂P +
+                              ∫ (ω : Ω), ‖MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)‖ ^ 2 ∂P) -
+                          β₂ * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P) →
+      (∀ (X₁ X₂ : Ω → MVFBSDE.Vec n),
+          MeasureTheory.MemLp X₁ 2 P →
+            MeasureTheory.MemLp X₂ 2 P →
+              α * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P ≤
+                ∫ (ω : Ω),
+                  inner ℝ (gen.g ω (X₁ ω) (MVFBSDE.law P X₁) - gen.g ω (X₂ ω) (MVFBSDE.law P X₂))
+                    ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P) →
+        MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂
+
+MVFBSDE.LipschitzH1.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {L : ℝ},
+  0 ≤ L →
+    (∀ᵐ (ω : Ω) ∂P,
+        (∀ t ∈ Set.Icc 0 T,
+            MVFBSDE.IsLipschitzW2 L (gen.b ω t) ∧
+              MVFBSDE.IsLipschitzW2 L (gen.σ ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.f ω t)) ∧
+          MVFBSDE.IsLipschitzW2 L (gen.g ω)) →
+      MVFBSDE.LipschitzH1 P T gen L
+
+MVFBSDE.CoeffIntegrability.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.b ω t 0 (MeasureTheory.Measure.dirac 0)) →
+    (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.σ ω t 0 (MeasureTheory.Measure.dirac 0)) →
+      (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.f ω t 0 (MeasureTheory.Measure.dirac 0)) →
+        (MVFBSDE.MemL2At P (↑𝓕 T) fun (ω : Ω) => gen.g ω 0 (MeasureTheory.Measure.dirac 0)) →
+          MVFBSDE.CoeffIntegrability P 𝓕 T gen
+
+MVFBSDE.Generator.IsAdapted.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T,
+      ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+        @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ) →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+          @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ) →
+      (∀ t ∈ Set.Icc 0 T,
+          ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+            @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ) →
+        (∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+            @Measurable _ _ ((↑𝓕 T).prod inferInstance) _ fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν) →
+          MVFBSDE.Generator.IsAdapted 𝓕 T gen
+
+MVFBSDE.Vec  (def)
+  type : ℕ → Type
+  value: fun (k : ℕ) => EuclideanSpace ℝ (Fin k)
+  defined, for (k : ℕ), as: EuclideanSpace ℝ (Fin k)
+
+MVFBSDE.IsDrivingMartingale  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    MeasureTheory.Measure Ω →
+      MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → {d : ℕ} → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → Prop
+  fields: adaptedL2 : MVFBSDE.GridAdaptedL2 P 𝓕 T N W; martingale : MVFBSDE.IsGridMartingale P 𝓕 T N W; condCov : ∀ (i : Fin N),
+  P[fun (ω : Ω) => MVFBSDE.Mat.outer (MVFBSDE.increment W i ω) (MVFBSDE.increment W i ω) |
+      ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P]
+    fun (x : Ω) => MVFBSDE.stepSize T N • MVFBSDE.Mat.identity d
+
+MVFBSDE.Tuple  (inductive)
+  type : Type u_1 → ℕ → ℕ → ℕ → ℕ → Type u_1
+  fields: X : Fin (N + 1) → Ω → MVFBSDE.Vec n (data) — The forward component `X`.; Y : Fin (N + 1) → Ω → MVFBSDE.Vec m (data) — The backward component `Y`.; Z : Fin N → Ω → MVFBSDE.Mat m d (data) — The control component `Z`.; M : Fin (N + 1) → Ω → MVFBSDE.Vec m (data) — The orthogonal martingale component `M`.
+
+MVFBSDE.Sources  (inductive)
+  type : Type u_2 → ℕ → ℕ → ℕ → ℕ → Type u_2
+  fields: φ : Fin N → Ω → MVFBSDE.Vec n (data) — The drift source `φ`.; ψ : Fin N → Ω → MVFBSDE.Mat n d (data) — The diffusion source `ψ`.; γ : Fin N → Ω → MVFBSDE.Vec m (data) — The driver source `γ`.; η : Ω → MVFBSDE.Vec m (data) — The terminal source `η`.
+
+MVFBSDE.InSN  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+  fields: X : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.X; Y : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Y; Z : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Z; M : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.M; M_zero : u.M 0 =ᵐ[P] 0; martingale : MVFBSDE.IsGridMartingale P 𝓕 T N u.M; orthogonal : MVFBSDE.StronglyOrthogonal P 𝓕 T N u.M W
+
+MVFBSDE.Sources.Admissible  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → MVFBSDE.Sources Ω n m d N → Prop
+  fields: φ : MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ; ψ : MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ; γ : MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ; η : MVFBSDE.MemL2At P (↑𝓕 T) s.η
+
+MVFBSDE.MemL2At  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → MeasurableSpace Ω → (Ω → E) → Prop
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (m : MeasurableSpace Ω) (X : Ω → E) =>
+  @MeasureTheory.StronglyMeasurable _ _ _ m X ∧ MeasureTheory.MemLp X 2 P
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω) (m : MeasurableSpace Ω) (X : Ω → E), as: @MeasureTheory.StronglyMeasurable _ _ _ m X ∧ MeasureTheory.MemLp X 2 P
+
+MVFBSDE.SolvesLambda  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            Matrix (Fin m) (Fin n) ℝ →
+              ℝ →
+                ℝ →
+                  ℝ →
+                    (Ω → MVFBSDE.Vec n) →
+                      MVFBSDE.Generator Ω n m d →
+                        MVFBSDE.Sources Ω n m d N → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+  fields: forward : ∀ (i : Fin N),
+  ∀ᵐ (ω : Ω) ∂P,
+    MVFBSDE.increment u.X i ω =
+      MVFBSDE.stepSize T N •
+          ((1 - lam) • β₁ • -(Matrix.toEuclideanLin G.transpose) (u.Y i.castSucc ω) +
+              lam • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+            s.φ i ω) +
+        ((1 - lam) • β₁ • -MVFBSDE.Mat.leftMul G.transpose (u.Z i ω) +
+                lam • gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+              s.ψ i ω).mulVec
+          (MVFBSDE.increment W i ω); backward : ∀ (i : Fin N),
+  ∀ᵐ (ω : Ω) ∂P,
+    MVFBSDE.increment u.Y i ω =
+      -(MVFBSDE.stepSize T N •
+              ((1 - lam) • β₂ • (Matrix.toEuclideanLin G) (u.X i.castSucc ω) +
+                  lam • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                s.γ i ω)) +
+          (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+        MVFBSDE.increment u.M i ω; initial : u.X 0 =ᵐ[P] ξ₀; terminal : ∀ᵐ (ω : Ω) ∂P,
+  u.Y (Fin.last N) ω =
+    (1 - lam) • (Matrix.toEuclideanLin G) (u.X (Fin.last N) ω) +
+        lam • gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N))) +
+      s.η ω
+
+MVFBSDE.errorSq  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → (N : ℕ) → MVFBSDE.Tuple Ω n m d N → MVFBSDE.Tuple Ω n m d N → ENNReal
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (u v : MVFBSDE.Tuple Ω n m d N) =>
+  (⨆ (i : Fin (N + 1)),
+        (MVFBSDE.meanSq P fun (ω : Ω) => u.X i ω - v.X i ω) + MVFBSDE.meanSq P fun (ω : Ω) => u.Y i ω - v.Y i ω) +
+      ∑ i : Fin N, (MVFBSDE.meanSq P fun (ω : Ω) => u.Z i ω - v.Z i ω) * ENNReal.ofReal (MVFBSDE.stepSize T N) +
+    MVFBSDE.meanSq P fun (ω : Ω) => u.M (Fin.last N) ω - v.M (Fin.last N) ω
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n : ℕ} {m : ℕ} {d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ) (u : MVFBSDE.Tuple Ω n m d N) (v : MVFBSDE.Tuple Ω n m d N), as: (⨆ (i : Fin (N + 1)),
+      (MVFBSDE.meanSq P fun (ω : Ω) => u.X i ω - v.X i ω) + MVFBSDE.meanSq P fun (ω : Ω) => u.Y i ω - v.Y i ω) +
+    ∑ i : Fin N, (MVFBSDE.meanSq P fun (ω : Ω) => u.Z i ω - v.Z i ω) * ENNReal.ofReal (MVFBSDE.stepSize T N) +
+  MVFBSDE.meanSq P fun (ω : Ω) => u.M (Fin.last N) ω - v.M (Fin.last N) ω
+
+MVFBSDE.meanSq  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → (Ω → E) → ENNReal
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (U : Ω → E) =>
+  ∫⁻ (ω : Ω), ‖U ω‖ₑ ^ 2 ∂P
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω) (U : Ω → E), as: ∫⁻ (ω : Ω), ‖U ω‖ₑ ^ 2 ∂P
+
+MVFBSDE.Generator.g  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} → MVFBSDE.Generator Ω n m d → Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.4
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.4
+
+MVFBSDE.Tuple.X  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec n
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.1
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.1
+
+MVFBSDE.law  (def)
+  type : {E : Type u_1} →
+  [inst : MeasurableSpace E] →
+    {Ω : Type u_2} → [inst_1 : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → E) → MeasureTheory.Measure E
+  value: fun {E : Type u_1} [MeasurableSpace E] {Ω : Type u_2} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → E) =>
+  MeasureTheory.Measure.map X P
+  defined, for {E : Type u_1} [MeasurableSpace E] {Ω : Type u_2} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → E), as: MeasureTheory.Measure.map X P
+  its value carries, established by this definition: empty : (MVFBSDE.law P X).measureOf ∅ = 0; mono : ∀ {s₁ s₂ : Set E}, s₁ ⊆ s₂ → (MVFBSDE.law P X).measureOf s₁ ≤ (MVFBSDE.law P X).measureOf s₂; iUnion_nat : ∀ (s : ℕ → Set E),
+  Pairwise (Function.onFun Disjoint s) →
+    (MVFBSDE.law P X).measureOf (⋃ (i : ℕ), s i) ≤ ∑' (i : ℕ), (MVFBSDE.law P X).measureOf (s i); m_iUnion : ∀ ⦃f : ℕ → Set E⦄,
+  (∀ (i : ℕ), MeasurableSet (f i)) →
+    Pairwise (Function.onFun Disjoint f) →
+      (MVFBSDE.law P X).toOuterMeasure (⋃ (i : ℕ), f i) = ∑' (i : ℕ), (MVFBSDE.law P X).toOuterMeasure (f i); trim_le : (MVFBSDE.law P X).trim ≤ (MVFBSDE.law P X).toOuterMeasure
+
+MVFBSDE.Sources.η  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.4
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.4
+
+MVFBSDE.Generator.f  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.3
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.3
+
+MVFBSDE.gridTime  (def)
+  type : ℝ → ℕ → ℕ → ℝ
+  value: fun (T : ℝ) (N k : ℕ) => ↑k * MVFBSDE.stepSize T N
+  defined, for (T : ℝ) (N : ℕ) (k : ℕ), as: ↑k * MVFBSDE.stepSize T N
+
+MVFBSDE.Tuple.Θ  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Triple n m d
+  value: fun {Ω : Type u_1} {n m d N : ℕ} (u : MVFBSDE.Tuple Ω n m d N) (i : Fin N) (ω : Ω) =>
+  MVFBSDE.Triple.mk (u.X i.castSucc ω) (u.Y i.castSucc ω) (u.Z i ω)
+  defined, for {Ω : Type u_1} {n : ℕ} {m : ℕ} {d : ℕ} {N : ℕ} (u : MVFBSDE.Tuple Ω n m d N) (i : Fin N) (ω : Ω), as: MVFBSDE.Triple.mk (u.X i.castSucc ω) (u.Y i.castSucc ω) (u.Z i ω)
+
+MVFBSDE.Triple  (def)
+  type : ℕ → ℕ → ℕ → Type
+  value: fun (n m d : ℕ) => EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ Fin m × Fin d)
+  defined, for (n : ℕ) (m : ℕ) (d : ℕ), as: EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ Fin m × Fin d)
+
+MVFBSDE.Sources.γ  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.3
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.3
+
+MVFBSDE.stepSize  (def)
+  type : ℝ → ℕ → ℝ
+  value: fun (T : ℝ) (N : ℕ) => T / ↑N
+  defined, for (T : ℝ) (N : ℕ), as: T / ↑N
+
+MVFBSDE.Generator.b  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.1
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.1
+
+MVFBSDE.Sources.φ  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Vec n
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.1
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.1
+
+MVFBSDE.Mat  (def)
+  type : ℕ → ℕ → Type
+  value: fun (k l : ℕ) => EuclideanSpace ℝ (Fin k × Fin l)
+  defined, for (k : ℕ) (l : ℕ), as: EuclideanSpace ℝ (Fin k × Fin l)
+
+MVFBSDE.Generator.σ  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.2
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.2
+
+MVFBSDE.Sources.ψ  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Mat n d
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.2
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.2
+
+MVFBSDE.P2  (def)
+  type : (E : Type u_2) → [NormedAddCommGroup E] → [inst : MeasurableSpace E] → Set (MeasureTheory.Measure E)
+  value: fun (E : Type u_2) [NormedAddCommGroup E] [MeasurableSpace E] =>
+  {μ : MeasureTheory.Measure E | MeasureTheory.IsProbabilityMeasure μ ∧ ∫⁻ (x : E), ‖x‖ₑ ^ 2 ∂μ < ⊤}
+  defined, for (E : Type u_2) [NormedAddCommGroup E] [MeasurableSpace E], as: {μ : MeasureTheory.Measure E | MeasureTheory.IsProbabilityMeasure μ ∧ ∫⁻ (x : E), ‖x‖ₑ ^ 2 ∂μ < ⊤}
+
+MVFBSDE.MonotonicityConstants  (inductive)
+  type : {n m : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → Prop
+  fields: rank : G.rank = min m n; alpha_nonneg : 0 ≤ α; beta₁_nonneg : 0 ≤ β₁; beta₂_nonneg : 0 ≤ β₂; alpha_add_beta₁_pos : 0 < α + β₁; beta₁_add_beta₂_pos : 0 < β₁ + β₂; beta₁_pos_of_lt : m < n → 0 < β₁; alpha_pos_of_gt : n < m → 0 < α; beta₂_pos_of_gt : n < m → 0 < β₂
+
+MVFBSDE.Triple.mk  (def)
+  type : {n m d : ℕ} → MVFBSDE.Vec n → MVFBSDE.Vec m → MVFBSDE.Mat m d → MVFBSDE.Triple n m d
+  value: fun {n m d : ℕ} (x : MVFBSDE.Vec n) (y : MVFBSDE.Vec m) (z : MVFBSDE.Mat m d) =>
+  WithLp.toLp 2
+    (Sum.elim (fun (i : Fin n) => x.ofLp i)
+      (Sum.elim (fun (i : Fin m) => y.ofLp i) fun (q : Fin m × Fin d) => z.ofLp q))
+  defined, for {n : ℕ} {m : ℕ} {d : ℕ} (x : MVFBSDE.Vec n) (y : MVFBSDE.Vec m) (z : MVFBSDE.Mat m d), as: WithLp.toLp 2
+  (Sum.elim (fun (i : Fin n) => x.ofLp i) (Sum.elim (fun (i : Fin m) => y.ofLp i) fun (q : Fin m × Fin d) => z.ofLp q))
+
+MVFBSDE.Mat.leftMul  (def)
+  type : {k l p : ℕ} → Matrix (Fin p) (Fin k) ℝ → MVFBSDE.Mat k l → MVFBSDE.Mat p l
+  value: fun {k l p : ℕ} (A : Matrix (Fin p) (Fin k) ℝ) (z : MVFBSDE.Mat k l) => MVFBSDE.Mat.ofMatrix (A * z.toMatrix)
+  defined, for {k : ℕ} {l : ℕ} {p : ℕ} (A : Matrix (Fin p) (Fin k) ℝ) (z : MVFBSDE.Mat k l), as: MVFBSDE.Mat.ofMatrix (A * z.toMatrix)
+
+MVFBSDE.IsLipschitzW2  (def)
+  type : {E : Type u_2} →
+  {F : Type u_3} →
+    [NormedAddCommGroup E] →
+      [inst : MeasurableSpace E] → [NormedAddCommGroup F] → ℝ → (E → MeasureTheory.Measure E → F) → Prop
+  value: fun {E : Type u_2} {F : Type u_3} [NormedAddCommGroup E] [MeasurableSpace E] [NormedAddCommGroup F] (L : ℝ)
+    (φ : E → MeasureTheory.Measure E → F) =>
+  ∀ (θ₁ θ₂ : E),
+    ∀ μ₁ ∈ MVFBSDE.P2 E,
+      ∀ μ₂ ∈ MVFBSDE.P2 E, ‖φ θ₁ μ₁ - φ θ₂ μ₂‖ ≤ L * (‖θ₁ - θ₂‖ + (MVFBSDE.wasserstein2 μ₁ μ₂).toReal)
+  defined, for {E : Type u_2} {F : Type u_3} [NormedAddCommGroup E] [MeasurableSpace E] [NormedAddCommGroup F] (L : ℝ) (φ : E → MeasureTheory.Measure E → F), as: ∀ (θ₁ θ₂ : E),
+  ∀ μ₁ ∈ MVFBSDE.P2 E, ∀ μ₂ ∈ MVFBSDE.P2 E, ‖φ θ₁ μ₁ - φ θ₂ μ₂‖ ≤ L * (‖θ₁ - θ₂‖ + (MVFBSDE.wasserstein2 μ₁ μ₂).toReal)
+
+MVFBSDE.IsDrivingMartingale.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ}
+  {N d : ℕ} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N W →
+    MVFBSDE.IsGridMartingale P 𝓕 T N W →
+      (∀ (i : Fin N),
+          P[fun (ω : Ω) => MVFBSDE.Mat.outer (MVFBSDE.increment W i ω) (MVFBSDE.increment W i ω) |
+              ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P]
+            fun (x : Ω) => MVFBSDE.stepSize T N • MVFBSDE.Mat.identity d) →
+        MVFBSDE.IsDrivingMartingale P 𝓕 T N W
+
+MVFBSDE.Tuple.mk  (ctor)
+  type : {Ω : Type u_1} →
+  {n m d N : ℕ} →
+    (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+      (Fin (N + 1) → Ω → MVFBSDE.Vec m) →
+        (Fin N → Ω → MVFBSDE.Mat m d) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → MVFBSDE.Tuple Ω n m d N
+
+MVFBSDE.Sources.mk  (ctor)
+  type : {Ω : Type u_2} →
+  {n m d N : ℕ} →
+    (Fin N → Ω → MVFBSDE.Vec n) →
+      (Fin N → Ω → MVFBSDE.Mat n d) → (Fin N → Ω → MVFBSDE.Vec m) → (Ω → MVFBSDE.Vec m) → MVFBSDE.Sources Ω n m d N
+
+MVFBSDE.InSN.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d} {u : MVFBSDE.Tuple Ω n m d N},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N u.X →
+    MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Y →
+      MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Z →
+        MVFBSDE.GridAdaptedL2 P 𝓕 T N u.M →
+          u.M 0 =ᵐ[P] 0 →
+            MVFBSDE.IsGridMartingale P 𝓕 T N u.M → MVFBSDE.StronglyOrthogonal P 𝓕 T N u.M W → MVFBSDE.InSN P 𝓕 T N W u
+
+MVFBSDE.Sources.Admissible.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {s : MVFBSDE.Sources Ω n m d N},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ →
+    MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ →
+      MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ → MVFBSDE.MemL2At P (↑𝓕 T) s.η → MVFBSDE.Sources.Admissible P 𝓕 T N s
+
+MVFBSDE.SolvesLambda.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ} {N : ℕ}
+  {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ lam : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d}
+  {s : MVFBSDE.Sources Ω n m d N} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d} {u : MVFBSDE.Tuple Ω n m d N},
+  (∀ (i : Fin N),
+      ∀ᵐ (ω : Ω) ∂P,
+        MVFBSDE.increment u.X i ω =
+          MVFBSDE.stepSize T N •
+              ((1 - lam) • β₁ • -(Matrix.toEuclideanLin G.transpose) (u.Y i.castSucc ω) +
+                  lam • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                s.φ i ω) +
+            ((1 - lam) • β₁ • -MVFBSDE.Mat.leftMul G.transpose (u.Z i ω) +
+                    lam • gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                  s.ψ i ω).mulVec
+              (MVFBSDE.increment W i ω)) →
+    (∀ (i : Fin N),
+        ∀ᵐ (ω : Ω) ∂P,
+          MVFBSDE.increment u.Y i ω =
+            -(MVFBSDE.stepSize T N •
+                    ((1 - lam) • β₂ • (Matrix.toEuclideanLin G) (u.X i.castSucc ω) +
+                        lam • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                      s.γ i ω)) +
+                (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+              MVFBSDE.increment u.M i ω) →
+      u.X 0 =ᵐ[P] ξ₀ →
+        (∀ᵐ (ω : Ω) ∂P,
+            u.Y (Fin.last N) ω =
+              (1 - lam) • (Matrix.toEuclideanLin G) (u.X (Fin.last N) ω) +
+                  lam • gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N))) +
+                s.η ω) →
+          MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u
+
+MVFBSDE.Tuple.Y  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.2
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.2
+
+MVFBSDE.Tuple.Z  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Mat m d
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.3
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.3
+
+MVFBSDE.Tuple.M  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.4
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.4
+
+MVFBSDE.MonotonicityConstants.mk  (ctor)
+  type : ∀ {n m : ℕ} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ},
+  G.rank = min m n →
+    0 ≤ α →
+      0 ≤ β₁ →
+        0 ≤ β₂ →
+          0 < α + β₁ →
+            0 < β₁ + β₂ →
+              (m < n → 0 < β₁) → (n < m → 0 < α) → (n < m → 0 < β₂) → MVFBSDE.MonotonicityConstants G α β₁ β₂
+
+MVFBSDE.Mat.ofMatrix  (def)
+  type : {k l : ℕ} → Matrix (Fin k) (Fin l) ℝ → MVFBSDE.Mat k l
+  value: fun {k l : ℕ} (A : Matrix (Fin k) (Fin l) ℝ) => WithLp.toLp 2 fun (q : Fin k × Fin l) => A q.1 q.2
+  defined, for {k : ℕ} {l : ℕ} (A : Matrix (Fin k) (Fin l) ℝ), as: WithLp.toLp 2 fun (q : Fin k × Fin l) => A q.1 q.2
+
+MVFBSDE.Mat.toMatrix  (def)
+  type : {k l : ℕ} → MVFBSDE.Mat k l → Matrix (Fin k) (Fin l) ℝ
+  value: fun {k l : ℕ} (z : MVFBSDE.Mat k l) (i : Fin k) (j : Fin l) => z.ofLp (i, j)
+  defined, for {k : ℕ} {l : ℕ} (z : MVFBSDE.Mat k l) (i : Fin k) (j : Fin l), as: z.ofLp (i, j)
+
+MVFBSDE.wasserstein2  (def)
+  type : {E : Type u_1} →
+  [NormedAddCommGroup E] → [inst : MeasurableSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → ENNReal
+  value: fun {E : Type u_1} [NormedAddCommGroup E] [MeasurableSpace E] (μ ν : MeasureTheory.Measure E) =>
+  ⨅ π ∈ MVFBSDE.couplings μ ν, (∫⁻ (p : E × E), ‖p.1 - p.2‖ₑ ^ 2 ∂π) ^ (1 / 2)
+  defined, for {E : Type u_1} [NormedAddCommGroup E] [MeasurableSpace E] (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure E), as: ⨅ π ∈ MVFBSDE.couplings μ ν, (∫⁻ (p : E × E), ‖p.1 - p.2‖ₑ ^ 2 ∂π) ^ (1 / 2)
+
+MVFBSDE.GridAdaptedL2  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → ℕ → {k : ℕ} → (Fin k → Ω → E) → Prop
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) {k : ℕ} (U : Fin k → Ω → E) =>
+  ∀ (i : Fin k), MVFBSDE.MemL2At P (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) {k : ℕ} (U : Fin k → Ω → E), as: ∀ (i : Fin k), MVFBSDE.MemL2At P (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)
+
+MVFBSDE.IsGridMartingale  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [inst : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] →
+          [CompleteSpace E] →
+            MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → E) → Prop
+  fields: adapted : ∀ (i : Fin (N + 1)), @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i); integrable : ∀ (i : Fin (N + 1)), MeasureTheory.Integrable (U i) P; condExp_succ : ∀ (i : Fin N), P[U i.succ | ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P] U i.castSucc
+
+MVFBSDE.Mat.outer  (def)
+  type : {k l : ℕ} → MVFBSDE.Vec k → MVFBSDE.Vec l → MVFBSDE.Mat k l
+  value: fun {k l : ℕ} (u : MVFBSDE.Vec k) (w : MVFBSDE.Vec l) => MVFBSDE.Mat.ofMatrix (Matrix.vecMulVec u.ofLp w.ofLp)
+  defined, for {k : ℕ} {l : ℕ} (u : MVFBSDE.Vec k) (w : MVFBSDE.Vec l), as: MVFBSDE.Mat.ofMatrix (Matrix.vecMulVec u.ofLp w.ofLp)
+
+MVFBSDE.increment  (def)
+  type : {Ω : Type u_1} → {E : Type u_2} → [NormedAddCommGroup E] → {N : ℕ} → (Fin (N + 1) → Ω → E) → Fin N → Ω → E
+  value: fun {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] {N : ℕ} (U : Fin (N + 1) → Ω → E) (i : Fin N) (ω : Ω) =>
+  U i.succ ω - U i.castSucc ω
+  defined, for {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] {N : ℕ} (U : Fin (N + 1) → Ω → E) (i : Fin N) (ω : Ω), as: U i.succ ω - U i.castSucc ω
+
+MVFBSDE.Mat.identity  (def)
+  type : (k : ℕ) → MVFBSDE.Mat k k
+  value: fun (k : ℕ) => MVFBSDE.Mat.ofMatrix 1
+  defined, for (k : ℕ), as: MVFBSDE.Mat.ofMatrix 1
+
+MVFBSDE.StronglyOrthogonal  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → Prop
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {m d : ℕ} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0)
+    (T : ℝ) (N : ℕ) (M : Fin (N + 1) → Ω → MVFBSDE.Vec m) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d) =>
+  MVFBSDE.IsGridMartingale P 𝓕 T N fun (i : Fin (N + 1)) (ω : Ω) => MVFBSDE.Mat.outer (M i ω) (W i ω)
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {m : ℕ} {d : ℕ} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) (M : Fin (N + 1) → Ω → MVFBSDE.Vec m) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d), as: MVFBSDE.IsGridMartingale P 𝓕 T N fun (i : Fin (N + 1)) (ω : Ω) => MVFBSDE.Mat.outer (M i ω) (W i ω)
+
+MVFBSDE.Mat.mulVec  (def)
+  type : {k l : ℕ} → MVFBSDE.Mat k l → MVFBSDE.Vec l → MVFBSDE.Vec k
+  value: fun {k l : ℕ} (z : MVFBSDE.Mat k l) (w : MVFBSDE.Vec l) => WithLp.toLp 2 (z.toMatrix.mulVec w.ofLp)
+  defined, for {k : ℕ} {l : ℕ} (z : MVFBSDE.Mat k l) (w : MVFBSDE.Vec l), as: WithLp.toLp 2 (z.toMatrix.mulVec w.ofLp)
+
+MVFBSDE.couplings  (def)
+  type : {E : Type u_1} →
+  [inst : MeasurableSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → Set (MeasureTheory.Measure (E × E))
+  value: fun {E : Type u_1} [MeasurableSpace E] (μ ν : MeasureTheory.Measure E) =>
+  {π : MeasureTheory.Measure (E × E) |
+    MeasureTheory.IsProbabilityMeasure π ∧
+      MeasureTheory.Measure.map Prod.fst π = μ ∧ MeasureTheory.Measure.map Prod.snd π = ν}
+  defined, for {E : Type u_1} [MeasurableSpace E] (μ : MeasureTheory.Measure E) (ν : MeasureTheory.Measure E), as: {π : MeasureTheory.Measure (E × E) |
+  MeasureTheory.IsProbabilityMeasure π ∧
+    MeasureTheory.Measure.map Prod.fst π = μ ∧ MeasureTheory.Measure.map Prod.snd π = ν}
+
+MVFBSDE.IsGridMartingale.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {N : ℕ}
+  {U : Fin (N + 1) → Ω → E},
+  (∀ (i : Fin (N + 1)), @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)) →
+    (∀ (i : Fin (N + 1)), MeasureTheory.Integrable (U i) P) →
+      (∀ (i : Fin N), P[U i.succ | ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P] U i.castSucc) →
+        MVFBSDE.IsGridMartingale P 𝓕 T N U
+
+Definitions at the arguments of each application above, substituted and checked by Lean:
+MVFBSDE.PaperSpec.StabilityFromAdapted at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1  [expansion 58647f2040ab2669411646e1]
+  arguments: n := n, m := m, d := d, Ω := Ω, m0 := m0, P := P, 𝓕 := 𝓕, T := T, gen := gen, G := G, β₁ := β₁, β₂ := β₂, N₀ := N₀, C := C
+  is: ∀ (N : ℕ),
+  1 ≤ N →
+    N₀ ≤ N →
+      ∀ (W : Fin (N + 1) → Ω → MVFBSDE.Vec d),
+        MVFBSDE.IsDrivingMartingale P 𝓕 T N W →
+          ∀ lam ∈ Set.Icc 0 1,
+            ∀ (u : MVFBSDE.Tuple Ω n m d N) (s : MVFBSDE.Sources Ω n m d N) (ξ₀ : Ω → MVFBSDE.Vec n),
+              MVFBSDE.InSN P 𝓕 T N W u →
+                MVFBSDE.Sources.Admissible P 𝓕 T N s →
+                  MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ →
+                    MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u →
+                      ∀ (u' : MVFBSDE.Tuple Ω n m d N) (gen' : MVFBSDE.Generator Ω n m d)
+                        (s' : MVFBSDE.Sources Ω n m d N) (ξ₀' : Ω → MVFBSDE.Vec n),
+                        MVFBSDE.InSN P 𝓕 T N W u' →
+                          MVFBSDE.Generator.IsMeasurable T gen' →
+                            MVFBSDE.CoeffIntegrability P 𝓕 T gen' →
+                              MVFBSDE.Generator.IsAdapted 𝓕 T gen' →
+                                MVFBSDE.Sources.Admissible P 𝓕 T N s' →
+                                  MVFBSDE.MemL2At P (↑𝓕 0) ξ₀' →
+                                    MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀' gen' s' W u' →
+                                      MVFBSDE.errorSq P T N u u' ≤
+                                        ENNReal.ofReal C *
+                                          (((MVFBSDE.meanSq P fun (ω : Ω) => ξ₀ ω - ξ₀' ω) +
+                                              MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                lam •
+                                                      (gen.g ω (u'.X (Fin.last N) ω)
+                                                          (MVFBSDE.law P (u'.X (Fin.last N))) -
+                                                        gen'.g ω (u'.X (Fin.last N) ω)
+                                                          (MVFBSDE.law P (u'.X (Fin.last N)))) +
+                                                    s.η ω -
+                                                  s'.η ω) +
+                                            ∑ i : Fin N,
+                                              ((MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                      lam •
+                                                            (gen.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i)) -
+                                                              gen'.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i))) +
+                                                          s.γ i ω -
+                                                        s'.γ i ω) *
+                                                    ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                  (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                      lam •
+                                                            (gen.b ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i)) -
+                                                              gen'.b ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                                (MVFBSDE.law P (u'.Θ i))) +
+                                                          s.φ i ω -
+                                                        s'.φ i ω) *
+                                                    ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                    lam •
+                                                          (gen.σ ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                              (MVFBSDE.law P (u'.Θ i)) -
+                                                            gen'.σ ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω)
+                                                              (MVFBSDE.law P (u'.Θ i))) +
+                                                        s.ψ i ω -
+                                                      s'.ψ i ω) *
+                                                  ENNReal.ofReal (MVFBSDE.stepSize T N)))
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion cb492cb205c0e47dd92a21b5]
+  arguments: k := d
+  is: EuclideanSpace ℝ (Fin d)
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1  [expansion 087746415ef2103e04c9364e]
+  arguments: k := n
+  is: EuclideanSpace ℝ (Fin n)
+MVFBSDE.MemL2At at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0  [expansion 6186a2ca521926b142ae9832]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec n, _ := PiLp.normedAddCommGroup 2 fun (x : Fin n) => ℝ, P := P, m := ↑𝓕 0, X := ξ₀
+  is: MeasureTheory.StronglyMeasurable ξ₀ ∧ MeasureTheory.MemLp ξ₀ 2 P
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1  [expansion 614bafd7b79dbdb57e91bc39]
+  arguments: k := n
+  is: EuclideanSpace ℝ (Fin n)
+MVFBSDE.MemL2At at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0  [expansion c4f14c52bfc34ec94835e337]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec n, _ := PiLp.normedAddCommGroup 2 fun (x : Fin n) => ℝ, P := P, m := ↑𝓕 0, X := ξ₀'
+  is: MeasureTheory.StronglyMeasurable ξ₀' ∧ MeasureTheory.MemLp ξ₀' 2 P
+MVFBSDE.errorSq at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1  [expansion 0d9c6e442fcd156f085c5291]
+  arguments: Ω := Ω, m0 := m0, n := n, m := m, d := d, P := P, T := T, N := N, u := u, v := u'
+  is: (⨆ (i : Fin (N + 1)),
+      (MVFBSDE.meanSq P fun (ω : Ω) => u.X i ω - u'.X i ω) + MVFBSDE.meanSq P fun (ω : Ω) => u.Y i ω - u'.Y i ω) +
+    ∑ i : Fin N, (MVFBSDE.meanSq P fun (ω : Ω) => u.Z i ω - u'.Z i ω) * ENNReal.ofReal (MVFBSDE.stepSize T N) +
+  MVFBSDE.meanSq P fun (ω : Ω) => u.M (Fin.last N) ω - u'.M (Fin.last N) ω
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1  [expansion d33c5686e8e66aea2bc5365f]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec n, _ := PiLp.normedAddCommGroup 2 fun (x : Fin n) => ℝ, P := P, U := fun (ω : Ω) => ξ₀ ω - ξ₀' ω
+  is: ∫⁻ (ω : Ω), ‖(fun (ω : Ω) => ξ₀ ω - ξ₀' ω) ω‖ₑ ^ 2 ∂P
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 65a20593df4b3fc2b1415b29]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec m, _ := PiLp.normedAddCommGroup 2 fun (x : Fin m) => ℝ, P := P, U := fun (ω : Ω) =>
+  lam •
+        (gen.g ω (u'.X (Fin.last N) ω) (MVFBSDE.law P (u'.X (Fin.last N))) -
+          gen'.g ω (u'.X (Fin.last N) ω) (MVFBSDE.law P (u'.X (Fin.last N)))) +
+      s.η ω -
+    s'.η ω
+  is: ∫⁻ (ω : Ω),
+  ‖(fun (ω : Ω) =>
+          lam •
+                (gen.g ω (u'.X (Fin.last N) ω) (MVFBSDE.law P (u'.X (Fin.last N))) -
+                  gen'.g ω (u'.X (Fin.last N) ω) (MVFBSDE.law P (u'.X (Fin.last N)))) +
+              s.η ω -
+            s'.η ω)
+        ω‖ₑ ^
+    2 ∂P
+MVFBSDE.law at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/1/0/1/1/0/1/1  [expansion 7c68a1456c5263868128017e]
+  arguments: E := MVFBSDE.Vec n, _ := WithLp.measurableSpace 2 ((i : Fin n) → (fun (x : Fin n) => ℝ) i), Ω := Ω, _ := m0, P := P, X := u'.X (Fin.last N)
+  is: MeasureTheory.Measure.map (u'.X (Fin.last N)) P
+MVFBSDE.law at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/1/0/1/1/1/1  [expansion ebf203b799089579120c5b72]
+  arguments: E := MVFBSDE.Vec n, _ := WithLp.measurableSpace 2 ((i : Fin n) → (fun (x : Fin n) => ℝ) i), Ω := Ω, _ := m0, P := P, X := u'.X (Fin.last N)
+  is: MeasureTheory.Measure.map (u'.X (Fin.last N)) P
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1  [expansion 0a2ee217bc566dc7c47da08a]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec m, _ := PiLp.normedAddCommGroup 2 fun (x : Fin m) => ℝ, P := P, U := fun (ω : Ω) =>
+  lam •
+        (gen.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω) (MVFBSDE.law P (u'.Θ i)) -
+          gen'.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω) (MVFBSDE.law P (u'.Θ i))) +
+      s.γ i ω -
+    s'.γ i ω
+  is: ∫⁻ (ω : Ω),
+  ‖(fun (ω : Ω) =>
+          lam •
+                (gen.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω) (MVFBSDE.law P (u'.Θ i)) -
+                  gen'.f ω (MVFBSDE.gridTime T N ↑i) (u'.Θ i ω) (MVFBSDE.law P (u'.Θ i))) +
+              s.γ i ω -
+            s'.γ i ω)
+        ω‖ₑ ^
+    2 ∂P
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1/1/1/0/1/0/1/1/0/1/0/0/1  [expansion 55b39e3811931c6ac071292d]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.Tuple.Θ at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1/1/1/0/1/0/1/1/0/1/0/1  [expansion 34c7bbbd9b8413956d713b15]
+  arguments: Ω := Ω, n := n, m := m, d := d, N := N, u := u', i := i, _ := ω
+  is: MVFBSDE.Triple.mk (u'.X i.castSucc ω) (u'.Y i.castSucc ω) (u'.Z i ω)
+MVFBSDE.law at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1/1/1/0/1/0/1/1/0/1/1  [expansion 3f6df0238e214e72a0702aec]
+  arguments: E := MVFBSDE.Triple n m d, _ := WithLp.measurableSpace 2 ((i : Fin n ⊕ Fin m ⊕ Fin m × Fin d) → (fun (x : Fin n ⊕ Fin m ⊕ Fin m × Fin d) => ℝ) i), Ω := Ω, _ := m0, P := P, X := u'.Θ i
+  is: MeasureTheory.Measure.map (u'.Θ i) P
+MVFBSDE.Tuple.Θ at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1/1/1/0/1/0/1/1/0/1/1/1  [expansion c7d79e6c858ab6e19fbc436b]
+  arguments: Ω := Ω, n := n, m := m, d := d, N := N, u := u', i := i
+  still to supply (ω : Ω): MVFBSDE.Triple.mk (u'.X i.castSucc ω) (u'.Y i.castSucc ω) (u'.Z i ω)
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1/1/1/0/1/0/1/1/1/0/0/1  [expansion 265e8418c0013f09331116eb]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/0/1/0/1/1/1/0/1  [expansion 193d74c35095cf2efe3b9789]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec n, _ := PiLp.normedAddCommGroup 2 fun (x : Fin n) => ℝ, P := P, U := fun (ω : Ω) => u.X i ω - v.X i ω
+  is: ∫⁻ (ω : Ω), ‖(fun (ω : Ω) => u.X i ω - v.X i ω) ω‖ₑ ^ 2 ∂P
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/0/1/0/1/1/1/1  [expansion 1cdff568b37478bb88faf11b]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec m, _ := PiLp.normedAddCommGroup 2 fun (x : Fin m) => ℝ, P := P, U := fun (ω : Ω) => u.Y i ω - v.Y i ω
+  is: ∫⁻ (ω : Ω), ‖(fun (ω : Ω) => u.Y i ω - v.Y i ω) ω‖ₑ ^ 2 ∂P
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/1  [expansion 8a2307e2f13e1f52a1be4d14]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Mat m d, _ := PiLp.normedAddCommGroup 2 fun (x : Fin m × Fin d) => ℝ, P := P, U := fun (ω : Ω) => u.Z i ω - v.Z i ω
+  is: ∫⁻ (ω : Ω), ‖(fun (ω : Ω) => u.Z i ω - v.Z i ω) ω‖ₑ ^ 2 ∂P
+MVFBSDE.stepSize at the application /1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1  [expansion 07852deb4a5fef3cd73b02cd]
+  arguments: T := T, N := N
+  is: T / ↑N
+MVFBSDE.meanSq at the application /1/1/1/1/1/1/1/1/1/1/1  [expansion afe449f25c0c8f739c9bf076]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec m, _ := PiLp.normedAddCommGroup 2 fun (x : Fin m) => ℝ, P := P, U := fun (ω : Ω) => u.M (Fin.last N) ω - v.M (Fin.last N) ω
+  is: ∫⁻ (ω : Ω), ‖(fun (ω : Ω) => u.M (Fin.last N) ω - v.M (Fin.last N) ω) ω‖ₑ ^ 2 ∂P
+MVFBSDE.stepSize at the application /1/1/1/1  [expansion 03d0eb7643528358f2d53b8d]
+  arguments: T := T, N := N
+  is: T / ↑N
+MVFBSDE.Triple.mk at the application /1/1/1/1/1/1/1/1  [expansion 641aba502987f92039ceabf4]
+  arguments: n := n, m := m, d := d, x := u.X i.castSucc ω, y := u.Y i.castSucc ω, z := u.Z i ω
+  is: WithLp.toLp 2
+  (Sum.elim (fun (i_1 : Fin n) => (u.X i.castSucc ω).ofLp i_1)
+    (Sum.elim (fun (i_1 : Fin m) => (u.Y i.castSucc ω).ofLp i_1) fun (q : Fin m × Fin d) => (u.Z i ω).ofLp q))
+MVFBSDE.Mat.ofMatrix at the application /1/1/1/1/1  [expansion f8b669e75bb0ae0e822e4f6d]
+  arguments: k := p, l := l, A := A * z.toMatrix
+  is: WithLp.toLp 2 fun (q : Fin p × Fin l) => (A * z.toMatrix) q.1 q.2
+MVFBSDE.Mat.toMatrix at the application /1/1/1/1/1/1/1  [expansion 3c6a303e9478b59f7134092d]
+  arguments: k := k, l := l, z := z
+  still to supply (i : Fin k) (j : Fin l): z.ofLp (i, j)
+MVFBSDE.P2 at the application /1/1/1/1/1/1/1/1/1/1/0/0/1  [expansion d61d8a9ef0d7d0deb4649ff8]
+  arguments: E := E, _ := inst✝², _ := inst✝¹
+  is: {μ : MeasureTheory.Measure E | MeasureTheory.IsProbabilityMeasure μ ∧ ∫⁻ (x : E), ‖x‖ₑ ^ 2 ∂μ < ⊤}
+MVFBSDE.P2 at the application /1/1/1/1/1/1/1/1/1/1/1/1/0/0/1  [expansion d2c2b3e0f5c2cfa51af24f83]
+  arguments: E := E, _ := inst✝², _ := inst✝¹
+  is: {μ : MeasureTheory.Measure E | MeasureTheory.IsProbabilityMeasure μ ∧ ∫⁻ (x : E), ‖x‖ₑ ^ 2 ∂μ < ⊤}
+MVFBSDE.wasserstein2 at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1  [expansion f2afdb7a2182e7d450ff2378]
+  arguments: E := E, _ := inst✝², _ := inst✝¹, μ := μ₁, ν := μ₂
+  is: ⨅ π ∈ MVFBSDE.couplings μ₁ μ₂, (∫⁻ (p : E × E), ‖p.1 - p.2‖ₑ ^ 2 ∂π) ^ (1 / 2)
+MVFBSDE.couplings at the application /1/1/1/1/1/1/1/1/0/0/1  [expansion eb1bc4ffa11452473738df82]
+  arguments: E := E, _ := inst✝, μ := μ, ν := ν
+  is: {π : MeasureTheory.Measure (E × E) |
+  MeasureTheory.IsProbabilityMeasure π ∧
+    MeasureTheory.Measure.map Prod.fst π = μ ∧ MeasureTheory.Measure.map Prod.snd π = ν}
+MVFBSDE.MemL2At at the application /1/1/1/1/1/1/1/1/1/1/1  [expansion d9d567befc8073bf2fa86c52]
+  arguments: Ω := Ω, m0 := m0, E := E, _ := inst✝, P := P, m := ↑𝓕 (MVFBSDE.gridTime T N ↑i), X := U i
+  is: MeasureTheory.StronglyMeasurable (U i) ∧ MeasureTheory.MemLp (U i) 2 P
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 734da91b7cf2d3194d008503]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.Mat.ofMatrix at the application /1/1/1/1  [expansion ced0bb21ab9e6dba9c7b0d80]
+  arguments: k := k, l := l, A := Matrix.vecMulVec u.ofLp w.ofLp
+  is: WithLp.toLp 2 fun (q : Fin k × Fin l) => Matrix.vecMulVec u.ofLp w.ofLp q.1 q.2
+MVFBSDE.Mat.ofMatrix at the application /1  [expansion a9397a9923fd19d50249125f]
+  arguments: k := k, l := k, A := 1
+  is: WithLp.toLp 2 fun (q : Fin k × Fin k) => 1 q.1 q.2
+MVFBSDE.Mat.outer at the application /1/1/1/1/1/1/1/1/1/1/1/1/1  [expansion 18caba7ea31167b9ef45c3b8]
+  arguments: k := m, l := d, u := M i ω, w := W i ω
+  is: MVFBSDE.Mat.ofMatrix (Matrix.vecMulVec (M i ω).ofLp (W i ω).ofLp)
+MVFBSDE.Mat.toMatrix at the application /1/1/1/1/1/0/1  [expansion dc2e020ac157f9f57227e58f]
+  arguments: k := k, l := l, z := z
+  still to supply (i : Fin k) (j : Fin l): z.ofLp (i, j)
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)

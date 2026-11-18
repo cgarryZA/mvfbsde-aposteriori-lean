@@ -1,0 +1,264 @@
+note: reviewing this project's build (.machinechecked/, release r-95bb4733dff7), not its review snapshot review-snapshot/
+a definition used by 13 claim(s); every one of their passages is included
+
+Passages that define it (1):
+
+RSZ:eq:fbsde_conts_intro  [RSZ:eq:fbsde_conts_intro]
+In this article, we 
+propose an {a posteriori} error estimator to quantify the approximation accuracy 
+of  given numerical solutions to
+the following 
+% fully coupled forward-backward stochastic differential equations
+% of the McKean--Vlasov type
+  MV-FBSDEs:
+for all $t\in [0,T]$,
+\begin{subequations}\l{eq:fbsde_conts_intro}
+\begin{align}
+%\begin{split}
+ X_t&=\xi_0+\int_0^t b(s,X_s,Y_s,Z_s,\sP_{(X_s,Y_s,Z_s)})\,ds  +
+ \int_0^t \sigma (s,X_s,Y_s,Z_s,\sP_{(X_s,Y_s,Z_s)})\, d W_s, 
+ \l{eq:fbsde_conts_fwd_intro}
+\\
+ Y_t&=g(X_T,\sP_{X_T})+\int_t^Tf(s,X_s,Y_s,Z_s,\sP_{(X_s,Y_s,Z_s)})\,ds-\int_t^TZ_s\,d W_s,
+  \l{eq:fbsde_conts_bwd_intro}
+%\\
+%X_0&=\xi_0,\q Y_T=g(X_T,\sP_{X_T}),
+%\end{split}
+\end{align}
+\end{subequations}
+where 
+$X,Y,Z$ are unknown solution processes taking values in $\sR^n,\sR^m, \sR^{m\t d}$, respectively,
+$T>0$ is an arbitrary given finite number, 
+$\xi_0$ is a given $n$-dimensional  random variable, 
+$W$ is a $d$-dimensional standard Brownian motion,
+$\sP_{(X_t,Y_t,Z_t)}$ is the marginal law of the process $(X,Y,Z)$
+at time $t\in [0,T)$, 
+$\sP_{X_T}$  is the marginal law of the process $X$
+at the terminal time $T$,
+and
+$b,\sigma, g,h$ are given functions with appropriate dimensions,
+which will be called the generator of \eqref{eq:fbsde_conts_intro}
+as in \cite{yong2010}.
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:346, page 1)
+
+Passages that use it (12):
+
+Corollary 4.3  [RSZ:cor:deep_bsde]
+\l{cor:deep_bsde} Suppose (H.\ref{assum:fbsde_discrete_exp})-(H.\ref{assum:time_reg}) hold, and the functions in $\cC$ are of linear growth. Let $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$ be the solution to \eqref{eq:fbsde_conts_intro}. Then there exists a constant $C>0$ such that it holds for all sufficiently large $N\in \sN$ and for all $(y_0,\{z_i\}_{i})\in \cC$ that \begin{align}\l{eq:efficient_T_deep} \err(\hat{X}^{y,z},\hat{Y}^{y,z},\hat{Z}^{y,z}) \le C\big(\ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) +\sE[|\hat{Y}^{y,z}_N-g(\hat{X}^{y,z}_N,\sP_{\hat{X}^{y,z}_N})|^2] \big), \end{align} where $\err(\hat{X}^{y,z},\hat{Y}^{y,z},\hat{Z}^{y,z})$ is defined as in \eqref{eq:error_T}, $\ol{\om}$ is the modulus of continuity in (H.\ref{assum:time_reg}) and $\cR_\pi(X,Y,Z)$ is defined as in \eqref{eq:L2_Regularity_proj}.
+  (LaTeX source; mft_fbsde_revision.tex:3090, page 17)
+
+Theorem 4.2 (4.efficient_T)  [RSZ:eq:efficient_T]
+\begin{align}
+\err(\hat{X},\hat{Y},\hat{Z})
+&\le 
+C\big(\ol{\om}(\tau_N)^2
++
+\cR_\pi(X,Y,Z)
++\cE_\pi(\hat{X},\hat{Y},\hat{Z})
+\big),
+\l{eq:efficient_T}
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:2735, page 15)
+
+Theorem 4.2 (4.reliable_T)  [RSZ:eq:reliable_T]
+\\
+\cE_\pi(\hat{X},\hat{Y},\hat{Z})
+&\le 
+C\big(\ol{\om}(\tau_N)^2
++
+\cR_\pi(X,Y,Z)
++\err(\hat{X},\hat{Y},\hat{Z})
+\big),
+\l{eq:reliable_T}
+\end{align}
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:2744, page 15)
+
+Lemma A.3  [RSZ:lemma:a_prior_time_error]
+\l{lemma:a_prior_time_error} Suppose (H.\ref{assum:fbsde_discrete_exp})-(H.\ref{assum:time_reg}) hold. Let $\a,\b_1,\b_2$ and $G$ be the constants in (H.\ref{assum:fbsde_discrete_exp}\ref{item:monotone_exp}), $L$ be the constant in (H.\ref{assum:fbsde_discrete_exp}\ref{item:lipschitz_exp}), $N\in \sN$, $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$ be the solution to \eqref{eq:fbsde_conts_intro}, $(\bar{Z}_i)_{i\in \cN_{<N}}$ be the random variables satisfying for all $i\in \cN_{<N}$ that $\bar{Z}_i=\frac{1}{\tau_N}\sE_i\big[\int_{t_i}^{t_{i+1}} Z_s\, ds\big]$, $\bar{Z}$ be a c\`{a}dl\`{a}g extension of $(\bar{Z}_i)_{i\in \cN_{<N}}$ on $\pi_N$, $(X^\pi,Y^\pi, Z^\pi,M^\pi)\in \cS_N$ be a solution to \eqref{eq:MV-fbsde_exp} defined on $\pi_N$ and $(\delta X,\delta Y, \delta Z)= ( X-{X}^\pi, Y-{Y}^\pi, \bar{Z}-{Z}^\pi)$. Then for all $\eps_1,\eps_2>0$, \begin{align*} & \a \sE[|G \delta X_N|^2]+ \sum_{i=0}^{N-1} \sE[ \beta_2|G\delta X_{i}|^2 + \beta_1( |G^*\delta Y_{i}|^2+|G^*\delta {Z}_i|^2) ]\tau_N \\ & \le \sum_{i=0}^{N-1} \sE[ \eps_1(|\delta Y_{i}|^2+|\delta Z_{i}|^2) +\eps_2|\delta X_{i}|^2 ]\tau_N + C\big(\ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) \big) \\ &\quad + C\tau_N^{1/2} \bigg( \sum_{i=0}^{N-1} \sE[ |\delta X_{i}|^2+|\delta Y_{i}|^2+|\delta Z_{i}|^2 ]\tau_N +\sE[| M^\pi_N|^2] \bigg), \end{align*} where $C$ is a constant depending only on $\eps_1,\eps_2$ and the constants in (H.\ref{assum:fbsde_discrete_exp}), $\ol{\om}$ is the modulus of continuity in (H.\ref{assum:time_reg}), and $\cR_\pi(X,Y,Z)$ is defined in \eqref{eq:L2_Regularity_proj}.
+  (LaTeX source; mft_fbsde_revision.tex:5429, page 35)
+
+Remark 3.1  [RSZ:rmk:constant_dependence]
+\label{rmk:constant_dependence} The constant $C$ in Theorem \ref{thm:error_reliable_discrete_exp} depends on the constants $T, \alpha, \b_1,\b_2, L$ in (H.\ref{assum:fbsde_discrete_exp}), the spectral norm of $G$ in (H.\ref{assum:fbsde_discrete_exp}\ref{item:monotone_exp}), the spectral norm of $(G^*G)^{-1}G^*$ if $m\ge n$, and the spectral norm of $(GG^*)^{-1}G$ if $n\ge m$. This can be seen by examining the proofs of Proposition \ref{thm:stab_exp} and Theorem \ref{thm:error_reliable_discrete_exp} carefully. In particular, the constant $C$ does not depend explicitly on the dimensions $m, n ,d $. Similar remarks also apply to the constant $C$ in the statements of Proposition \ref{thm:time_error}, Theorem \ref{thm:a_posterior_conts} and Corollary \ref{cor:deep_bsde}.
+  (LaTeX source; mft_fbsde_revision.tex:2137, page 12)
+
+Remark 4.3  [RSZ:sec4:rmk43-euler]
+This unit states lines 3149-3185 of mft_fbsde_revision.tex, the part its pin holds:
+In fact, 
+for any given $(y_0,\{z_i\}_i)\in \cC$, by viewing  \eqref{eq:MV-fbsde_exp} and   \eqref{eq:deep_fbsde_exp} as  explicit forward Euler schemes, 
+we can deduce from  (H.\ref{assum:fbsde_discrete_exp}\ref{item:lipschitz_exp}), 
+ Gronwall's inequality  {%\color{blue} 
+ (see  Lemma \ref{lemma:gronwall})}
+ and $\hat{X}^{y,z}_{0}
+={X}^\pi_{0}=\xi_0$ 
+that
+\begin{align*}
+\begin{split}
+&
+\max_{i\in \cN}
+\left(
+\sE[|\hat{X}^{y,z}_{i}
+-{X}^\pi_{i}|^2]
++
+\sE[|\hat{Y}^{y,z}_{i}
+-{Y}^\pi_{i}|^2]
+\right)
+%\sE[|\hat{Y}^{y,z}_N-g(\hat{X}^{y,z}_N,\sP_{\hat{X}^{y,z}_N})|^2]
+\le 
+C
+\bigg\{
+\sE[|\hat{Y}^{y,z}_{0}
+-{Y}^\pi_{0}|^2]
++
+\sum_{i=0}^{N-1}
+\sE
+[
+|\hat{Z}^{y,z}_{i}
+-{Z}^\pi_{i}|^2]\tau_N +\sE[|M^\pi_N|^2]
+\bigg\},
+\end{split}
+\end{align*}
+where $(X^\pi,Y^\pi, Z^\pi, M^\pi)\in \cS_N$
+solves   \eqref{eq:MV-fbsde_exp}
+ on $\pi_N$. 
+The whole passage it is part of, as context:
+One can further control the terminal loss by using the approximation accuracy of $(y_0,\{z_i\}_i)\in \cC$, which is important for the convergence analysis of the Deep BSDE Solver. In fact, for any given $(y_0,\{z_i\}_i)\in \cC$, by viewing \eqref{eq:MV-fbsde_exp} and \eqref{eq:deep_fbsde_exp} as explicit forward Euler schemes, we can deduce from (H.\ref{assum:fbsde_discrete_exp}\ref{item:lipschitz_exp}), Gronwall's inequality { (see Lemma \ref{lemma:gronwall})} and $\hat{X}^{y,z}_{0} ={X}^\pi_{0}=\xi_0$ that \begin{align*} \begin{split} & \max_{i\in \cN} \left( \sE[|\hat{X}^{y,z}_{i} -{X}^\pi_{i}|^2] + \sE[|\hat{Y}^{y,z}_{i} -{Y}^\pi_{i}|^2] \right) \le C \bigg\{ \sE[|\hat{Y}^{y,z}_{0} -{Y}^\pi_{0}|^2] + \sum_{i=0}^{N-1} \sE [ |\hat{Z}^{y,z}_{i} -{Z}^\pi_{i}|^2]\tau_N +\sE[|M^\pi_N|^2] \bigg\}, \end{split} \end{align*} where $(X^\pi,Y^\pi, Z^\pi, M^\pi)\in \cS_N$ solves \eqref{eq:MV-fbsde_exp} on $\pi_N$. Hence, by Theorem \ref{thm:error_efficient_discrete_exp} and Proposition \ref{thm:time_error}, \begin{align*} \begin{split} & \inf_{(y_0,\{z_i\}_i)\in \cC} \sE[|\hat{Y}^{y,z}_N-g(\hat{X}^{y,z}_N,\sP_{\hat{X}^{y,z}_N})|^2] = \inf_{(y_0,\{z_i\}_i)\in \cC} \cE_\pi(\hat{X}^{y,z},\hat{Y}^{y,z},\hat{Z}^{y,z}) \\ &\le C \bigg( \ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) + \inf_{(y_0,\{z_i\}_i)\in \cC} \bigg\{\sE[|\hat{Y}^{y,z}_{0} -{Y}_{0}|^2] + \sum_{i=0}^{N-1} \sE [ |\hat{Z}^{y,z}_{i} -\bar{Z}_{i}|^2]\tau_N \bigg\} \bigg) \end{split} \end{align*} with $\bar{Z}_i=\frac{1}{\tau_N}\sE_i\big[\int_{t_i}^{t_{i+1}} Z_s\, ds\big]$ for all $i\in \cN_{<N}$. The above estimate and Corollary \ref{cor:deep_bsde} suggest that to show the convergence of the Deep BSDE Solver, it remains to show the trial space $\cC$ is large enough such that $\{(y_0(\hat{X}^{y,z}_0), \{z_i(\hat{X}^{y,z}_{i})\}_i)\mid (y_0,\{z_i\}_i)\in\cC\}$ can approximate $({Y}_{0},\{\bar{Z}_{i}\}_i)$ arbitrarily well (up to a time discretization error). A complete analysis of this issue for the coupled MV-FBSDE \eqref{eq:fbsde_conts_intro} requires a careful analysis of the decoupling fields and the nonlinear mapping $(y_0,\{z_i\}_i)\mapsto \hat{X}^{y,z}_{i}$, and is left to future research.
+  (LaTeX source; mft_fbsde_revision.tex:3145, page 17)
+
+Remark 4.3  [RSZ:sec4:rmk43-loss]
+This unit states lines 3186-3217 of mft_fbsde_revision.tex, the part its pin holds:
+Hence,  by   Theorem \ref{thm:error_efficient_discrete_exp} and Proposition \ref{thm:time_error},
+\begin{align*}%\l{eq:loss_YZ}
+\begin{split}
+&
+\inf_{(y_0,\{z_i\}_i)\in \cC}
+\sE[|\hat{Y}^{y,z}_N-g(\hat{X}^{y,z}_N,\sP_{\hat{X}^{y,z}_N})|^2]
+=
+\inf_{(y_0,\{z_i\}_i)\in \cC}
+\cE_\pi(\hat{X}^{y,z},\hat{Y}^{y,z},\hat{Z}^{y,z})
+\\
+&\le 
+C
+\bigg(
+\ol{\om}(\tau_N)^2
++
+\cR_\pi(X,Y,Z)
++
+\inf_{(y_0,\{z_i\}_i)\in \cC}
+\bigg\{\sE[|\hat{Y}^{y,z}_{0}
+-{Y}_{0}|^2]
++
+\sum_{i=0}^{N-1}
+\sE
+[
+|\hat{Z}^{y,z}_{i}
+-\bar{Z}_{i}|^2]\tau_N
+\bigg\}
+\bigg)
+\end{split}
+\end{align*}
+with $\bar{Z}_i=\frac{1}{\tau_N}\sE_i\big[\int_{t_i}^{t_{i+1}} Z_s\, ds\big]$
+for all $i\in \cN_{<N}$.
+The whole passage it is part of, as context:
+One can further control the terminal loss by using the approximation accuracy of $(y_0,\{z_i\}_i)\in \cC$, which is important for the convergence analysis of the Deep BSDE Solver. In fact, for any given $(y_0,\{z_i\}_i)\in \cC$, by viewing \eqref{eq:MV-fbsde_exp} and \eqref{eq:deep_fbsde_exp} as explicit forward Euler schemes, we can deduce from (H.\ref{assum:fbsde_discrete_exp}\ref{item:lipschitz_exp}), Gronwall's inequality { (see Lemma \ref{lemma:gronwall})} and $\hat{X}^{y,z}_{0} ={X}^\pi_{0}=\xi_0$ that \begin{align*} \begin{split} & \max_{i\in \cN} \left( \sE[|\hat{X}^{y,z}_{i} -{X}^\pi_{i}|^2] + \sE[|\hat{Y}^{y,z}_{i} -{Y}^\pi_{i}|^2] \right) \le C \bigg\{ \sE[|\hat{Y}^{y,z}_{0} -{Y}^\pi_{0}|^2] + \sum_{i=0}^{N-1} \sE [ |\hat{Z}^{y,z}_{i} -{Z}^\pi_{i}|^2]\tau_N +\sE[|M^\pi_N|^2] \bigg\}, \end{split} \end{align*} where $(X^\pi,Y^\pi, Z^\pi, M^\pi)\in \cS_N$ solves \eqref{eq:MV-fbsde_exp} on $\pi_N$. Hence, by Theorem \ref{thm:error_efficient_discrete_exp} and Proposition \ref{thm:time_error}, \begin{align*} \begin{split} & \inf_{(y_0,\{z_i\}_i)\in \cC} \sE[|\hat{Y}^{y,z}_N-g(\hat{X}^{y,z}_N,\sP_{\hat{X}^{y,z}_N})|^2] = \inf_{(y_0,\{z_i\}_i)\in \cC} \cE_\pi(\hat{X}^{y,z},\hat{Y}^{y,z},\hat{Z}^{y,z}) \\ &\le C \bigg( \ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) + \inf_{(y_0,\{z_i\}_i)\in \cC} \bigg\{\sE[|\hat{Y}^{y,z}_{0} -{Y}_{0}|^2] + \sum_{i=0}^{N-1} \sE [ |\hat{Z}^{y,z}_{i} -\bar{Z}_{i}|^2]\tau_N \bigg\} \bigg) \end{split} \end{align*} with $\bar{Z}_i=\frac{1}{\tau_N}\sE_i\big[\int_{t_i}^{t_{i+1}} Z_s\, ds\big]$ for all $i\in \cN_{<N}$. The above estimate and Corollary \ref{cor:deep_bsde} suggest that to show the convergence of the Deep BSDE Solver, it remains to show the trial space $\cC$ is large enough such that $\{(y_0(\hat{X}^{y,z}_0), \{z_i(\hat{X}^{y,z}_{i})\}_i)\mid (y_0,\{z_i\}_i)\in\cC\}$ can approximate $({Y}_{0},\{\bar{Z}_{i}\}_i)$ arbitrarily well (up to a time discretization error). A complete analysis of this issue for the coupled MV-FBSDE \eqref{eq:fbsde_conts_intro} requires a careful analysis of the decoupling fields and the nonlinear mapping $(y_0,\{z_i\}_i)\mapsto \hat{X}^{y,z}_{i}$, and is left to future research.
+  (LaTeX source; mft_fbsde_revision.tex:3145, page 17)
+
+Remark 4.1  [RSZ:sec4:rmkR-rate-decoupling]
+This unit states lines 2638-2655 of mft_fbsde_revision.tex, the part its pin holds:
+Alternatively, 
+ suppose that 
+there exists   $\cU : [0,T]\t \sR^n\t \cP_2(\sR^n)\to \sR^m$ 
+and $\cV : [0,T]\t \sR^n\t \cP_2(\sR^n)\to \sR^{m\t d}$ 
+satisfying the following properties
+(see \cite{chassagneux2019}): 
+\begin{itemize}
+\item $Y_t=\cU(t,X_t,\sP_{X_t})$
+and $Z_t=\cV(t,X_t,\sP_{X_t})$ for all $t\in [0,T]$,
+\item 
+ $\cU$ and $\cV$ are $1/2$-H\"{o}lder continuous in the time variable,
+and are Lipschitz continuous in the spatial and measure variables.
+\end{itemize}
+The functions $U$ and $V$ are known as the decoupling fields for $Y$ and $Z$, respectively,
+and allow rewriting \eqref{eq:fbsde_conts_fwd_intro}   as a McKean--Vlasov SDE with Lipschitz coefficients.
+Then
+  standard regularity estimates of MV-SDEs and the regularity of $U$ and $V$
+give  $\cR_\pi({X},{Y},{Z})=\cO(\tau_N)$.
+The whole passage it is part of, as context:
+\l{rmk:R} The term $\cR_\pi(X,Y,Z)$ is often referred to as the path regularity of $(X,Y,Z)$, and is essential for error estimates of numerical schemes for BSDEs (see \cite{zhang2004,lionnet2015}). The fact that $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$ and the dominated convergence theorem show that $\cR_\pi(X,Y,Z)$ tends to zero as the stepsize $\tau_N$ vanishes. A rate of convergence of $\cR_\pi(X,Y,Z)$ can be obtained under further structural assumptions. In the case where $b$ and $\sigma$ are independent of $Z$ and $\sP_Z$, \cite{reisinger2021} proves under (H.\ref{assum:fbsde_discrete_exp})-(H.\ref{assum:time_reg}) that $\cR_\pi({X},{Y},{Z})=\cO(\tau_N)$ via Malliavin calculus. Alternatively, suppose that there exists $\cU : [0,T]\t \sR^n\t \cP_2(\sR^n)\to \sR^m$ and $\cV : [0,T]\t \sR^n\t \cP_2(\sR^n)\to \sR^{m\t d}$ satisfying the following properties (see \cite{chassagneux2019}): \begin{itemize} \item $Y_t=\cU(t,X_t,\sP_{X_t})$ and $Z_t=\cV(t,X_t,\sP_{X_t})$ for all $t\in [0,T]$, \item $\cU$ and $\cV$ are $1/2$-H\"{o}lder continuous in the time variable, and are Lipschitz continuous in the spatial and measure variables. \end{itemize} The functions $U$ and $V$ are known as the decoupling fields for $Y$ and $Z$, respectively, and allow rewriting \eqref{eq:fbsde_conts_fwd_intro} as a McKean--Vlasov SDE with Lipschitz coefficients. Then standard regularity estimates of MV-SDEs and the regularity of $U$ and $V$ give $\cR_\pi({X},{Y},{Z})=\cO(\tau_N)$.
+  (LaTeX source; mft_fbsde_revision.tex:2593, page 14)
+
+Remark 4.1  [RSZ:sec4:rmkR-vanishing]
+This unit states lines 2595-2604 of mft_fbsde_revision.tex, the part its pin holds:
+The term  $\cR_\pi(X,Y,Z)$ 
+is often referred to as the path regularity of 
+$(X,Y,Z)$, 
+and 
+is essential for error estimates of numerical schemes for BSDEs 
+(see 
+\cite{zhang2004,lionnet2015}).
+The fact that $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$
+and the dominated convergence theorem show that 
+ $\cR_\pi(X,Y,Z)$  tends to zero as the stepsize $\tau_N$ vanishes.
+The whole passage it is part of, as context:
+\l{rmk:R} The term $\cR_\pi(X,Y,Z)$ is often referred to as the path regularity of $(X,Y,Z)$, and is essential for error estimates of numerical schemes for BSDEs (see \cite{zhang2004,lionnet2015}). The fact that $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$ and the dominated convergence theorem show that $\cR_\pi(X,Y,Z)$ tends to zero as the stepsize $\tau_N$ vanishes. A rate of convergence of $\cR_\pi(X,Y,Z)$ can be obtained under further structural assumptions. In the case where $b$ and $\sigma$ are independent of $Z$ and $\sP_Z$, \cite{reisinger2021} proves under (H.\ref{assum:fbsde_discrete_exp})-(H.\ref{assum:time_reg}) that $\cR_\pi({X},{Y},{Z})=\cO(\tau_N)$ via Malliavin calculus. Alternatively, suppose that there exists $\cU : [0,T]\t \sR^n\t \cP_2(\sR^n)\to \sR^m$ and $\cV : [0,T]\t \sR^n\t \cP_2(\sR^n)\to \sR^{m\t d}$ satisfying the following properties (see \cite{chassagneux2019}): \begin{itemize} \item $Y_t=\cU(t,X_t,\sP_{X_t})$ and $Z_t=\cV(t,X_t,\sP_{X_t})$ for all $t\in [0,T]$, \item $\cU$ and $\cV$ are $1/2$-H\"{o}lder continuous in the time variable, and are Lipschitz continuous in the spatial and measure variables. \end{itemize} The functions $U$ and $V$ are known as the decoupling fields for $Y$ and $Z$, respectively, and allow rewriting \eqref{eq:fbsde_conts_fwd_intro} as a McKean--Vlasov SDE with Lipschitz coefficients. Then standard regularity estimates of MV-SDEs and the regularity of $U$ and $V$ give $\cR_\pi({X},{Y},{Z})=\cO(\tau_N)$.
+  (LaTeX source; mft_fbsde_revision.tex:2593, page 14)
+
+Theorem 4.2 (Moreover)  [RSZ:sec4:thm42-errpi]
+Moreover, the same error estimates \eqref{eq:efficient_T} and \eqref{eq:reliable_T} also hold 
+by replacing $\err(\hat{X},\hat{Y},\hat{Z})$
+with $\err_\pi(\hat{X},\hat{Y},\hat{Z})$
+%, i.e., the 
+% squared approximation error  on the grid $\pi_N$ 
+ defined as in \eqref{eq:error_T_N}.
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:2765, page 15)
+
+Theorem 4.2  [RSZ:thm:a_posterior_conts]
+\l{thm:a_posterior_conts} Suppose (H.\ref{assum:fbsde_discrete_exp})-(H.\ref{assum:time_reg}) hold. Let $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$ be the solution to MV-FBSDE \eqref{eq:fbsde_conts_intro}. Then there exists a constant $C>0$, such that for all sufficiently large $N\in \sN$ and for every triple $(\hat{X},\hat{Y},\hat{Z})\in \cS^0_N$, \begin{align} \err(\hat{X},\hat{Y},\hat{Z}) &\le C\big(\ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) +\cE_\pi(\hat{X},\hat{Y},\hat{Z}) \big), \l{eq:efficient_T} \\ \cE_\pi(\hat{X},\hat{Y},\hat{Z}) &\le C\big(\ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) +\err(\hat{X},\hat{Y},\hat{Z}) \big), \l{eq:reliable_T} \end{align} where $\err(\hat{X},\hat{Y},\hat{Z})$ is defined as in \eqref{eq:error_T}, $\ol{\om}$ is the modulus of continuity in (H.\ref{assum:time_reg}), $\cR_\pi(X,Y,Z)$ is defined as in \eqref{eq:L2_Regularity_proj}, and $\cE_\pi(\hat{X},\hat{Y},\hat{Z})$ is defined as in \eqref{eq:error_estimator_intro}. Moreover, the same error estimates \eqref{eq:efficient_T} and \eqref{eq:reliable_T} also hold by replacing $\err(\hat{X},\hat{Y},\hat{Z})$ with $\err_\pi(\hat{X},\hat{Y},\hat{Z})$ defined as in \eqref{eq:error_T_N}.
+  (LaTeX source; mft_fbsde_revision.tex:2725, page 15)
+
+Proposition 4.1  [RSZ:thm:time_error]
+\l{thm:time_error} Suppose (H.\ref{assum:fbsde_discrete_exp})-(H.\ref{assum:time_reg}) hold. Let $(X,Y, Z)\in \cM^2(0,T;\sR^n\t \sR^m\t \sR^{m\t d })$ be the solution to MV-FBSDE \eqref{eq:fbsde_conts_intro}, and for each $N\in \sN$, $i\in \cN_{<N}$ let $\bar{Z}_i=\frac{1}{\tau_N}\sE_i\big[\int_{t_i}^{t_{i+1}} Z_s\, ds\big]$. Then there exists a constant $C>0$,\footnotemark such that for all sufficiently large $N\in \sN$, \begin{align*} &\max_{i\in \cN}\left( \sE[| X_i -{X}^\pi_{i}|^2] + \sE[| {Y}_i -{Y}^\pi_{i}|^2] \right) + \sum_{i=0}^{N-1} \sE[ |\bar{Z}_{i} -{Z}^\pi_{i}|^2 ]\tau_N +\sE[|M^\pi_N|^2] \\ &\le C\big(\ol{\om}(\tau_N)^2 + \cR_\pi(X,Y,Z) \big), \end{align*} where $(X^\pi,Y^\pi, Z^\pi, M^\pi)\in \cS_N$ is the solution to \eqref{eq:MV-fbsde_exp} defined on $\pi_N$ (cf.~Theorem \ref{thm:wp_bwd_imp}), $\ol{\om}$ is the modulus of continuity in (H.\ref{assum:time_reg}), and $\cR_\pi(X,Y,Z)$ is defined as in \eqref{eq:L2_Regularity_proj}. \footnotetext{ { See Remark \ref{rmk:constant_dependence} for the dependence of the constant $C$ in the statements of Proposition \ref{thm:time_error}, Theorem \ref{thm:a_posterior_conts} and Corollary \ref{cor:deep_bsde}. } }
+  (LaTeX source; mft_fbsde_revision.tex:2666, page 15)
+
+MVFBSDE.Bridges.BrownianSettingOn  (inductive)
+  type : {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → ℕ → Type u_1
+  fields: W : Fin d → ℝ → Ω → ℝ (data) — The coordinates `W^1, …, W^d`.; isBrownian : ∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (self.W k); indep_components : ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => self.W k (↑t) ω) P; initial : MeasurableSpace Ω (data) — The initial σ-algebra `𝓕₀`.; initial_le : self.initial ≤ m0; indep_initial : ProbabilityTheory.Indep self.initial
+  (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (self.W k t) inferInstance) P
+
+MVFBSDE.Bridges.BrownianMotionOn  (inductive)
+  type : {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → (ℝ → Ω → ℝ) → Prop
+  fields: measurable : ∀ t ∈ Set.Icc 0 T, Measurable (W t); joint_measurable : Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2; initial_zero : ∀ᵐ (ω : Ω) ∂P, W 0 ω = 0; increment_gaussian : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P = ProbabilityTheory.gaussianReal 0 (t - s).toNNReal; continuous_paths : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T); indep_increment : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+          (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P
+
+MVFBSDE.Bridges.BrownianSettingOn  (inductive)
+  type : {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → ℕ → Type u_1
+  fields: W : Fin d → ℝ → Ω → ℝ (data) — The coordinates `W^1, …, W^d`.; isBrownian : ∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (self.W k); indep_components : ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => self.W k (↑t) ω) P; initial : MeasurableSpace Ω (data) — The initial σ-algebra `𝓕₀`.; initial_le : self.initial ≤ m0; indep_initial : ProbabilityTheory.Indep self.initial
+  (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (self.W k t) inferInstance) P
+
+MVFBSDE.Bridges.BrownianMotionOn.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {W : ℝ → Ω → ℝ},
+  (∀ t ∈ Set.Icc 0 T, Measurable (W t)) →
+    (Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2) →
+      (∀ᵐ (ω : Ω) ∂P, W 0 ω = 0) →
+        (∀ (s t : ℝ),
+            0 ≤ s →
+              s < t →
+                t ≤ T →
+                  MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P =
+                    ProbabilityTheory.gaussianReal 0 (t - s).toNNReal) →
+          (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)) →
+            (∀ (s t : ℝ),
+                0 ≤ s →
+                  s < t →
+                    t ≤ T →
+                      ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+                        (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P) →
+              MVFBSDE.Bridges.BrownianMotionOn P T W
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)
