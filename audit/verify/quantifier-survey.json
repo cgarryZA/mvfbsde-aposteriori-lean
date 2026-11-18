@@ -1,0 +1,809 @@
+{
+ "counts": {
+  "no constant before data": 5,
+  "printed order": 21,
+  "constant before dims/space/generator as a printed dependence clause says; defeated also in sentence order": 5,
+  "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached": 6,
+  "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single": 6,
+  "grid driving martingale after constant; W family fixed; needs a re-ordered statement": 4
+ },
+ "clauses": [
+  {
+   "spec": "MVFBSDE.PaperSpec.rmk21_bernoulli_prp",
+   "category": "no constant before data",
+   "constants": [],
+   "data_after_constant": [],
+   "paper_order": "no existential constant",
+   "counterexample": "n/a",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.auxiliary_inSN",
+   "category": "no constant before data",
+   "constants": [],
+   "data_after_constant": [],
+   "paper_order": "no existential constant",
+   "counterexample": "n/a",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.lq_mean_Y_defined",
+   "category": "no constant before data",
+   "constants": [],
+   "data_after_constant": [],
+   "paper_order": "no existential constant",
+   "counterexample": "n/a",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.lq_H1",
+   "category": "no constant before data",
+   "constants": [
+    "the (H.1) constants (existential, last)"
+   ],
+   "data_after_constant": [],
+   "paper_order": "constants after the data",
+   "counterexample": "n/a",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.cs_linear_H1_H2",
+   "category": "no constant before data",
+   "constants": [
+    "the (H.1) constants (existential, last)"
+   ],
+   "data_after_constant": [],
+   "paper_order": "constants after the data",
+   "counterexample": "n/a",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.stab_exp_literal",
+   "category": "printed order",
+   "constants": [
+    "N0",
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions",
+    "second generator (Prop 2.1)"
+   ],
+   "paper_order": "Prop 2.1 (journal 2.4): N0, C after (H.1) and the given W; N, lam0, solutions, sources, xi0, second generator after",
+   "counterexample": "space, filtration, generator, W fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.stab_exp_journal_literal",
+   "category": "printed order",
+   "constants": [
+    "N0",
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions",
+    "second generator (Prop 2.1)"
+   ],
+   "paper_order": "Prop 2.1 (journal 2.4): N0, C after (H.1) and the given W; N, lam0, solutions, sources, xi0, second generator after",
+   "counterexample": "space, filtration, generator, W fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.stab_exp_single",
+   "category": "printed order",
+   "constants": [
+    "N0",
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions",
+    "second generator (Prop 2.1)"
+   ],
+   "paper_order": "Prop 2.1 (journal 2.4): N0, C after (H.1) and the given W; N, lam0, solutions, sources, xi0, second generator after",
+   "counterexample": "space, filtration, generator, W fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.stab_exp_journal_single",
+   "category": "printed order",
+   "constants": [
+    "N0",
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions",
+    "second generator (Prop 2.1)"
+   ],
+   "paper_order": "Prop 2.1 (journal 2.4): N0, C after (H.1) and the given W; N, lam0, solutions, sources, xi0, second generator after",
+   "counterexample": "space, filtration, generator, W fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp_literal",
+   "category": "printed order",
+   "constants": [
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions"
+   ],
+   "paper_order": "Cor 2.2 / Thm 2.5: N0 after (H.1) and W",
+   "counterexample": "all data fixed before N0",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp_single",
+   "category": "printed order",
+   "constants": [
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions"
+   ],
+   "paper_order": "Cor 2.2 / Thm 2.5: N0 after (H.1) and W",
+   "counterexample": "all data fixed before N0",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.wp_bwd_imp_literal",
+   "category": "printed order",
+   "constants": [
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "lam",
+    "sources",
+    "xi0",
+    "solutions"
+   ],
+   "paper_order": "Cor 2.2 / Thm 2.5: N0 after (H.1) and W",
+   "counterexample": "all data fixed before N0",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_literal",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation",
+    "solution"
+   ],
+   "paper_order": "Thm 3.2: C after (H.1) and W; N, the approximation after",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error_single",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation",
+    "solution"
+   ],
+   "paper_order": "Thm 3.2: C after (H.1) and W; N, the approximation after",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_literal",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation",
+    "solution"
+   ],
+   "paper_order": "Thm 3.2: C after (H.1) and W; N, the approximation after",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp_single",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation",
+    "solution"
+   ],
+   "paper_order": "Thm 3.2: C after (H.1) and W; N, the approximation after",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.time_error",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.a_posterior_conts",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.efficient_T",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.reliable_T",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.deep_bsde",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.rmk43_loss",
+   "category": "printed order",
+   "constants": [
+    "C",
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "approximation or trial element"
+   ],
+   "paper_order": "Section 4 (Prop 4.2, Thm 4.3, Cor 4.5, Rmk 4.6 of the journal): C after (H.1)-(H.2), the Brownian setting and the solution; N after",
+   "counterexample": "data fixed first; N depends on C",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.lq_true_error",
+   "category": "printed order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "(output_ae) the samples, a.e."
+   ],
+   "paper_order": "rate C/N^2: C before N",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.lq_true_error_output",
+   "category": "printed order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "(output_ae) the samples, a.e."
+   ],
+   "paper_order": "rate C/N^2: C before N",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.lq_true_error_output_ae",
+   "category": "printed order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "(output_ae) the samples, a.e."
+   ],
+   "paper_order": "rate C/N^2: C before N",
+   "counterexample": "data fixed first",
+   "note": ""
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.constant_dependence_literal",
+   "category": "constant before dims/space/generator as a printed dependence clause says; defeated also in sentence order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "G (norms fixed)",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "solution",
+    "N0",
+    "N"
+   ],
+   "paper_order": "Remark 3.1 (journal 3.3): C depends on T, alpha, beta, L and norms of G, not on n, m, d",
+   "counterexample": "n, m, d, space, generator fixed independently of C (taken after C in the proof but not depending on it)",
+   "note": "the sentence-order reading is the base clause itself, also refuted"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.constant_dependence_single",
+   "category": "constant before dims/space/generator as a printed dependence clause says; defeated also in sentence order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "G (norms fixed)",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "solution",
+    "N0",
+    "N"
+   ],
+   "paper_order": "Remark 3.1 (journal 3.3): C depends on T, alpha, beta, L and norms of G, not on n, m, d",
+   "counterexample": "n, m, d, space, generator fixed independently of C (taken after C in the proof but not depending on it)",
+   "note": "the sentence-order reading is the base clause itself, also refuted"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence",
+   "category": "constant before dims/space/generator as a printed dependence clause says; defeated also in sentence order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "G (norms fixed)",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "solution",
+    "N0",
+    "N"
+   ],
+   "paper_order": "Remark 3.1 (journal 3.3): C depends on T, alpha, beta, L and norms of G, not on n, m, d",
+   "counterexample": "n, m, d, space, generator fixed independently of C (taken after C in the proof but not depending on it)",
+   "note": "the sentence-order reading is the base clause itself, also refuted"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence",
+   "category": "constant before dims/space/generator as a printed dependence clause says; defeated also in sentence order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "G (norms fixed)",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "solution",
+    "N0",
+    "N"
+   ],
+   "paper_order": "Remark 3.1 (journal 3.3): C depends on T, alpha, beta, L and norms of G, not on n, m, d",
+   "counterexample": "n, m, d, space, generator fixed independently of C (taken after C in the proof but not depending on it)",
+   "note": "the sentence-order reading is the base clause itself, also refuted"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence",
+   "category": "constant before dims/space/generator as a printed dependence clause says; defeated also in sentence order",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "G (norms fixed)",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "solution",
+    "N0",
+    "N"
+   ],
+   "paper_order": "Remark 3.1 (journal 3.3): C depends on T, alpha, beta, L and norms of G, not on n, m, d",
+   "counterexample": "n, m, d, space, generator fixed independently of C (taken after C in the proof but not depending on it)",
+   "note": "the sentence-order reading is the base clause itself, also refuted"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.error_efficient_discrete_exp",
+   "category": "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "space",
+    "filtration",
+    "xi0",
+    "generator",
+    "N",
+    "W"
+   ],
+   "paper_order": "Thm 3.1: C depending only on T and L; for all N after C; the space and W are fixed globally (Notation, Section 2) before",
+   "counterexample": "N = ceil(C)+1; space FinCoinSpace N, filtration, walk and generator finPeekGenerator N all depend on C; d = 1 fixed",
+   "note": "NOT reached: the reading with the probability space (and W) fixed before C"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.nonuniform_error_efficient",
+   "category": "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "n",
+    "m",
+    "d",
+    "space",
+    "filtration",
+    "xi0",
+    "generator",
+    "N",
+    "partition",
+    "W"
+   ],
+   "paper_order": "footnote on nonuniform grids, with Thm 3.1",
+   "counterexample": "derived from error_efficient_discrete_exp",
+   "note": "NOT reached: space fixed before C"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.lemma_stab_a_priori_exp_uniform",
+   "category": "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "space",
+    "filtration",
+    "T",
+    "d",
+    "generators",
+    "xi0",
+    "alpha",
+    "N",
+    "lam",
+    "sources",
+    "W",
+    "solutions",
+    "eps1",
+    "eps2",
+    "eps3"
+   ],
+   "paper_order": "Lemma A.2: C(G, beta1, beta2, L) depends only on G, beta1, beta2, L; in the sentence N, lam0, solutions and eps come before the bound",
+   "counterexample": "space, T = 1, d = 1, generator futureCoupling fixed independently of C; the prime N = p and eps1 depend on C",
+   "note": "NOT reached: the sentence-order reading with N and eps1 before C; reached for d, T, space"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.a_prior_time_error",
+   "category": "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "d",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "Lemma A.3: C depends only on eps1, eps2 and the constants in (H.1); (H.1) lets n, m, d, T; the space is fixed in the Notation; generator and N come before in the sentence",
+   "counterexample": "d = 1 and the space fixed independently of C; a3Gen S K, a3Modulus K, N = 64^K depend on C",
+   "note": "re-ordered statements a_prior_time_error_dim and a_prior_time_error_setting (d, and the Brownian setting, before C) are refuted; NOT reached: the sentence-order reading with the generator (and N) before C"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.a_prior_time_error_literal",
+   "category": "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "d",
+    "space",
+    "filtration",
+    "W",
+    "xi0",
+    "generator",
+    "modulus",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "Lemma A.3: C depends only on eps1, eps2 and the constants in (H.1); (H.1) lets n, m, d, T; the space is fixed in the Notation; generator and N come before in the sentence",
+   "counterexample": "d = 1 and the space fixed independently of C; meanClipGen S K, N = 64^K depend on C",
+   "note": "re-ordered statements a_prior_time_error_literal_dim and a_prior_time_error_literal_setting (d, and the Brownian setting, before C) are refuted; NOT reached: the sentence-order reading with the generator (and N) before C"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.rmk43_euler",
+   "category": "constant before data as a printed dependence clause says; counterexample datum depends on the constant: sentence-order reading NOT reached",
+   "constants": [
+    "C"
+   ],
+   "data_after_constant": [
+    "N",
+    "trial element",
+    "solution of (2.1)"
+   ],
+   "paper_order": "Remark 4.3 (journal 4.6): the Euler bound from (H.1(2)) and Gronwall, N implicit",
+   "counterexample": "setting, generator, trial families fixed first; N = 64^(K+1) depends on C",
+   "note": "NOT reached: a reading with N fixed before C (printed order ambiguous)"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.stab_exp",
+   "category": "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single",
+   "constants": [
+    "N0/C"
+   ],
+   "data_after_constant": [
+    "W (grid driving martingale)",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "W is a given martingale (Section 2) before the statement",
+   "counterexample": "W = signWalk N, a family fixed independently of the constants",
+   "note": "printed order in stab_exp_literal, stab_exp_single; claim about all solutions, so the literal space suffices"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.stab_exp_journal",
+   "category": "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single",
+   "constants": [
+    "N0/C"
+   ],
+   "data_after_constant": [
+    "W (grid driving martingale)",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "W is a given martingale (Section 2) before the statement",
+   "counterexample": "W = signWalk N, a family fixed independently of the constants",
+   "note": "printed order in stab_exp_journal_literal, stab_exp_journal_single; claim about all solutions, so the literal space suffices"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.uniqueness_bwd_imp",
+   "category": "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single",
+   "constants": [
+    "N0/C"
+   ],
+   "data_after_constant": [
+    "W (grid driving martingale)",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "W is a given martingale (Section 2) before the statement",
+   "counterexample": "W = signWalk N, a family fixed independently of the constants",
+   "note": "printed order in uniqueness_bwd_imp_literal, uniqueness_bwd_imp_single; claim about all solutions, so the literal space suffices"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.estimator_equivalent_to_error",
+   "category": "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single",
+   "constants": [
+    "N0/C"
+   ],
+   "data_after_constant": [
+    "W (grid driving martingale)",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "W is a given martingale (Section 2) before the statement",
+   "counterexample": "W = signWalk N, a family fixed independently of the constants",
+   "note": "printed order in estimator_equivalent_to_error_literal, _single; claim about all solutions, so the literal space suffices"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.error_reliable_discrete_exp",
+   "category": "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single",
+   "constants": [
+    "N0/C"
+   ],
+   "data_after_constant": [
+    "W (grid driving martingale)",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "W is a given martingale (Section 2) before the statement",
+   "counterexample": "W = signWalk N, a family fixed independently of the constants",
+   "note": "printed order in error_reliable_discrete_exp_literal, _single; claim about all solutions, so the literal space suffices"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.constant_dependence",
+   "category": "grid driving martingale after constant (paper: W given first); W family fixed; printed order stated in _literal/_single",
+   "constants": [
+    "N0/C"
+   ],
+   "data_after_constant": [
+    "W (grid driving martingale)",
+    "N",
+    "solutions"
+   ],
+   "paper_order": "W is a given martingale (Section 2) before the statement",
+   "counterexample": "W = signWalk N, a family fixed independently of the constants",
+   "note": "printed order in constant_dependence_literal, _single; claim about all solutions, so the literal space suffices"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.moc_bwd_imp",
+   "category": "grid driving martingale after constant; W family fixed; needs a re-ordered statement",
+   "constants": [
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "W",
+    "lam0",
+    "sources"
+   ],
+   "paper_order": "Prop 2.4 (journal 2.7): W given before; N0 from Prop 2.1",
+   "counterexample": "W = gridW N fixed family",
+   "note": "existence claim on the grid space: no clause with W before N0"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence",
+   "category": "grid driving martingale after constant; W family fixed; needs a re-ordered statement",
+   "constants": [
+    "c0",
+    "N0"
+   ],
+   "data_after_constant": [
+    "d",
+    "space",
+    "filtration",
+    "xi0",
+    "generator",
+    "N0",
+    "N",
+    "W"
+   ],
+   "paper_order": "c0 depends only on T, L, G, alpha, beta (so after d and the space as printed); W given",
+   "counterexample": "d = 1, space, generator, N independent of c0; W = gridW N",
+   "note": "no clause with W before N0"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.wp_bwd_imp",
+   "category": "grid driving martingale after constant; W family fixed; needs a re-ordered statement",
+   "constants": [
+    "N0"
+   ],
+   "data_after_constant": [
+    "N",
+    "W"
+   ],
+   "paper_order": "Thm 2.5 (journal 2.8): W given before",
+   "counterexample": "W = gridW N",
+   "note": "grid space (correction) with W before N0 not stated; _literal uses the literal space"
+  },
+  {
+   "spec": "MVFBSDE.PaperSpec.nonuniform_error_reliable",
+   "category": "grid driving martingale after constant; W family fixed; needs a re-ordered statement",
+   "constants": [
+    "C",
+    "delta"
+   ],
+   "data_after_constant": [
+    "N",
+    "partition",
+    "W",
+    "approximation"
+   ],
+   "paper_order": "footnote: nonuniform steps",
+   "counterexample": "uniform partition, W = signWalk N",
+   "note": "W depends on the partition, which follows C; a re-ordered form needs W as a function of the partition"
+  }
+ ]
+}

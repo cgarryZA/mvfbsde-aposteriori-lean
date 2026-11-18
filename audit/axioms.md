@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `0f29d3a6000e9db506e05d63e5d58295c7713971` (with uncommitted changes to Lean inputs)
+- Commit: `04c38c3917ac77577d8976f2b6b547f0cd31ad2a`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 272 rows (94 accept, 47 refute, 131 witness), 264 distinct declarations; 264 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 276 rows (94 accept, 49 refute, 133 witness), 268 distinct declarations; 268 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -61,8 +61,10 @@ says.
 | `RSZ:cor:uniqueness_bwd_imp` | as printed, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients, read literally (one driver on [0, T]) | accept | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:uniqueness_bwd_imp` | with adapted coefficients, read literally (one driver on [0, T]) | witness | `MVFBSDE.Acceptance.uniqueness_bwd_imp_single_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:lem:linear_existence` | as printed | accept | `MVFBSDE.Acceptance.linear_existence` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:lem:linear_existence` | as printed | witness | `MVFBSDE.Acceptance.linear_existence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lem:linear_existence` | as printed | refute | `MVFBSDE.Acceptance.linear_existence_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lem:linear_existence` | as printed | witness | `MVFBSDE.Acceptance.linear_existence_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lem:linear_existence` | with the martingale conditions at the grid times | accept | `MVFBSDE.Acceptance.linear_existence` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lem:linear_existence` | with the martingale conditions at the grid times | witness | `MVFBSDE.Acceptance.linear_existence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.moc_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.moc_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -75,8 +77,10 @@ says.
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients | witness | `MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients, N_0 and C those of Proposition 2.1 | accept | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_inherited_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients, N_0 and C those of Proposition 2.1 | witness | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_inherited_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:thm:wp_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.wp_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:thm:wp_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.wp_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:wp_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:wp_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:wp_bwd_imp` | with the martingale conditions at the grid times, without adaptedness | refute | `MVFBSDE.Acceptance.wp_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:wp_bwd_imp` | with the martingale conditions at the grid times, without adaptedness | witness | `MVFBSDE.Acceptance.wp_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:wp_bwd_imp` | as printed, read literally (driver per grid on [0, T]) | refute | `MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:wp_bwd_imp` | as printed, read literally (driver per grid on [0, T]) | witness | `MVFBSDE.Acceptance.wp_bwd_imp_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:wp_bwd_imp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.wp_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -131,24 +135,24 @@ says.
 | `RSZ:rmk:constant_dependence` | with adapted coefficients | witness | `MVFBSDE.Acceptance.constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, as printed | refute | `MVFBSDE.Acceptance.time_error_constant_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, as printed | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients | accept | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Proposition 4.1, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, as printed | refute | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, as printed | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR | accept | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Theorem 4.2, with adapted coefficients, without the bound by ERR, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, as printed | refute | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, as printed | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -167,62 +171,62 @@ says.
 | `RSZ:sec4:rmkR-rate-decoupling` | as printed, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.rmkR_rate_decoupling_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | as printed | refute | `MVFBSDE.Acceptance.time_error_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | as printed | witness | `MVFBSDE.Acceptance.time_error_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:thm:time_error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:thm:time_error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:time_error` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:time_error` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.time_error_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.time_error_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.time_error_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:time_error` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.time_error_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | as printed | refute | `MVFBSDE.Acceptance.a_posterior_conts` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR | accept | `MVFBSDE.Acceptance.a_posterior_conts_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.a_posterior_conts_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.a_posterior_conts_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.a_posterior_conts_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:a_posterior_conts` | with adapted coefficients, without the bound by ERR, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | as printed | refute | `MVFBSDE.Acceptance.efficient_T_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:eq:efficient_T` | with adapted coefficients | accept | `MVFBSDE.Acceptance.efficient_T_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:eq:efficient_T` | with adapted coefficients | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:efficient_T` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.efficient_T_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:efficient_T` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.efficient_T_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.efficient_T_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.efficient_T_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:efficient_T` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.efficient_T_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | as printed | refute | `MVFBSDE.Acceptance.reliable_T` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients | accept | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:reliable_T` | with ERR_pi and adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | as printed | refute | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | as printed | witness | `MVFBSDE.Acceptance.efficient_T_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:thm42-errpi` | with adapted coefficients | accept | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:thm42-errpi` | with adapted coefficients | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:thm42-errpi` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:thm42-errpi` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.efficient_T_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | as printed | refute | `MVFBSDE.Acceptance.deep_bsde_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | as printed | witness | `MVFBSDE.Acceptance.deep_bsde_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:cor:deep_bsde` | with adapted coefficients | accept | `MVFBSDE.Acceptance.deep_bsde_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:cor:deep_bsde` | with adapted coefficients | witness | `MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:deep_bsde` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.deep_bsde_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:cor:deep_bsde` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.deep_bsde_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.deep_bsde_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.deep_bsde_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.deep_bsde_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.deep_bsde_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | as printed | refute | `MVFBSDE.Acceptance.rmk43_euler_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | as printed | witness | `MVFBSDE.Acceptance.rmk43_euler_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:rmk43-euler` | with adapted coefficients | accept | `MVFBSDE.Acceptance.rmk43_euler_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:rmk43-euler` | with adapted coefficients | witness | `MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmk43-euler` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.rmk43_euler_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmk43-euler` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.rmk43_euler_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.rmk43_euler_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-euler` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.rmk43_euler_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | as printed | refute | `MVFBSDE.Acceptance.rmk43_loss_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | as printed | witness | `MVFBSDE.Acceptance.rmk43_loss_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:rmk43-loss` | with adapted coefficients | accept | `MVFBSDE.Acceptance.rmk43_loss_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:rmk43-loss` | with adapted coefficients | witness | `MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmk43-loss` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.rmk43_loss_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmk43-loss` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.rmk43_loss_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.rmk43_loss_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.rmk43_loss_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmk43-loss` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.rmk43_loss_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -276,8 +280,8 @@ says.
 | `RSZ:lemma:stab_a_priori_exp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.lemma_stab_a_priori_exp_adapted_uniform_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | as printed | refute | `MVFBSDE.Acceptance.a_prior_time_error_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | as printed | witness | `MVFBSDE.Acceptance.a_prior_time_error_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:lemma:a_prior_time_error` | with adapted coefficients | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:lemma:a_prior_time_error` | with adapted coefficients | witness | `MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:lemma:a_prior_time_error` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | witness | `MVFBSDE.Acceptance.a_prior_time_error_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted_on` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.a_prior_time_error_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lemma:a_prior_time_error` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.a_prior_time_error_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
