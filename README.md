@@ -21,15 +21,20 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
 | formal: accepted | 18 |
-| refuted as printed; corrected statement proved | 19 |
+| formal: open as printed; corrected statement proved, review pending | 16 |
+| formal: open; some clauses proved | 3 |
+| refuted as printed; corrected statement proved | 4 |
 | a printed variant refuted; corrected statement proved | 1 |
-| refuted as printed | 2 |
+| a printed variant refuted; corrected statement proved; other clauses open | 1 |
 | formal: proved, review pending | 3 |
-| formal: open as printed; corrected statement proved, review pending | 2 |
-| formal: open; some clauses proved | 1 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
 | definition: not yet stated | 16 |
+
+"Open as printed; corrected statement proved" is how `machinechecked check` reads a claim whose
+printed list of hypotheses omits a standing assumption of the paper: the paper's claim is the
+corrected clause. "Accepted" and "reviewed" refer to reviews by AI models of the author's
+family, not to a human review.
 
 and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
 citations of the literature, 14 empirical).

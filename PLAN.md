@@ -27,21 +27,23 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 Conventions settled (issue #20): adaptedness of the coefficients is a standing assumption of
 the paper. The refutations with non-adapted coefficients (37 links in 18 claims) are kept and
 scoped `outside-standing-assumptions`; the clauses with adapted coefficients are the paper's
-claims. The counts below predate that change and are replaced after the next check.
+claims. 
 
-`machinechecked check` on `main` on 18 November: 18 claims "formal: accepted", 19 "refuted as
-printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
-2 "refuted as printed", 2 "formal: open as printed; corrected statement proved, review pending"
-(Proposition 2.4 and the mean formula of Section 5.1, whose refutations are recorded as outside the
-paper's standing assumptions, issues #16 and #19), 1 "formal: open; some clauses proved" (the rate comparison (5.5), whose
-refutations are recorded as outside the parameter rule (5.7)), 3 "formal: proved, review pending" (two of them the claims of Remark 4.1,
-accepted until their finite-horizon clauses were added without a review); every clause has a proof or a refutation under its recorded reading (the README says which
-readings; open readings outside the inventory are listed there); 39 definitions "definition: reviewed", 1 "review pending", 16
-"not yet stated"; 200 out of scope (122 of them proof steps, each read in
-`audit/reviews/proof-steps/`). 570 obligations: 501 definitions and 69 propositions without a
-current review (the clauses of the one-driver reading, of the printed nonuniform statements and
-of the finite horizon and of the readings added on 16 November account for the rise from 201). The README
-has the table.
+`machinechecked check` on `main` on 18 November: 18 claims "formal: accepted", 16 "formal: open
+as printed; corrected statement proved, review pending", 3 "formal: open; some clauses proved",
+4 "refuted as printed; corrected statement proved", 1 "a printed variant refuted; corrected
+statement proved", 1 "a printed variant refuted; corrected statement proved; other clauses
+open", 3 "formal: proved, review pending"; 39 definitions "definition: reviewed", 1 "review
+pending", 16 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
+`audit/reviews/proof-steps/`). 594 obligations: 519 definitions and 73 propositions without a
+current review, and 2 clauses without a witness. Open in the inventory: the rate comparison
+(5.5) with the parameter rule (5.7) (`lq_true_error_output_57`). The README has the table and
+the readings.
+
+Finish plan (issue #7): (1) conventions settled, and the positive proofs reviewed under them;
+(2) the remaining mathematics: (5.5) with (5.7), the composition of the finite-horizon and
+`ℳ²` transfers (`audit/reviews/accounts/Transfers.md`); (3) the correspondence reviews and the
+16 definition entries; (4) one pinned revision built and checked independently.
 
 - **Sections 2–3 and Appendix A.1** (the discrete part): every claim is stated as printed;
   every result that needs adaptedness is proved with it, each constant with the dependence the
