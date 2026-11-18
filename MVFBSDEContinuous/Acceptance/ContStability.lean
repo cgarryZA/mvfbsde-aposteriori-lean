@@ -1528,9 +1528,10 @@ theorem stability_estimates (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ} {α β
     rw [hx, hy, hz, hK₂, hK₃, eσ]
     simp only
     constructor
-    · trace_state
+    · refine le_trans ?_ k1
       linarith
-    · linarith
+    · refine le_trans k2 ?_
+      linarith
   -- the backward bound
   have hB : y 0 + ((∫ s in Set.Icc 0 T, y s) + (∫ s in Set.Icc 0 T, z s) / 2)
       ≤ Real.exp ((24 * L ^ 2 + 3 / 2 + 1) * T)
@@ -1573,8 +1574,11 @@ theorem stability_estimates (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ} {α β
         + (src.η ω - src'.η ω)‖ ^ 2 ∂P := by
       rw [hy]
       exact integral_congr_ae (hYTδ.mono fun ω hω => by simp only at hω ⊢; rw [hω])
-    have h1 := integral_sq_add3_le (((G'.comp_memLp' (hXT.sub hXT')).const_smul (1 - lam)))
-      (hΔgT.const_smul lam) hδηm
+    have h1 := integral_sq_add3_le
+      (U := fun ω => (1 - lam) • Matrix.toEuclideanLin G (X T ω - X' T ω))
+      (V := fun ω => lam • (gen.g ω (X T ω) (law P (X T)) - gen.g ω (X' T ω) (law P (X' T))))
+      (W := fun ω => src.η ω - src'.η ω)
+      (((G'.comp_memLp' (hXT.sub hXT')).const_smul (1 - lam))) (hΔgT.const_smul lam) hδηm
     have h2 : ∫ ω, ‖(1 - lam) • Matrix.toEuclideanLin G (X T ω - X' T ω)‖ ^ 2 ∂P
         ≤ cG ^ 2 * x T := by
       rw [hx]
@@ -1597,10 +1601,257 @@ theorem stability_estimates (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ} {α β
       nlinarith
     rw [e1, hcT, heη]
     have hxT0 := hx0 T
-    nlinarith [sq_nonneg cG, sq_nonneg L]
-  sorry
+    have heη0 : 0 ≤ ∫ ω, ‖src.η ω - src'.η ω‖ ^ 2 ∂P := integral_nonneg fun _ => sq_nonneg _
+    nlinarith [mul_nonneg (sq_nonneg cG) heη0, mul_nonneg (sq_nonneg L) heη0]
+  -- the monotonicity bound
+  have hstar : ∀ ε > 0, (lam * α + (1 - lam)) * gX T
+        + β₁ * ((∫ s in Set.Icc 0 T, gY s) + ∫ s in Set.Icc 0 T, gZ s)
+        + β₂ * ∫ s in Set.Icc 0 T, gX s
+      ≤ ε / 2 * (gX T + y 0 + ((∫ s in Set.Icc 0 T, gY s) + ∫ s in Set.Icc 0 T, gZ s)
+          + ∫ s in Set.Icc 0 T, gX s)
+        + (cG ^ 2 * e0 + eη + ∫ s in Set.Icc 0 T, σ s) / (2 * ε) := by
+    intro ε hε
+    have hid := LevyStochCalc.Ito.FiniteHorizon.integral_inner_map_eq_add_bracket G' hXp hYp
+      hMN hT.le le_rfl
+    have hb1 := integral_prod _ hMN.integrable_inner
+    have hb2 := integral_prod_symm _ hMN.integrable_inner
+    have hr := LevyStochCalc.Ito.FiniteHorizon.integrableOn_rate (hXp.map G') hYp hT.le le_rfl
+    have hbr := hMN.integrable_inner.integral_prod_right
+    simp only at hb1 hb2 hbr
+    have hlin : IntegrableOn (fun s => (-β₁ + ε / 2) * gY s + (-β₁ + ε / 2) * gZ s
+        + (-β₂ + ε / 2) * gX s + (2 * ε)⁻¹ * σ s) (Set.Icc 0 T) :=
+      (((igY.const_mul (-β₁ + ε / 2)).add (igZ.const_mul (-β₁ + ε / 2))).add
+        (igX.const_mul (-β₂ + ε / 2))).add (iσ.const_mul (2 * ε)⁻¹)
+    have hpm := setIntegral_mono_ae_restrict (hr.add hbr) hlin (by
+      filter_upwards [hgood] with s hs
+      obtain ⟨hs, hx1, hx2, hy1, hy2, hz1, hz2, hΔb, hΔσ, hΔf, hφs, hψs, hγs⟩ := hs
+      simp only [Pi.add_apply]
+      have hcoeff : (∫ ω, ⟪alongSol P gen.b X Y Z s ω - alongSol P gen.b X' Y' Z' s ω,
+            Gt' (Y s ω - Y' s ω)⟫ ∂P)
+          + (∫ ω, ⟪alongSol P gen.σ X Y Z s ω - alongSol P gen.σ X' Y' Z' s ω,
+            Gz' (Z s ω - Z' s ω)⟫ ∂P)
+          + (∫ ω, ⟪-(alongSol P gen.f X Y Z s ω - alongSol P gen.f X' Y' Z' s ω),
+            G' (X s ω - X' s ω)⟫ ∂P)
+          ≤ -β₁ * ((∫ ω, ‖Gt' (Y s ω - Y' s ω)‖ ^ 2 ∂P) + ∫ ω, ‖Gz' (Z s ω - Z' s ω)‖ ^ 2 ∂P)
+            - β₂ * ∫ ω, ‖G' (X s ω - X' s ω)‖ ^ 2 ∂P := by
+        have hm := hH.monotone.coeff s hs (X s) (X' s) (Y s) (Y' s) (Z s) (Z' s) hx1 hx2 hy1
+          hy2 hz1 hz2
+        refine (le_of_eq ?_).trans hm
+        congr 1
+        refine integral_congr_ae (Eventually.of_forall fun ω => ?_)
+        simp only [alongSol, tripleProcess]
+        rw [neg_sub, sub_eq_neg_add]
+        rfl
+      have key := pt_mono hlam hε G' Gt' Gm' Gz' (fun u v => inner_toEuclideanLin_left G u v)
+        (fun u v => inner_leftMul_left G u v) (hx1.sub hx2) (hy1.sub hy2) (hz1.sub hz2) hΔb hΔσ
+        hΔf hφs hψs hγs (fun ω => rfl) (fun ω => rfl) (fun ω => rfl) hcoeff
+      have eσ := hσs s hφs hψs hγs
+      simp only [Pi.sub_apply] at key
+      rw [hgX, hgY, hgZ, eσ]
+      simp only
+      have e : ((∫ ω, ‖src.φ s ω - src'.φ s ω‖ ^ 2 ∂P) + (∫ ω, ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 ∂P)
+          + ∫ ω, ‖src.γ s ω - src'.γ s ω‖ ^ 2 ∂P) / (2 * ε)
+          = (2 * ε)⁻¹ * ((∫ ω, ‖src.φ s ω - src'.φ s ω‖ ^ 2 ∂P)
+            + (∫ ω, ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 ∂P) + ∫ ω, ‖src.γ s ω - src'.γ s ω‖ ^ 2 ∂P) :=
+        div_eq_inv_mul _ _
+      rw [e] at key
+      have eG : ∀ v, G' v = Matrix.toEuclideanLin G v := fun v => rfl
+      have eGt : ∀ v, Gt' v = Matrix.toEuclideanLin G.transpose v := fun v => rfl
+      simp only [eG, eGt] at key
+      refine key.trans_eq ?_
+      ring)
+    simp only [Pi.add_apply] at hpm
+    rw [integral_add hr hbr, setIntegral_lincomb4 igY igZ igX iσ] at hpm
+    -- the terminal pairing
+    have hterm := pt_terminal hlam hε (G'.comp_memLp' (hXT.sub hXT')) hΔgT hδηm hYTδ
+      (hH.monotone.terminal (X T) (X' T) hXT hXT')
+    -- the initial pairing
+    have hinit := two_integral_inner_le (G'.comp_memLp' (hξ.2.sub hξ'.2)) hYp.initial_memLp
+      (inv_pos.2 hε)
+    simp only [inv_inv] at hinit
+    have hξG : ∫ ω, ‖G' (ξ₀ ω - ξ₀' ω)‖ ^ 2 ∂P ≤ cG ^ 2 * e0 := by
+      rw [he0]; exact integral_sq_le_of_norm_le (hξ.2.sub hξ'.2) hcG fun ω => hG _
+    have hξG' := mul_le_mul_of_nonneg_left hξG (inv_nonneg.2 hε.le)
+    have eA : gX T = ∫ ω, ‖Matrix.toEuclideanLin G (X T ω - X' T ω)‖ ^ 2 ∂P := by rw [hgX]
+    have ey0 : y 0 = ∫ ω, ‖Y 0 ω - Y' 0 ω‖ ^ 2 ∂P := by rw [hy]
+    have e1 : (cG ^ 2 * e0 + eη + ∫ s in Set.Icc 0 T, σ s) / (2 * ε)
+        = ε⁻¹ * (cG ^ 2 * e0) / 2 + ε⁻¹ * eη / 2 + (2 * ε)⁻¹ * ∫ s in Set.Icc 0 T, σ s := by
+      field_simp
+    rw [e1, eA, ey0, heη]
+    have eG : ∀ v, G' v = Matrix.toEuclideanLin G v := fun v => rfl
+    have eGt : ∀ v, Gt' v = Matrix.toEuclideanLin G.transpose v := fun v => rfl
+    simp only [eG, eGt, Pi.sub_apply, Function.comp_apply] at hterm hinit hpm hid hξG' hb1 hb2
+    linarith [hb1, hb2]
+  -- the bounds through `G`
+  have h7a : gX T ≤ cG ^ 2 * x T := by
+    rw [hgX, hx]; exact integral_sq_le_of_norm_le (hXT.sub hXT') hcG fun ω => hG _
+  have h7b : (∫ s in Set.Icc 0 T, gX s) ≤ cG ^ 2 * ∫ s in Set.Icc 0 T, x s := by
+    refine setIntegral_le_const_mul igX ix ?_
+    filter_upwards [hgood] with s hs
+    rw [hgX, hx]
+    exact integral_sq_le_of_norm_le (hs.2.1.sub hs.2.2.1) hcG fun ω => hG _
+  have h7c : (∫ s in Set.Icc 0 T, gY s) ≤ cGt ^ 2 * ∫ s in Set.Icc 0 T, y s := by
+    refine setIntegral_le_const_mul igY iy ?_
+    filter_upwards [hgood] with s hs
+    rw [hgY, hy]
+    exact integral_sq_le_of_norm_le (hs.2.2.2.1.sub hs.2.2.2.2.1) hcGt fun ω => hGt _
+  have h7d : (∫ s in Set.Icc 0 T, gZ s) ≤ cGz ^ 2 * ∫ s in Set.Icc 0 T, z s := by
+    refine setIntegral_le_const_mul igZ iz ?_
+    filter_upwards [hgood] with s hs
+    rw [hgZ, hz]
+    exact integral_sq_le_of_norm_le (hs.2.2.2.2.2.1.sub hs.2.2.2.2.2.2.1) hcGz fun ω => hGz _
+  -- the bounds from below
+  have h8a : ∀ κ : ℝ, (∀ v : Vec m, ‖v‖ ^ 2 ≤ κ * ‖Matrix.toEuclideanLin G.transpose v‖ ^ 2) →
+      ∫ s in Set.Icc 0 T, y s ≤ κ * ∫ s in Set.Icc 0 T, gY s := by
+    intro κ hκ
+    refine setIntegral_le_const_mul iy igY ?_
+    filter_upwards [hgood] with s hs
+    rw [hgY, hy]
+    exact integral_sq_le_of_sq_le (Gt'.comp_memLp' (hs.2.2.2.1.sub hs.2.2.2.2.1)) fun ω => hκ _
+  have h8b : ∀ κ : ℝ, (∀ w : Mat m d, ‖w‖ ^ 2 ≤ κ * ‖Mat.leftMulL G.transpose w‖ ^ 2) →
+      ∫ s in Set.Icc 0 T, z s ≤ κ * ∫ s in Set.Icc 0 T, gZ s := by
+    intro κ hκ
+    refine setIntegral_le_const_mul iz igZ ?_
+    filter_upwards [hgood] with s hs
+    rw [hgZ, hz]
+    exact integral_sq_le_of_sq_le (Gz'.comp_memLp' (hs.2.2.2.2.2.1.sub hs.2.2.2.2.2.2.1))
+      fun ω => hκ _
+  have h8c : ∀ κ : ℝ, (∀ v : Vec n, ‖v‖ ^ 2 ≤ κ * ‖Matrix.toEuclideanLin G v‖ ^ 2) →
+      x T ≤ κ * gX T ∧ ∫ s in Set.Icc 0 T, x s ≤ κ * ∫ s in Set.Icc 0 T, gX s := by
+    intro κ hκ
+    refine ⟨?_, setIntegral_le_const_mul ix igX ?_⟩
+    · rw [hgX, hx]
+      exact integral_sq_le_of_sq_le (G'.comp_memLp' (hXT.sub hXT')) fun ω => hκ _
+    · filter_upwards [hgood] with s hs
+      rw [hgX, hx]
+      exact integral_sq_le_of_sq_le (G'.comp_memLp' (hs.2.1.sub hs.2.2.1)) fun ω => hκ _
+  -- the integrals in the order of the statement
+  have h9a : (∫ s in Set.Icc 0 T, z s)
+      = ∫ ω, ∫ s in Set.Icc 0 T, ‖Z s ω - Z' s ω‖ ^ 2 ∂volume ∂P := by
+    rw [hz]
+    exact (integral_integral_swap (f := fun ω s => ‖Z s ω - Z' s ω‖ ^ 2)
+      ((memLp_two_iff_integrable_sq_norm hδZp.1).1 hδZp)).symm
+  have h9b : (∫ s in Set.Icc 0 T, σ s) = ∫ ω, ∫ s in Set.Icc 0 T, (‖src.φ s ω - src'.φ s ω‖ ^ 2
+      + ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 + ‖src.γ s ω - src'.γ s ω‖ ^ 2) ∂volume ∂P := by
+    rw [hσ]
+    exact (integral_integral_swap (f := fun ω s => ‖src.φ s ω - src'.φ s ω‖ ^ 2
+      + ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 + ‖src.γ s ω - src'.γ s ω‖ ^ 2) iσp).symm
+  exact ⟨hF, hFI, hB, hB2, hTm, hstar, h7a, h7b, h7c, h7d, h8a, h8b, h8c, h9a, h9b⟩
 
 end Estimates
+
+section Main
+
+/-- **The final combination.** From the forward bound at `t`, the backward bound at `t` and
+`U + ∫ x + y_0 ≤ C D`, the three quantities of the estimate are bounded by a multiple of `D`. -/
+lemma final_bound {eF K₁ K₃ C e0 π eη xt yt Iy Iz Ix y0 : ℝ} (heF : 0 ≤ eF) (hK₁ : 0 ≤ K₁)
+    (hK₃ : 0 ≤ K₃) (hC : 0 ≤ C) (he0 : 0 ≤ e0) (hπ : 0 ≤ π) (heη : 0 ≤ eη) (hIy : 0 ≤ Iy)
+    (hIx : 0 ≤ Ix) (hy0 : 0 ≤ y0)
+    (hF : xt ≤ eF * (e0 + K₁ * (Iy + Iz) + 3 * π))
+    (hB : yt ≤ y0 + K₃ * (Ix + Iy + Iz) + 3 * π)
+    (halg : Iy + Iz + Ix + y0 ≤ C * (e0 + π + eη)) :
+    xt + yt + Iz ≤ (eF * (4 + K₁ * C) + C * (2 + K₃) + 3) * (e0 + π + eη) := by
+  obtain ⟨D, hD⟩ : ∃ D : ℝ, D = e0 + π + eη := ⟨_, rfl⟩
+  rw [← hD] at halg ⊢
+  have hD0 : 0 ≤ D := by rw [hD]; positivity
+  have hU : Iy + Iz ≤ C * D := by linarith
+  have h1 : e0 + K₁ * (Iy + Iz) + 3 * π ≤ (4 + K₁ * C) * D := by
+    have := mul_le_mul_of_nonneg_left hU hK₁
+    have e : (4 + K₁ * C) * D = 4 * D + K₁ * (C * D) := by ring
+    rw [e]
+    have : e0 + 3 * π ≤ 4 * D := by rw [hD]; linarith
+    linarith
+  have h2 : Ix + Iy + Iz ≤ C * D := by linarith
+  have h3 := mul_le_mul_of_nonneg_left h2 hK₃
+  have h4 := mul_le_mul_of_nonneg_left h1 heF
+  have h5 : π ≤ D := by rw [hD]; linarith
+  have e : (eF * (4 + K₁ * C) + C * (2 + K₃) + 3) * D
+      = eF * ((4 + K₁ * C) * D) + 2 * (C * D) + K₃ * (C * D) + 3 * D := by ring
+  rw [e]
+  have h6 : 0 ≤ C * D := mul_nonneg hC hD0
+  linarith
+
+open LevyStochCalc.Ito.FiniteHorizon in
+set_option maxHeartbeats 4000000 in
+/-- **The stability estimate of the interpolated family in continuous time** (the analogue for
+(1.1) of Proposition 2.1 of arXiv v3, Proposition 2.4 of the journal version), in both cases of
+(H.1)(1). -/
+theorem cont_stability : PaperSpec.cont_stability := by
+  intro n m d hn hm hd T hT G α β₁ β₂ L
+  set G' : Vec n →L[ℝ] Vec m := LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin G)
+    with hG'
+  set Gt' : Vec m →L[ℝ] Vec n := LinearMap.toContinuousLinearMap
+    (Matrix.toEuclideanLin G.transpose) with hGt'
+  set Gz' : Mat m d →L[ℝ] Mat n d := Mat.leftMulL G.transpose with hGz'
+  obtain ⟨cG, hcG⟩ : ∃ c : ℝ, c = ‖G'‖ := ⟨_, rfl⟩
+  obtain ⟨cGt, hcGt⟩ : ∃ c : ℝ, c = ‖Gt'‖ := ⟨_, rfl⟩
+  obtain ⟨cGz, hcGz⟩ : ∃ c : ℝ, c = ‖Gz'‖ := ⟨_, rfl⟩
+  have hcG0 : 0 ≤ cG := hcG ▸ norm_nonneg _
+  have hcGt0 : 0 ≤ cGt := hcGt ▸ norm_nonneg _
+  have hcGz0 : 0 ≤ cGz := hcGz ▸ norm_nonneg _
+  have hGb : ∀ v, ‖Matrix.toEuclideanLin G v‖ ≤ cG * ‖v‖ := fun v => hcG ▸ G'.le_opNorm v
+  have hGtb : ∀ v, ‖Matrix.toEuclideanLin G.transpose v‖ ≤ cGt * ‖v‖ := fun v =>
+    hcGt ▸ Gt'.le_opNorm v
+  have hGzb : ∀ w : Mat m d, ‖Mat.leftMulL G.transpose w‖ ≤ cGz * ‖w‖ := fun w =>
+    hcGz ▸ Gz'.le_opNorm w
+  obtain ⟨K₁, hK₁⟩ : ∃ K : ℝ, K = 24 * L ^ 2 + 3 * ((β₁ * cGt) ^ 2 + (β₁ * cGz) ^ 2) + 1 :=
+    ⟨_, rfl⟩
+  obtain ⟨K₂, hK₂⟩ : ∃ K : ℝ, K = 1 + 3 * (β₂ * cG) ^ 2 := ⟨_, rfl⟩
+  obtain ⟨K₃, hK₃⟩ : ∃ K : ℝ, K = 1 + 12 * L ^ 2 + 3 * (β₂ * cG) ^ 2 := ⟨_, rfl⟩
+  obtain ⟨cT, hcT⟩ : ∃ c : ℝ, c = 3 * (cG ^ 2 + 4 * L ^ 2 + 1) := ⟨_, rfl⟩
+  have hK₁0 : 0 ≤ K₁ := by rw [hK₁]; positivity
+  have hK₂0 : 0 ≤ K₂ := by rw [hK₂]; positivity
+  have hK₃0 : 0 ≤ K₃ := by rw [hK₃]; positivity
+  have hcT0 : 0 ≤ cT := by rw [hcT]; positivity
+  have heF0 : 0 ≤ Real.exp (K₁ * T) := (Real.exp_pos _).le
+  have heB0 : 0 ≤ Real.exp ((24 * L ^ 2 + 3 / 2 + 1) * T) := (Real.exp_pos _).le
+  -- the common estimates for one space, two solutions and a time
+  have hest : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : Bridges.BrownianSettingOn P T d) (ξ₀ ξ₀' : Ω → Vec n) (gen : Generator Ω n m d),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → MemL2At P (S.filtration 0) ξ₀' →
+      gen.IsAdapted S.filtration T → gen.SigmaMeasurableW2 T → gen.DriftMeasurableW2 T →
+      gen.DriverMeasurableW2 T →
+      InM2 P S.filtration T (fun t ω => gen.b ω t 0 (Measure.dirac 0)) →
+      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ (src src' : ContSources Ω n m d),
+      src.Admissible P S.filtration T → src'.Admissible P S.filtration T →
+      ∀ (X X' : ℝ → Ω → Vec n) (Y Y' : ℝ → Ω → Vec m) (Z Z' : ℝ → Ω → Mat m d),
+      PaperSolutionLambda S G β₁ β₂ lam ξ₀ gen src X Y Z →
+      PaperSolutionLambda S G β₁ β₂ lam ξ₀' gen src' X' Y' Z' →
+      ∀ C : ℝ, 0 ≤ C →
+      (∫ s in Set.Icc 0 T, ∫ ω, ‖Y s ω - Y' s ω‖ ^ 2 ∂P)
+          + (∫ s in Set.Icc 0 T, ∫ ω, ‖Z s ω - Z' s ω‖ ^ 2 ∂P)
+          + (∫ s in Set.Icc 0 T, ∫ ω, ‖X s ω - X' s ω‖ ^ 2 ∂P)
+          + ∫ ω, ‖Y 0 ω - Y' 0 ω‖ ^ 2 ∂P
+        ≤ C * (∫ ω, ‖ξ₀ ω - ξ₀' ω‖ ^ 2 ∂P
+          + (∫ s in Set.Icc 0 T, ∫ ω, (‖src.φ s ω - src'.φ s ω‖ ^ 2
+            + ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 + ‖src.γ s ω - src'.γ s ω‖ ^ 2) ∂P)
+          + ∫ ω, ‖src.η ω - src'.η ω‖ ^ 2 ∂P) →
+      ∀ t ∈ Set.Icc 0 T,
+        ∫ ω, ‖X t ω - X' t ω‖ ^ 2 ∂P + ∫ ω, ‖Y t ω - Y' t ω‖ ^ 2 ∂P
+          + ∫ ω, ∫ s in Set.Icc 0 T, ‖Z s ω - Z' s ω‖ ^ 2 ∂volume ∂P
+        ≤ (Real.exp (K₁ * T) * (4 + K₁ * C) + C * (2 + K₃) + 3)
+          * (∫ ω, ‖ξ₀ ω - ξ₀' ω‖ ^ 2 ∂P
+          + ∫ ω, ∫ s in Set.Icc 0 T, (‖src.φ s ω - src'.φ s ω‖ ^ 2
+            + ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 + ‖src.γ s ω - src'.γ s ω‖ ^ 2) ∂volume ∂P
+          + ∫ ω, ‖src.η ω - src'.η ω‖ ^ 2 ∂P) := by
+    intro Ω _ P _ S ξ₀ ξ₀' gen hH hξ' hAd hσm hbm hfm hb0 lam hlam src src' hsrc hsrc' X X' Y Y'
+      Z Z' h h' C hC halg t ht
+    obtain ⟨c1, -, -, c4, -, -, -, -, -, -, -, -, -, c9a, c9b⟩ := stability_estimates hT hcG0
+      hcGt0 hcGz0 hGb hGtb hGzb hH hξ' hAd hσm hbm hfm hb0 hlam hsrc hsrc' h h' rfl rfl rfl rfl
+      rfl rfl rfl rfl rfl hK₁ hK₂ hK₃ hcT
+    rw [← c9a, ← c9b]
+    rw [← c9b] at halg
+    have hσ0 : 0 ≤ ∫ s in Set.Icc 0 T, ∫ ω, (‖src.φ s ω - src'.φ s ω‖ ^ 2
+        + ‖src.ψ s ω - src'.ψ s ω‖ ^ 2 + ‖src.γ s ω - src'.γ s ω‖ ^ 2) ∂P :=
+      setIntegral_nonneg measurableSet_Icc fun _ _ => integral_nonneg fun _ => by positivity
+    exact final_bound heF0 hK₁0 hK₃0 hC (integral_nonneg fun _ => sq_nonneg _) hσ0
+      (integral_nonneg fun _ => sq_nonneg _)
+      (setIntegral_nonneg measurableSet_Icc fun _ _ => integral_nonneg fun _ => sq_nonneg _)
+      (setIntegral_nonneg measurableSet_Icc fun _ _ => integral_nonneg fun _ => sq_nonneg _)
+      (integral_nonneg fun _ => sq_nonneg _) (c1 t ht) (c4 t ht) halg
+  sorry
+
+end Main
 
 end Acceptance
 
