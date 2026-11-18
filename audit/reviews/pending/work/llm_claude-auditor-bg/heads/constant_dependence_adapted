@@ -1,0 +1,19 @@
+# Comparison: Remark 3.1 with adapted coefficients
+
+Lean: for T > 0 and reals alpha, beta_1, beta_2, L, kappa, kappa_1, kappa_2 there is C > 0
+such that for all positive dimensions, all G with spectral norm kappa, with
+|(G^T G)^{-1} G^T| = kappa_1 when n <= m and |(G G^T)^{-1} G| = kappa_2 when m <= n, and all
+data satisfying (H.1) with G, alpha, beta_1, beta_2, L and adaptedness, there is N_0 with
+error <= C E_pi for every N >= max(1, N_0), W, approximation and solution.
+Matches my reading: C is a function of exactly the listed quantities, uniform in the
+dimensions, xi_0, the space, the filtration, the integrability data, N and the
+approximation; each G-norm enters only in the case the remark names ("if m >= n" written
+n <= m; "if n >= m" written m <= n; both when m = n). N_0 may depend on everything: the
+remark speaks only of C (the weakest reading, which I locked).
+Totalised inverse: Matrix inverse is 0 at singular matrices; the norm conditions are
+required only when n <= m (G^T G invertible by rank G = n) or m <= n (G G^T invertible by
+rank G = m); rank = min(m,n) is in AssumptionH1, so the totalisation never acts.
+specNorm is the operator norm R^l -> R^k with Euclidean norms: the spectral norm.
+The last sentence of the remark (Prop. 4.1, Thm 4.2, Cor. 4.3) is not stated here.
+Verdict: faithful to the correction. Coverage partial (the last sentence is not covered),
+basis direct.

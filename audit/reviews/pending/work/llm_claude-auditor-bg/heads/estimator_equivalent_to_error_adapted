@@ -1,0 +1,9 @@
+# Comparison: "the estimator is equivalent to the squared L^2 error" with adapted coefficients
+
+Hypotheses: AssumptionH1 + adaptedness (correction), as needed for reliability.
+Conclusion: exists C > 0 and N_0 such that for N >= N_0, every W, approximation and
+solution, E_pi / C <= error and error <= C E_pi. One constant for both sides (equivalent to
+two constants). This is my locked reading: the two-sided equivalence that the sentence
+draws from Theorems 3.1 and 3.2, with the threshold of reliability. The "squared L^2
+error" is errorSq, the S_N norm squared of the difference.
+Verdict: faithful to the correction. Coverage full, basis direct.

@@ -1,0 +1,10 @@
+# Comparison: the auxiliary processes lie in S_N, adapted coefficients
+
+Tuple.auxiliary: Zbar = Zh, Mbar = Mh, Xbar_0 = Xh_0, Ybar_0 = Yh_0, and by induction
+Xbar_{i+1} = Xbar_i + b(t_i, Th_i, law Th_i) tau_N + sigma(t_i, Th_i, law Th_i) dW_i,
+Ybar_{i+1} = Ybar_i - f(...) tau_N + Zh_i dW_i + dMh_i: exactly (3.3).
+Hypotheses: AssumptionH1 (the text says "Suppose that (H.1) holds") + adaptedness
+(correction), N >= 1, a driving martingale W, an approximation in S_N.
+Conclusion: InSN of the auxiliary tuple, i.e. the membership "(Xbar, ..., Mbar) in S_N"
+that the passage asserts; the M-conditions are inherited from Mh.
+Verdict: faithful to the correction. Coverage full, basis direct.

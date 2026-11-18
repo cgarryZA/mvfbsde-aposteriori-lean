@@ -1,0 +1,12 @@
+# Comparison: Theorem 3.2 with adapted coefficients
+
+Hypotheses: AssumptionH1 (all of (H.1), see below) and adaptedness (the correction).
+Quantifiers: for the data (dimensions, T, space, filtration, xi_0, generator, G, alpha,
+beta_1, beta_2, L) there exist C > 0 and N_0 such that for every N >= max(1, N_0), every
+driving W on pi_N, every approximation in S_N and every solution: error <= C * E_pi.
+C and N_0 may depend on all the data (Theorem 3.2 prints no dependence; Remark 3.1 is a
+separate unit) and are uniform in N, W and the approximation: matches "there exists C ...
+for all sufficiently large N and every 4-tuple". "the solution" is read as every solution,
+which asserts no existence (Theorem 2.6 provides it for N large).
+Not vacuous: the hypotheses are met, for instance, by linear monotone generators.
+Verdict: faithful to the correction. Coverage full, basis direct.

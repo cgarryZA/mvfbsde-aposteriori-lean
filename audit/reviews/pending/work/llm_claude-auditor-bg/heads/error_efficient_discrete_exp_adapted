@@ -1,0 +1,17 @@
+# Comparison: Theorem 3.1 with adapted coefficients
+
+Hypotheses: Lipschitz (H.1(2)) with constant L, measurability (the preamble of (H.1)),
+adaptedness (the declared correction), T > 0, positive dimensions, a driving martingale W
+for the grid, an approximation in S_N, a solution. No monotonicity or integrability: as
+printed. xi_0 is not assumed in L^2(F_0); it is a.e. equal to X^pi_0, which is, so nothing
+is lost.
+Constant: exists C > 0 after T and L only, before the dimensions, the probability space,
+the filtration, xi_0, the generator, N, W, the approximation and the solution: exactly
+"depending only on T and L", in its strong (dimension-uniform) reading.
+N: every N >= 1, no threshold: as printed.
+Conclusion: E_pi / C <= error, the printed inequality. (No integrability at zero is assumed,
+but the estimator's residuals equal the differences A_i, B_i a.s. when u solves the scheme,
+so no infinite value is forced by the formalisation.)
+Correction: adaptedness is the only addition I find relative to the printed statement; it
+is the owner's standing assumption, used by the printed proof.
+Verdict: faithful to the correction. Coverage full, basis direct.

@@ -1,0 +1,127 @@
+NOTE: This shows the Lean of def:MVFBSDE.Generator.IsAdapted as well, whose reading you have not locked. Lock those readings first if you will review them: a reading locked after seeing their Lean is not blind, and promotion refuses it unless the maintainer accepts it.
+
+MVFBSDE.AssumptionH1  (inductive; unit def:MVFBSDE.AssumptionH1): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.AssumptionH1.mk  (ctor; unit def:MVFBSDE.AssumptionH1.mk): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.CoeffIntegrability  (inductive; unit def:MVFBSDE.CoeffIntegrability): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.CoeffIntegrability.mk  (ctor; unit def:MVFBSDE.CoeffIntegrability.mk): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.Generator  (inductive; unit def:MVFBSDE.Generator): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.IsAdapted  (inductive; unit def:MVFBSDE.Generator.IsAdapted): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.IsAdapted.mk  (ctor; unit def:MVFBSDE.Generator.IsAdapted.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.IsMeasurable  (inductive; unit def:MVFBSDE.Generator.IsMeasurable): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.IsMeasurable.mk  (ctor; unit def:MVFBSDE.Generator.IsMeasurable.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.b  (def; unit def:MVFBSDE.Generator.b): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.f  (def; unit def:MVFBSDE.Generator.f): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.g  (def; unit def:MVFBSDE.Generator.g): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.mk  (ctor; unit def:MVFBSDE.Generator.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Generator.σ  (def; unit def:MVFBSDE.Generator.σ): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.GridAdaptedL2  (def; unit def:MVFBSDE.GridAdaptedL2): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.InSN  (inductive; unit def:MVFBSDE.InSN): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.InSN.mk  (ctor; unit def:MVFBSDE.InSN.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.IntegrabilityH1  (inductive; unit def:MVFBSDE.IntegrabilityH1): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.IntegrabilityH1.mk  (ctor; unit def:MVFBSDE.IntegrabilityH1.mk): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.IsDrivingMartingale  (inductive; unit def:MVFBSDE.IsDrivingMartingale): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.IsDrivingMartingale.mk  (ctor; unit def:MVFBSDE.IsDrivingMartingale.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.IsGridMartingale  (inductive; unit def:MVFBSDE.IsGridMartingale): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.IsGridMartingale.mk  (ctor; unit def:MVFBSDE.IsGridMartingale.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.IsLipschitzW2  (def; unit def:MVFBSDE.IsLipschitzW2): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.IsSolution  (def; unit def:MVFBSDE.IsSolution): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.LipschitzH1  (inductive; unit def:MVFBSDE.LipschitzH1): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.LipschitzH1.mk  (ctor; unit def:MVFBSDE.LipschitzH1.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Mat  (def; unit def:MVFBSDE.Mat): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Mat.identity  (def; unit def:MVFBSDE.Mat.identity): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Mat.leftMul  (def; unit def:MVFBSDE.Mat.leftMul): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.Mat.mulVec  (def; unit def:MVFBSDE.Mat.mulVec): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Mat.ofMatrix  (def; unit def:MVFBSDE.Mat.ofMatrix): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Mat.outer  (def; unit def:MVFBSDE.Mat.outer): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Mat.toMatrix  (def; unit def:MVFBSDE.Mat.toMatrix): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.MemL2At  (def; unit def:MVFBSDE.MemL2At): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.MonotonicityConstants  (inductive; unit def:MVFBSDE.MonotonicityConstants): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.MonotonicityConstants.mk  (ctor; unit def:MVFBSDE.MonotonicityConstants.mk): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.MonotonicityH1  (inductive; unit def:MVFBSDE.MonotonicityH1): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.MonotonicityH1.mk  (ctor; unit def:MVFBSDE.MonotonicityH1.mk): shown to you with spec:MVFBSDE.PaperSpec.estimator_equivalent_to_error_adapted, unchanged since
+
+MVFBSDE.P2  (def; unit def:MVFBSDE.P2): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.SolvesScheme  (inductive; unit def:MVFBSDE.SolvesScheme): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.SolvesScheme.mk  (ctor; unit def:MVFBSDE.SolvesScheme.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.StronglyOrthogonal  (def; unit def:MVFBSDE.StronglyOrthogonal): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Triple  (def; unit def:MVFBSDE.Triple): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Triple.mk  (def; unit def:MVFBSDE.Triple.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple  (inductive; unit def:MVFBSDE.Tuple): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple.M  (def; unit def:MVFBSDE.Tuple.M): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple.X  (def; unit def:MVFBSDE.Tuple.X): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple.Y  (def; unit def:MVFBSDE.Tuple.Y): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple.Z  (def; unit def:MVFBSDE.Tuple.Z): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple.mk  (ctor; unit def:MVFBSDE.Tuple.mk): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Tuple.Θ  (def; unit def:MVFBSDE.Tuple.Θ): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.Vec  (def; unit def:MVFBSDE.Vec): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.couplings  (def; unit def:MVFBSDE.couplings): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.errorSq  (def; unit def:MVFBSDE.errorSq): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.estimator  (def; unit def:MVFBSDE.estimator): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.gridTime  (def; unit def:MVFBSDE.gridTime): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.increment  (def; unit def:MVFBSDE.increment): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.law  (def; unit def:MVFBSDE.law): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.meanSq  (def; unit def:MVFBSDE.meanSq): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.stepSize  (def; unit def:MVFBSDE.stepSize): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+MVFBSDE.wasserstein2  (def; unit def:MVFBSDE.wasserstein2): shown to you with spec:MVFBSDE.PaperSpec.error_efficient_discrete_exp_adapted, unchanged since
+
+62 definition(s) folded: each was shown to you unchanged with another unit. `review show spec:MVFBSDE.PaperSpec.error_reliable_discrete_exp_adapted --definitions` lists them in full. Folding is a display only: it records no definition as read, reviewed or accepted.

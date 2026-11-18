@@ -1,0 +1,14 @@
+# Comparison: footnote, efficiency on a nonuniform partition, as printed (no adaptedness)
+
+Same proposition as the adapted unit without Generator.IsAdapted: hypotheses measurability
+(preamble of (H.1)) and Lipschitz (H.1(2)), the hypotheses Theorem 3.1 prints; C depends
+only on T and L, uniform in N and the partition, as Theorem 3.1 prints ("depending only on
+T and L", "for all N", and "for any time grid" in the sentence before it).
+As a target of refutation: the proposition does not assert existence of a solution (every
+solution is quantified), does not demand more of C than the printed dependence on T and L,
+and the partitions include the uniform ones, so it is the printed claim transported to
+nonuniform partitions. A weaker reading in which C may depend on N, the dimensions or the
+partition would not be "similar" to Theorem 3.1, which prints the dependence; I do not
+consider it a reasonable reading. I judge the proposition the printed claim in its
+weakest reasonable reading.
+Verdict: faithful. Coverage partial (one of the results the footnote covers), basis direct.

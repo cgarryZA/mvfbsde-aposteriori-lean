@@ -1,0 +1,13 @@
+# Comparison: footnote, reliability on a nonuniform partition, adapted coefficients
+
+Objects as in the nonuniform efficiency unit. Hypotheses: AssumptionH1 + adaptedness
+(correction). Conclusion: exist C > 0 and delta > 0 (depending on the data) such that for
+every N >= 1 and every partition with all steps <= delta, every W, approximation and
+solution, error <= C E_pi.
+This is reading (a) of my locked reading: the threshold "N sufficiently large" becomes
+"mesh sufficiently small", which is how the paper's own proof uses it (Prop. 2.2 needs
+tau_N small), with C uniform over the partitions. I locked (a) as a fair reading; the
+quasi-uniform reading (b) would be weaker and a proposition in form (a) implies it, so the
+Lean is, if anything, the stronger form of the footnote's claim.
+Verdict: faithful to the correction. Coverage partial (one of the results the footnote
+covers), basis direct.

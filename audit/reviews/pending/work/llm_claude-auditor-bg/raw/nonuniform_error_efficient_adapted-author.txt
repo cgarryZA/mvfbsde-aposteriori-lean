@@ -1,0 +1,8 @@
+note: reviewing this project's build (.machinechecked/, release r-33ee58207426), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:intro:footnote-nonuniform
+clause 2 of RSZ:intro:footnote-nonuniform, “Theorem 3.1 on a partition, with adapted coefficients”: proved
+  corrects clause 1, “Theorem 3.1 on a partition, as printed”
+  proof: MVFBSDE.Acceptance.nonuniform_error_efficient_adapted
+  witness: MVFBSDE.Acceptance.nonuniform_error_efficient_adapted_hypotheses

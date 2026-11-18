@@ -1,0 +1,15 @@
+# Comparison: footnote, reliability on a nonuniform partition, as printed (no adaptedness)
+
+Same as the adapted unit without Generator.IsAdapted: hypotheses exactly (H.1)
+(measurability, monotonicity, Lipschitz, integrability). C and delta may depend on all
+the data (weakest: Theorem 3.2 prints no dependence); every solution is quantified (no
+existence asserted, so data without a solution make the claim vacuously true there, as in
+the printed reading).
+Partition class: mesh <= delta. A reader could also read "similar results" as needing a
+bounded mesh ratio (my reading (b)), which would be weaker; but the footnote names no such
+condition, and the paper's own threshold is a smallness condition on the step only, so (a)
+is the reading of the printed words and I do not count (b) as a separate reasonable
+reading of them. Caveat for the maintainer: a refutation of this proposition also
+refutes reading (b) if its counterexample lives on uniform (or quasi-uniform) partitions;
+I check that at step 3.
+Verdict: faithful. Coverage partial (one of the results the footnote covers), basis direct.

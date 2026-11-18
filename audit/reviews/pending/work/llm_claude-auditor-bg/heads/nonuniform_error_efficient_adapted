@@ -1,0 +1,13 @@
+# Comparison: footnote, efficiency on a nonuniform partition, adapted coefficients
+
+Partition: 0 = t_0 < ... < t_N = T, steps Delta_i; W with E_i[dW dW^*] = Delta_i I_d;
+S on the partition, scheme, estimator and error with Delta_i in place of tau_N (all
+checked: estimatorOn, errorSqOn, SolvesSchemeOn, InSNOn, IsDrivingMartingaleOn), time
+arguments t_j of the partition.
+Constant: C after T and L only, uniform in dimensions, data, N, every partition, W,
+approximation and solution: the analogue of Theorem 3.1 "for any time grid", which the
+sentence before Theorem 3.1 supports. Hypotheses: measurability, Lipschitz, adaptedness
+(correction). Matches my locked reading.
+The footnote also claims analogues of the other results; this unit states one.
+Verdict: faithful to the correction. Coverage partial (one of the results the footnote
+covers), basis direct.

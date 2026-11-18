@@ -1,0 +1,8 @@
+note: reviewing this project's build (.machinechecked/, release r-33ee58207426), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:thm:error_reliable_discrete_exp
+clause 6 of RSZ:thm:error_reliable_discrete_exp, “with adapted coefficients”: proved
+  corrects clause 1, “as printed”
+  proof: MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted
+  witness: MVFBSDE.Acceptance.error_reliable_discrete_exp_adapted_hypotheses
