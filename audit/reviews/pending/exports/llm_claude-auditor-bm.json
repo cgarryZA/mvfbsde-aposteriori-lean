@@ -1,0 +1,123 @@
+{
+  "schema": "prooflens/review-reports@1",
+  "project": "mvfbsde-aposteriori-lean",
+  "release": "r-11dc76d68d91",
+  "exported_at": "2026-11-18T14:33:28Z",
+  "workspace": {
+    "id": "ws-6ddfef5ca545",
+    "mode": "independent"
+  },
+  "reports": [
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSolutionAE",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSolutionAE",
+        "lean": [
+          "MVFBSDE.PaperSolutionAE",
+          "MVFBSDE.PaperSolutionAE.mk"
+        ],
+        "claims": [
+          "RSZ:cor:deep_bsde",
+          "RSZ:eq:efficient_T",
+          "RSZ:eq:reliable_T",
+          "RSZ:lemma:a_prior_time_error",
+          "RSZ:rmk:constant_dependence",
+          "RSZ:sec4:rmk43-loss",
+          "RSZ:sec4:rmkR-rate-decoupling",
+          "RSZ:sec4:rmkR-vanishing",
+          "RSZ:sec4:thm42-errpi",
+          "RSZ:thm:a_posterior_conts",
+          "RSZ:thm:time_error"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-11dc76d68d91",
+        "project_commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ae9614d85f3203050000000000000000",
+        "fingerprint": "pl-fp-v1:47e2a15b4b9ae95dff951c9e5ad3ef2fffcf349f6ef125281ca237947ac444a4",
+        "fingerprints": {
+          "MVFBSDE.PaperSolutionAE": "pl-fp-v1:47e2a15b4b9ae95dff951c9e5ad3ef2fffcf349f6ef125281ca237947ac444a4",
+          "MVFBSDE.PaperSolutionAE.mk": "pl-fp-v1:eb6f3ba04009c9b195f64d0f352f6870a00e524519bb5d5a6d60b06373d8d449"
+        },
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bm",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bm",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: the paper's solution of the continuous MV-FBSDE (eq. fbsde_conts_intro), Section 4\n\nThis is my interpretation of the printed text (arXiv v3; line numbers of the LaTeX).\n\n## What the paper prints\n- Equation (1.1) (fbsde_conts_intro, l.354): \"for all t in [0,T]\",\n  X_t = xi_0 + int_0^t b(s,X_s,Y_s,Z_s,P_{(X_s,Y_s,Z_s)}) ds + int_0^t sigma(...) dW_s,\n  Y_t = g(X_T,P_{X_T}) + int_t^T f(s,...,P_{(X_s,Y_s,Z_s)}) ds - int_t^T Z_s dW_s.\n  By the standing convention (l.742) equalities hold P-almost surely; read literally:\n  for every t in [0,T], P-a.s. (not \"a.e. t\").\n- Section 4 setting (l.2366-2407): W a d-dim Brownian motion, F the augmented filtration of W\n  and an independent F_0; generator (b,sigma,f,g) satisfies (H.1). Then (1.1) \"admits a unique\n  triple (X,Y,Z) in M^2(0,T; R^n x R^m x R^{m x d})\". The later statements (Prop 4.1, Thm 4.2,\n  Cor 4.3, Lemma A.3) say \"Let (X,Y,Z) in M^2 be the solution to (1.1)\".\n- M^2(0,T;R^n) (l.806): \"the space of all F-adapted R^n-valued square integrable process\".\n  The sense of \"square integrable\" is NOT printed. Readings: (a) E int_0^T |X_t|^2 dt < inf\n  (the convention of the cited Bensoussan et al. and Peng-Wu; usual with progressive\n  measurability); (b) sup_t E|X_t|^2 < inf / E|X_t|^2 < inf for each t; (c) E sup_t |X_t|^2.\n  The paper uses M^2 also for the discrete solutions and the piecewise-constant martingale W,\n  so it is a generic name. Adapted vs progressively measurable: only \"adapted\" printed.\n- Coefficients (H.1, l.921-928): b, sigma, f are measurable maps on\n  Omega x [0,T] x R^n x R^m x R^{mxd} x P_2(R^{n+m+md}); g on Omega x R^n x P_2(R^n). They are\n  defined only on P_2 laws. Adaptedness of the coefficients: project convention, standing.\n  (H.1)(3): b(.,.,0,delta_0) etc in M^2, g(.,0,delta_0) in L^2(F_T); xi_0 in L^2(F_0).\n\n## What a solution must be (my reading)\nA triple (X,Y,Z) of processes on [0,T] with values R^n, R^m, R^{mxd}, F-adapted, each in M^2\n(square integrable in an unprinted sense), such that for every t in [0,T], P-a.s., both\nequations of (1.1) hold, where:\n- the laws P_{(X_s,Y_s,Z_s)} must lie in P_2 for the coefficients to be evaluated (at least\n  for a.e. s, since only ds-integrals of them occur); P_{X_T} must lie in P_2(R^n);\n- int ... ds is a pathwise Lebesgue integral (needs a.s. integrability of the integrand on\n  [0,T]); int ... dW is the Ito integral of a progressively measurable (or adapted measurable)\n  integrand that is a.s. square integrable in time (or in L^2(dt x dP));\n- the paper states none of these integrability/measurability side conditions; they are what\n  is needed for (1.1) to make sense, and for a triple in M^2 under (H.1) they follow from\n  Lipschitz + linear growth IF M^2 is read as E int |.|^2 dt < inf and the laws are in P_2.\n- The proofs use: X and Y at every time t (R_pi takes max over t of E|X_t-X_i|^2,\n  E|Y_t-Y_i|^2: needs second moments of X_t, Y_t at every t); laws P_{Theta_t} at grid times\n  and Ito isometry on subintervals; Z only through dt-integrals (Zbar_i, R_pi).\n- Edge: Z_t at a single time is not determined by (1.1) (Z only in dt x dP sense), yet the\n  law P_{(X_t,Y_t,Z_t)} at a fixed t appears in the coefficient; for the ds-integral only a.e.\n  s matters. At times where the law has no second moment the coefficient is undefined in the\n  paper; the paper is silent.\n- Uniqueness (\"the solution\") is a separate claim of the paper (l.2407), not part of the notion.\n- (H.2) is not part of the notion of a solution.\n## Ambiguities to check in the Lean\n1. Every t (paper) vs a.e. t.  2. Sense of square integrability. 3. Adapted vs progressive.\n4. How undefined coefficient values (law not in P_2) are handled. 5. Extra integrability\nconditions asked at every time vs a.e.\n",
+        "locked_at": "2026-11-18T14:31:04Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: def:MVFBSDE.PaperSolutionAE against eq. (1.1) and the Section 4 setting\n\n## What matches\n- Components and spaces: X, Y, Z with values in R^n, R^m, R^{m x d}, each in InM2: F_t-measurable at\n  every t in [0,T] (the paper's \"F-adapted\"), jointly measurable on Omega x [0,T], and\n  E int_0^T |U_s|^2 ds < inf. This is reading (a) of the unprinted \"square integrable\" (that of\n  Bensoussan et al., which the paper extends). Readings (b)/(c) (second moments at every t or of\n  the sup) are stronger only for X, Y, and for a triple satisfying the equations under (H.1) they\n  follow from the equations (X_t = xi_0 + int b + Ito integral, each in L^2). No reading of the\n  paper can ask more of Z than the dt x dP sense, since Z is only determined in that sense.\n- Adapted vs progressive: the paper prints \"adapted\"; Lean asks adapted + jointly measurable,\n  which is the standard class on which the L^2 Ito integral is built (such processes have\n  progressive modifications and are L^2 limits of adapted step processes).\n- Equations: for every t in [0,T], P-a.s. (the paper's \"for all t\" with its standing a.s.\n  convention). Not \"a.e. t\", not \"a.s. for all t\"; the latter is not what the convention gives,\n  and for continuous versions they coincide. The forward drift integral over [0,t], the backward\n  driver over [t,T], the stochastic integral int_t^T Z dW as J_T - J_t, terminal term\n  g(X_T, P_{X_T}). At t = T the backward equation gives Y_T = g(X_T, P_{X_T}).\n- Ito integral: IsItoIntegralAt is the L^2(Omega) limit of elementary integrals of F-adapted step\n  integrands converging in L^2(Omega x [0,t]); for Z in M^2 and for sigma (a.e. equal to D in\n  M^2) such sequences exist (classical approximation for measurable adapted processes), so J is\n  determined up to null sets and the condition is not vacuous. The matrix version is the sum of\n  the scalar integrals row by row, which is int sigma dW for d-dimensional W.\n- Setting: d independent Brownian motions on [0,T], F_0 independent of the paths, F the\n  null-set augmentation of F_0 v sigma(W_s, s <= t). Matches l.2366-2370 (\"augmented\n  filtration generated by W and an independent F_0\"); right continuity is automatic here.\n- The name \"AE\" refers only to sigma_mem being asked up to a dt x dP-null set, not to the times at\n  which the equations hold.\n\n## Conditions the paper does not print\n- sigma_mem (evaluated diffusion dt x dP-a.e. equal to an M^2 process), b_integrable,\n  f_integrable (a.s. Lebesgue integrable on [0,T] in s). Each is needed for (1.1) to make sense:\n  the ds-integrals must exist for every t, and the dW-integral is the L^2 one the paper uses (its\n  proofs apply the Ito isometry, l.5515ff). All three are asked only up to null sets of times\n  (and of omega), so they are insensitive to the Lebesgue-null set of times where E|Theta_s|^2 =\n  inf and the coefficient is evaluated at a law outside P_2, where Lean's Generator is total and\n  unconstrained. Under (H.1) with adapted coefficients (the project convention), every triple in\n  M^2 meets them: on times where the law is in P_2, Lipschitz + (H.1)(3) give\n  E int |b|^2, |sigma|^2, |f|^2 < inf, and setting the coefficient to 0 on the measurable null\n  set of bad times gives an M^2 representative D. So a solution in the paper's sense satisfies\n  the definition, and a triple satisfying it is a solution in the paper's sense.\n- What happens at times where the law has no second moment: those times form a Lebesgue-null\n  set for any M^2 triple (Tonelli); every place the coefficients b, sigma, f enter (ds-integrals,\n  the Ito integral via its dt x dP class, sigma_mem, the integrability fields) ignores null sets\n  of times, so the arbitrary values there have no effect. The one evaluation at a single time is\n  g at P_{X_T}: the definition does not ask E|X_T|^2 < inf, but under (H.1) it follows from the\n  forward equation at t = T (xi_0 in L^2, linear growth of b, L^2 Ito integral), so the totalised\n  value of g outside P_2 is never used for a solution under (H.1). Without (H.1) the definition\n  would accept g evaluated at a non-P_2 law, where the paper's g is undefined; the paper never\n  speaks of solutions without (H.1).\n- The PaperSolution variant (sigma_eval itself in M^2, adapted at every t) could reject a version\n  of a paper solution at those null times; this definition removes that defect.\n- xi_0 in L^2(F_0) and uniqueness are not part of the notion: (H.1) and l.2407 supply them.\n\n## Verdict\nfaithful with representation choices; coverage full. The choices are listed in the detail file.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T14:32:51Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "Representation choices, each harmless:\n1. M^2 read as adapted at every t + jointly measurable + E int_0^T |U|^2 dt < inf: the paper does not\n   print the sense; this is the sense of the source it extends, the only one possible for Z, and the\n   stronger senses for X, Y follow from the equations under (H.1).\n2. The integrability/measurability side conditions sigma_mem, b_integrable, f_integrable, which the\n   paper leaves implicit: necessary for (1.1) to make sense with the L^2 Ito integral the paper uses,\n   asked only up to null sets of times, and met by every M^2 triple under (H.1).\n3. Totalised coefficients (Generator defined on all measures): values at laws outside P_2 occur only on\n   a Lebesgue-null set of times, where nothing in the definition looks, and at P_{X_T}, which lies in\n   P_2 for every solution under (H.1).\n4. The Ito integral as the L^2 limit of elementary integrals of adapted step integrands, componentwise\n   for matrix integrands; determined up to null sets for M^2 integrands.\n5. The filtration as the null-set augmentation of F_0 v sigma(W_s : s <= t); right continuity holds\n   automatically for this filtration.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T14:32:51Z",
+        "disagreements": "none. There is no author account for this unit; the Lean docstring's explanation (sigma_mem asked\nonly up to a dt x dP-null set because the law leaves P_2 on a null set of times where Z_t has\nno second moment) agrees with my comparison, and so does row 11 of audit/READINGS.md. One point\nthe docstring does not make: the single-time evaluation g(X_T, P_{X_T}) is not protected by an\na.e. reading, but P_{X_T} lies in P_2 for every solution under (H.1), so it is harmless."
+      },
+      "submitted_at": "2026-11-18T14:33:28Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSolutionAE: faithful with representation choices (RSZ:cor:deep_bsde, RSZ:eq:efficient_T, RSZ:eq:reliable_T, RSZ:lemma:a_prior_time_error, RSZ:rmk:constant_dependence, RSZ:sec4:rmk43-loss, RSZ:sec4:rmkR-rate-decoupling, RSZ:sec4:rmkR-vanishing, RSZ:sec4:thm42-errpi, RSZ:thm:a_posterior_conts, RSZ:thm:time_error)",
+        "body": "Review unit `def:MVFBSDE.PaperSolutionAE`, verdict **faithful with representation choices**.\n\nRepresentation choices, each harmless:\n1. M^2 read as adapted at every t + jointly measurable + E int_0^T |U|^2 dt < inf: the paper does not\n   print the sense; this is the sense of the source it extends, the only one possible for Z, and the\n   stronger senses for X, Y follow from the equations under (H.1).\n2. The integrability/measurability side conditions sigma_mem, b_integrable, f_integrable, which the\n   paper leaves implicit: necessary for (1.1) to make sense with the L^2 Ito integral the paper uses,\n   asked only up to null sets of times, and met by every M^2 triple under (H.1).\n3. Totalised coefficients (Generator defined on all measures): values at laws outside P_2 occur only on\n   a Lebesgue-null set of times, where nothing in the definition looks, and at P_{X_T}, which lies in\n   P_2 for every solution under (H.1).\n4. The Ito integral as the L^2 limit of elementary integrals of adapted step integrands, componentwise\n   for matrix integrands; determined up to null sets for M^2 integrands.\n5. The filtration as the null-set augmentation of F_0 v sigma(W_s : s <= t); right continuity holds\n   automatically for this filtration."
+      },
+      "shown_definitions": {
+        "MVFBSDE.Bridges.BrownianSettingOn": "pl-fp-v1:07b55bf8a734bd7d57e964bcf374f66676bdb1f07ed63b8d7dfee2ff44c6c57c",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.InM2": "pl-fp-v1:3200ac10339a526e45e5aa7b3bf0a7a9d591d052218488829f052b9146ba8cfb",
+        "MVFBSDE.Bridges.BrownianSettingOn.filtration": "pl-fp-v1:8ee9141372d67bfd512b9d14c2728962a232dbf450d5b69dc8b295e3147e1ebf",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.tripleProcess": "pl-fp-v1:32dae9c392dbd7b36acab3a9072c5a552a973d2c4a9815b10e1516d8246eedd7",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.IsMatItoIntegralAt": "pl-fp-v1:d7d79d0899d8b2a94e646852f647bcd25146dbbc9304163ab585d578ebb7648a",
+        "MVFBSDE.Bridges.BrownianSettingOn.W": "pl-fp-v1:69ea0252f07bb206f76ffc881bf5106a782429fbf093390469dec1854aa1e7c5",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.PaperSolutionAE": "pl-fp-v1:47e2a15b4b9ae95dff951c9e5ad3ef2fffcf349f6ef125281ca237947ac444a4",
+        "MVFBSDE.Bridges.BrownianSettingOn.mk": "pl-fp-v1:4e1eafe7a2c356a54dacbae22f7b00ef584013a5ed3575e97e3822d7929ae8c6",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.InM2.mk": "pl-fp-v1:ff5630fe33a10e86ede2bcd98123472bf7d177a58f4e85500445e170ce3a91a5",
+        "MVFBSDE.Bridges.BrownianSettingOn.rawFiltration": "pl-fp-v1:73473a588ab692fa838c58c10d8e691b944c40f4ee1d1aa4b2351f55d9bd9508",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.IsItoIntegralAt": "pl-fp-v1:132be56aaad6d290aae979d290c3fba74c7b75987f3cc4a504ec616195ff2d77",
+        "MVFBSDE.extendByZero": "pl-fp-v1:b7fca09a6623cb14c387f2555732ba53f1d4f5cdbb619e3b431efb703f461451",
+        "MVFBSDE.Bridges.BrownianMotionOn": "pl-fp-v1:048eb93d841ccf23661089f027c1b0660eda5043c41bcf4e8cdc944170a7a600",
+        "MVFBSDE.Bridges.BrownianSettingOn.initial": "pl-fp-v1:36ab5da171afc2352a2f4d8f1a3442180628719e229d6dd93d00b341b71a2782",
+        "MVFBSDE.Bridges.BrownianSettingOn.pathSigma": "pl-fp-v1:2a5f67dd6e4f521ee71e0f229dcfbe8394dfb01cb156879f3bcde28142185446",
+        "MVFBSDE.elemIntegral": "pl-fp-v1:3c5579c0c1d65efbc21bd94b26840d475ce956dd5086ab5e90adfb572367e74b",
+        "MVFBSDE.Bridges.BrownianMotionOn.mk": "pl-fp-v1:2b73d2da109e1e392fe66e9c8a589a2f6dabc16a593c6f7b33c24322cfe66094"
+      }
+    }
+  ]
+}
