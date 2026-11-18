@@ -39,11 +39,14 @@ records. "Refuted as printed" means refuted under that reading, and the readings
 groups (the inventory lists beside each refutation what it does not cover, and `machinechecked
 check` prints it):
 
-- *One omission, many statements.* (H.1) does not say that the coefficients are adapted. Most
-  refutations use jointly measurable coefficients that are not adapted. They show that the
-  printed list of hypotheses is not sufficient; read with adaptedness as a convention, each of
-  these statements is the clause "with adapted coefficients", which is proved. These are not
-  independent failures of the estimates.
+- *One omission, many statements.* (H.1) does not say that the coefficients are adapted.
+  Adaptedness is taken as a standing assumption of the paper (issue #20), so the paper's claim
+  is the clause "with adapted coefficients", which is proved. The refutations with jointly
+  measurable coefficients that are not adapted are kept and recorded as outside the paper's
+  assumptions: they show that the printed list of hypotheses is not sufficient, and are not
+  failures of the estimates. `machinechecked check` reads these claims "open as printed;
+  corrected statement proved", since it does not identify the corrected clause with the printed
+  one.
 - *Formulas that fail as printed with adapted coefficients too.* The bound of the estimator by
   `ERR` in Theorem 4.2, for arbitrary admissible approximations: an endpoint term, with
   deterministic adapted coefficients; the other inequalities are proved. The counterexample is an

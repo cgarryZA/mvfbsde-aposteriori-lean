@@ -20,6 +20,13 @@ what may be done with the paper, and **`PLAN.md` is the plan of record: read it 
 - **Never change a statement to fit a proof.** A Lean statement of a claim says what the paper
   prints. A printed claim that is false is refuted beside a corrected statement. When in doubt,
   under-claim, and say so.
+- **Adaptedness of the coefficients is a standing assumption of the paper** (owner's decision,
+  issue #20). (H.1) does not print it, so each affected claim keeps a clause without it and a
+  clause with `Generator.IsAdapted`; the second is the paper's claim. A counterexample with
+  coefficients that are not adapted shows that the printed list of hypotheses is not
+  sufficient: its clause carries `refute_scope: "outside-standing-assumptions"` in
+  `audit/claims.json` and is never reported as a refutation of the paper. The same field marks
+  any other refutation whose counterexample lies outside what the paper assumes at that place.
 - **Kernel-checked is not reviewed.** `#print axioms` over `propext`, `Classical.choice` and
   `Quot.sound` certifies the logical trust base, not that a statement says what the paper says.
   Never call a statement verified on the strength of its proof alone. A link in MachineChecked

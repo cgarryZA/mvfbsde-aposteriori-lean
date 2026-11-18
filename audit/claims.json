@@ -1155,7 +1155,18 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
       "nonuniform analogues of results other than Theorem 3.1"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "Theorem 3.1 on a partition, with adapted coefficients",
@@ -1172,7 +1183,18 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
       "nonuniform analogues of results other than Theorem 3.2"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "Theorem 3.2 on a partition, with adapted coefficients",
@@ -2343,7 +2365,18 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed (drift term as in the proof), read literally (driver per grid on [0, T])",
@@ -2352,7 +2385,18 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -2368,7 +2412,18 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "journal printing of the drift term, read literally (driver per grid on [0, T])",
@@ -2377,7 +2432,18 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed (drift term as in the proof), read literally (one driver on [0, T])",
@@ -2386,7 +2452,18 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_single_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "journal printing of the drift term, read literally (one driver on [0, T])",
@@ -2395,7 +2472,18 @@
      "witness": "MVFBSDE.Acceptance.stab_exp_journal_single_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     }
    ]
   },
@@ -2469,7 +2557,18 @@
      "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
@@ -2478,7 +2577,18 @@
      "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -2501,7 +2611,18 @@
      "witness": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -2652,10 +2773,15 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
+      "the coefficients are adapted to the filtration",
       "N_0 is the number of Proposition 2.1 for the same data",
       "the solution space of Definition 2.1 with martingales on [0, T]"
      ],
      "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      },
       {
        "assumption": "N_0 is the number of Proposition 2.1 for the same data",
        "state": "not-addressed"
@@ -2664,7 +2790,8 @@
        "assumption": "the solution space of Definition 2.1 with martingales on [0, T]",
        "state": "not-addressed"
       }
-     ]
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -2692,10 +2819,15 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
+      "the coefficients are adapted to the filtration",
       "N_0 is the number of Proposition 2.1 for the same data",
       "the solution space of Definition 2.1 with martingales on [0, T]"
      ],
      "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      },
       {
        "assumption": "N_0 is the number of Proposition 2.1 for the same data",
        "state": "not-addressed"
@@ -2704,7 +2836,8 @@
        "assumption": "the solution space of Definition 2.1 with martingales on [0, T]",
        "state": "not-addressed"
       }
-     ]
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "dependence of the constants, with adapted coefficients",
@@ -3017,7 +3150,18 @@
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
@@ -3026,7 +3170,18 @@
      "witness": "MVFBSDE.Acceptance.wp_bwd_imp_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -3359,7 +3514,18 @@
      "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
@@ -3368,7 +3534,18 @@
      "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -3384,7 +3561,18 @@
      "witness": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -3450,7 +3638,18 @@
      "witness": "MVFBSDE.Acceptance.error_efficient_discrete_exp_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -4112,7 +4311,18 @@
      "witness": "MVFBSDE.Acceptance.auxiliary_inSN_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -4215,7 +4425,18 @@
      "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
@@ -4224,7 +4445,18 @@
      "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -4240,7 +4472,18 @@
      "witness": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -4278,7 +4521,18 @@
      "witness": "MVFBSDE.Acceptance.constant_dependence_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "as printed, read literally (driver per grid on [0, T])",
@@ -4287,7 +4541,18 @@
      "witness": "MVFBSDE.Acceptance.constant_dependence_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (driver per grid on [0, T])",
@@ -4303,7 +4568,18 @@
      "witness": "MVFBSDE.Acceptance.constant_dependence_single_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (one driver on [0, T])",
@@ -4326,7 +4602,18 @@
      "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "Proposition 4.1, with adapted coefficients",
@@ -4374,7 +4661,18 @@
      "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "Corollary 4.3, with adapted coefficients",
@@ -5285,7 +5583,18 @@
      "witness": "MVFBSDE.Acceptance.time_error_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -5364,7 +5673,18 @@
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -5470,7 +5790,18 @@
      "witness": "MVFBSDE.Acceptance.efficient_T_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -6147,7 +6478,18 @@
      "witness": "MVFBSDE.Acceptance.deep_bsde_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -6284,7 +6626,18 @@
      "witness": "MVFBSDE.Acceptance.rmk43_euler_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -6364,7 +6717,18 @@
      "witness": "MVFBSDE.Acceptance.rmk43_loss_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -8391,7 +8755,18 @@
      "witness": "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -11432,7 +11807,18 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
       "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients",
@@ -11448,7 +11834,18 @@
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved"
-     ]
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "the coefficients are adapted to the filtration"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "the coefficients are adapted to the filtration",
+       "state": "not-addressed"
+      }
+     ],
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
      "name": "with adapted coefficients, read literally (scheme solution on [0, T])",

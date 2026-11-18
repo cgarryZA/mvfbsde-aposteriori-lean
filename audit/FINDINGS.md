@@ -23,7 +23,11 @@ recorded with the proofs (`audit/notes/*-proof.md`), not here.
 ## False as printed, with a counterexample
 
 1. **The written assumptions omit a condition that the proofs explicitly use; adding it repairs
-   the results.** (H.1) asks the coefficients to be measurable (lines 919–1011) and adapted only
+   the results.** *Attribution (owner's decision of 16 November 2026, issue #20):* adaptedness
+   of the coefficients is taken as a standing assumption of the paper. The counterexamples
+   below are kept as theorems about the printed list of hypotheses, and are recorded in the
+   inventory as outside the paper's assumptions (`refute_scope`), not as refutations of the
+   paper's claims; the paper's claims are the clauses with adapted coefficients. (H.1) asks the coefficients to be measurable (lines 919–1011) and adapted only
    at `(0, δ₀)`; the proofs use adaptedness at every argument: the proof of Theorem 3.1 cites
    it (line 1785), the continuation map of Proposition 2.4 needs it to be well defined, and so
    does the scheme itself. Without it:

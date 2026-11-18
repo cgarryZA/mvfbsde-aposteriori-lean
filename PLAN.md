@@ -24,6 +24,11 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 
 ## Current state (18 November 2026)
 
+Conventions settled (issue #20): adaptedness of the coefficients is a standing assumption of
+the paper. The refutations with non-adapted coefficients (37 links in 18 claims) are kept and
+scoped `outside-standing-assumptions`; the clauses with adapted coefficients are the paper's
+claims. The counts below predate that change and are replaced after the next check.
+
 `machinechecked check` on `main` on 18 November: 18 claims "formal: accepted", 19 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
 2 "refuted as printed", 2 "formal: open as printed; corrected statement proved, review pending"
