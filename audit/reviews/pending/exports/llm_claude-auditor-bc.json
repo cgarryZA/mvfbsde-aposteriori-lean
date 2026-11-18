@@ -1,0 +1,791 @@
+{
+  "schema": "prooflens/review-reports@1",
+  "project": "mvfbsde-aposteriori-lean",
+  "release": "r-8dd26927eb13",
+  "exported_at": "2026-11-18T13:30:26Z",
+  "workspace": {
+    "id": "ws-15042061da3b",
+    "mode": "independent"
+  },
+  "reports": [
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.lqEtaBarDen",
+        "kind": "def",
+        "name": "MVFBSDE.lqEtaBarDen",
+        "lean": [
+          "MVFBSDE.lqEtaBarDen"
+        ],
+        "claims": [
+          "RSZ:sec5.1:mean-Y"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "fa593cbdf081d06199aa8f78264caac8",
+        "fingerprint": "pl-fp-v1:2db35e52ed31b353f3f00f01601e071895dd914acce5d87e2562905b2af93791",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: denominator of eta-bar (Section 5.1, line 3323-3334) — my interpretation\n\nThe passage gives E[Y_t] = x0 * etabar_t * exp(-(1/c_a) int_0^t etabar_u du) for t in [0,T], with\netabar_t = numerator / denominator. The unit (by its name) is the denominator:\n\n  den(t) = (delta^- e^{(delta^+ - delta^-)(T-t)} - delta^+) - c_g B (e^{(delta^+ - delta^-)(T-t)} - 1),\n\nwhere B = 1/c_a, C = \"C_x\", delta^{+-} = -D +- sqrt(D^2 + B C), D = -hbar/(2 c_a).\n\nParameters: c_a, c_x, hbar, c_g, T (and t). Domain: t in [0,T] (a formula in t; it makes sense\nfor every real t). Conventions and edge cases:\n- \"C_x\" is not defined anywhere in the paper (grep: only this occurrence); the model's constant\n  is c_x. I read C = c_x (my interpretation; supported by the mean ODE: with E[Y] = etabar E[X],\n  etabar' = B etabar^2 + 2 D etabar - c_x, whose Riccati solution has exactly this form with\n  C = c_x). A Lean definition with C = c_x is the paper's intended object; any other C is not.\n- sqrt(D^2 + B C): with c_a, c_x > 0 the radicand is positive, so the real square root is the\n  paper's; delta^+ - delta^- = 2 sqrt(D^2 + BC) > 0.\n- The denominator must be nonzero for etabar to be defined; the paper does not say so; the\n  definition of the denominator itself needs no condition.\n- Order of terms: exactly (delta^- E - delta^+) - c_g B (E - 1) with E = exp((delta^+ - delta^-)(T-t)).\n  At t = T: den = delta^- - delta^+ < 0.\nSigns to check: D is negative (D = -hbar/(2 c_a)); delta^+ = -D + sqrt, delta^- = -D - sqrt.\n",
+        "locked_at": "2026-11-18T13:26:59Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Comparison (def:MVFBSDE.lqEtaBarDen against RSZ:sec5.1:mean-Y, line 3323).\nLean: lqEtaBarDen cα cx h cg T t = δm*E - δp - cg*B*(E-1), with B = 1/cα, C = cx, D = -h/(2cα),\nδp = -D + √(D²+BC), δm = -D - √(D²+BC), E = exp((δp-δm)(T-t)).\nPaper: (δ⁻ e^{(δ⁺-δ⁻)(T-t)} - δ⁺) - c_g B (e^{(δ⁺-δ⁻)(T-t)} - 1), B = 1/c_α, C = \"C_x\", same δ±, D.\nMatches term by term: parenthesisation, signs, exponent (δ⁺-δ⁻)(T-t), the factor c_g B.\nOnly point: the paper prints C = C_x, a symbol defined nowhere; Lean takes C = cx (the model's c_x).\nThat is the reading the mean ODE supports (my reading notes the Riccati equation etabar' =\nB etabar² + 2D etabar - c_x). With c_α, c_x > 0 the radicand is positive, so Real.sqrt is the\npaper's square root; 1/cα is Lean's total division only at cα = 0, excluded by the paper (c_α > 0).\nThe definition admits every real t; the paper uses t in [0,T]; harmless.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. C := cx for the printed \"C = C_x\": C_x is undefined in the paper (one occurrence, line 3333);\n   c_x is the only constant it can denote, and the Riccati equation of the mean confirms it. The\n   journal prints the same. Harmless: it is the paper's intended object; flagged as an\n   interpretation of a typo.\n2. Domain: Lean takes every real t and every real parameter; at cα = 0 Lean's 1/0 = 0. The paper\n   has c_α > 0 and t in [0,T], where the Lean value is the paper's.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:08Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.lqEtaBarDen: faithful with representation choices (RSZ:sec5.1:mean-Y)",
+        "body": "Review unit `def:MVFBSDE.lqEtaBarDen`, verdict **faithful with representation choices**.\n\n1. C := cx for the printed \"C = C_x\": C_x is undefined in the paper (one occurrence, line 3333);\n   c_x is the only constant it can denote, and the Riccati equation of the mean confirms it. The\n   journal prints the same. Harmless: it is the paper's intended object; flagged as an\n   interpretation of a typo.\n2. Domain: Lean takes every real t and every real parameter; at cα = 0 Lean's 1/0 = 0. The paper\n   has c_α > 0 and t in [0,T], where the Lean value is the paper's."
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.sampleLaw",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.sampleLaw",
+        "lean": [
+          "MVFBSDE.PaperSpec.sampleLaw"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ea97ae22bfcec5eaecc564983a9b605a",
+        "fingerprint": "pl-fp-v1:850ebb29db44e63d7e114ce141bccf4e46e1ae46700f2aaf2a93c7a473938e4a",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the law of the regression samples (lines 3415-3420) — my interpretation\nFor each p in {1..P} (the text introduces the samples inside the p-th Picard iteration) and each\ni in {0..N-1}, (Delta W_i^lambda)_{lambda=1}^Lambda is \"a family of independent copies of the\nBrownian increment Delta W_i\": each Delta W_i^lambda ~ N(0, tau_N) = N(0, T/N), mutually\nindependent in lambda. Across i: for each lambda, X^{p-1,lambda} is a simulated path of (5.4)\ndriven by (Delta W_i^lambda)_i, which is a simulation of Brownian increments only if they are\nindependent across i too; the paper does not say so in words — my interpretation: i.i.d. N(0,tau_N)\nover (i, lambda). Across p: OPEN. The family has no p index, which suggests one sample set reused\nin every iteration; the sentence placing it inside the p-th iteration admits fresh samples per p.\nBoth readings are admissible; the paper's text does not decide.\nIndependence from the evaluation Brownian motion W driving X^P in (5.3): not stated; the weights are\ncalled \"deterministic\", i.e. the numerical solution is treated as given (conditionally fixed) when\nits error is evaluated. Independence across refinement levels (j,l) or across experiments: the paper\nsays nothing; each (j,l) is a separate run. Any joint law across levels is the formalisation's choice\nand is harmless only if the claims using it depend on each level's marginal law alone.\nA law with variance other than tau_N (e.g. 1, or T) or with the increments of a fixed-N grid used for\nother N would not be the paper's.\n",
+        "locked_at": "2026-11-18T13:26:58Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: sampleLaw T N Λ Pc = product over Fin Pc × Fin N × Fin Λ of gaussianReal 0 (T/N): i.i.d.\ncentred Gaussians with variance T/N = τ_N, indexed by Picard iteration p, time step i, sample λ.\nPaper: for each i, (ΔW_i^λ)_{λ=1}^Λ independent copies of ΔW_i ~ N(0, τ_N), introduced inside the\np-th Picard iteration.\nMatches: the variance τ_N (not 1, not T), centred, independence across λ, and across i (my reading:\nneeded for the simulated paths (5.4) to be Euler paths of a Brownian motion; the paper implies it).\nChoice: one independent family for each Picard iteration (fresh samples per p). The paper's text\nadmits that reading and the reuse reading (one family for all p; the notation carries no p);\nthis law fixes the fresh one. IsOutput57 takes the samples as an arbitrary function of p, so the\nreuse reading is expressible there; only this law excludes it.\nIndependence from the evaluation Brownian motion: the law lives on its own space, so the weights\nare fixed when the error is evaluated, as \"a given numerical solution\" says. N = 0 gives variance\n0 over an empty index set: irrelevant. (T/N).toNNReal: T/N > 0 for T > 0.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. Fresh, independent samples in each Picard iteration (index Fin Pc). The paper does not decide\n   between fresh and reused samples (lines 3415-3420: family introduced inside the p-th iteration,\n   but without a p index). The law states one admissible reading; coverage partial because the\n   reuse reading (dW p the same for every p) is not this measure. Harmless for claims that hold for\n   each sample realisation; for claims stated almost surely or in expectation over the samples it\n   picks one of the two printed readings.\n2. Independence across i: implicit in the paper (the paths are Brownian Euler paths).\n3. Variance as (T/N).toNNReal: equals τ_N whenever T > 0.\n"
+      },
+      "correspondence": {
+        "coverage": "partial",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:09Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.sampleLaw: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.sampleLaw`, verdict **faithful with representation choices**.\n\n1. Fresh, independent samples in each Picard iteration (index Fin Pc). The paper does not decide\n   between fresh and reused samples (lines 3415-3420: family introduced inside the p-th iteration,\n   but without a p index). The law states one admissible reading; coverage partial because the\n   reuse reading (dW p the same for every p) is not this measure. Harmless for claims that hold for\n   each sample realisation; for claims stated almost surely or in expectation over the samples it\n   picks one of the two printed readings.\n2. Independence across i: implicit in the paper (the paths are Brownian Euler paths).\n3. Variance as (T/N).toNNReal: equals τ_N whenever T > 0."
+      },
+      "shown_definitions": {
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.samples57",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.samples57",
+        "lean": [
+          "MVFBSDE.PaperSpec.samples57"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "15f6d83de91222ac83a9f7dc658a57c9",
+        "fingerprint": "pl-fp-v1:c29d1765f0bb56a2cfa62c95d1af70863efdeff69a73649be815db0ff871cf7a",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the sample family under the (5.7) choices — my interpretation\n(By its name, the samples (Delta W_i^lambda) indexed for the parameters of (5.7).) For given j (and\nl), N = N(j), Lambda = Lambda(j,l) from (5.7): i in {0..N-1}, lambda in {1..Lambda}, (and possibly p\nin {1..P}, see the sampleLaw reading: reuse vs fresh is open), each Delta W_i^lambda ~ N(0, T/N(j)),\nall independent. Index ranges must match exactly: Lambda samples (not Lambda+1, not 10^4), N\nincrements. The variance uses the N of the same j. j in {2..9}, l in {3,4,5} (extension beyond is\nthe formalisation's choice). Joint law across j: not in the paper.\n",
+        "locked_at": "2026-11-18T13:26:58Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: samples57 T l Pc = infinitePi over j : ℕ of sampleLaw T (rule57N j) (rule57Λ l j) Pc: for each\nrefinement index j an independent family with N = N(j) time steps, Λ = Λ(l,j) samples, variance\nT/N(j), Pc iterations; levels independent of each other; l fixed.\nPaper: each (j,l) is a separate run with its own samples from (5.7); nothing is said of a joint law\nacross j. Matches per level (index ranges Fin N(j), Fin Λ(l,j); variance from the same j's N).\nChoices: (a) independence across levels (the paper is silent); (b) j over all of ℕ, not 2..9;\n(c) fresh samples per iteration, inherited from sampleLaw. (a) matters only to a claim that depends\non the joint law across levels; a statement made for each j, or almost surely for all j jointly\n(countable intersection of per-level full-measure sets) depends on each marginal alone.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. Independent levels: the paper gives no joint law across j. Harmless for any claim whose content\n   is, level by level, a statement about that level's marginal (including \"a.s., for every j\",\n   which is equivalent to \"for every j, a.s.\" over a countable product). To be checked at the\n   claim that uses it.\n2. j ranges over ℕ, not 2..9: an extension needed for an asymptotic statement in N; on 2..9 the\n   marginals are the paper's.\n3. Fresh samples per Picard iteration, as in sampleLaw (one of the two readings the paper admits).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:09Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.samples57: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.samples57`, verdict **faithful with representation choices**.\n\n1. Independent levels: the paper gives no joint law across j. Harmless for any claim whose content\n   is, level by level, a statement about that level's marginal (including \"a.s., for every j\",\n   which is equivalent to \"for every j, a.s.\" over a countable product). To be checked at the\n   claim that uses it.\n2. j ranges over ℕ, not 2..9: an extension needed for an asymptotic statement in N; on 2..9 the\n   marginals are the paper's.\n3. Fresh samples per Picard iteration, as in sampleLaw (one of the two readings the paper admits)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.PaperSpec.rule57N": "pl-fp-v1:b899be2f99040919277e8666a823cc18ffd6f4ee46de6c848d423a54f267f470",
+        "MVFBSDE.PaperSpec.rule57Λ": "pl-fp-v1:553622185d104c1677dcc93faddeba681f9730e52a22ca242bbb121b49d46b73",
+        "MVFBSDE.PaperSpec.sampleLaw": "pl-fp-v1:850ebb29db44e63d7e114ce141bccf4e46e1ae46700f2aaf2a93c7a473938e4a",
+        "MVFBSDE.nkN": "pl-fp-v1:524ee43657fe1d20b6718d9b680e230b65d1526d83a2688f57be2f7b0cdb8bc5",
+        "MVFBSDE.nkΛ": "pl-fp-v1:8faa54f07fd8d9e839c7629b244f430bf539d43ecdf832d4a3df1346f994e2f9",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.rule57N",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.rule57N",
+        "lean": [
+          "MVFBSDE.PaperSpec.rule57N"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "e46077ff10d20514db72dd84090a13b4",
+        "fingerprint": "pl-fp-v1:b899be2f99040919277e8666a823cc18ffd6f4ee46de6c848d423a54f267f470",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the number of time steps in (5.7) — my interpretation\nN(j) = [2 * sqrt(2)^(j-1)], [x] the nearest integer to x. Index j in {2,...,9} (the paper's range;\n(5.7) is printed for these j only; any extension to all j is the formalisation's choice, needed if\nan asymptotic claim in N is stated along the rule). N does not depend on l.\nTies: 2 * sqrt(2)^(j-1) is an integer for odd j and irrational for even j, so it is never a\nhalf-integer; the tie convention of [x] never matters for j >= 1. Values for j = 2..9:\n3, 4, 6, 8, 11, 16, 23, 32 (agree with Table 1: N = 23, 32 for j = 8, 9). N >= 3 > 0 on the range.\nFor j = 1: N = 2; j = 0: [sqrt 2] = 1 (outside the paper's range).\n",
+        "locked_at": "2026-11-18T13:26:58Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: rule57N j = (round (2 * √2 ^ (j - 1))).toNat, j : ℕ, natural subtraction, ℕ power.\nPaper (5.7): N = [2 √2^{j-1}], [x] the nearest integer, j = 2..9.\nMatches: factor 2 outside the power and inside the rounding, base √2, exponent j-1, nearest-integer\nrounding. Mathlib's round rounds half up; 2√2^{j-1} is an integer (j odd) or irrational (j even),\nnever a half-integer, so no tie arises and every nearest-integer convention gives the same value.\nOn j = 2..9 the values are 3,4,6,8,11,16,23,32 (positive, so toNat is the identity), agreeing\nwith Table 1 (N = 23, 32). The definition extends to all j : ℕ (j = 0 and j = 1 both give 2 by\nnatural subtraction); the paper's range is a matter for the claims that use it.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. Rounding: Lean's round (half up) for the paper's \"nearest integer\"; never a tie for these\n   arguments (integer or irrational), so the values agree.\n2. Domain: defined for every j : ℕ, not only 2..9; on 2..9 it is the paper's; j - 1 truncates at\n   j = 0, outside the paper's range. Whether a claim restricts j is checked in that claim's review.\n3. ℤ → ℕ by toNat: the values are positive, so nothing is lost.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:09Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.rule57N: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.rule57N`, verdict **faithful with representation choices**.\n\n1. Rounding: Lean's round (half up) for the paper's \"nearest integer\"; never a tie for these\n   arguments (integer or irrational), so the values agree.\n2. Domain: defined for every j : ℕ, not only 2..9; on 2..9 it is the paper's; j - 1 truncates at\n   j = 0, outside the paper's range. Whether a claim restricts j is checked in that claim's review.\n3. ℤ → ℕ by toNat: the values are positive, so nothing is lost."
+      },
+      "shown_definitions": {
+        "MVFBSDE.nkN": "pl-fp-v1:524ee43657fe1d20b6718d9b680e230b65d1526d83a2688f57be2f7b0cdb8bc5"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.rule57K",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.rule57K",
+        "lean": [
+          "MVFBSDE.PaperSpec.rule57K"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "e46077ff10d20514b84615bd9eb6eed3",
+        "fingerprint": "pl-fp-v1:6458e8a6148f1159e4eacc729b774287a931961d520dd11e2187bbad3ed48ab5",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the number of basis functions in (5.7) — my interpretation\nK(j) = max{ ceil(sqrt(2)^(j-1)), 3 }, ceil the smallest integer not less than x; j in {2,...,9}.\nK is the NUMBER OF BASIS FUNCTIONS gamma_1..gamma_K (not the number of interior cells, which is\nK-2; the basis is defined \"for each K >= 3\", which the max with 3 guarantees).\nValues j = 2..9: ceil(1.414)=2 -> 3; 2 -> 3; ceil(2.83)=3; 4; ceil(5.66)=6; 8; ceil(11.31)=12; 16.\nSo K = 3,3,3,4,6,8,12,16. Does not depend on l. Exactness at odd j: sqrt(2)^(j-1) integer, ceil\nequals it (a formalisation must compute ceil of the real exactly, not of a float).\n",
+        "locked_at": "2026-11-18T13:26:58Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: rule57K j = (max ⌈√2 ^ (j - 1)⌉ 3).toNat. Paper (5.7): K = max{⌈√2^{j-1}⌉, 3}, j = 2..9, the\nnumber of basis functions (γ_1..γ_K, the basis being defined for K >= 3).\nMatches exactly: ceiling of the real √2^{j-1} (Int.ceil, exact, not floating point), max with 3.\nValues on j = 2..9: 3,3,3,4,6,8,12,16. In IsOutput57 it is used as the number of basis functions\n(Fin K, indicatorBasis with K-2 interior cells), which is the paper's K. Extended to all j : ℕ.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. Domain: every j : ℕ instead of 2..9; the values on 2..9 are the paper's; truncated j-1 at j=0.\n2. ℤ → ℕ by toNat: values >= 3, nothing lost.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:09Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.rule57K: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.rule57K`, verdict **faithful with representation choices**.\n\n1. Domain: every j : ℕ instead of 2..9; the values on 2..9 are the paper's; truncated j-1 at j=0.\n2. ℤ → ℕ by toNat: values >= 3, nothing lost."
+      },
+      "shown_definitions": {
+        "MVFBSDE.nkK": "pl-fp-v1:918fad497d06f23f17480d268d82933bdc781bbad1b8aca7234ab1a374962bc5"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.rule57Λ",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.rule57Λ",
+        "lean": [
+          "MVFBSDE.PaperSpec.rule57Λ"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "2e9d94f09cdd0a093344c2d6c52d9e74",
+        "fingerprint": "pl-fp-v1:553622185d104c1677dcc93faddeba681f9730e52a22ca242bbb121b49d46b73",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the sample size in (5.7) — my interpretation\nLambda(j,l) = [2 * sqrt(2)^(l (j-1))], nearest integer; j in {2,...,9}, l in {3,4,5}.\nExponent is l*(j-1) (product), base sqrt(2), factor 2 outside the power and inside the rounding.\nNo ties (as for N: integer when l(j-1) even, irrational when odd). Table 1 check: (j,l) = (8,4):\n32768; (8,5): 370728 (2*2^17.5 = 370727.6); (9,4): 131072; (9,5): 2097152. Lambda >= 2*2^3 = 16 > 0\non the range. Lambda is the number of regression samples per time step in each Picard iteration\n(the family (Delta W_i^lambda)_{lambda=1}^Lambda), not the 10^4 evaluation paths.\n",
+        "locked_at": "2026-11-18T13:26:58Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: rule57Λ l j = (round (2 * √2 ^ (l * (j - 1)))).toNat. Paper (5.7): Λ = [2 √2^{l(j-1)}],\nj = 2..9, l = 3,4,5. Argument order (l, j) is Lean's; the exponent is the product l(j-1) as printed;\nfactor 2 inside the rounding. No ties (integer or irrational argument). Checked against Table 1:\n(j,l) = (8,4) 32768, (8,5) 370728, (9,4) 131072, (9,5) 2097152 all agree with the formula. It is\nthe number of regression samples per time step (Fin Λ in sampleLaw and IsOutput57), not the 10^4\nevaluation paths. Extended to all l, j : ℕ.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. Rounding half up for nearest integer; no ties occur, values agree.\n2. Domain: all l, j : ℕ rather than j = 2..9, l = 3..5; on the paper's range it is the paper's.\n3. toNat: values positive.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:10Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.rule57Λ: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.rule57Λ`, verdict **faithful with representation choices**.\n\n1. Rounding half up for nearest integer; no ties occur, values agree.\n2. Domain: all l, j : ℕ rather than j = 2..9, l = 3..5; on the paper's range it is the paper's.\n3. toNat: values positive."
+      },
+      "shown_definitions": {
+        "MVFBSDE.nkΛ": "pl-fp-v1:8faa54f07fd8d9e839c7629b244f430bf539d43ecdf832d4a3df1346f994e2f9"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.IsOutput57",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.IsOutput57",
+        "lean": [
+          "MVFBSDE.PaperSpec.IsOutput57"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "bde0b6b70cb6e0444d7a26381684f635",
+        "fingerprint": "pl-fp-v1:923849d730186ed570ccff31ed36cab4a4e6a52d4879e6bc70a364c19359e3f3",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the output of the hybrid scheme with the (5.7) choices (lines 3380-3460, 3530-3550)\nMy interpretation. Data: model constants; j, l (giving N, K, Lambda by (5.7)); P >= 1 (P = 5 in\nFig. 1, other values later: a parameter); the regression samples Delta W^lambda_i; x_min = 0,\nx_max = 2.\nBasis (K >= 3): gamma_1 = 1_{(-inf, x_min)}, gamma_K = 1_{[x_max, inf)}, gamma_{k+1} =\n1_{[x_min + (x_max-x_min)(k-1)/(K-2), x_min + (x_max-x_min)k/(K-2))}, k = 1..K-2 (K-2 half-open\ninterior cells of [0,2], left-closed right-open; together a partition of R).\nInitial guess: alpha^0_i = (1/K, ..., 1/K) in R^K for i = 0..N-1 (so yhat^0_i == 1/K).\nPicard iteration p = 1..P, given yhat^{p-1}_i = (alpha^{p-1}_i)^T gamma:\n (5.4) Xhat^{p-1,lambda}_0 = x0, Xhat^{p-1,lambda}_{i+1} = Xhat^{p-1,lambda}_i - (1/c_a)\n   yhat^{p-1}_i(Xhat^{p-1,lambda}_i) tau + sigma Delta W^lambda_i, lambda = 1..Lambda.\n Backward: yhat^p_N(x) = c_g x; for i = N-1 down to 0:\n   beta^p_i in argmin_beta sum_lambda | (Delta W^lambda_i / tau) yhat^p_{i+1}(X^{p-1,lambda}_{i+1})\n       - beta^T gamma(X^{p-1,lambda}_i) |^2,\n   alpha^p_i in argmin_alpha sum_lambda | yhat^p_{i+1}(X^{p-1,lambda}_{i+1}) + tau ( c_x\n       X^{p-1,lambda}_i + (hbar/c_a) (1/Lambda) sum_lambda' yhat^p_{i+1}(X^{p-1,lambda'}_{i+1}) )\n       - alpha^T gamma(X^{p-1,lambda}_i) |^2,\n   yhat^p_i = (alpha^p_i)^T gamma, zhat^p_i = (beta^p_i)^T gamma.\n Note: targets use yhat^p_{i+1} (the current iteration's, just computed) evaluated at the previous\n iteration's forward samples; regressors gamma(X^{p-1,lambda}_i); the c_x term uses X_i (not X_{i+1});\n the mean-field term is the empirical mean over lambda of yhat^p_{i+1}(X_{i+1}^{p-1,lambda}); a\n PLUS sign before tau(...).\nMinimiser: \"in argmin\" — ANY minimiser (not unique when a cell holds no sample). A faithful\nformalisation either quantifies over every selection (relation \"is an output\") or names a specific\none and says so (a representation choice / narrower).\nOutput (5.3): Xhat^P_0 = x0, Xhat^P_{i+1} = Xhat^P_i - (1/c_a) yhat^P_i(Xhat^P_i) tau + sigma\nDelta W_i (the evaluation Brownian motion, not the regression samples); Yhat^P_N = c_g Xhat^P_N;\nYhat^P_i = yhat^P_i(Xhat^P_i), Zhat^P_i = zhat^P_i(Xhat^P_i) for i < N.\nSamples reused across p or fresh: open (see sampleLaw).\n",
+        "locked_at": "2026-11-18T13:26:57Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: IsOutput57 ... l Pc j dW a b holds iff there are weights α, β : Fin (Pc+1) → Fin N → Fin K → ℝ\n(N = rule57N j, K = rule57K j, Λ = rule57Λ l j) with α 0 ≡ 1/K, α(last) = a, β(last) = b, and for\nevery p : Fin Pc, IsPicardUpdate(α p, dW p, α (p+1), β (p+1)) with basis indicatorBasis 0 2 K.\nChecked item by item against my reading:\n- basis: index 0 is 1_{(-∞,0)} (γ_1), index K-1 is 1_{[2,∞)} (γ_K), index k in 1..K-2 is\n  1_{[2(k-1)/(K-2), 2k/(K-2))} (γ_{k+1}); domain [x_min,x_max] = [0,2]. Matches.\n- initial guess α^0_i = (1/K,...,1/K) for all i. Matches.\n- P iterations p = 1..P (Lean p : Fin Pc, α p → α (p+1)). Matches; the output is the P-th.\n- forward pass (5.4): picardPaths with yhat_i = (α^{p-1}_i)·γ, X_0 = x0, X_{i+1} = X_i - (1/cα)\n  yhat_i(X_i) τ + σ dW_i^λ, samples dW p of iteration p. Matches.\n- backward pass: y = extendedField cg (α^p·γ): y_N(x) = c_g x, y_i = α^p_i·γ. β^p_i minimises\n  Σ_λ (dW_i^λ/τ · y_{i+1}(X_{i+1}^λ) - β·γ(X_i^λ))²; α^p_i minimises Σ_λ (y_{i+1}(X_{i+1}^λ) +\n  τ(c_x X_i^λ + (h/cα)·Λ⁻¹Σ_λ' y_{i+1}(X_{i+1}^λ')) - α·γ(X_i^λ))². Targets use the current\n  iteration's y_{i+1}, regressors the previous iteration's paths, c_x X_i (not X_{i+1}), plus sign,\n  empirical mean of y_{i+1}(X_{i+1}). Matches.\n- minimiser: each update is \"is a minimiser\" (≤ against every β, every α), i.e. any element of the\n  argmin, as \"∈ argmin\" prints. The conditions for all i hold simultaneously; since the condition at\n  i involves only α^p_{i+1} (fixed by the condition at i+1, with y_N fixed), this is the backward\n  recursion i = N-1..0. Matches.\n- output: (a, b) = (α^P, β^P), the weights of ŷ^P and ẑ^P; the evaluation (5.3) is built from them\n  in lqTrueErr/lqRefErr (hybridX/Y/Z), with the evaluation Brownian motion. Matches.\n- samples: dW : Fin Pc → Fin N → Fin Λ → ℝ, an arbitrary realisation; fresh samples per iteration\n  and the reuse reading (dW p independent of p) are both instances. Covers both readings.\nEdge: Pc = 0 (no iteration): Lean then has a = 1/K and b = β 0 unconstrained; the paper has P >= 1\n(P = 5 or larger in the experiments) and no ẑ^0. Outside the paper's range. T/N with N >= 2 on\nthe rules' range; T > 0 is for the claim.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. \"∈ argmin\" as a relation (any minimiser): the output is any result of the algorithm with any\n   selection of minimisers, as the paper prints; nothing is selected.\n2. Simultaneous minimisation conditions for all i instead of a backward loop: equivalent, because\n   the condition at step i depends only on the already-constrained α at i+1.\n3. Pc = 0 admits an unconstrained b; the paper's P >= 1, so this case is outside the paper's use\n   (a claim universally quantified over outputs is only made stronger by it; a claim that\n   requires Pc >= 1 excludes it).\n4. Samples as an explicit argument: their law is set separately (sampleLaw/samples57).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:10Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.IsOutput57: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.IsOutput57`, verdict **faithful with representation choices**.\n\n1. \"∈ argmin\" as a relation (any minimiser): the output is any result of the algorithm with any\n   selection of minimisers, as the paper prints; nothing is selected.\n2. Simultaneous minimisation conditions for all i instead of a backward loop: equivalent, because\n   the condition at step i depends only on the already-constrained α at i+1.\n3. Pc = 0 admits an unconstrained b; the paper's P >= 1, so this case is outside the paper's use\n   (a claim universally quantified over outputs is only made stronger by it; a claim that\n   requires Pc >= 1 excludes it).\n4. Samples as an explicit argument: their law is set separately (sampleLaw/samples57)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.PaperSpec.rule57N": "pl-fp-v1:b899be2f99040919277e8666a823cc18ffd6f4ee46de6c848d423a54f267f470",
+        "MVFBSDE.PaperSpec.rule57Λ": "pl-fp-v1:553622185d104c1677dcc93faddeba681f9730e52a22ca242bbb121b49d46b73",
+        "MVFBSDE.PaperSpec.rule57K": "pl-fp-v1:6458e8a6148f1159e4eacc729b774287a931961d520dd11e2187bbad3ed48ab5",
+        "MVFBSDE.IsPicardIteration": "pl-fp-v1:8a5d9d9a8c630805d5fc005840acfbe07b945a2198a68d9d4e49b76bc56ddaa2",
+        "MVFBSDE.indicatorBasis": "pl-fp-v1:b9e832a3ff3b95e9e6348948e61f48b044f133f11483ca4a0f9035be442ac004",
+        "MVFBSDE.nkN": "pl-fp-v1:524ee43657fe1d20b6718d9b680e230b65d1526d83a2688f57be2f7b0cdb8bc5",
+        "MVFBSDE.nkΛ": "pl-fp-v1:8faa54f07fd8d9e839c7629b244f430bf539d43ecdf832d4a3df1346f994e2f9",
+        "MVFBSDE.nkK": "pl-fp-v1:918fad497d06f23f17480d268d82933bdc781bbad1b8aca7234ab1a374962bc5",
+        "MVFBSDE.IsPicardUpdate": "pl-fp-v1:9ed34802b1bb7e95c5e83d1b6ac65e6dd84a1c3ef254ef493aa55ef7ef3c6429",
+        "MVFBSDE.IsPicardUpdate.mk": "pl-fp-v1:8823240b2ca303364695ee75946fe7038bd59a4dc1fdc40d6429c9c448dd1182",
+        "MVFBSDE.picardPaths": "pl-fp-v1:37d38cff7f3cdfb6df677f6cc0fe876ab8ed82f469987f5c3e01b846b295e81f",
+        "MVFBSDE.weightField": "pl-fp-v1:c7c80a811b2dedccfec0416a16c6132c4a871c50e08a1a6ff95c040ce92e6045",
+        "MVFBSDE.extendedField": "pl-fp-v1:5edd94dac40abf5ea3683a9fd2bf7fbe1690354490185a725653bfd90a22b0d6",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.lqTrueErr",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.lqTrueErr",
+        "lean": [
+          "MVFBSDE.PaperSpec.lqTrueErr"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "764cddd2f3586bb596dbe8e38bd946d2",
+        "fingerprint": "pl-fp-v1:e7fa8eb89ae311f613ccdefa1fb55ea9d57176bb5b3763cb7ad20fbd7e43ab04",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the left side of (5.5), \"the squared approximation error on the grid\" — my interpretation\nFor a given numerical solution (Xhat^P, Yhat^P, Zhat^P), i.e. given decoupling fields yhat^P_i,\nzhat^P_i (weights treated as fixed; the paper calls them deterministic):\n  E_true = max_{0<=i<=N} ( E|X_{t_i} - Xhat^P_i|^2 + E|Y_{t_i} - Yhat^P_i|^2 )\n           + sum_{i=0}^{N-1} E|Z_{t_i} - Zhat^P_i|^2 tau_N,\nX, Y, Z the exact solution of (5.1) at grid times (X_i := X_{t_i} etc.; Z_{t_i} = sigma eta_{t_i}\nusing the continuous version), Xhat^P driven by the SAME Brownian motion W (Delta W_i) as X. The\nmax is over i = 0..N INCLUDING i = N (where Yhat_N = c_g Xhat_N, Y_T = c_g X_T); the max is of the sum\nof the two expectations (one max, not two separate maxima); the Z sum is over i = 0..N-1 with weight\ntau_N. The expectation is over W only, for fixed weights: if the weights depend on the regression\nsamples, this is the conditional expectation given them (my interpretation; an expectation jointly\nover the samples would be a different number: its mean). Squared, not rooted.\n",
+        "locked_at": "2026-11-18T13:26:57Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: lqTrueErr ... S X Y N K xmin xmax a b = errGridAt P T N X Y Zg Xh Yh Zh =\n  ⨆_{i : Fin (N+1)} (E‖X(t_i) - Xh_i‖² + E‖Y(t_i) - Yh_i‖²) + Σ_{i : Fin N} E‖Zg_i - Zh_i‖² · τ_N,\nlintegrals in ENNReal, with Zg_i = σ η(t_i) (lqEta, (5.2)), Xh = hybridX (Xh_0 = x0, Xh_{i+1} =\nXh_i - (1/cα) ŷ_i(Xh_i) τ + σ(W_{t_{i+1}} - W_{t_i}), S's Brownian motion), Yh_N = c_g Xh_N, Yh_i =\nŷ_i(Xh_i), Zh_i = ẑ_i(Xh_i), ŷ_i = a_i·γ, ẑ_i = b_i·γ, γ the indicator basis on [xmin,xmax].\nMatches the left side of (5.5): one max over i = 0..N (inclusive) of the SUM of the X and Y mean\nsquares; Z sum over i = 0..N-1 times τ_N; squared errors; expectation over the Brownian motion W\nfor fixed (deterministic) weights a, b (the numerical solution given); Xh driven by the same W as\nX; (5.3) exactly. lqEta agrees with (5.2) term by term.\nChoices: Z at grid times is σ η(t_i), the closed form the paper derives (Z_t = σ η_t), rather than a\nZ process argument; X, Y are arguments, so that they are the solution of (5.1) is for the claim\nto assume; values in ENNReal (no integrability side condition; with bounded ŷ the hat processes\nare square integrable, so the value is the real one whenever X, Y are square integrable). The\nparameter _h is unused (the left side does not involve h̄). ⨆ over a nonempty finite type in\nENNReal is the max.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. Z_{t_i} := σ η(t_i): the paper states Z_t = σ η_t (from Itô's formula on the decoupling field) and\n   the grid value of Z needs a version anyway; the paper's grid value is this continuous version.\n   Harmless where the claim's (X, Y, Z) is the solution.\n2. X, Y as arguments: the claim must supply the solution; checked there.\n3. ENNReal lintegral of ‖·‖ₑ²: equals the real expectation for square-integrable differences, which\n   is the paper's setting; no Lean totalisation of a Bochner integral here.\n4. xmin, xmax, K as arguments (the claim instantiates 0, 2, rule57K j).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:10Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.lqTrueErr: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.lqTrueErr`, verdict **faithful with representation choices**.\n\n1. Z_{t_i} := σ η(t_i): the paper states Z_t = σ η_t (from Itô's formula on the decoupling field) and\n   the grid value of Z needs a version anyway; the paper's grid value is this continuous version.\n   Harmless where the claim's (X, Y, Z) is the solution.\n2. X, Y as arguments: the claim must supply the solution; checked there.\n3. ENNReal lintegral of ‖·‖ₑ²: equals the real expectation for square-integrable differences, which\n   is the paper's setting; no Lean totalisation of a Bochner integral here.\n4. xmin, xmax, K as arguments (the claim instantiates 0, 2, rule57K j)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.BrownianSetting.gridW": "pl-fp-v1:2d9c44d13e68b1df2fbcfb2eda6e6de80fa2f3b8d09ccdbc7d9ab361eab2e5c7",
+        "MVFBSDE.weightField": "pl-fp-v1:c7c80a811b2dedccfec0416a16c6132c4a871c50e08a1a6ff95c040ce92e6045",
+        "MVFBSDE.indicatorBasis": "pl-fp-v1:b9e832a3ff3b95e9e6348948e61f48b044f133f11483ca4a0f9035be442ac004",
+        "MVFBSDE.errGridAt": "pl-fp-v1:9aa637f173a21ca322e6e9de97ff453ee02296dca8aba58103b643ab6ceca8ee",
+        "MVFBSDE.oneMat": "pl-fp-v1:fbe7214b7e6f7100de6e3216f0d0732b650a8cf8351d35b1a08db91d42a34ebd",
+        "MVFBSDE.lqEta": "pl-fp-v1:3aa0ddbb23d18997e66cfc6a895624cbc57a4ff39dc9241992e7c866bafdfb47",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.oneVec": "pl-fp-v1:642cbb4ebf66644a94ea2026d3ebd4d9b321b35e5bde22d555faa2ece517fd22",
+        "MVFBSDE.hybridX": "pl-fp-v1:1321f7a0e8299de456927133599a9c37b76d0cc08f24ba630fae201412edc97f",
+        "MVFBSDE.hybridY": "pl-fp-v1:a7a9223717340ad3da12fa06e4de5336982ad422438dc97aee0bf2f3d6723978",
+        "MVFBSDE.hybridZ": "pl-fp-v1:be35dd62121fad9bf1c3bc77b940599b61dac4f1193df31ae0272a621e4c5c24",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.W": "pl-fp-v1:3cd69360018f21287015a39bad1758217429b4fa52c348ab9bf22fd4c3cebb84",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.lqRefErr",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.lqRefErr",
+        "lean": [
+          "MVFBSDE.PaperSpec.lqRefErr"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "fe18c0e4de394863fb8f025c13e039b4",
+        "fingerprint": "pl-fp-v1:3bc51ffa2e4910c3bdb39e71446aad8ded5debb56d187c4c3e13cbc52cb33752",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the right side of (5.5) without O(N^-2) — my interpretation\n  E_ref = max_{0<=i<=N} ( E|X^MS_i - Xhat^P_i|^2 + E|eta_{t_i} X^MS_i + xi_{t_i} - Yhat^P_i|^2 )\n          + sum_{i=0}^{N-1} E|sigma eta_{t_i} - Zhat^P_i|^2 tau_N.\n(\"sigma eta_i\" read as sigma eta_{t_i}.) X^MS: explicit Euler scheme of (5.1a) with drift\n-(1/c_a)(eta_t x + xi_t): X^MS_0 = x0, X^MS_{i+1} = X^MS_i - (1/c_a)(eta_{t_i} X^MS_i + xi_{t_i}) tau_N\n+ sigma Delta W_i, with the SAME increments Delta W_i as Xhat^P (they are \"simultaneously\" generated;\nthe coupling is needed for E|X^MS - Xhat|^2 to be the intended quantity). Max over i = 0..N inclusive\n(at i = N: Yhat_N = c_g Xhat_N and eta_T = c_g, xi_T = 0, so the Y term equals c_g^2 E|X^MS_N - Xhat_N|^2).\neta, xi are the exact functions of (5.2) (xi involves E[Y_s], i.e. the mean formula with etabar).\nSame expectation convention as lqTrueErr (over W for fixed weights).\n",
+        "locked_at": "2026-11-18T13:26:57Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: lqRefErr = ⨆_{i : Fin (N+1)} (E|XMS_i - Xh_i|² + E|η(t_i) XMS_i + ξ(t_i) - Yh_i|²) +\nΣ_{i : Fin N} E|σ η(t_i) - Zh_i|² τ_N, with XMS = lqXMS: XMS_0 = x0, XMS_{i+1} = XMS_i +\n(-(1/cα))(η(t_i) XMS_i + ξ(t_i)) τ + σ ΔW_i (eulerStep with lqDrift, diffusion σ, the same grid\nincrements of S's W as Xh); ξ = lqXi: ξ(t) = (h/cα) ∫_t^T m(s) exp(-(1/cα) ∫_t^s η) ds with\nm(s) = E[Y_s] (Bochner integral of the supplied Y); η = lqEta (5.2).\nMatches the right side of (5.5) without O(N^-2): the explicit Euler scheme of (5.1a) with drift\n-(1/c_α)(η_t x + ξ_t) evaluated at the left grid point, driven by the same increments as X̂^P\n(\"simultaneously generated\"); η_{t_i}X^MS_i + ξ_{t_i} - Ŷ^P_i; \"σ η_i\" read as σ η(t_i); one max over\ni = 0..N inclusive of the sum; Z sum with τ_N; expectation over W for fixed weights; ξ as in (5.2).\nChoices: E[Y_s] is taken from the supplied Y process, not from the closed form x0 η̄ e^{...} (equal\nwhen Y is the solution; avoids lqEtaBarDen); Bochner ∫ Y is 0 if Y_s is not integrable and the\ninterval integral is 0 if not integrable — neither arises for the solution of (5.1) (square\nintegrable, continuous mean). Values in ENNReal.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. m(s) = E[Y_s] from the Y argument: the paper's ξ is defined with E[Y_s] of the solution; equal\n   when the claim supplies the solution.\n2. Totalised integrals (Bochner ∫ (Y r ω) dP, interval integral in lqXi): their junk values occur\n   only for a non-integrable Y or mean; the solution of (5.1) is square integrable with continuous\n   mean, so the values are the paper's in the claim's setting.\n3. \"σ η_i\" read as σ η(t_i) (the paper's index on η is the grid index).\n4. ENNReal values; ⨆ over Fin (N+1) is the max.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:10Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.lqRefErr: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.lqRefErr`, verdict **faithful with representation choices**.\n\n1. m(s) = E[Y_s] from the Y argument: the paper's ξ is defined with E[Y_s] of the solution; equal\n   when the claim supplies the solution.\n2. Totalised integrals (Bochner ∫ (Y r ω) dP, interval integral in lqXi): their junk values occur\n   only for a non-integrable Y or mean; the solution of (5.1) is square integrable with continuous\n   mean, so the values are the paper's in the claim's setting.\n3. \"σ η_i\" read as σ η(t_i) (the paper's index on η is the grid index).\n4. ENNReal values; ⨆ over Fin (N+1) is the max."
+      },
+      "shown_definitions": {
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.BrownianSetting.gridW": "pl-fp-v1:2d9c44d13e68b1df2fbcfb2eda6e6de80fa2f3b8d09ccdbc7d9ab361eab2e5c7",
+        "MVFBSDE.weightField": "pl-fp-v1:c7c80a811b2dedccfec0416a16c6132c4a871c50e08a1a6ff95c040ce92e6045",
+        "MVFBSDE.indicatorBasis": "pl-fp-v1:b9e832a3ff3b95e9e6348948e61f48b044f133f11483ca4a0f9035be442ac004",
+        "MVFBSDE.hybridX": "pl-fp-v1:1321f7a0e8299de456927133599a9c37b76d0cc08f24ba630fae201412edc97f",
+        "MVFBSDE.hybridY": "pl-fp-v1:a7a9223717340ad3da12fa06e4de5336982ad422438dc97aee0bf2f3d6723978",
+        "MVFBSDE.hybridZ": "pl-fp-v1:be35dd62121fad9bf1c3bc77b940599b61dac4f1193df31ae0272a621e4c5c24",
+        "MVFBSDE.lqXMS": "pl-fp-v1:4a660371ec78513c77446713c0f3c17bd91c99599a3bd0465da8563a932d4ab6",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.lqEta": "pl-fp-v1:3aa0ddbb23d18997e66cfc6a895624cbc57a4ff39dc9241992e7c866bafdfb47",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.lqXi": "pl-fp-v1:78c7790b566825c27a5073dccc6658fceb7ec3c838851cd2ff0108581ffa615c",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.W": "pl-fp-v1:3cd69360018f21287015a39bad1758217429b4fa52c348ab9bf22fd4c3cebb84",
+        "MVFBSDE.eulerStep": "pl-fp-v1:8f4c990d9d11dab01946ef1e93409a78c066034d6aa9b7eb79d6e1aeae724733",
+        "MVFBSDE.lqDrift": "pl-fp-v1:471c7e5d69a713f4a3a80308a7074e411bc3797e8c7667c66d8de0e23ad14758",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "def:MVFBSDE.PaperSpec.LqRateBound",
+        "kind": "def",
+        "name": "MVFBSDE.PaperSpec.LqRateBound",
+        "lean": [
+          "MVFBSDE.PaperSpec.LqRateBound"
+        ],
+        "claims": [
+          "RSZ:eq:TrueError"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-8dd26927eb13",
+        "project_commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "6cd4c3cc7b39b08712cf53537fbe4c88",
+        "fingerprint": "pl-fp-v1:fc8b84148c95ebf76e31f63ec3b2e5e539b2342f9567893a6f462cf5e160b800",
+        "fingerprints": null,
+        "source_sha256": {}
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bc",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bc",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "Context (my reading of Section 5.1 of arXiv v3, lines 3265-3600; my interpretation throughout).\nModel (5.1): dX = -(1/c_a) Y dt + sigma dW, X_0 = x0; dY = -(c_x X + (hbar/c_a) E[Y]) dt + Z dW,\nY_T = c_g X_T; constants x0, T, c_a, sigma, c_x, hbar > 0 (c_g's sign is not stated in the list;\nthe experiments use c_g = 0.3). W one-dimensional Brownian motion. Exact: Y_t = eta_t X_t + xi_t,\nZ_t = sigma eta_t with eta, xi from (5.2) (deterministic functions of t).\nGrid pi_N: t_i = i T/N, tau_N = T/N, Delta W_i = W_{t_{i+1}} - W_{t_i}.\n(5.7) (line 3541) gives N, K, Lambda as functions of j in {2,...,9} and l in {3,4,5};\nx_min = 0, x_max = 2; initial guess alpha^0_i = (1/K,...,1/K) for every i.\n\n# Reading: the \"O(N^-2)\" of (5.5) — my interpretation\n(5.5) claims LHS = RHS + O(N^{-2}), LHS = lqTrueErr, RHS = lqRefErr (readings of those units).\nO(N^{-2}): there is a constant C, not depending on N, with |LHS - RHS| <= C N^{-2} (for all N, or\nfor N large). What C may depend on is not stated: certainly the model constants (x0, T, c_a, sigma,\nc_x, hbar, c_g); whether on the numerical solution (K, Lambda, P, the weights, the samples) is not\nsaid. The passage precedes (5.7) and speaks of \"a given numerical solution\" on pi_N; the natural\nasymptotic is N -> infinity. Along (5.7), j ranges over {2..9} only: an O(.) over a finite range of j\nis trivially true, so a statement restricted to j in 2..9 would be vacuous; asymptotics need j\nunbounded (formalisation's extension).\nRemark (mine, about the printed claim, not this definition): |a+b|^2 - |b|^2 = |a|^2 + 2ab with\na = X_{t_i} - X^MS_i = O(N^-1) in L^2, b = X^MS_i - Xhat_i; the cross term is O(N^-1 ||b||), not O(N^-2)\nin general, so the printed O(N^-2) is doubtful unless C may depend on the solution and ||b|| = O(N^-1),\nor it is read loosely. The Z terms are identical on both sides (Z deterministic), so only X and Y\nterms differ.\nA definition \"LqRateBound\" should express: exists C (depending on what?) such that for every N (along\nthe parameter family) |E_true - E_ref| <= C / N^2, with the uniformity over the numerical solution\nstated explicitly.\n",
+        "locked_at": "2026-11-18T13:26:57Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "Lean: LqRateBound ... X Y N K xmin xmax a b C := lqTrueErr ≤ lqRefErr + ofReal(C/N²) ∧\nlqRefErr ≤ lqTrueErr + ofReal(C/N²), in ENNReal.\nPaper: (5.5) \"LHS = RHS + O(N^{-2})\", i.e. |LHS - RHS| ≤ C N^{-2}.\nMatches: the two-sided bound is |LHS - RHS| ≤ C/N² when both sides are finite (ENNReal has no\nsubtraction, so the absolute value is written as two inequalities). The exponent is N^{-2} with N\nthe number of time steps. It is a predicate at one N with a given C: the O-symbol's quantifiers\n(∃ C, for every N / every j along (5.7), and what C may depend on: model constants only, or also\nthe numerical solution) are left to the claim that uses it — my reading flags exactly these as\nthe points the claim must fix, together with the range of j (a range of 2..9 only would make the\nbound trivial).\nEdge cases: both sides = ∞ satisfies the bound; for the solution of (5.1) and bounded ŷ both are\nfinite, so this does not arise in the claim's setting. C < 0 gives ofReal 0 (a stronger\nstatement, harmless). N = 0: C/0 = 0, outside the rules' range (N >= 2).\nRemark on the printed claim (for the claim's review, not this definition): |a+b|² - |b|² =\n|a|² + 2ab, with a = X_{t_i} - X^MS_i of size O(N^{-1}) in L²; the cross term is of order\nN^{-1}‖X^MS - X̂^P‖, so an O(N^{-2}) bound with C uniform over numerical solutions is doubtful.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T13:30:02Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "1. |LHS - RHS| ≤ C N^{-2} written as two ENNReal inequalities: equivalent for finite values; both\n   values are finite in the claim's setting (solution of (5.1), bounded piecewise-constant ŷ).\n2. The constant and the level are parameters; the quantifiers of O(·) are the claim's (to be\n   checked there: ∃ C before ∀ j, j unbounded, and C's dependence).\n3. C < 0 and N = 0 edge values are outside the paper's use.\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T13:30:11Z",
+        "disagreements": "none: step 3 shows no author review for this unit, so there is no account to disagree with. (audit/READINGS.md was not read: this task's instructions exclude it.)"
+      },
+      "submitted_at": "2026-11-18T13:30:26Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.LqRateBound: faithful with representation choices (RSZ:eq:TrueError)",
+        "body": "Review unit `def:MVFBSDE.PaperSpec.LqRateBound`, verdict **faithful with representation choices**.\n\n1. |LHS - RHS| ≤ C N^{-2} written as two ENNReal inequalities: equivalent for finite values; both\n   values are finite in the claim's setting (solution of (5.1), bounded piecewise-constant ŷ).\n2. The constant and the level are parameters; the quantifiers of O(·) are the claim's (to be\n   checked there: ∃ C before ∀ j, j unbounded, and C's dependence).\n3. C < 0 and N = 0 edge values are outside the paper's use."
+      },
+      "shown_definitions": {
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.PaperSpec.lqTrueErr": "pl-fp-v1:e7fa8eb89ae311f613ccdefa1fb55ea9d57176bb5b3763cb7ad20fbd7e43ab04",
+        "MVFBSDE.PaperSpec.lqRefErr": "pl-fp-v1:3bc51ffa2e4910c3bdb39e71446aad8ded5debb56d187c4c3e13cbc52cb33752",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.gridW": "pl-fp-v1:2d9c44d13e68b1df2fbcfb2eda6e6de80fa2f3b8d09ccdbc7d9ab361eab2e5c7",
+        "MVFBSDE.weightField": "pl-fp-v1:c7c80a811b2dedccfec0416a16c6132c4a871c50e08a1a6ff95c040ce92e6045",
+        "MVFBSDE.indicatorBasis": "pl-fp-v1:b9e832a3ff3b95e9e6348948e61f48b044f133f11483ca4a0f9035be442ac004",
+        "MVFBSDE.errGridAt": "pl-fp-v1:9aa637f173a21ca322e6e9de97ff453ee02296dca8aba58103b643ab6ceca8ee",
+        "MVFBSDE.oneMat": "pl-fp-v1:fbe7214b7e6f7100de6e3216f0d0732b650a8cf8351d35b1a08db91d42a34ebd",
+        "MVFBSDE.lqEta": "pl-fp-v1:3aa0ddbb23d18997e66cfc6a895624cbc57a4ff39dc9241992e7c866bafdfb47",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.oneVec": "pl-fp-v1:642cbb4ebf66644a94ea2026d3ebd4d9b321b35e5bde22d555faa2ece517fd22",
+        "MVFBSDE.hybridX": "pl-fp-v1:1321f7a0e8299de456927133599a9c37b76d0cc08f24ba630fae201412edc97f",
+        "MVFBSDE.hybridY": "pl-fp-v1:a7a9223717340ad3da12fa06e4de5336982ad422438dc97aee0bf2f3d6723978",
+        "MVFBSDE.hybridZ": "pl-fp-v1:be35dd62121fad9bf1c3bc77b940599b61dac4f1193df31ae0272a621e4c5c24",
+        "MVFBSDE.lqXMS": "pl-fp-v1:4a660371ec78513c77446713c0f3c17bd91c99599a3bd0465da8563a932d4ab6",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.lqXi": "pl-fp-v1:78c7790b566825c27a5073dccc6658fceb7ec3c838851cd2ff0108581ffa615c",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.BrownianSetting.W": "pl-fp-v1:3cd69360018f21287015a39bad1758217429b4fa52c348ab9bf22fd4c3cebb84",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.eulerStep": "pl-fp-v1:8f4c990d9d11dab01946ef1e93409a78c066034d6aa9b7eb79d6e1aeae724733",
+        "MVFBSDE.lqDrift": "pl-fp-v1:471c7e5d69a713f4a3a80308a7074e411bc3797e8c7667c66d8de0e23ad14758",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79"
+      }
+    }
+  ]
+}
