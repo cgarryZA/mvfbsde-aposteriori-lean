@@ -1,0 +1,312 @@
+MVFBSDE.Bridges.BrownianSettingOn  (inductive; unit def:MVFBSDE.Bridges.BrownianSettingOn)
+  doc: The setting of Section 4 on the horizon `[0, T]`: `d` Brownian motions on `[0, T]`, independent as `[0, T]`-indexed paths, and an initial σ-algebra `𝓕₀` independent of `σ(W^k_t : k ≤ d, t ∈ [0, T])`.
+  type: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → ℕ → Type u_1
+  field W : Fin d → ℝ → Ω → ℝ (data)
+    doc: The coordinates `W^1, …, W^d`.
+  field isBrownian : ∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (self.W k)
+  field indep_components : ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => self.W k (↑t) ω) P
+  field initial : MeasurableSpace Ω (data)
+    doc: The initial σ-algebra `𝓕₀`.
+  field initial_le : self.initial ≤ m0
+  field indep_initial : ProbabilityTheory.Indep self.initial
+  (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (self.W k t) inferInstance) P
+
+MVFBSDE.Vec  (def; unit def:MVFBSDE.Vec)
+  doc: The space `ℝ^k` with its Euclidean inner product and norm.
+  type: ℕ → Type
+  defined, for (k : ℕ), as: EuclideanSpace ℝ (Fin k)
+
+MVFBSDE.Generator  (inductive; unit def:MVFBSDE.Generator)
+  doc: The generator `(b, σ, f, g)` of the discrete MV-FBSDE (2.1): random coefficients, the first three functions of `(ω, t, θ, μ)` with `θ = (x, y, z)` and `μ` a law on the triples, the last a function of `(ω, x, ν)` with `ν` a law on `ℝ^n`.
+  type: Type u_1 → ℕ → ℕ → ℕ → Type u_1
+  field b : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n (data)
+    doc: The drift `b`.
+  field σ : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d (data)
+    doc: The diffusion coefficient `σ`.
+  field f : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m (data)
+    doc: The driver `f`.
+  field g : Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m (data)
+    doc: The terminal function `g`.
+
+MVFBSDE.Mat  (def; unit def:MVFBSDE.Mat)
+  doc: The space `ℝ^{k×l}` of real `k × l` matrices with the trace inner product `⟨z₁, z₂⟩ = tr(z₁^* z₂)` and the Frobenius norm, as a Euclidean space over the index pairs.
+  type: ℕ → ℕ → Type
+  defined, for (k : ℕ) (l : ℕ), as: EuclideanSpace ℝ (Fin k × Fin l)
+
+MVFBSDE.InM2  (inductive; unit def:MVFBSDE.InM2), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The space `ℳ²(0, T)` of the paper (lines 806–808) for a process on `[0, T]`: `U_t` is `𝓕_t`-measurable for every `t ∈ [0, T]`, `(ω, s) ↦ U_s(ω)` is measurable on `Ω × [0, T]`, and `𝔼 ∫_0^T |U_s|² ds < ∞`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        [MeasurableSpace E] → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → E) → Prop
+  field adapted : ∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (U t)
+  field measurable : Measurable fun (p : Ω × ℝ) => MVFBSDE.extendByZero T U p.2 p.1
+  field sq_integrable : ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 T, ‖U s ω‖ₑ ^ 2 ∂P < ⊤
+
+MVFBSDE.Bridges.BrownianSettingOn.filtration  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.filtration), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The filtration of Section 4 on `[0, T]`: the augmentation of `𝓕₀ ⊔ σ(W_s : 0 ≤ s ≤ t ∧ T)` by the `P`-null sets.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasureTheory.Filtration ℝ m0
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ} (S : MVFBSDE.Bridges.BrownianSettingOn P T d), as: { seq := fun (t : ℝ) => LevyStochCalc.Probability.aug (↑S.rawFiltration t) m0 P, mono' := ⋯, le' := ⋯ }
+
+MVFBSDE.IsItoIntegrand  (inductive; unit def:MVFBSDE.IsItoIntegrand), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: An integrand of the Itô integral on `[0, T]` for the filtration `𝓕`: `(ω, s) ↦ H_s(ω)` is measurable on `Ω × [0, T]`, for every `t ∈ [0, T]` its restriction to `Ω × [0, t]` is `𝓕_t ⊗ 𝓑`-measurable (progressive measurability on `[0, T]`), and `𝔼 ∫_0^T |H_s|² ds < ∞`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        [MeasurableSpace E] → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → E) → Prop
+  field measurable : Measurable fun (p : Ω × ℝ) => MVFBSDE.extendByZero T H p.2 p.1
+  field progressive : ∀ t ∈ Set.Icc 0 T,
+  @MeasureTheory.StronglyMeasurable _ _ _ ((↑𝓕 t).prod inferInstance) fun (p : Ω × ℝ) =>
+    (Set.Icc 0 t).indicator (fun (s : ℝ) => H s p.1) p.2
+  field sq_integrable : ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 T, ‖H s ω‖ₑ ^ 2 ∂P < ⊤
+
+MVFBSDE.Generator.σ  (def; unit def:MVFBSDE.Generator.σ), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The diffusion coefficient `σ`.
+  type: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.2
+
+MVFBSDE.tripleProcess  (def; unit def:MVFBSDE.tripleProcess), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The triple `Θ_s = (X_s, Y_s, Z_s)` of three processes.
+  type: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (ℝ → Ω → MVFBSDE.Vec n) → (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → ℝ → Ω → MVFBSDE.Triple n m d
+  defined, for {Ω : Type u_1} {n : ℕ} {m : ℕ} {d : ℕ} (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d) (s : ℝ) (ω : Ω), as: MVFBSDE.Triple.mk (X s ω) (Y s ω) (Z s ω)
+
+MVFBSDE.law  (def; unit def:MVFBSDE.law), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The law `ℙ_X` of a random variable `X : Ω → E` under `P`.
+  type: {E : Type u_1} →
+  [inst : MeasurableSpace E] →
+    {Ω : Type u_2} → [inst_1 : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → E) → MeasureTheory.Measure E
+  defined, for {E : Type u_1} [MeasurableSpace E] {Ω : Type u_2} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → E), as: MeasureTheory.Measure.map X P
+
+MVFBSDE.Triple  (def; unit def:MVFBSDE.Triple), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The space of triples `(x, y, z) ∈ ℝ^n × ℝ^m × ℝ^{m×d}` with the inner product `⟨θ₁, θ₂⟩ = ⟨x₁, x₂⟩ + ⟨y₁, y₂⟩ + ⟨z₁, z₂⟩`, as a Euclidean space over `Fin n ⊕ Fin m ⊕ (Fin m × Fin d)`.
+  type: ℕ → ℕ → ℕ → Type
+  defined, for (n : ℕ) (m : ℕ) (d : ℕ), as: EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ Fin m × Fin d)
+
+MVFBSDE.Generator.b  (def; unit def:MVFBSDE.Generator.b), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The drift `b`.
+  type: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.1
+
+MVFBSDE.Generator.f  (def; unit def:MVFBSDE.Generator.f), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The driver `f`.
+  type: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.3
+
+MVFBSDE.IsMatItoIntegralAt  (def; unit def:MVFBSDE.IsMatItoIntegralAt), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: `J` is the Itô integral `∫_0^t H_s dW_s ∈ ℝ^k` of an integrand with values in `ℝ^{k×d}` against the coordinates `W^1, …, W^d`, for the filtration `𝓕`: almost surely its row `a` is `∑_j J^{aj}`, where `J^{aj}` is the Itô integral of the entry `H^{aj}` (extended by zero outside `[0, T]`) against `W^j`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    MeasureTheory.Measure Ω →
+      MeasureTheory.Filtration ℝ m0 →
+        ℝ → {k d : ℕ} → (Fin d → ℝ → Ω → ℝ) → (ℝ → Ω → MVFBSDE.Mat k d) → ℝ → (Ω → MVFBSDE.Vec k) → Prop
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) {k : ℕ} {d : ℕ} (W : Fin d → ℝ → Ω → ℝ) (H : ℝ → Ω → MVFBSDE.Mat k d) (t : ℝ) (J : Ω → MVFBSDE.Vec k), as: ∃ (Jaj : Fin k → Fin d → Ω → ℝ),
+  (∀ (a : Fin k) (j : Fin d),
+      MVFBSDE.IsItoIntegralAt P 𝓕 T (W j) (fun (ω : Ω) (s : ℝ) => (MVFBSDE.extendByZero T H s ω).ofLp (a, j)) t
+        (Jaj a j)) ∧
+    J =ᵐ[P] fun (ω : Ω) => WithLp.toLp 2 fun (a : Fin k) => ∑ j : Fin d, Jaj a j ω
+
+MVFBSDE.Bridges.BrownianSettingOn.W  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.W), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The coordinates `W^1, …, W^d`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → Fin d → ℝ → Ω → ℝ
+  defined, for (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (T : ℝ) (d : ℕ) (self : MVFBSDE.Bridges.BrownianSettingOn P T d), as: self.1
+
+MVFBSDE.Generator.g  (def; unit def:MVFBSDE.Generator.g), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: The terminal function `g`.
+  type: {Ω : Type u_1} →
+  {n m d : ℕ} → MVFBSDE.Generator Ω n m d → Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.4
+
+MVFBSDE.SolvesMVFBSDEOn  (inductive; unit def:MVFBSDE.SolvesMVFBSDEOn), used by MVFBSDE.SolvesMVFBSDEOn.mk
+  doc: A solution of the MV-FBSDE (1.1) on `[0, T]` in the finite-horizon setting `S`, with initial value `ξ₀` and generator `gen`: `X, Y ∈ ℳ²`, `Z` and `σ(·, Θ, ℙ_Θ)` are integrands of the Itô integral on `[0, T]`, `b(·, Θ, ℙ_Θ)` and `f(·, Θ, ℙ_Θ)` are almost surely integrable on `[0, T]`, and for every `t ∈ [0, T]`, almost surely, `X_t = ξ₀ + ∫_0^t b(s, Θ_s, ℙ_{Θ_s}) ds + ∫_0^t σ(s, Θ_s, ℙ_{Θ_s}) dW_s` and `Y_t = g(X_T, ℙ_{X_T}) + ∫_t^T f(s, Θ_s, ℙ_{Θ_s}) ds - (∫_0^T Z_s dW_s - ∫_0^t Z_s dW_s)`, the Itô integrals being those of `IsMatItoIntegralAt`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {n m d : ℕ} →
+        {T : ℝ} →
+          MVFBSDE.Bridges.BrownianSettingOn P T d →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (ℝ → Ω → MVFBSDE.Vec n) → (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → Prop
+  field X_mem : MVFBSDE.InM2 P S.filtration T X
+  field Y_mem : MVFBSDE.InM2 P S.filtration T Y
+  field Z_mem : MVFBSDE.IsItoIntegrand P S.filtration T Z
+  field σ_mem : MVFBSDE.IsItoIntegrand P S.filtration T fun (s : ℝ) (ω : Ω) =>
+  gen.σ ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))
+  field b_integrable : ∀ᵐ (ω : Ω) ∂P,
+  MeasureTheory.IntegrableOn
+    (fun (s : ℝ) => gen.b ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+    (Set.Icc 0 T) MeasureTheory.volume
+  field f_integrable : ∀ᵐ (ω : Ω) ∂P,
+  MeasureTheory.IntegrableOn
+    (fun (s : ℝ) => gen.f ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+    (Set.Icc 0 T) MeasureTheory.volume
+  field forward : ∀ t ∈ Set.Icc 0 T,
+  ∃ (J : Ω → MVFBSDE.Vec n),
+    MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W
+        (fun (s : ℝ) (ω : Ω) =>
+          gen.σ ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+        t J ∧
+      X t =ᵐ[P] fun (ω : Ω) =>
+        (ξ₀ ω +
+            ∫ (s : ℝ) in Set.Icc 0 t,
+              gen.b ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) +
+          J ω
+  field backward : ∀ t ∈ Set.Icc 0 T,
+  ∃ (JT : Ω → MVFBSDE.Vec m) (Jt : Ω → MVFBSDE.Vec m),
+    MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W Z T JT ∧
+      MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W Z t Jt ∧
+        Y t =ᵐ[P] fun (ω : Ω) =>
+          (gen.g ω (X T ω) (MVFBSDE.law P (X T)) +
+              ∫ (s : ℝ) in Set.Icc t T,
+                gen.f ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) -
+            (JT ω - Jt ω)
+  generated by Lean: MVFBSDE.SolvesMVFBSDEOn.mk
+
+MVFBSDE.Bridges.BrownianSettingOn.mk  (ctor; unit def:MVFBSDE.Bridges.BrownianSettingOn.mk), used by MVFBSDE.Bridges.BrownianSettingOn
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} →
+        {d : ℕ} →
+          (W : Fin d → ℝ → Ω → ℝ) →
+            (∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (W k)) →
+              ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => W k (↑t) ω) P →
+                (initial : MeasurableSpace Ω) →
+                  initial ≤ m0 →
+                    ProbabilityTheory.Indep initial
+                        (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (W k t) inferInstance) P →
+                      MVFBSDE.Bridges.BrownianSettingOn P T d
+
+MVFBSDE.Generator.mk  (ctor; unit def:MVFBSDE.Generator.mk), used by MVFBSDE.Generator
+  type: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n) →
+      (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d) →
+        (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m) →
+          (Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m) → MVFBSDE.Generator Ω n m d
+
+MVFBSDE.InM2.mk  (ctor; unit def:MVFBSDE.InM2.mk), used by MVFBSDE.InM2
+  type: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]
+  {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {U : ℝ → Ω → E},
+  (∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (U t)) →
+    (Measurable fun (p : Ω × ℝ) => MVFBSDE.extendByZero T U p.2 p.1) →
+      ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 T, ‖U s ω‖ₑ ^ 2 ∂P < ⊤ → MVFBSDE.InM2 P 𝓕 T U
+
+MVFBSDE.Bridges.BrownianSettingOn.rawFiltration  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.rawFiltration), used by MVFBSDE.Bridges.BrownianSettingOn.filtration
+  doc: The filtration `t ↦ 𝓕₀ ⊔ σ(W_s : 0 ≤ s ≤ t ∧ T)` before augmentation.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasureTheory.Filtration ℝ m0
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ} (S : MVFBSDE.Bridges.BrownianSettingOn P T d), as: { seq := fun (t : ℝ) => S.initial ⊔ S.pathSigma t, mono' := ⋯, le' := ⋯ }
+
+MVFBSDE.IsItoIntegrand.mk  (ctor; unit def:MVFBSDE.IsItoIntegrand.mk), used by MVFBSDE.IsItoIntegrand
+  type: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]
+  {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {H : ℝ → Ω → E},
+  (Measurable fun (p : Ω × ℝ) => MVFBSDE.extendByZero T H p.2 p.1) →
+    (∀ t ∈ Set.Icc 0 T,
+        @MeasureTheory.StronglyMeasurable _ _ _ ((↑𝓕 t).prod inferInstance) fun (p : Ω × ℝ) =>
+          (Set.Icc 0 t).indicator (fun (s : ℝ) => H s p.1) p.2) →
+      ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 T, ‖H s ω‖ₑ ^ 2 ∂P < ⊤ → MVFBSDE.IsItoIntegrand P 𝓕 T H
+
+MVFBSDE.Triple.mk  (def; unit def:MVFBSDE.Triple.mk), used by MVFBSDE.tripleProcess
+  doc: The triple `(x, y, z)`.
+  type: {n m d : ℕ} → MVFBSDE.Vec n → MVFBSDE.Vec m → MVFBSDE.Mat m d → MVFBSDE.Triple n m d
+  defined, for {n : ℕ} {m : ℕ} {d : ℕ} (x : MVFBSDE.Vec n) (y : MVFBSDE.Vec m) (z : MVFBSDE.Mat m d), as: WithLp.toLp 2
+  (Sum.elim (fun (i : Fin n) => x.ofLp i) (Sum.elim (fun (i : Fin m) => y.ofLp i) fun (q : Fin m × Fin d) => z.ofLp q))
+
+MVFBSDE.IsItoIntegralAt  (def; unit def:MVFBSDE.IsItoIntegralAt), used by MVFBSDE.IsMatItoIntegralAt
+  doc: `J` is the Itô integral `∫_0^t h_s dw_s` for the filtration `𝓕`: a random variable such that for every sequence of step integrands on `[0, T]`, adapted to `𝓕`, that converges to `h` in `L²(Ω × [0, t])`, the elementary integrals at `t` converge to `J` in `L²(Ω)`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → ℝ) → (Ω → ℝ → ℝ) → ℝ → (Ω → ℝ) → Prop
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (w : ℝ → Ω → ℝ) (h : Ω → ℝ → ℝ) (t : ℝ) (J : Ω → ℝ), as: MeasureTheory.AEStronglyMeasurable J P ∧
+  ∀ (G : ℕ → LevyStochCalc.Brownian.Ito.SimplePredictable Ω T),
+    (∀ (n : ℕ) (i : Fin (G n).N),
+        @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 ((G n).partition i.castSucc)) ((G n).ξ i)) →
+      Filter.Tendsto (fun (n : ℕ) => ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 t, ↑‖(G n).eval s ω - h ω s‖₊ ^ 2 ∂P)
+          Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun (n : ℕ) => ∫⁻ (ω : Ω), ↑‖MVFBSDE.elemIntegral w (G n) t ω - J ω‖₊ ^ 2 ∂P) Filter.atTop
+          (nhds 0)
+
+MVFBSDE.extendByZero  (def; unit def:MVFBSDE.extendByZero), used by MVFBSDE.IsMatItoIntegralAt
+  doc: The process `H` on `[0, T]`, extended by zero to all times.
+  type: {Ω : Type u_1} → {E : Type u_2} → [NormedAddCommGroup E] → ℝ → (ℝ → Ω → E) → ℝ → Ω → E
+  defined, for {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] (T : ℝ) (H : ℝ → Ω → E) (s : ℝ) (ω : Ω), as: (Set.Icc 0 T).indicator (fun (s : ℝ) => H s ω) s
+
+MVFBSDE.Bridges.BrownianMotionOn  (inductive; unit def:MVFBSDE.Bridges.BrownianMotionOn), used by MVFBSDE.Bridges.BrownianSettingOn.mk
+  doc: A Brownian motion on `[0, T]`: measurable at every time of `[0, T]` and jointly on `[0, T] × Ω`, `W_0 = 0` almost surely, with Gaussian increments `W_t - W_s ∼ 𝒩(0, t - s)` independent of `σ(W_u : u ∈ [0, s])` for `0 ≤ s < t ≤ T`, and almost surely continuous paths on `[0, T]`.
+  type: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → (ℝ → Ω → ℝ) → Prop
+  field measurable : ∀ t ∈ Set.Icc 0 T, Measurable (W t)
+  field joint_measurable : Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2
+  field initial_zero : ∀ᵐ (ω : Ω) ∂P, W 0 ω = 0
+  field increment_gaussian : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P = ProbabilityTheory.gaussianReal 0 (t - s).toNNReal
+  field continuous_paths : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)
+  field indep_increment : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+          (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P
+
+MVFBSDE.Bridges.BrownianSettingOn.initial  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.initial), used by MVFBSDE.Bridges.BrownianSettingOn.rawFiltration
+  doc: The initial σ-algebra `𝓕₀`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasurableSpace Ω
+  defined, for (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (T : ℝ) (d : ℕ) (self : MVFBSDE.Bridges.BrownianSettingOn P T d), as: self.4
+
+MVFBSDE.Bridges.BrownianSettingOn.pathSigma  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.pathSigma), used by MVFBSDE.Bridges.BrownianSettingOn.rawFiltration
+  doc: The σ-algebra `σ(W^k_s : k ≤ d, 0 ≤ s ≤ t ∧ T)` of the path up to time `t`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → ℝ → MeasurableSpace Ω
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ} (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (t : ℝ), as: ⨆ (k : Fin d), ⨆ s ∈ Set.Icc 0 (min t T), MeasurableSpace.comap (S.W k s) inferInstance
+
+MVFBSDE.elemIntegral  (def; unit def:MVFBSDE.elemIntegral), used by MVFBSDE.IsItoIntegralAt
+  doc: The elementary integral `∑_i ξ_i (w_{t_{i+1} ∧ t} - w_{t_i ∧ t})` of a step integrand against a real process `w`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → (ℝ → Ω → ℝ) → {T₀ : ℝ} → LevyStochCalc.Brownian.Ito.SimplePredictable Ω T₀ → ℝ → Ω → ℝ
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} (w : ℝ → Ω → ℝ) {T₀ : ℝ} (G : LevyStochCalc.Brownian.Ito.SimplePredictable Ω T₀) (t : ℝ) (ω : Ω), as: ∑ i : Fin G.N, G.ξ i ω * (w (min (G.partition i.succ) t) ω - w (min (G.partition i.castSucc) t) ω)
+
+MVFBSDE.Bridges.BrownianMotionOn.mk  (ctor; unit def:MVFBSDE.Bridges.BrownianMotionOn.mk), used by MVFBSDE.Bridges.BrownianMotionOn
+  type: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {W : ℝ → Ω → ℝ},
+  (∀ t ∈ Set.Icc 0 T, Measurable (W t)) →
+    (Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2) →
+      (∀ᵐ (ω : Ω) ∂P, W 0 ω = 0) →
+        (∀ (s t : ℝ),
+            0 ≤ s →
+              s < t →
+                t ≤ T →
+                  MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P =
+                    ProbabilityTheory.gaussianReal 0 (t - s).toNNReal) →
+          (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)) →
+            (∀ (s t : ℝ),
+                0 ≤ s →
+                  s < t →
+                    t ≤ T →
+                      ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+                        (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P) →
+              MVFBSDE.Bridges.BrownianMotionOn P T W

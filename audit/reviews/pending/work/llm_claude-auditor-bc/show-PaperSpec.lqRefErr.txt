@@ -1,0 +1,298 @@
+a definition used by 1 claim(s); every one of their passages is included
+
+No passage is recorded as defining it (a definition claim of the inventory mapped to it): every passage below only uses it.
+
+Passages that use it (1):
+
+RSZ:eq:TrueError  [RSZ:eq:TrueError]
+Note that, thanks to the explicit expressions of the true decoupling fields \eqref{eq:decouple_lq}, 
+we can express the squared approximation error of a given numerical solution $(\hat{X}^P,\hat{Y}^P,\hat{Z}^P)$
+on the grid as
+\begin{align}
+& \max_{0 \leq i \leq N} 
+\big( \mathbb{E}[|X_{i}-\hat{X}^{P}_i|^2] + \mathbb{E}[|Y_{i}-\hat{Y}^{P}_i|^2]
+\big) + \sum_{i=0}^{N-1}   \mathbb{E}[|Z_{i}-\hat{Z}^{P}_i|^2] \tau_N 
+\nb\\
+& = \max_{0 \leq i \leq N} \big( \mathbb{E}[|X^{\textrm{MS}}_{i}-\hat{X}^{P}_i|^2] + \mathbb{E}[|\eta_{t_i}X^{\textrm{MS}}_{i} + \xi_{t_i} -\hat{Y}^{P}_i|^2]\big) + \sum_{i=0}^{N-1}  \mathbb{E}[|\sigma \eta_i-\hat{Z}^{P}_i|^2]\tau_N + \mathcal{O}(N^{-2}),
+\label{eq:TrueError}
+\end{align} 
+where $X^{\textrm{MS}}$ is an approximation of $X$  obtained by using an explicit Euler scheme 
+of \eqref{eq:fbsde_lq_fwd}
+(which coincides  with the Milstein scheme here)
+with the drift term $ -\frac{1}{c_{\alpha}} Y_t=-\frac{1}{c_{\alpha}} (\eta_tX_t + \xi_t)$, $t\in [0,T]$.  
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:3478, page 20)
+
+MVFBSDE.PaperSpec.lqRefErr  (def)
+  type : ℝ →
+  ℝ →
+    ℝ →
+      ℝ →
+        ℝ →
+          ℝ →
+            ℝ →
+              {Ω : Type} →
+                [inst : MeasurableSpace Ω] →
+                  {P : MeasureTheory.Measure Ω} →
+                    [inst_1 : MeasureTheory.IsProbabilityMeasure P] →
+                      MVFBSDE.BrownianSetting P 1 →
+                        (ℝ → Ω → MVFBSDE.Vec 1) →
+                          (N K : ℕ) → ℝ → ℝ → (Fin N → Fin K → ℝ) → (Fin N → Fin K → ℝ) → ENNReal
+  value: fun (x0 T cα s cx h cg : ℝ) {Ω : Type} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+    [MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P 1) (Y : ℝ → Ω → MVFBSDE.Vec 1) (N K : ℕ)
+    (xmin xmax : ℝ) (a b : Fin N → Fin K → ℝ) =>
+  have w := fun (i : Fin (N + 1)) (ω : Ω) => (S.gridW T N i ω).ofLp 0;
+  have yh := fun (i : Fin N) => MVFBSDE.weightField (MVFBSDE.indicatorBasis xmin xmax K) (a i);
+  have zh := fun (i : Fin N) => MVFBSDE.weightField (MVFBSDE.indicatorBasis xmin xmax K) (b i);
+  have Xh := MVFBSDE.hybridX cα s x0 T N yh w;
+  have Yh := MVFBSDE.hybridY cα s x0 cg T N yh w;
+  have Zh := MVFBSDE.hybridZ cα s x0 T N yh zh w;
+  have m := fun (r : ℝ) => ∫ (ω : Ω), (Y r ω).ofLp 0 ∂P;
+  have XMS := MVFBSDE.lqXMS cα s x0 cx h cg T m N w;
+  (⨆ (i : Fin (N + 1)),
+      (MVFBSDE.meanSq P fun (ω : Ω) => XMS i ω - Xh i ω) +
+        MVFBSDE.meanSq P fun (ω : Ω) =>
+          MVFBSDE.lqEta cα cx cg T (MVFBSDE.gridTime T N ↑i) * XMS i ω +
+              MVFBSDE.lqXi cα cx h cg T m (MVFBSDE.gridTime T N ↑i) -
+            Yh i ω) +
+    ∑ i : Fin N,
+      (MVFBSDE.meanSq P fun (ω : Ω) => s * MVFBSDE.lqEta cα cx cg T (MVFBSDE.gridTime T N ↑i) - Zh i ω) *
+        ENNReal.ofReal (MVFBSDE.stepSize T N)
+  defined, for (x0 : ℝ) (T : ℝ) (cα : ℝ) (s : ℝ) (cx : ℝ) (h : ℝ) (cg : ℝ) {Ω : Type} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P 1) (Y : ℝ → Ω → MVFBSDE.Vec 1) (N : ℕ) (K : ℕ) (xmin : ℝ) (xmax : ℝ) (a : Fin N → Fin K → ℝ) (b : Fin N → Fin K → ℝ), as: have w := fun (i : Fin (N + 1)) (ω : Ω) => (S.gridW T N i ω).ofLp 0;
+have yh := fun (i : Fin N) => MVFBSDE.weightField (MVFBSDE.indicatorBasis xmin xmax K) (a i);
+have zh := fun (i : Fin N) => MVFBSDE.weightField (MVFBSDE.indicatorBasis xmin xmax K) (b i);
+have Xh := MVFBSDE.hybridX cα s x0 T N yh w;
+have Yh := MVFBSDE.hybridY cα s x0 cg T N yh w;
+have Zh := MVFBSDE.hybridZ cα s x0 T N yh zh w;
+have m := fun (r : ℝ) => ∫ (ω : Ω), (Y r ω).ofLp 0 ∂P;
+have XMS := MVFBSDE.lqXMS cα s x0 cx h cg T m N w;
+(⨆ (i : Fin (N + 1)),
+    (MVFBSDE.meanSq P fun (ω : Ω) => XMS i ω - Xh i ω) +
+      MVFBSDE.meanSq P fun (ω : Ω) =>
+        MVFBSDE.lqEta cα cx cg T (MVFBSDE.gridTime T N ↑i) * XMS i ω +
+            MVFBSDE.lqXi cα cx h cg T m (MVFBSDE.gridTime T N ↑i) -
+          Yh i ω) +
+  ∑ i : Fin N,
+    (MVFBSDE.meanSq P fun (ω : Ω) => s * MVFBSDE.lqEta cα cx cg T (MVFBSDE.gridTime T N ↑i) - Zh i ω) *
+      ENNReal.ofReal (MVFBSDE.stepSize T N)
+
+MVFBSDE.BrownianSetting  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → (P : MeasureTheory.Measure Ω) → [hP : MeasureTheory.IsProbabilityMeasure P] → ℕ → Type u_1
+  fields: motion : LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion P d (data) — The Brownian motion `W = (W^1, …, W^d)`.; initial : MeasurableSpace Ω (data) — The initial σ-algebra `𝓕₀`.; initial_le : self.initial ≤ m0; indep_initial : ProbabilityTheory.Indep self.initial (⨆ (k : Fin d), LevyStochCalc.Brownian.sigmaBrownian (self.motion.W k)) P
+
+MVFBSDE.Vec  (def)
+  type : ℕ → Type
+  value: fun (k : ℕ) => EuclideanSpace ℝ (Fin k)
+  defined, for (k : ℕ), as: EuclideanSpace ℝ (Fin k)
+
+MVFBSDE.BrownianSetting.gridW  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      [hP : MeasureTheory.IsProbabilityMeasure P] →
+        {d : ℕ} → MVFBSDE.BrownianSetting P d → ℝ → (N : ℕ) → Fin (N + 1) → Ω → MVFBSDE.Vec d
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {d : ℕ}
+    (S : MVFBSDE.BrownianSetting P d) (T : ℝ) (N : ℕ) (i : Fin (N + 1)) =>
+  S.W (MVFBSDE.gridTime T N ↑i)
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {d : ℕ} (S : MVFBSDE.BrownianSetting P d) (T : ℝ) (N : ℕ) (i : Fin (N + 1)), as: S.W (MVFBSDE.gridTime T N ↑i)
+
+MVFBSDE.weightField  (def)
+  type : {K : ℕ} → (Fin K → ℝ → ℝ) → (Fin K → ℝ) → ℝ → ℝ
+  value: fun {K : ℕ} (γ : Fin K → ℝ → ℝ) (a : Fin K → ℝ) (x : ℝ) => ∑ k : Fin K, a k * γ k x
+  defined, for {K : ℕ} (γ : Fin K → ℝ → ℝ) (a : Fin K → ℝ) (x : ℝ), as: ∑ k : Fin K, a k * γ k x
+
+MVFBSDE.indicatorBasis  (def)
+  type : ℝ → ℝ → (K : ℕ) → Fin K → ℝ → ℝ
+  value: fun (xmin xmax : ℝ) (K : ℕ) (j : Fin K) (x : ℝ) =>
+  if ↑j = 0 then (Set.Iio xmin).indicator 1 x
+  else
+    if ↑j = K - 1 then (Set.Ici xmax).indicator 1 x
+    else (Set.Ico (xmin + (xmax - xmin) * (↑↑j - 1) / (↑K - 2)) (xmin + (xmax - xmin) * ↑↑j / (↑K - 2))).indicator 1 x
+  defined, for (xmin : ℝ) (xmax : ℝ) (K : ℕ) (j : Fin K) (x : ℝ), as: if ↑j = 0 then (Set.Iio xmin).indicator 1 x
+else
+  if ↑j = K - 1 then (Set.Ici xmax).indicator 1 x
+  else (Set.Ico (xmin + (xmax - xmin) * (↑↑j - 1) / (↑K - 2)) (xmin + (xmax - xmin) * ↑↑j / (↑K - 2))).indicator 1 x
+
+MVFBSDE.hybridX  (def)
+  type : {Ω : Type u_1} → ℝ → ℝ → ℝ → ℝ → (N : ℕ) → (Fin N → ℝ → ℝ) → (Fin (N + 1) → Ω → ℝ) → Fin (N + 1) → Ω → ℝ
+  value: fun {Ω : Type u_1} (cα s x0 T : ℝ) (N : ℕ) (yhat : Fin N → ℝ → ℝ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin (N + 1)) =>
+  Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+    (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+      Xi ω - 1 / cα * yhat i (Xi ω) * MVFBSDE.stepSize T N + s * (w i.succ ω - w i.castSucc ω))
+    i
+  defined, for {Ω : Type u_1} (cα : ℝ) (s : ℝ) (x0 : ℝ) (T : ℝ) (N : ℕ) (yhat : Fin N → ℝ → ℝ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin (N + 1)), as: Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+  (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+    Xi ω - 1 / cα * yhat i (Xi ω) * MVFBSDE.stepSize T N + s * (w i.succ ω - w i.castSucc ω))
+  i
+
+MVFBSDE.hybridY  (def)
+  type : {Ω : Type u_1} → ℝ → ℝ → ℝ → ℝ → ℝ → (N : ℕ) → (Fin N → ℝ → ℝ) → (Fin (N + 1) → Ω → ℝ) → Fin (N + 1) → Ω → ℝ
+  value: fun {Ω : Type u_1} (cα s x0 cg T : ℝ) (N : ℕ) (yhat : Fin N → ℝ → ℝ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin (N + 1)) =>
+  Fin.lastCases (motive := fun (x : Fin (N + 1)) => Ω → ℝ)
+    (fun (ω : Ω) => cg * MVFBSDE.hybridX cα s x0 T N yhat w (Fin.last N) ω)
+    (fun (i : Fin N) (ω : Ω) => yhat i (MVFBSDE.hybridX cα s x0 T N yhat w i.castSucc ω)) i
+  defined, for {Ω : Type u_1} (cα : ℝ) (s : ℝ) (x0 : ℝ) (cg : ℝ) (T : ℝ) (N : ℕ) (yhat : Fin N → ℝ → ℝ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin (N + 1)), as: Fin.lastCases (motive := fun (x : Fin (N + 1)) => Ω → ℝ)
+  (fun (ω : Ω) => cg * MVFBSDE.hybridX cα s x0 T N yhat w (Fin.last N) ω)
+  (fun (i : Fin N) (ω : Ω) => yhat i (MVFBSDE.hybridX cα s x0 T N yhat w i.castSucc ω)) i
+
+MVFBSDE.hybridZ  (def)
+  type : {Ω : Type u_1} → ℝ → ℝ → ℝ → ℝ → (N : ℕ) → (Fin N → ℝ → ℝ) → (Fin N → ℝ → ℝ) → (Fin (N + 1) → Ω → ℝ) → Fin N → Ω → ℝ
+  value: fun {Ω : Type u_1} (cα s x0 T : ℝ) (N : ℕ) (yhat zhat : Fin N → ℝ → ℝ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin N) (ω : Ω) =>
+  zhat i (MVFBSDE.hybridX cα s x0 T N yhat w i.castSucc ω)
+  defined, for {Ω : Type u_1} (cα : ℝ) (s : ℝ) (x0 : ℝ) (T : ℝ) (N : ℕ) (yhat : Fin N → ℝ → ℝ) (zhat : Fin N → ℝ → ℝ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin N) (ω : Ω), as: zhat i (MVFBSDE.hybridX cα s x0 T N yhat w i.castSucc ω)
+
+MVFBSDE.lqXMS  (def)
+  type : {Ω : Type u_1} → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → (N : ℕ) → (Fin (N + 1) → Ω → ℝ) → Fin (N + 1) → Ω → ℝ
+  value: fun {Ω : Type u_1} (cα s x0 cx h cg T : ℝ) (m : ℝ → ℝ) (N : ℕ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin (N + 1)) =>
+  Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+    (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+      MVFBSDE.eulerStep (MVFBSDE.lqDrift cα cx h cg T m) (fun (x x_1 : ℝ) => s) (MVFBSDE.gridTime T N ↑i) (Xi ω)
+        (MVFBSDE.stepSize T N) (w i.succ ω - w i.castSucc ω))
+    i
+  defined, for {Ω : Type u_1} (cα : ℝ) (s : ℝ) (x0 : ℝ) (cx : ℝ) (h : ℝ) (cg : ℝ) (T : ℝ) (m : ℝ → ℝ) (N : ℕ) (w : Fin (N + 1) → Ω → ℝ) (i : Fin (N + 1)), as: Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+  (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+    MVFBSDE.eulerStep (MVFBSDE.lqDrift cα cx h cg T m) (fun (x x_1 : ℝ) => s) (MVFBSDE.gridTime T N ↑i) (Xi ω)
+      (MVFBSDE.stepSize T N) (w i.succ ω - w i.castSucc ω))
+  i
+
+MVFBSDE.meanSq  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → (Ω → E) → ENNReal
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (U : Ω → E) =>
+  ∫⁻ (ω : Ω), ‖U ω‖ₑ ^ 2 ∂P
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω) (U : Ω → E), as: ∫⁻ (ω : Ω), ‖U ω‖ₑ ^ 2 ∂P
+
+MVFBSDE.lqEta  (def)
+  type : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+  value: fun (cα cx cg T t : ℝ) =>
+  -cα * √(cx / cα) *
+    ((cα * √(cx / cα) - cg - (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - t))) /
+      (cα * √(cx / cα) - cg + (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - t))))
+  defined, for (cα : ℝ) (cx : ℝ) (cg : ℝ) (T : ℝ) (t : ℝ), as: -cα * √(cx / cα) *
+  ((cα * √(cx / cα) - cg - (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - t))) /
+    (cα * √(cx / cα) - cg + (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - t))))
+
+MVFBSDE.gridTime  (def)
+  type : ℝ → ℕ → ℕ → ℝ
+  value: fun (T : ℝ) (N k : ℕ) => ↑k * MVFBSDE.stepSize T N
+  defined, for (T : ℝ) (N : ℕ) (k : ℕ), as: ↑k * MVFBSDE.stepSize T N
+
+MVFBSDE.lqXi  (def)
+  type : ℝ → ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ
+  value: fun (cα cx h cg T : ℝ) (m : ℝ → ℝ) (t : ℝ) =>
+  h / cα * ∫ (s : ℝ) in t..T, m s * Real.exp (-(1 / cα) * ∫ (u : ℝ) in t..s, MVFBSDE.lqEta cα cx cg T u)
+  defined, for (cα : ℝ) (cx : ℝ) (h : ℝ) (cg : ℝ) (T : ℝ) (m : ℝ → ℝ) (t : ℝ), as: h / cα * ∫ (s : ℝ) in t..T, m s * Real.exp (-(1 / cα) * ∫ (u : ℝ) in t..s, MVFBSDE.lqEta cα cx cg T u)
+
+MVFBSDE.stepSize  (def)
+  type : ℝ → ℕ → ℝ
+  value: fun (T : ℝ) (N : ℕ) => T / ↑N
+  defined, for (T : ℝ) (N : ℕ), as: T / ↑N
+
+MVFBSDE.BrownianSetting.mk  (ctor)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      [hP : MeasureTheory.IsProbabilityMeasure P] →
+        {d : ℕ} →
+          (motion : LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion P d) →
+            (initial : MeasurableSpace Ω) →
+              initial ≤ m0 →
+                ProbabilityTheory.Indep initial
+                    (⨆ (k : Fin d),
+                      @LevyStochCalc.Brownian.sigmaBrownian _ m0 _ _
+                        (@LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion.W _ m0 _ _ _ motion k))
+                    P →
+                  MVFBSDE.BrownianSetting P d
+
+MVFBSDE.BrownianSetting.W  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      [hP : MeasureTheory.IsProbabilityMeasure P] → {d : ℕ} → MVFBSDE.BrownianSetting P d → ℝ → Ω → MVFBSDE.Vec d
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {d : ℕ}
+    (S : MVFBSDE.BrownianSetting P d) (t : ℝ) (ω : Ω) =>
+  WithLp.toLp 2 fun (k : Fin d) => (S.motion.W k).W t ω
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {d : ℕ} (S : MVFBSDE.BrownianSetting P d) (t : ℝ) (ω : Ω), as: WithLp.toLp 2 fun (k : Fin d) => (S.motion.W k).W t ω
+
+MVFBSDE.eulerStep  (def)
+  type : (ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ
+  value: fun (a b : ℝ → ℝ → ℝ) (t x τ dw : ℝ) => x + a t x * τ + b t x * dw
+  defined, for (a : ℝ → ℝ → ℝ) (b : ℝ → ℝ → ℝ) (t : ℝ) (x : ℝ) (τ : ℝ) (dw : ℝ), as: x + a t x * τ + b t x * dw
+
+MVFBSDE.lqDrift  (def)
+  type : ℝ → ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ
+  value: fun (cα cx h cg T : ℝ) (m : ℝ → ℝ) (t x : ℝ) =>
+  -(1 / cα) * (MVFBSDE.lqEta cα cx cg T t * x + MVFBSDE.lqXi cα cx h cg T m t)
+  defined, for (cα : ℝ) (cx : ℝ) (h : ℝ) (cg : ℝ) (T : ℝ) (m : ℝ → ℝ) (t : ℝ) (x : ℝ), as: -(1 / cα) * (MVFBSDE.lqEta cα cx cg T t * x + MVFBSDE.lqXi cα cx h cg T m t)
+
+MVFBSDE.BrownianSetting.motion  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      [hP : MeasureTheory.IsProbabilityMeasure P] →
+        {d : ℕ} → MVFBSDE.BrownianSetting P d → LevyStochCalc.Brownian.Multidim.MultidimBrownianMotion P d
+  value: fun (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (d : ℕ)
+    (self : MVFBSDE.BrownianSetting P d) =>
+  self.1
+  defined, for (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P] (d : ℕ) (self : MVFBSDE.BrownianSetting P d), as: self.1
+
+Definitions at the arguments of each application above, substituted and checked by Lean:
+MVFBSDE.BrownianSetting.W at the application /1/1/1/1/1/1/1/1/1  [expansion 393f9536ee853fbde4613c9b]
+  arguments: Ω := Ω, m0 := m0, P := P, hP := hP, d := d, S := S, t := MVFBSDE.gridTime T N ↑i
+  still to supply (ω : Ω): WithLp.toLp 2 fun (k : Fin d) => (S.motion.W k).W (MVFBSDE.gridTime T N ↑i) ω
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1  [expansion f8a4285681fdeed13690308d]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.stepSize at the application /1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/1/1/1  [expansion a67fe6eceffbab7149deafc1]
+  arguments: T := T, N := N
+  is: T / ↑N
+MVFBSDE.hybridX at the application /1/1/1/1/1/1/1/1/1/1/0/0/1/1/1  [expansion 892a9f43313234f9e9cfdba7]
+  arguments: Ω := Ω, cα := cα, s := s, x0 := x0, T := T, N := N, yhat := yhat, w := w, _ := Fin.last N, _ := ω
+  is: Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+  (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+    Xi ω - 1 / cα * yhat i (Xi ω) * MVFBSDE.stepSize T N + s * (w i.succ ω - w i.castSucc ω))
+  (Fin.last N) ω
+MVFBSDE.hybridX at the application /1/1/1/1/1/1/1/1/1/1/0/1/1/1/1  [expansion f97089a775bcc7be593fa6cf]
+  arguments: Ω := Ω, cα := cα, s := s, x0 := x0, T := T, N := N, yhat := yhat, w := w, _ := i.castSucc, _ := ω
+  is: Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+  (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+    Xi ω - 1 / cα * yhat i (Xi ω) * MVFBSDE.stepSize T N + s * (w i.succ ω - w i.castSucc ω))
+  i.castSucc ω
+MVFBSDE.hybridX at the application /1/1/1/1/1/1/1/1/1/1/1/1  [expansion c1babacd6de5cab475046678]
+  arguments: Ω := Ω, cα := cα, s := s, x0 := x0, T := T, N := N, yhat := yhat, w := w, _ := i.castSucc, _ := ω
+  is: Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → ℝ) (fun (x : Ω) => x0)
+  (fun (i : Fin N) (Xi : Ω → ℝ) (ω : Ω) =>
+    Xi ω - 1 / cα * yhat i (Xi ω) * MVFBSDE.stepSize T N + s * (w i.succ ω - w i.castSucc ω))
+  i.castSucc ω
+MVFBSDE.eulerStep at the application /1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1  [expansion 0ec029041ecd71ed7957c0ab]
+  arguments: a := MVFBSDE.lqDrift cα cx h cg T m, b := fun (x x_1 : ℝ) => s, t := MVFBSDE.gridTime T N ↑i, x := Xi ω, τ := MVFBSDE.stepSize T N, dw := w i.succ ω - w i.castSucc ω
+  is: Xi ω + MVFBSDE.lqDrift cα cx h cg T m (MVFBSDE.gridTime T N ↑i) (Xi ω) * MVFBSDE.stepSize T N +
+  (fun (x x_1 : ℝ) => s) (MVFBSDE.gridTime T N ↑i) (Xi ω) * (w i.succ ω - w i.castSucc ω)
+MVFBSDE.lqDrift at the application /1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/0/0/0/0/1  [expansion a2ed97b39c2f5ec60aaf5108]
+  arguments: cα := cα, cx := cx, h := h, cg := cg, T := T, m := m
+  still to supply (t : ℝ) (x : ℝ): -(1 / cα) * (MVFBSDE.lqEta cα cx cg T t * x + MVFBSDE.lqXi cα cx h cg T m t)
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/0/0/1  [expansion e119bd3425a42dfa7fdce696]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.stepSize at the application /1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/0/1  [expansion da913eb18a1fe3e01629ac9f]
+  arguments: T := T, N := N
+  is: T / ↑N
+MVFBSDE.stepSize at the application /1/1/1/1  [expansion 03d0eb7643528358f2d53b8d]
+  arguments: T := T, N := N
+  is: T / ↑N
+MVFBSDE.lqEta at the application /1/1/1/1/1/1/1/1/0/0/0/1/1/1/1/1/0/0/0/1/1  [expansion 3f7f88928c81682705ab7860]
+  arguments: cα := cα, cx := cx, cg := cg, T := T, t := u
+  is: -cα * √(cx / cα) *
+  ((cα * √(cx / cα) - cg - (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - u))) /
+    (cα * √(cx / cα) - cg + (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - u))))
+MVFBSDE.lqEta at the application /1/1/1/1/1/1/1/1/1/0/1/0/1  [expansion 28914cbe705540e445262d6b]
+  arguments: cα := cα, cx := cx, cg := cg, T := T, t := t
+  is: -cα * √(cx / cα) *
+  ((cα * √(cx / cα) - cg - (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - t))) /
+    (cα * √(cx / cα) - cg + (cα * √(cx / cα) + cg) * Real.exp (2 * √(cx / cα) * (T - t))))
+MVFBSDE.lqXi at the application /1/1/1/1/1/1/1/1/1/1  [expansion b7bce01333ac5e1152b32360]
+  arguments: cα := cα, cx := cx, h := h, cg := cg, T := T, m := m, t := t
+  is: h / cα * ∫ (s : ℝ) in t..T, m s * Real.exp (-(1 / cα) * ∫ (u : ℝ) in t..s, MVFBSDE.lqEta cα cx cg T u)
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)

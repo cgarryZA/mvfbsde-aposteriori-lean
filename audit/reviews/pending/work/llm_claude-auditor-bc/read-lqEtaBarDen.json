@@ -1,0 +1,94 @@
+note: reviewing this project's build (.machinechecked/, release r-8dd26927eb13), not its review snapshot review-snapshot/
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "def:MVFBSDE.lqEtaBarDen",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-8dd26927eb13",
+  "evidence": "8dd26927eb13fce9e45739e80a77202c7d2846c3bcff4f609ba435594a683084",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "def:MVFBSDE.lqEtaBarDen",
+  "kind": "def",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:sec5.1:mean-Y",
+   "paper": "RSZ",
+   "number": "",
+   "kind": "prose-claim"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:sec5.1:mean-Y",
+    "number": "",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 3323,
+     "page": 18,
+     "page_end": 18,
+     "position": "approximate",
+     "sha256": "6962fbf6af760fe825cd4126f9a796743d86ebca992b35d43dd75b4da6af71a7"
+    },
+    "available": true,
+    "text": "The mean of $Y_t$ can  also be explicitly  expressed as\n%\\begin{align*}\n$\\mathbb{E}[Y_t] = x_0 \\bar{\\eta}_t e^{- \\frac{1}{c_{\\alpha}}\\int_{0}^{t} \\bar{\\eta}_u \\, {d}u}$\nfor all $t \\in [0,T]$,\n%\\end{align*}\nwhere\n\\begin{align*}\n& \\bar{\\eta}_t = \\frac{-C \\left( e^{(\\delta^{+} - \\delta^{-})(T-t)} -1 \\right) - c_g \\left( \\delta^{+} e^{(\\delta^{+} - \\delta^{-})(T-t)} - \\delta^{-} \\right) }{\\left( \\delta^{-} e^{(\\delta^{+} - \\delta^{-})(T-t)} - \\delta^{+} \\right) - c_g B\\left(e^{(\\delta^{+} - \\delta^{-})(T-t)} - 1 \\right)}\n\\end{align*}\nfor $t\\in [0,T]$,\n$B={1}/{c_{\\alpha}}$, $C=C_x$ and $\\delta^{\\pm}= -D \\pm \\sqrt{D^2+BC}$\nwith $D=-{\\bar{h}}/{(2 c_{\\alpha})}$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   }
+  ],
+  "complete": true,
+  "missing": [],
+  "note": "a definition used by 1 claim(s); every one of their passages is included"
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": []
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "def:MVFBSDE.Bridges.literalTuple",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-8dd26927eb13",
+  "evidence": "8dd26927eb13fce9e45739e80a77202c7d2846c3bcff4f609ba435594a683084",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "def:MVFBSDE.Bridges.literalTuple",
+  "kind": "def",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:cor:uniqueness_bwd_imp",
+   "paper": "RSZ",
+   "number": "Corollary 2.2",
+   "kind": "corollary"
+  },
+  {
+   "id": "RSZ:lemma:a_prior_time_error",
+   "paper": "RSZ",
+   "number": "Lemma A.3",
+   "kind": "lemma"
+  },
+  {
+   "id": "RSZ:rmk:constant_dependence",
+   "paper": "RSZ",
+   "number": "Remark 3.1",
+   "kind": "remark"
+  },
+  {
+   "id": "RSZ:sec3:estimator-equivalent-to-error",
+   "paper": "RSZ",
+   "number": "",
+   "kind": "prose-claim"
+  },
+  {
+   "id": "RSZ:thm:error_reliable_discrete_exp",
+   "paper": "RSZ",
+   "number": "Theorem 3.2",
+   "kind": "theorem"
+  },
+  {
+   "id": "RSZ:thm:stab_exp",
+   "paper": "RSZ",
+   "number": "Proposition 2.1",
+   "kind": "proposition"
+  },
+  {
+   "id": "RSZ:thm:wp_bwd_imp",
+   "paper": "RSZ",
+   "number": "Theorem 2.5",
+   "kind": "theorem"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:cor:uniqueness_bwd_imp",
+    "number": "Corollary 2.2",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1290,
+     "label": "cor:uniqueness_bwd_imp",
+     "page": 7,
+     "page_end": 8,
+     "position": "exact",
+     "sha256": "8b9366b3e05fceca66247f8b71e48f425ea74c78dd9eb050331702f5faf29790"
+    },
+    "available": true,
+    "text": "\\l{cor:uniqueness_bwd_imp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then there exists $N_0\\in \\sN$ such that it holds for all $N\\in \\sN\\cap[N_0,\\infty)$, $\\lambda_0\\in [0,1]$, $(\\phi,\\psi,\\gamma)\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\eta\\in L^2(\\cF_T;\\sR^m)$, $\\xi_0\\in L^2(\\cF_0;\\sR^n)$ that \\eqref{eq:MV-fbsde_exp_lambda} with $\\lambda=\\lambda_0$ admits at most one solution in $\\cS_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:lemma:a_prior_time_error",
+    "number": "Lemma A.3",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 5429,
+     "label": "lemma:a_prior_time_error",
+     "page": 35,
+     "page_end": 36,
+     "position": "exact",
+     "sha256": "ed447a8c0fb29c13a2b92ae8ff94e0b95b49983c16ab158761c68be76345d4e8"
+    },
+    "available": true,
+    "text": "\\l{lemma:a_prior_time_error} Suppose (H.\\ref{assum:fbsde_discrete_exp})-(H.\\ref{assum:time_reg}) hold. Let $\\a,\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), $L$ be the constant in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:lipschitz_exp}), $N\\in \\sN$, $(X,Y, Z)\\in \\cM^2(0,T;\\sR^n\\t \\sR^m\\t \\sR^{m\\t d })$ be the solution to \\eqref{eq:fbsde_conts_intro}, $(\\bar{Z}_i)_{i\\in \\cN_{<N}}$ be the random variables satisfying for all $i\\in \\cN_{<N}$ that $\\bar{Z}_i=\\frac{1}{\\tau_N}\\sE_i\\big[\\int_{t_i}^{t_{i+1}} Z_s\\, ds\\big]$, $\\bar{Z}$ be a c\\`{a}dl\\`{a}g extension of $(\\bar{Z}_i)_{i\\in \\cN_{<N}}$ on $\\pi_N$, $(X^\\pi,Y^\\pi, Z^\\pi,M^\\pi)\\in \\cS_N$ be a solution to \\eqref{eq:MV-fbsde_exp} defined on $\\pi_N$ and $(\\delta X,\\delta Y, \\delta Z)= ( X-{X}^\\pi, Y-{Y}^\\pi, \\bar{Z}-{Z}^\\pi)$. Then for all $\\eps_1,\\eps_2>0$, \\begin{align*} & \\a \\sE[|G \\delta X_N|^2]+ \\sum_{i=0}^{N-1} \\sE[ \\beta_2|G\\delta X_{i}|^2 + \\beta_1( |G^*\\delta Y_{i}|^2+|G^*\\delta {Z}_i|^2) ]\\tau_N \\\\ & \\le \\sum_{i=0}^{N-1} \\sE[ \\eps_1(|\\delta Y_{i}|^2+|\\delta Z_{i}|^2) +\\eps_2|\\delta X_{i}|^2 ]\\tau_N + C\\big(\\ol{\\om}(\\tau_N)^2 + \\cR_\\pi(X,Y,Z) \\big) \\\\ &\\quad + C\\tau_N^{1/2} \\bigg( \\sum_{i=0}^{N-1} \\sE[ |\\delta X_{i}|^2+|\\delta Y_{i}|^2+|\\delta Z_{i}|^2 ]\\tau_N +\\sE[| M^\\pi_N|^2] \\bigg), \\end{align*} where $C$ is a constant depending only on $\\eps_1,\\eps_2$ and the constants in (H.\\ref{assum:fbsde_discrete_exp}), $\\ol{\\om}$ is the modulus of continuity in (H.\\ref{assum:time_reg}), and $\\cR_\\pi(X,Y,Z)$ is defined in \\eqref{eq:L2_Regularity_proj}.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:rmk:constant_dependence",
+    "number": "Remark 3.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2137,
+     "label": "rmk:constant_dependence",
+     "page": 12,
+     "page_end": 12,
+     "position": "exact",
+     "sha256": "d4bbd811636031dd7efd9f9d76212596e7402abbc1a577310ab5b1366e258da4"
+    },
+    "available": true,
+    "text": "\\label{rmk:constant_dependence} The constant $C$ in Theorem \\ref{thm:error_reliable_discrete_exp} depends on the constants $T, \\alpha, \\b_1,\\b_2, L$ in (H.\\ref{assum:fbsde_discrete_exp}), the spectral norm of $G$ in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), the spectral norm of $(G^*G)^{-1}G^*$ if $m\\ge n$, and the spectral norm of $(GG^*)^{-1}G$ if $n\\ge m$. This can be seen by examining the proofs of Proposition \\ref{thm:stab_exp} and Theorem \\ref{thm:error_reliable_discrete_exp} carefully. In particular, the constant $C$ does not depend explicitly on the dimensions $m, n ,d $. Similar remarks also apply to the constant $C$ in the statements of Proposition \\ref{thm:time_error}, Theorem \\ref{thm:a_posterior_conts} and Corollary \\ref{cor:deep_bsde}.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:sec3:estimator-equivalent-to-error",
+    "number": "",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1631,
+     "page": 10,
+     "page_end": 10,
+     "position": "approximate",
+     "sha256": "7e58011b50eb2dd4e5c249193a0cb74167c0dd58c4aefdec4e433a7593556fd9"
+    },
+    "available": true,
+    "text": "Hence, as an efficient and reliable  error estimator,\nthe quantity \\eqref{eq:error_law_exp} is equivalent to the squared $L^2$-error between $(\\hat{X},\\hat{Y},\\hat{Z}, \\hat{M})$ and \nthe solution $(X^\\pi,Y^\\pi, Z^\\pi, M^\\pi)$ to \\eqref{eq:MV-fbsde_exp}.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:error_reliable_discrete_exp",
+    "number": "Theorem 3.2",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2095,
+     "label": "thm:error_reliable_discrete_exp",
+     "page": 12,
+     "page_end": 12,
+     "position": "exact",
+     "sha256": "2917998881ef22239c679ee84d67e7917a75737ae2e570457c47b8447197ac3e"
+    },
+    "available": true,
+    "text": "\\l{thm:error_reliable_discrete_exp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then there exists a constant $C>0$, such that for all sufficiently large $N$ and for every 4-tuple of processes $(\\hat{X},\\hat{Y},\\hat{Z}, \\hat{M})\\in \\cS_N$, \\begin{align*} \\begin{split} &\\max_{i\\in \\cN} \\left( \\sE[|\\hat{X}_{i} -{X}^\\pi_{i}|^2] + \\sE[|\\hat{Y}_{i} -{Y}^\\pi_{i}|^2] \\right) + \\sum_{i=0}^{N-1} \\sE [ |\\hat{Z}_{i} -{Z}^\\pi_{i}|^2]\\tau_N + \\sE[|\\hat{M}_{N} -{M}^\\pi_{N}|^2] \\\\ &\\le C\\cE_\\pi(\\hat{X},\\hat{Y},\\hat{Z}, \\hat{M}), \\end{split} \\end{align*} where $(X^\\pi,Y^\\pi, Z^\\pi, M^\\pi)\\in \\cS_N$ is the solution to MV-\\fbsde \\eqref{eq:MV-fbsde_exp} defined on $\\pi_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:stab_exp",
+    "number": "Proposition 2.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1203,
+     "label": "thm:stab_exp",
+     "page": 7,
+     "page_end": 7,
+     "position": "exact",
+     "sha256": "13a36deec3b762822adcd783e4fe80895fc2802276a3992af0e2eff321313c4b"
+    },
+    "available": true,
+    "text": "\\l{thm:stab_exp} Suppose the generator $(b,\\sigma,f,g)$ satisfies (H.\\ref{assum:fbsde_discrete_exp}), and let $\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}). Then there exists $N_0\\in \\sN$ and $C>0$ such that, for all $N\\in \\sN\\cap[ N_0,\\infty)$, $\\lambda_0\\in [0,1]$, all 4-tuples $(X,Y, Z, M)\\in \\cS_N$ satisfying \\eqref{eq:MV-fbsde_exp_lambda} defined on $\\pi_N$ with $\\lambda=\\lambda_0$, generator $(b,\\sigma,f,g)$ and some $(\\phi,\\psi,\\gamma)\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\eta\\in L^2(\\cF_T;\\sR^m)$, $\\xi_0\\in L^2(\\cF_0;\\sR^n)$, and all 4-tuples $(\\bar{X},\\bar{Y}, \\bar{Z}, \\bar{M})\\in \\cS_N$ satisfying \\eqref{eq:MV-fbsde_exp_lambda} defined on $\\pi_N$ with $\\lambda=\\lambda_0$, another generator $(\\bar{b},\\bar{\\sigma},\\bar{f},\\bar{g})$ satisfying (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:integrable_exp}), and some $(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma})\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\bar{\\eta}\\in L^2(\\cF_T;\\sR^m)$, $\\bar{\\xi}_0\\in L^2(\\cF_0;\\sR^m)$, \\begin{align*} \\begin{split} &\\max_{i\\in \\cN} \\left( \\sE[|{X}_{i} -\\bar{X}_{i}|^2] + \\sE[|{Y}_{i} -\\bar{Y}_{i}|^2] \\right) + \\sum_{i=0}^{N-1} \\sE [ |{Z}_{i} -\\bar{Z}_{i}|^2]\\tau_N + \\sE[|{M}_{N} -\\bar{M}_{N}|^2] \\\\ &\\le C\\bigg\\{ \\sE[| \\xi_{0}-\\bar{\\xi}_0|^2] + \\sE[ |\\lambda_0(g(\\bar{X}_N,\\sP_{\\bar{X}_N})-\\bar{g}(\\bar{X}_N,\\sP_{\\bar{X}_N})) + \\eta-\\bar{\\eta}|^2] \\\\ &\\quad +\\sum_{i=0}^{N-1} \\bigg( \\sE[|\\lambda_0({f}(t_{i},\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i})-\\bar{f}(t_{i},\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i}))+\\gamma_i-\\bar{\\gamma}_i|^2]\\tau_N \\\\ &\\quad + \\sE[|\\lambda_0({b}(t_{i},\\bar{\\Theta}_{i},\\sP_{\\bar{\\Theta}_{i}})-\\bar{b}(t_{i},\\bar{\\Theta}_{i},\\sP_{\\bar{\\Theta}_{i}})+ \\phi_{i}- \\bar{\\phi}_{i}|^2]\\tau_N \\\\ & \\quad + \\sE [|\\lambda_0({\\sigma}(t_i,\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i})-\\bar{\\sigma}(t_i,\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i}))+\\psi_{i}-\\bar{\\psi}_{i}|^2]\\tau_N \\bigg) \\bigg\\}, \\end{split} \\end{align*} where $\\bar{\\Theta}_i\\coloneqq (\\bar{X}_i,\\bar{Y}_i, \\bar{Z}_i)$ for all $i\\in \\cN_{<N}$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:wp_bwd_imp",
+    "number": "Theorem 2.5",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1482,
+     "label": "thm:wp_bwd_imp",
+     "page": 9,
+     "page_end": 9,
+     "position": "exact",
+     "sha256": "6443ecd8db93f921f2c45dad9fe53208325938e2610bed4ba459d238f8ea9fd2"
+    },
+    "available": true,
+    "text": "\\l{thm:wp_bwd_imp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then for all sufficiently large $N\\in \\sN$, \\eqref{eq:MV-fbsde_exp} admits a unique solution in $\\cS_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   }
+  ],
+  "complete": true,
+  "missing": [],
+  "note": "a definition used by 7 claim(s); every one of their passages is included"
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": []
+ }
+}

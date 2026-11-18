@@ -1,0 +1,5 @@
+MVFBSDE.elemIntegral  (def; unit def:MVFBSDE.elemIntegral)
+  doc: The elementary integral `∑_i ξ_i (w_{t_{i+1} ∧ t} - w_{t_i ∧ t})` of a step integrand against a real process `w`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → (ℝ → Ω → ℝ) → {T₀ : ℝ} → LevyStochCalc.Brownian.Ito.SimplePredictable Ω T₀ → ℝ → Ω → ℝ
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} (w : ℝ → Ω → ℝ) {T₀ : ℝ} (G : LevyStochCalc.Brownian.Ito.SimplePredictable Ω T₀) (t : ℝ) (ω : Ω), as: ∑ i : Fin G.N, G.ξ i ω * (w (min (G.partition i.succ) t) ω - w (min (G.partition i.castSucc) t) ω)

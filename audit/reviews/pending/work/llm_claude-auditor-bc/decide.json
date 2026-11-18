@@ -1,0 +1,82 @@
+[
+ {
+  "unit": "def:MVFBSDE.lqEtaBarDen",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-lqEtaBarDen.md",
+  "detail_file": "d-lqEtaBarDen.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.sampleLaw",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-sampleLaw.md",
+  "detail_file": "d-sampleLaw.md",
+  "coverage": "partial",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.samples57",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-samples57.md",
+  "detail_file": "d-samples57.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.rule57N",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-rule57N.md",
+  "detail_file": "d-rule57N.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.rule57K",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-rule57K.md",
+  "detail_file": "d-rule57K.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.rule57Λ",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-rule57Λ.md",
+  "detail_file": "d-rule57Λ.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.IsOutput57",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-IsOutput57.md",
+  "detail_file": "d-IsOutput57.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.lqTrueErr",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-lqTrueErr.md",
+  "detail_file": "d-lqTrueErr.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.lqRefErr",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-lqRefErr.md",
+  "detail_file": "d-lqRefErr.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.PaperSpec.LqRateBound",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "c-LqRateBound.md",
+  "detail_file": "d-LqRateBound.md",
+  "coverage": "full",
+  "basis": "direct"
+ }
+]

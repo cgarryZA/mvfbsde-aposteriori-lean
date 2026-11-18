@@ -1,0 +1,40 @@
+a definition used by 1 claim(s); every one of their passages is included
+
+No passage is recorded as defining it (a definition claim of the inventory mapped to it): every passage below only uses it.
+
+Passages that use it (1):
+
+RSZ:eq:TrueError  [RSZ:eq:TrueError]
+Note that, thanks to the explicit expressions of the true decoupling fields \eqref{eq:decouple_lq}, 
+we can express the squared approximation error of a given numerical solution $(\hat{X}^P,\hat{Y}^P,\hat{Z}^P)$
+on the grid as
+\begin{align}
+& \max_{0 \leq i \leq N} 
+\big( \mathbb{E}[|X_{i}-\hat{X}^{P}_i|^2] + \mathbb{E}[|Y_{i}-\hat{Y}^{P}_i|^2]
+\big) + \sum_{i=0}^{N-1}   \mathbb{E}[|Z_{i}-\hat{Z}^{P}_i|^2] \tau_N 
+\nb\\
+& = \max_{0 \leq i \leq N} \big( \mathbb{E}[|X^{\textrm{MS}}_{i}-\hat{X}^{P}_i|^2] + \mathbb{E}[|\eta_{t_i}X^{\textrm{MS}}_{i} + \xi_{t_i} -\hat{Y}^{P}_i|^2]\big) + \sum_{i=0}^{N-1}  \mathbb{E}[|\sigma \eta_i-\hat{Z}^{P}_i|^2]\tau_N + \mathcal{O}(N^{-2}),
+\label{eq:TrueError}
+\end{align} 
+where $X^{\textrm{MS}}$ is an approximation of $X$  obtained by using an explicit Euler scheme 
+of \eqref{eq:fbsde_lq_fwd}
+(which coincides  with the Milstein scheme here)
+with the drift term $ -\frac{1}{c_{\alpha}} Y_t=-\frac{1}{c_{\alpha}} (\eta_tX_t + \xi_t)$, $t\in [0,T]$.  
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:3478, page 20)
+
+MVFBSDE.PaperSpec.rule57Λ  (def)
+  type : ℕ → ℕ → ℕ
+  value: fun (l j : ℕ) => (MVFBSDE.nkΛ l j).toNat
+  defined, for (l : ℕ) (j : ℕ), as: (MVFBSDE.nkΛ l j).toNat
+
+MVFBSDE.nkΛ  (def)
+  type : ℕ → ℕ → ℤ
+  value: fun (l j : ℕ) => round (2 * √2 ^ (l * (j - 1)))
+  defined, for (l : ℕ) (j : ℕ), as: round (2 * √2 ^ (l * (j - 1)))
+
+Definitions at the arguments of each application above, substituted and checked by Lean:
+MVFBSDE.nkΛ at the application /1/1/1  [expansion a52c39d79ac5fb4e00af16a7]
+  arguments: l := l, j := j
+  is: round (2 * √2 ^ (l * (j - 1)))
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)

@@ -1,0 +1,85 @@
+[
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianMotionOn",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "BM.cmp.md",
+  "coverage": "full",
+  "basis": "direct",
+  "detail_file": "BM.detail.md"
+ },
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianSettingOn",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "BS.cmp.md",
+  "coverage": "full",
+  "basis": "direct",
+  "detail_file": "BS.detail.md"
+ },
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianSettingOn.pathSigma",
+  "verdict": "faithful",
+  "comparison_file": "pathSigma.cmp.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianSettingOn.rawFiltration",
+  "verdict": "faithful",
+  "comparison_file": "raw.cmp.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianSettingOn.filtration",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "filt.cmp.md",
+  "coverage": "full",
+  "basis": "direct",
+  "detail_file": "filt.detail.md"
+ },
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianSettingOn.Wv",
+  "verdict": "faithful",
+  "comparison_file": "Wv.cmp.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.Bridges.BrownianSettingOn.gridW",
+  "verdict": "faithful",
+  "comparison_file": "gridW.cmp.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.elemIntegral",
+  "verdict": "faithful",
+  "comparison_file": "elem.cmp.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "def:MVFBSDE.IsItoIntegralAt",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "ito.cmp.md",
+  "coverage": "full",
+  "basis": "direct",
+  "detail_file": "ito.detail.md"
+ },
+ {
+  "unit": "def:MVFBSDE.IsMatItoIntegralAt",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "mito.cmp.md",
+  "coverage": "full",
+  "basis": "direct",
+  "detail_file": "mito.detail.md"
+ },
+ {
+  "unit": "def:MVFBSDE.SolvesMVFBSDEOn",
+  "verdict": "faithful with representation choices",
+  "comparison_file": "sol.cmp.md",
+  "coverage": "full",
+  "basis": "direct",
+  "detail_file": "sol.detail.md"
+ }
+]

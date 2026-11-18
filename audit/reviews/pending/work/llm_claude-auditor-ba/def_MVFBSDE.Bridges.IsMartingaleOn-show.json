@@ -1,0 +1,2762 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "def:MVFBSDE.Bridges.IsMartingaleOn",
+  "stage": "compare"
+ },
+ "snapshot": {
+  "release": "r-8dd26927eb13",
+  "evidence": "8dd26927eb13fce9e45739e80a77202c7d2846c3bcff4f609ba435594a683084",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "compare",
+ "contains": [
+  "paper",
+  "Lean"
+ ],
+ "unit": {
+  "id": "def:MVFBSDE.Bridges.IsMartingaleOn",
+  "kind": "def",
+  "name": "MVFBSDE.Bridges.IsMartingaleOn",
+  "lean": [
+   "MVFBSDE.Bridges.IsMartingaleOn",
+   "MVFBSDE.Bridges.IsMartingaleOn.mk"
+  ],
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:cor:uniqueness_bwd_imp",
+   "paper": "RSZ",
+   "number": "Corollary 2.2",
+   "kind": "corollary"
+  },
+  {
+   "id": "RSZ:lemma:a_prior_time_error",
+   "paper": "RSZ",
+   "number": "Lemma A.3",
+   "kind": "lemma"
+  },
+  {
+   "id": "RSZ:rmk:constant_dependence",
+   "paper": "RSZ",
+   "number": "Remark 3.1",
+   "kind": "remark"
+  },
+  {
+   "id": "RSZ:sec3:estimator-equivalent-to-error",
+   "paper": "RSZ",
+   "number": "",
+   "kind": "prose-claim"
+  },
+  {
+   "id": "RSZ:thm:error_reliable_discrete_exp",
+   "paper": "RSZ",
+   "number": "Theorem 3.2",
+   "kind": "theorem"
+  },
+  {
+   "id": "RSZ:thm:stab_exp",
+   "paper": "RSZ",
+   "number": "Proposition 2.1",
+   "kind": "proposition"
+  },
+  {
+   "id": "RSZ:thm:wp_bwd_imp",
+   "paper": "RSZ",
+   "number": "Theorem 2.5",
+   "kind": "theorem"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:cor:uniqueness_bwd_imp",
+    "number": "Corollary 2.2",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1290,
+     "label": "cor:uniqueness_bwd_imp",
+     "page": 7,
+     "page_end": 8,
+     "position": "exact",
+     "sha256": "8b9366b3e05fceca66247f8b71e48f425ea74c78dd9eb050331702f5faf29790"
+    },
+    "available": true,
+    "text": "\\l{cor:uniqueness_bwd_imp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then there exists $N_0\\in \\sN$ such that it holds for all $N\\in \\sN\\cap[N_0,\\infty)$, $\\lambda_0\\in [0,1]$, $(\\phi,\\psi,\\gamma)\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\eta\\in L^2(\\cF_T;\\sR^m)$, $\\xi_0\\in L^2(\\cF_0;\\sR^n)$ that \\eqref{eq:MV-fbsde_exp_lambda} with $\\lambda=\\lambda_0$ admits at most one solution in $\\cS_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:lemma:a_prior_time_error",
+    "number": "Lemma A.3",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 5429,
+     "label": "lemma:a_prior_time_error",
+     "page": 35,
+     "page_end": 36,
+     "position": "exact",
+     "sha256": "ed447a8c0fb29c13a2b92ae8ff94e0b95b49983c16ab158761c68be76345d4e8"
+    },
+    "available": true,
+    "text": "\\l{lemma:a_prior_time_error} Suppose (H.\\ref{assum:fbsde_discrete_exp})-(H.\\ref{assum:time_reg}) hold. Let $\\a,\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), $L$ be the constant in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:lipschitz_exp}), $N\\in \\sN$, $(X,Y, Z)\\in \\cM^2(0,T;\\sR^n\\t \\sR^m\\t \\sR^{m\\t d })$ be the solution to \\eqref{eq:fbsde_conts_intro}, $(\\bar{Z}_i)_{i\\in \\cN_{<N}}$ be the random variables satisfying for all $i\\in \\cN_{<N}$ that $\\bar{Z}_i=\\frac{1}{\\tau_N}\\sE_i\\big[\\int_{t_i}^{t_{i+1}} Z_s\\, ds\\big]$, $\\bar{Z}$ be a c\\`{a}dl\\`{a}g extension of $(\\bar{Z}_i)_{i\\in \\cN_{<N}}$ on $\\pi_N$, $(X^\\pi,Y^\\pi, Z^\\pi,M^\\pi)\\in \\cS_N$ be a solution to \\eqref{eq:MV-fbsde_exp} defined on $\\pi_N$ and $(\\delta X,\\delta Y, \\delta Z)= ( X-{X}^\\pi, Y-{Y}^\\pi, \\bar{Z}-{Z}^\\pi)$. Then for all $\\eps_1,\\eps_2>0$, \\begin{align*} & \\a \\sE[|G \\delta X_N|^2]+ \\sum_{i=0}^{N-1} \\sE[ \\beta_2|G\\delta X_{i}|^2 + \\beta_1( |G^*\\delta Y_{i}|^2+|G^*\\delta {Z}_i|^2) ]\\tau_N \\\\ & \\le \\sum_{i=0}^{N-1} \\sE[ \\eps_1(|\\delta Y_{i}|^2+|\\delta Z_{i}|^2) +\\eps_2|\\delta X_{i}|^2 ]\\tau_N + C\\big(\\ol{\\om}(\\tau_N)^2 + \\cR_\\pi(X,Y,Z) \\big) \\\\ &\\quad + C\\tau_N^{1/2} \\bigg( \\sum_{i=0}^{N-1} \\sE[ |\\delta X_{i}|^2+|\\delta Y_{i}|^2+|\\delta Z_{i}|^2 ]\\tau_N +\\sE[| M^\\pi_N|^2] \\bigg), \\end{align*} where $C$ is a constant depending only on $\\eps_1,\\eps_2$ and the constants in (H.\\ref{assum:fbsde_discrete_exp}), $\\ol{\\om}$ is the modulus of continuity in (H.\\ref{assum:time_reg}), and $\\cR_\\pi(X,Y,Z)$ is defined in \\eqref{eq:L2_Regularity_proj}.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:rmk:constant_dependence",
+    "number": "Remark 3.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2137,
+     "label": "rmk:constant_dependence",
+     "page": 12,
+     "page_end": 12,
+     "position": "exact",
+     "sha256": "d4bbd811636031dd7efd9f9d76212596e7402abbc1a577310ab5b1366e258da4"
+    },
+    "available": true,
+    "text": "\\label{rmk:constant_dependence} The constant $C$ in Theorem \\ref{thm:error_reliable_discrete_exp} depends on the constants $T, \\alpha, \\b_1,\\b_2, L$ in (H.\\ref{assum:fbsde_discrete_exp}), the spectral norm of $G$ in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), the spectral norm of $(G^*G)^{-1}G^*$ if $m\\ge n$, and the spectral norm of $(GG^*)^{-1}G$ if $n\\ge m$. This can be seen by examining the proofs of Proposition \\ref{thm:stab_exp} and Theorem \\ref{thm:error_reliable_discrete_exp} carefully. In particular, the constant $C$ does not depend explicitly on the dimensions $m, n ,d $. Similar remarks also apply to the constant $C$ in the statements of Proposition \\ref{thm:time_error}, Theorem \\ref{thm:a_posterior_conts} and Corollary \\ref{cor:deep_bsde}.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:sec3:estimator-equivalent-to-error",
+    "number": "",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1631,
+     "page": 10,
+     "page_end": 10,
+     "position": "approximate",
+     "sha256": "7e58011b50eb2dd4e5c249193a0cb74167c0dd58c4aefdec4e433a7593556fd9"
+    },
+    "available": true,
+    "text": "Hence, as an efficient and reliable  error estimator,\nthe quantity \\eqref{eq:error_law_exp} is equivalent to the squared $L^2$-error between $(\\hat{X},\\hat{Y},\\hat{Z}, \\hat{M})$ and \nthe solution $(X^\\pi,Y^\\pi, Z^\\pi, M^\\pi)$ to \\eqref{eq:MV-fbsde_exp}.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:error_reliable_discrete_exp",
+    "number": "Theorem 3.2",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2095,
+     "label": "thm:error_reliable_discrete_exp",
+     "page": 12,
+     "page_end": 12,
+     "position": "exact",
+     "sha256": "2917998881ef22239c679ee84d67e7917a75737ae2e570457c47b8447197ac3e"
+    },
+    "available": true,
+    "text": "\\l{thm:error_reliable_discrete_exp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then there exists a constant $C>0$, such that for all sufficiently large $N$ and for every 4-tuple of processes $(\\hat{X},\\hat{Y},\\hat{Z}, \\hat{M})\\in \\cS_N$, \\begin{align*} \\begin{split} &\\max_{i\\in \\cN} \\left( \\sE[|\\hat{X}_{i} -{X}^\\pi_{i}|^2] + \\sE[|\\hat{Y}_{i} -{Y}^\\pi_{i}|^2] \\right) + \\sum_{i=0}^{N-1} \\sE [ |\\hat{Z}_{i} -{Z}^\\pi_{i}|^2]\\tau_N + \\sE[|\\hat{M}_{N} -{M}^\\pi_{N}|^2] \\\\ &\\le C\\cE_\\pi(\\hat{X},\\hat{Y},\\hat{Z}, \\hat{M}), \\end{split} \\end{align*} where $(X^\\pi,Y^\\pi, Z^\\pi, M^\\pi)\\in \\cS_N$ is the solution to MV-\\fbsde \\eqref{eq:MV-fbsde_exp} defined on $\\pi_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:stab_exp",
+    "number": "Proposition 2.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1203,
+     "label": "thm:stab_exp",
+     "page": 7,
+     "page_end": 7,
+     "position": "exact",
+     "sha256": "13a36deec3b762822adcd783e4fe80895fc2802276a3992af0e2eff321313c4b"
+    },
+    "available": true,
+    "text": "\\l{thm:stab_exp} Suppose the generator $(b,\\sigma,f,g)$ satisfies (H.\\ref{assum:fbsde_discrete_exp}), and let $\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}). Then there exists $N_0\\in \\sN$ and $C>0$ such that, for all $N\\in \\sN\\cap[ N_0,\\infty)$, $\\lambda_0\\in [0,1]$, all 4-tuples $(X,Y, Z, M)\\in \\cS_N$ satisfying \\eqref{eq:MV-fbsde_exp_lambda} defined on $\\pi_N$ with $\\lambda=\\lambda_0$, generator $(b,\\sigma,f,g)$ and some $(\\phi,\\psi,\\gamma)\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\eta\\in L^2(\\cF_T;\\sR^m)$, $\\xi_0\\in L^2(\\cF_0;\\sR^n)$, and all 4-tuples $(\\bar{X},\\bar{Y}, \\bar{Z}, \\bar{M})\\in \\cS_N$ satisfying \\eqref{eq:MV-fbsde_exp_lambda} defined on $\\pi_N$ with $\\lambda=\\lambda_0$, another generator $(\\bar{b},\\bar{\\sigma},\\bar{f},\\bar{g})$ satisfying (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:integrable_exp}), and some $(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma})\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\bar{\\eta}\\in L^2(\\cF_T;\\sR^m)$, $\\bar{\\xi}_0\\in L^2(\\cF_0;\\sR^m)$, \\begin{align*} \\begin{split} &\\max_{i\\in \\cN} \\left( \\sE[|{X}_{i} -\\bar{X}_{i}|^2] + \\sE[|{Y}_{i} -\\bar{Y}_{i}|^2] \\right) + \\sum_{i=0}^{N-1} \\sE [ |{Z}_{i} -\\bar{Z}_{i}|^2]\\tau_N + \\sE[|{M}_{N} -\\bar{M}_{N}|^2] \\\\ &\\le C\\bigg\\{ \\sE[| \\xi_{0}-\\bar{\\xi}_0|^2] + \\sE[ |\\lambda_0(g(\\bar{X}_N,\\sP_{\\bar{X}_N})-\\bar{g}(\\bar{X}_N,\\sP_{\\bar{X}_N})) + \\eta-\\bar{\\eta}|^2] \\\\ &\\quad +\\sum_{i=0}^{N-1} \\bigg( \\sE[|\\lambda_0({f}(t_{i},\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i})-\\bar{f}(t_{i},\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i}))+\\gamma_i-\\bar{\\gamma}_i|^2]\\tau_N \\\\ &\\quad + \\sE[|\\lambda_0({b}(t_{i},\\bar{\\Theta}_{i},\\sP_{\\bar{\\Theta}_{i}})-\\bar{b}(t_{i},\\bar{\\Theta}_{i},\\sP_{\\bar{\\Theta}_{i}})+ \\phi_{i}- \\bar{\\phi}_{i}|^2]\\tau_N \\\\ & \\quad + \\sE [|\\lambda_0({\\sigma}(t_i,\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i})-\\bar{\\sigma}(t_i,\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i}))+\\psi_{i}-\\bar{\\psi}_{i}|^2]\\tau_N \\bigg) \\bigg\\}, \\end{split} \\end{align*} where $\\bar{\\Theta}_i\\coloneqq (\\bar{X}_i,\\bar{Y}_i, \\bar{Z}_i)$ for all $i\\in \\cN_{<N}$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:wp_bwd_imp",
+    "number": "Theorem 2.5",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1482,
+     "label": "thm:wp_bwd_imp",
+     "page": 9,
+     "page_end": 9,
+     "position": "exact",
+     "sha256": "6443ecd8db93f921f2c45dad9fe53208325938e2610bed4ba459d238f8ea9fd2"
+    },
+    "available": true,
+    "text": "\\l{thm:wp_bwd_imp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds. Then for all sufficiently large $N\\in \\sN$, \\eqref{eq:MV-fbsde_exp} admits a unique solution in $\\cS_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   }
+  ],
+  "complete": true,
+  "missing": [],
+  "note": "a definition used by 7 claim(s); every one of their passages is included"
+ },
+ "lean": {
+  "declarations": [
+   {
+    "id": "def:MVFBSDE.Bridges.IsMartingaleOn",
+    "name": "MVFBSDE.Bridges.IsMartingaleOn",
+    "kind": "inductive",
+    "module": "MVFBSDE.LiteralSpace",
+    "range": {
+     "end_line": 57,
+     "line": 51
+    },
+    "doc": "A martingale for the filtration `𝓕` on `[0, T]`: adapted and integrable at every\n`t ∈ [0, T]`, with `𝔼[M_t | 𝓕_s] = M_s` almost surely for `0 ≤ s ≤ t ≤ T`. ",
+    "fingerprint": "pl-fp-v1:e0fb5458eea3bb1bcb5f330bb372cf5182c7c91d4410d00a3e636e22ca9e917c",
+    "signature": "{Ω : Type u_1} →\n  {m0 : MeasurableSpace Ω} →\n    {E : Type u_2} →\n      [inst : NormedAddCommGroup E] →\n        [NormedSpace ℝ E] →\n          [CompleteSpace E] → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → E) → Prop",
+    "value": null,
+    "uses": [
+     "MVFBSDE.Bridges.IsMartingaleOn.mk"
+    ],
+    "expansion": "generic",
+    "note": "the definition as declared; `lean.expansions` gives it at the arguments of each application a statement or body here makes, and `--query expansion KEY` any expansion by its key",
+    "structure": {
+     "class": false,
+     "fields": [
+      {
+       "basis": "type",
+       "declared_in": "MVFBSDE.Bridges.IsMartingaleOn",
+       "depends": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        9
+       ],
+       "field": "adapted",
+       "inherited": false,
+       "kind": "proposition",
+       "module": "MVFBSDE.LiteralSpace",
+       "projection": "MVFBSDE.Bridges.IsMartingaleOn.adapted",
+       "range": {
+        "end_line": 55,
+        "line": 55
+       },
+       "structure": "MVFBSDE.Bridges.IsMartingaleOn",
+       "term": "self.adapted",
+       "type": {
+        "id": "self#adapted:/",
+        "math": {
+         "binder": "self#adapted:/",
+         "binder_info": "explicit",
+         "body": {
+          "args": [
+           {
+            "args": [
+             {
+              "binder": "self#adapted:/",
+              "id": "self#adapted:/1/0/1",
+              "k": "bound",
+              "name": "t"
+             },
+             {
+              "hi": {
+               "id": "self#adapted:/1/0/0/1/1",
+               "k": "var",
+               "name": "T",
+               "var": 8
+              },
+              "id": "self#adapted:/1/0/0/1",
+              "in": {
+               "id": "self#adapted:/1/0/0/1/0/0/0/1",
+               "k": "type",
+               "name": "real"
+              },
+              "k": "interval",
+              "kind": "Icc",
+              "lo": {
+               "id": "self#adapted:/1/0/0/1/0/1",
+               "in": {
+                "id": "self#adapted:/1/0/0/1/0/1/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "num",
+               "value": "0"
+              }
+             }
+            ],
+            "id": "self#adapted:/1/0",
+            "in": {
+             "id": "self#adapted:/1/0/0/0/0/0/1",
+             "k": "type",
+             "name": "real"
+            },
+            "k": "rel",
+            "op": "mem"
+           },
+           {
+            "args": [
+             {
+              "args": [
+               {
+                "binder": "self#adapted:/",
+                "id": "self#adapted:/1/1/1/1",
+                "k": "bound",
+                "name": "t"
+               }
+              ],
+              "fn": {
+               "id": "self#adapted:/1/1/1/0",
+               "k": "var",
+               "name": "M",
+               "var": 9
+              },
+              "id": "self#adapted:/1/1/1",
+              "k": "app"
+             }
+            ],
+            "class": false,
+            "id": "self#adapted:/1/1",
+            "instances": [
+             {
+              "args": [
+               {
+                "binder": "self#adapted:/",
+                "id": "self#adapted:/1/1/0/1/1",
+                "k": "bound",
+                "name": "t"
+               }
+              ],
+              "fn": {
+               "fn": "MeasureTheory.Filtration.seq",
+               "from": {
+                "args": [
+                 {
+                  "k": "type",
+                  "name": "real"
+                 },
+                 {
+                  "k": "var",
+                  "name": "m0",
+                  "var": 1
+                 }
+                ],
+                "class": false,
+                "k": "apply",
+                "name": "MeasureTheory.Filtration"
+               },
+               "id": "self#adapted:/1/1/0/1/0",
+               "k": "coe",
+               "kind": "coe",
+               "of": {
+                "id": "self#adapted:/1/1/0/1/0/1",
+                "k": "var",
+                "name": "𝓕",
+                "var": 7
+               },
+               "to": {
+                "args": [
+                 {
+                  "k": "type",
+                  "name": "real"
+                 },
+                 {
+                  "k": "sigma_algebra",
+                  "space": {
+                   "k": "var",
+                   "name": "Ω",
+                   "var": 0
+                  }
+                 }
+                ],
+                "k": "fun_type"
+               }
+              },
+              "id": "self#adapted:/1/1/0/1",
+              "k": "app"
+             }
+            ],
+            "k": "apply",
+            "name": "MeasureTheory.StronglyMeasurable"
+           }
+          ],
+          "id": "self#adapted:/1",
+          "k": "implies"
+         },
+         "id": "self#adapted:/",
+         "k": "forall",
+         "name": "t",
+         "type": {
+          "id": "self#adapted:/0",
+          "k": "type",
+          "name": "real"
+         }
+        },
+        "segments": [
+         {
+          "t": "∀ "
+         },
+         {
+          "at": "self#adapted:/.name",
+          "binder": "self#adapted:/",
+          "t": "t"
+         },
+         {
+          "t": " ∈ "
+         },
+         {
+          "ref": "Set.Icc",
+          "t": "Set.Icc"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "0"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#adapted:/1/0/0/1/1",
+          "t": "T",
+          "var": 8
+         },
+         {
+          "t": ", "
+         },
+         {
+          "t": "@"
+         },
+         {
+          "ref": "MeasureTheory.StronglyMeasurable",
+          "t": "MeasureTheory.StronglyMeasurable"
+         },
+         {
+          "t": " _ _ _ "
+         },
+         {
+          "t": "("
+         },
+         {
+          "t": "↑"
+         },
+         {
+          "at": "self#adapted:/1/1/0/1/0/1",
+          "t": "𝓕",
+          "var": 7
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#adapted:/1/1/0/1/1",
+          "t": "t"
+         },
+         {
+          "t": ")"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "("
+         },
+         {
+          "at": "self#adapted:/1/1/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#adapted:/1/1/1/1",
+          "t": "t"
+         },
+         {
+          "t": ")"
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "self#adapted:/",
+          "to": 24
+         },
+         {
+          "from": 3,
+          "id": "self#adapted:/1/0/0/1",
+          "to": 8
+         },
+         {
+          "from": 9,
+          "id": "self#adapted:/1/1",
+          "to": 24
+         },
+         {
+          "from": 12,
+          "id": "self#adapted:/1/1/0/1",
+          "to": 18
+         },
+         {
+          "from": 13,
+          "id": "self#adapted:/1/1/0/1/0",
+          "to": 15
+         },
+         {
+          "from": 19,
+          "id": "self#adapted:/1/1/1",
+          "to": 24
+         }
+        ],
+        "text": "∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (M t)"
+       },
+       "via": []
+      },
+      {
+       "basis": "type",
+       "declared_in": "MVFBSDE.Bridges.IsMartingaleOn",
+       "depends": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9
+       ],
+       "field": "integrable",
+       "inherited": false,
+       "kind": "proposition",
+       "module": "MVFBSDE.LiteralSpace",
+       "projection": "MVFBSDE.Bridges.IsMartingaleOn.integrable",
+       "range": {
+        "end_line": 56,
+        "line": 56
+       },
+       "structure": "MVFBSDE.Bridges.IsMartingaleOn",
+       "term": "self.integrable",
+       "type": {
+        "id": "self#integrable:/",
+        "math": {
+         "binder": "self#integrable:/",
+         "binder_info": "explicit",
+         "body": {
+          "args": [
+           {
+            "args": [
+             {
+              "binder": "self#integrable:/",
+              "id": "self#integrable:/1/0/1",
+              "k": "bound",
+              "name": "t"
+             },
+             {
+              "hi": {
+               "id": "self#integrable:/1/0/0/1/1",
+               "k": "var",
+               "name": "T",
+               "var": 8
+              },
+              "id": "self#integrable:/1/0/0/1",
+              "in": {
+               "id": "self#integrable:/1/0/0/1/0/0/0/1",
+               "k": "type",
+               "name": "real"
+              },
+              "k": "interval",
+              "kind": "Icc",
+              "lo": {
+               "id": "self#integrable:/1/0/0/1/0/1",
+               "in": {
+                "id": "self#integrable:/1/0/0/1/0/1/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "num",
+               "value": "0"
+              }
+             }
+            ],
+            "id": "self#integrable:/1/0",
+            "in": {
+             "id": "self#integrable:/1/0/0/0/0/0/1",
+             "k": "type",
+             "name": "real"
+            },
+            "k": "rel",
+            "op": "mem"
+           },
+           {
+            "fn": {
+             "args": [
+              {
+               "binder": "self#integrable:/",
+               "id": "self#integrable:/1/1/0/1/1",
+               "k": "bound",
+               "name": "t"
+              }
+             ],
+             "fn": {
+              "id": "self#integrable:/1/1/0/1/0",
+              "k": "var",
+              "name": "M",
+              "var": 9
+             },
+             "id": "self#integrable:/1/1/0/1",
+             "k": "app"
+            },
+            "id": "self#integrable:/1/1",
+            "k": "integrable",
+            "measure": {
+             "id": "self#integrable:/1/1/1",
+             "k": "var",
+             "name": "P",
+             "var": 6
+            }
+           }
+          ],
+          "id": "self#integrable:/1",
+          "k": "implies"
+         },
+         "id": "self#integrable:/",
+         "k": "forall",
+         "name": "t",
+         "type": {
+          "id": "self#integrable:/0",
+          "k": "type",
+          "name": "real"
+         }
+        },
+        "segments": [
+         {
+          "t": "∀ "
+         },
+         {
+          "at": "self#integrable:/.name",
+          "binder": "self#integrable:/",
+          "t": "t"
+         },
+         {
+          "t": " ∈ "
+         },
+         {
+          "ref": "Set.Icc",
+          "t": "Set.Icc"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "0"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#integrable:/1/0/0/1/1",
+          "t": "T",
+          "var": 8
+         },
+         {
+          "t": ", "
+         },
+         {
+          "ref": "MeasureTheory.Integrable",
+          "t": "MeasureTheory.Integrable"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "("
+         },
+         {
+          "at": "self#integrable:/1/1/0/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#integrable:/1/1/0/1/1",
+          "t": "t"
+         },
+         {
+          "t": ")"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#integrable:/1/1/1",
+          "t": "P",
+          "var": 6
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "self#integrable:/",
+          "to": 18
+         },
+         {
+          "from": 3,
+          "id": "self#integrable:/1/0/0/1",
+          "to": 8
+         },
+         {
+          "from": 9,
+          "id": "self#integrable:/1/1",
+          "to": 18
+         },
+         {
+          "from": 11,
+          "id": "self#integrable:/1/1/0/1",
+          "to": 16
+         }
+        ],
+        "text": "∀ t ∈ Set.Icc 0 T, MeasureTheory.Integrable (M t) P"
+       },
+       "via": []
+      },
+      {
+       "basis": "type",
+       "declared_in": "MVFBSDE.Bridges.IsMartingaleOn",
+       "depends": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+       ],
+       "field": "condExp",
+       "inherited": false,
+       "kind": "proposition",
+       "module": "MVFBSDE.LiteralSpace",
+       "projection": "MVFBSDE.Bridges.IsMartingaleOn.condExp",
+       "range": {
+        "end_line": 57,
+        "line": 57
+       },
+       "structure": "MVFBSDE.Bridges.IsMartingaleOn",
+       "term": "self.condExp",
+       "type": {
+        "id": "self#condExp:/",
+        "math": {
+         "binder": "self#condExp:/",
+         "binder_info": "explicit",
+         "body": {
+          "binder": "self#condExp:/1",
+          "binder_info": "explicit",
+          "body": {
+           "args": [
+            {
+             "args": [
+              {
+               "id": "self#condExp:/1/1/0/0/1",
+               "in": {
+                "id": "self#condExp:/1/1/0/0/1/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "num",
+               "value": "0"
+              },
+              {
+               "binder": "self#condExp:/",
+               "id": "self#condExp:/1/1/0/1",
+               "k": "bound",
+               "name": "s"
+              }
+             ],
+             "id": "self#condExp:/1/1/0",
+             "in": {
+              "id": "self#condExp:/1/1/0/0/0/0/1",
+              "k": "type",
+              "name": "real"
+             },
+             "k": "rel",
+             "op": "le"
+            },
+            {
+             "args": [
+              {
+               "args": [
+                {
+                 "binder": "self#condExp:/",
+                 "id": "self#condExp:/1/1/1/0/0/1",
+                 "k": "bound",
+                 "name": "s"
+                },
+                {
+                 "binder": "self#condExp:/1",
+                 "id": "self#condExp:/1/1/1/0/1",
+                 "k": "bound",
+                 "name": "t"
+                }
+               ],
+               "id": "self#condExp:/1/1/1/0",
+               "in": {
+                "id": "self#condExp:/1/1/1/0/0/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "rel",
+               "op": "le"
+              },
+              {
+               "args": [
+                {
+                 "args": [
+                  {
+                   "binder": "self#condExp:/1",
+                   "id": "self#condExp:/1/1/1/1/0/0/1",
+                   "k": "bound",
+                   "name": "t"
+                  },
+                  {
+                   "id": "self#condExp:/1/1/1/1/0/1",
+                   "k": "var",
+                   "name": "T",
+                   "var": 8
+                  }
+                 ],
+                 "id": "self#condExp:/1/1/1/1/0",
+                 "in": {
+                  "id": "self#condExp:/1/1/1/1/0/0/0/0/1",
+                  "k": "type",
+                  "name": "real"
+                 },
+                 "k": "rel",
+                 "op": "le"
+                },
+                {
+                 "args": [
+                  {
+                   "id": "self#condExp:/1/1/1/1/1/0/1",
+                   "k": "lean",
+                   "text": "P[M t | ↑𝓕 s]"
+                  },
+                  {
+                   "args": [
+                    {
+                     "binder": "self#condExp:/",
+                     "id": "self#condExp:/1/1/1/1/1/1/1",
+                     "k": "bound",
+                     "name": "s"
+                    }
+                   ],
+                   "fn": {
+                    "id": "self#condExp:/1/1/1/1/1/1/0",
+                    "k": "var",
+                    "name": "M",
+                    "var": 9
+                   },
+                   "id": "self#condExp:/1/1/1/1/1/1",
+                   "k": "app"
+                  }
+                 ],
+                 "id": "self#condExp:/1/1/1/1/1",
+                 "k": "rel",
+                 "measure": {
+                  "id": "self#condExp:/1/1/1/1/1/0/0/1/1",
+                  "k": "var",
+                  "name": "P",
+                  "var": 6
+                 },
+                 "op": "ae_eq"
+                }
+               ],
+               "id": "self#condExp:/1/1/1/1",
+               "k": "implies"
+              }
+             ],
+             "id": "self#condExp:/1/1/1",
+             "k": "implies"
+            }
+           ],
+           "id": "self#condExp:/1/1",
+           "k": "implies"
+          },
+          "id": "self#condExp:/1",
+          "k": "forall",
+          "name": "t",
+          "type": {
+           "id": "self#condExp:/1/0",
+           "k": "type",
+           "name": "real"
+          }
+         },
+         "id": "self#condExp:/",
+         "k": "forall",
+         "name": "s",
+         "type": {
+          "id": "self#condExp:/0",
+          "k": "type",
+          "name": "real"
+         }
+        },
+        "segments": [
+         {
+          "t": "∀ ("
+         },
+         {
+          "at": "self#condExp:/.name",
+          "binder": "self#condExp:/",
+          "t": "s "
+         },
+         {
+          "at": "self#condExp:/1.name",
+          "binder": "self#condExp:/1",
+          "t": "t"
+         },
+         {
+          "t": " : "
+         },
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": "), "
+         },
+         {
+          "t": "0"
+         },
+         {
+          "ref": "LE.le",
+          "t": " ≤ "
+         },
+         {
+          "at": "self#condExp:/1/1/0/1",
+          "t": "s"
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "self#condExp:/1/1/1/0/0/1",
+          "t": "s"
+         },
+         {
+          "ref": "LE.le",
+          "t": " ≤ "
+         },
+         {
+          "at": "self#condExp:/1/1/1/0/1",
+          "t": "t"
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/0/0/1",
+          "t": "t"
+         },
+         {
+          "ref": "LE.le",
+          "t": " ≤ "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/0/1",
+          "t": "T",
+          "var": 8
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/0/1",
+          "t": "P",
+          "var": 6
+         },
+         {
+          "ref": "MeasureTheory.condExp",
+          "t": "["
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/1/1",
+          "t": "t"
+         },
+         {
+          "ref": "MeasureTheory.condExp",
+          "t": " | "
+         },
+         {
+          "t": "↑"
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1/0/1",
+          "t": "𝓕",
+          "var": 7
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1/1",
+          "t": "s"
+         },
+         {
+          "ref": "MeasureTheory.condExp",
+          "t": "]"
+         },
+         {
+          "ref": "Filter.EventuallyEq",
+          "t": " =ᵐ["
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/0/1/1",
+          "t": "P",
+          "var": 6
+         },
+         {
+          "ref": "Filter.EventuallyEq",
+          "t": "] "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/1/1",
+          "t": "s"
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "self#condExp:/",
+          "to": 35
+         },
+         {
+          "from": 6,
+          "id": "self#condExp:/1/1",
+          "to": 35
+         },
+         {
+          "from": 6,
+          "id": "self#condExp:/1/1/0",
+          "to": 9
+         },
+         {
+          "from": 10,
+          "id": "self#condExp:/1/1/1",
+          "to": 35
+         },
+         {
+          "from": 10,
+          "id": "self#condExp:/1/1/1/0",
+          "to": 13
+         },
+         {
+          "from": 14,
+          "id": "self#condExp:/1/1/1/1",
+          "to": 35
+         },
+         {
+          "from": 14,
+          "id": "self#condExp:/1/1/1/1/0",
+          "to": 17
+         },
+         {
+          "from": 18,
+          "id": "self#condExp:/1/1/1/1/1",
+          "to": 35
+         },
+         {
+          "from": 18,
+          "id": "self#condExp:/1/1/1/1/1/0/1",
+          "to": 29
+         },
+         {
+          "from": 20,
+          "id": "self#condExp:/1/1/1/1/1/0/1/1",
+          "to": 23
+         },
+         {
+          "from": 24,
+          "id": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1",
+          "to": 28
+         },
+         {
+          "from": 24,
+          "id": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1/0",
+          "to": 26
+         },
+         {
+          "from": 32,
+          "id": "self#condExp:/1/1/1/1/1/1",
+          "to": 35
+         }
+        ],
+        "text": "∀ (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ T → P[M t | ↑𝓕 s] =ᵐ[P] M s"
+       },
+       "via": []
+      }
+     ],
+     "fields_omitted": 0,
+     "params": [
+      {
+       "binder": "implicit",
+       "id": "type:/",
+       "name": "Ω",
+       "proposition": false,
+       "type": {
+        "id": "type:/0",
+        "segments": [
+         {
+          "t": "Type u_1"
+         }
+        ],
+        "terms": [],
+        "text": "Type u_1"
+       }
+      },
+      {
+       "binder": "implicit",
+       "id": "type:/1",
+       "name": "m0",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/0",
+        "segments": [
+         {
+          "ref": "MeasurableSpace",
+          "t": "MeasurableSpace"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/0/1",
+          "t": "Ω",
+          "var": 0
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/0",
+          "to": 3
+         }
+        ],
+        "text": "MeasurableSpace Ω"
+       }
+      },
+      {
+       "binder": "implicit",
+       "id": "type:/1/1",
+       "name": "E",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/0",
+        "segments": [
+         {
+          "t": "Type u_2"
+         }
+        ],
+        "terms": [],
+        "text": "Type u_2"
+       }
+      },
+      {
+       "binder": "instance",
+       "id": "type:/1/1/1",
+       "name": "inst",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/0",
+        "segments": [
+         {
+          "ref": "NormedAddCommGroup",
+          "t": "NormedAddCommGroup"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/0/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/0",
+          "to": 3
+         }
+        ],
+        "text": "NormedAddCommGroup E"
+       }
+      },
+      {
+       "binder": "instance",
+       "id": "type:/1/1/1/1",
+       "name": "inst",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "NormedSpace",
+          "t": "NormedSpace"
+         },
+         {
+          "t": " "
+         },
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/0/0/0/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/0",
+          "to": 5
+         }
+        ],
+        "text": "NormedSpace ℝ E"
+       }
+      },
+      {
+       "binder": "instance",
+       "id": "type:/1/1/1/1/1",
+       "name": "inst",
+       "proposition": true,
+       "type": {
+        "id": "type:/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "CompleteSpace",
+          "t": "CompleteSpace"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/1/0/0/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/0",
+          "to": 3
+         }
+        ],
+        "text": "CompleteSpace E"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1",
+       "name": "P",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "MeasureTheory.Measure",
+          "t": "MeasureTheory.Measure"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/0/0/1",
+          "t": "Ω",
+          "var": 0
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/1/0",
+          "to": 3
+         }
+        ],
+        "text": "MeasureTheory.Measure Ω"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1/1",
+       "name": "𝓕",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "MeasureTheory.Filtration",
+          "t": "MeasureTheory.Filtration"
+         },
+         {
+          "t": " "
+         },
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/1/0/1",
+          "t": "m0",
+          "var": 1
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/1/1/0",
+          "to": 5
+         }
+        ],
+        "text": "MeasureTheory.Filtration ℝ m0"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1/1/1",
+       "name": "T",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         }
+        ],
+        "terms": [],
+        "text": "ℝ"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1/1/1/1",
+       "name": "M",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/1/1/1/0/1/0",
+          "t": "Ω",
+          "var": 0
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/1/1/1/0/1/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/1/1/1/1/0",
+          "to": 5
+         },
+         {
+          "from": 2,
+          "id": "type:/1/1/1/1/1/1/1/1/1/0/1",
+          "to": 5
+         }
+        ],
+        "text": "ℝ → Ω → E"
+       }
+      }
+     ],
+     "parents": [],
+     "declares": [
+      "adapted",
+      "integrable",
+      "condExp"
+     ],
+     "inherits": []
+    },
+    "lean_source": {
+     "end_line": 57,
+     "file": "MVFBSDE/LiteralSpace.lean",
+     "line": 51,
+     "sha256": "77fc174239ab41c75fd6dbb0effbded24d434ae607ff4ce509310aa3fff1325a",
+     "text": "/-- A martingale for the filtration `𝓕` on `[0, T]`: adapted and integrable at every\n`t ∈ [0, T]`, with `𝔼[M_t | 𝓕_s] = M_s` almost surely for `0 ≤ s ≤ t ≤ T`. -/\nstructure IsMartingaleOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (M : ℝ → Ω → E) : Prop where\n  adapted : ∀ t ∈ Set.Icc 0 T, StronglyMeasurable[𝓕 t] (M t)\n  integrable : ∀ t ∈ Set.Icc 0 T, Integrable (M t) P\n  condExp : ∀ s t, 0 ≤ s → s ≤ t → t ≤ T → P[M t | 𝓕 s] =ᵐ[P] M s"
+    },
+    "role": "definition under review"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "def:MVFBSDE.Bridges.IsMartingaleOn.mk",
+    "name": "MVFBSDE.Bridges.IsMartingaleOn.mk",
+    "kind": "ctor",
+    "module": "MVFBSDE.LiteralSpace",
+    "range": {
+     "end_line": 53,
+     "line": 53
+    },
+    "doc": null,
+    "fingerprint": "pl-fp-v1:b0fbd02387b1f190c5dc88b94c1e38961a96b0f05dd770b1477f2fd273f231de",
+    "signature": "∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]\n  [inst_2 : CompleteSpace E] {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {M : ℝ → Ω → E},\n  (∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (M t)) →\n    (∀ t ∈ Set.Icc 0 T, MeasureTheory.Integrable (M t) P) →\n      (∀ (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ T → P[M t | ↑𝓕 s] =ᵐ[P] M s) → MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T M",
+    "value": null,
+    "uses": [
+     "MVFBSDE.Bridges.IsMartingaleOn",
+     "MVFBSDE.Bridges.IsMartingaleOn"
+    ],
+    "expansion": "generic",
+    "note": "the definition as declared; `lean.expansions` gives it at the arguments of each application a statement or body here makes, and `--query expansion KEY` any expansion by its key",
+    "lean_source": {
+     "end_line": 53,
+     "file": "MVFBSDE/LiteralSpace.lean",
+     "line": 53,
+     "sha256": "345587d3d23c58cfe8d8ccbce4106f0676761d06297136074ab712c4b26a8562",
+     "text": "structure IsMartingaleOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]"
+    },
+    "generated_for": "MVFBSDE.Bridges.IsMartingaleOn"
+   },
+   {
+    "id": "def:MVFBSDE.Bridges.IsMartingaleOn",
+    "name": "MVFBSDE.Bridges.IsMartingaleOn",
+    "kind": "inductive",
+    "module": "MVFBSDE.LiteralSpace",
+    "range": {
+     "end_line": 57,
+     "line": 51
+    },
+    "doc": "A martingale for the filtration `𝓕` on `[0, T]`: adapted and integrable at every\n`t ∈ [0, T]`, with `𝔼[M_t | 𝓕_s] = M_s` almost surely for `0 ≤ s ≤ t ≤ T`. ",
+    "fingerprint": "pl-fp-v1:e0fb5458eea3bb1bcb5f330bb372cf5182c7c91d4410d00a3e636e22ca9e917c",
+    "signature": "{Ω : Type u_1} →\n  {m0 : MeasurableSpace Ω} →\n    {E : Type u_2} →\n      [inst : NormedAddCommGroup E] →\n        [NormedSpace ℝ E] →\n          [CompleteSpace E] → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → E) → Prop",
+    "value": null,
+    "uses": [
+     "MVFBSDE.Bridges.IsMartingaleOn.mk"
+    ],
+    "expansion": "generic",
+    "note": "the definition as declared; `lean.expansions` gives it at the arguments of each application a statement or body here makes, and `--query expansion KEY` any expansion by its key",
+    "structure": {
+     "class": false,
+     "fields": [
+      {
+       "basis": "type",
+       "declared_in": "MVFBSDE.Bridges.IsMartingaleOn",
+       "depends": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        9
+       ],
+       "field": "adapted",
+       "inherited": false,
+       "kind": "proposition",
+       "module": "MVFBSDE.LiteralSpace",
+       "projection": "MVFBSDE.Bridges.IsMartingaleOn.adapted",
+       "range": {
+        "end_line": 55,
+        "line": 55
+       },
+       "structure": "MVFBSDE.Bridges.IsMartingaleOn",
+       "term": "self.adapted",
+       "type": {
+        "id": "self#adapted:/",
+        "math": {
+         "binder": "self#adapted:/",
+         "binder_info": "explicit",
+         "body": {
+          "args": [
+           {
+            "args": [
+             {
+              "binder": "self#adapted:/",
+              "id": "self#adapted:/1/0/1",
+              "k": "bound",
+              "name": "t"
+             },
+             {
+              "hi": {
+               "id": "self#adapted:/1/0/0/1/1",
+               "k": "var",
+               "name": "T",
+               "var": 8
+              },
+              "id": "self#adapted:/1/0/0/1",
+              "in": {
+               "id": "self#adapted:/1/0/0/1/0/0/0/1",
+               "k": "type",
+               "name": "real"
+              },
+              "k": "interval",
+              "kind": "Icc",
+              "lo": {
+               "id": "self#adapted:/1/0/0/1/0/1",
+               "in": {
+                "id": "self#adapted:/1/0/0/1/0/1/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "num",
+               "value": "0"
+              }
+             }
+            ],
+            "id": "self#adapted:/1/0",
+            "in": {
+             "id": "self#adapted:/1/0/0/0/0/0/1",
+             "k": "type",
+             "name": "real"
+            },
+            "k": "rel",
+            "op": "mem"
+           },
+           {
+            "args": [
+             {
+              "args": [
+               {
+                "binder": "self#adapted:/",
+                "id": "self#adapted:/1/1/1/1",
+                "k": "bound",
+                "name": "t"
+               }
+              ],
+              "fn": {
+               "id": "self#adapted:/1/1/1/0",
+               "k": "var",
+               "name": "M",
+               "var": 9
+              },
+              "id": "self#adapted:/1/1/1",
+              "k": "app"
+             }
+            ],
+            "class": false,
+            "id": "self#adapted:/1/1",
+            "instances": [
+             {
+              "args": [
+               {
+                "binder": "self#adapted:/",
+                "id": "self#adapted:/1/1/0/1/1",
+                "k": "bound",
+                "name": "t"
+               }
+              ],
+              "fn": {
+               "fn": "MeasureTheory.Filtration.seq",
+               "from": {
+                "args": [
+                 {
+                  "k": "type",
+                  "name": "real"
+                 },
+                 {
+                  "k": "var",
+                  "name": "m0",
+                  "var": 1
+                 }
+                ],
+                "class": false,
+                "k": "apply",
+                "name": "MeasureTheory.Filtration"
+               },
+               "id": "self#adapted:/1/1/0/1/0",
+               "k": "coe",
+               "kind": "coe",
+               "of": {
+                "id": "self#adapted:/1/1/0/1/0/1",
+                "k": "var",
+                "name": "𝓕",
+                "var": 7
+               },
+               "to": {
+                "args": [
+                 {
+                  "k": "type",
+                  "name": "real"
+                 },
+                 {
+                  "k": "sigma_algebra",
+                  "space": {
+                   "k": "var",
+                   "name": "Ω",
+                   "var": 0
+                  }
+                 }
+                ],
+                "k": "fun_type"
+               }
+              },
+              "id": "self#adapted:/1/1/0/1",
+              "k": "app"
+             }
+            ],
+            "k": "apply",
+            "name": "MeasureTheory.StronglyMeasurable"
+           }
+          ],
+          "id": "self#adapted:/1",
+          "k": "implies"
+         },
+         "id": "self#adapted:/",
+         "k": "forall",
+         "name": "t",
+         "type": {
+          "id": "self#adapted:/0",
+          "k": "type",
+          "name": "real"
+         }
+        },
+        "segments": [
+         {
+          "t": "∀ "
+         },
+         {
+          "at": "self#adapted:/.name",
+          "binder": "self#adapted:/",
+          "t": "t"
+         },
+         {
+          "t": " ∈ "
+         },
+         {
+          "ref": "Set.Icc",
+          "t": "Set.Icc"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "0"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#adapted:/1/0/0/1/1",
+          "t": "T",
+          "var": 8
+         },
+         {
+          "t": ", "
+         },
+         {
+          "t": "@"
+         },
+         {
+          "ref": "MeasureTheory.StronglyMeasurable",
+          "t": "MeasureTheory.StronglyMeasurable"
+         },
+         {
+          "t": " _ _ _ "
+         },
+         {
+          "t": "("
+         },
+         {
+          "t": "↑"
+         },
+         {
+          "at": "self#adapted:/1/1/0/1/0/1",
+          "t": "𝓕",
+          "var": 7
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#adapted:/1/1/0/1/1",
+          "t": "t"
+         },
+         {
+          "t": ")"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "("
+         },
+         {
+          "at": "self#adapted:/1/1/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#adapted:/1/1/1/1",
+          "t": "t"
+         },
+         {
+          "t": ")"
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "self#adapted:/",
+          "to": 24
+         },
+         {
+          "from": 3,
+          "id": "self#adapted:/1/0/0/1",
+          "to": 8
+         },
+         {
+          "from": 9,
+          "id": "self#adapted:/1/1",
+          "to": 24
+         },
+         {
+          "from": 12,
+          "id": "self#adapted:/1/1/0/1",
+          "to": 18
+         },
+         {
+          "from": 13,
+          "id": "self#adapted:/1/1/0/1/0",
+          "to": 15
+         },
+         {
+          "from": 19,
+          "id": "self#adapted:/1/1/1",
+          "to": 24
+         }
+        ],
+        "text": "∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (M t)"
+       },
+       "via": []
+      },
+      {
+       "basis": "type",
+       "declared_in": "MVFBSDE.Bridges.IsMartingaleOn",
+       "depends": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9
+       ],
+       "field": "integrable",
+       "inherited": false,
+       "kind": "proposition",
+       "module": "MVFBSDE.LiteralSpace",
+       "projection": "MVFBSDE.Bridges.IsMartingaleOn.integrable",
+       "range": {
+        "end_line": 56,
+        "line": 56
+       },
+       "structure": "MVFBSDE.Bridges.IsMartingaleOn",
+       "term": "self.integrable",
+       "type": {
+        "id": "self#integrable:/",
+        "math": {
+         "binder": "self#integrable:/",
+         "binder_info": "explicit",
+         "body": {
+          "args": [
+           {
+            "args": [
+             {
+              "binder": "self#integrable:/",
+              "id": "self#integrable:/1/0/1",
+              "k": "bound",
+              "name": "t"
+             },
+             {
+              "hi": {
+               "id": "self#integrable:/1/0/0/1/1",
+               "k": "var",
+               "name": "T",
+               "var": 8
+              },
+              "id": "self#integrable:/1/0/0/1",
+              "in": {
+               "id": "self#integrable:/1/0/0/1/0/0/0/1",
+               "k": "type",
+               "name": "real"
+              },
+              "k": "interval",
+              "kind": "Icc",
+              "lo": {
+               "id": "self#integrable:/1/0/0/1/0/1",
+               "in": {
+                "id": "self#integrable:/1/0/0/1/0/1/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "num",
+               "value": "0"
+              }
+             }
+            ],
+            "id": "self#integrable:/1/0",
+            "in": {
+             "id": "self#integrable:/1/0/0/0/0/0/1",
+             "k": "type",
+             "name": "real"
+            },
+            "k": "rel",
+            "op": "mem"
+           },
+           {
+            "fn": {
+             "args": [
+              {
+               "binder": "self#integrable:/",
+               "id": "self#integrable:/1/1/0/1/1",
+               "k": "bound",
+               "name": "t"
+              }
+             ],
+             "fn": {
+              "id": "self#integrable:/1/1/0/1/0",
+              "k": "var",
+              "name": "M",
+              "var": 9
+             },
+             "id": "self#integrable:/1/1/0/1",
+             "k": "app"
+            },
+            "id": "self#integrable:/1/1",
+            "k": "integrable",
+            "measure": {
+             "id": "self#integrable:/1/1/1",
+             "k": "var",
+             "name": "P",
+             "var": 6
+            }
+           }
+          ],
+          "id": "self#integrable:/1",
+          "k": "implies"
+         },
+         "id": "self#integrable:/",
+         "k": "forall",
+         "name": "t",
+         "type": {
+          "id": "self#integrable:/0",
+          "k": "type",
+          "name": "real"
+         }
+        },
+        "segments": [
+         {
+          "t": "∀ "
+         },
+         {
+          "at": "self#integrable:/.name",
+          "binder": "self#integrable:/",
+          "t": "t"
+         },
+         {
+          "t": " ∈ "
+         },
+         {
+          "ref": "Set.Icc",
+          "t": "Set.Icc"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "0"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#integrable:/1/0/0/1/1",
+          "t": "T",
+          "var": 8
+         },
+         {
+          "t": ", "
+         },
+         {
+          "ref": "MeasureTheory.Integrable",
+          "t": "MeasureTheory.Integrable"
+         },
+         {
+          "t": " "
+         },
+         {
+          "t": "("
+         },
+         {
+          "at": "self#integrable:/1/1/0/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#integrable:/1/1/0/1/1",
+          "t": "t"
+         },
+         {
+          "t": ")"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#integrable:/1/1/1",
+          "t": "P",
+          "var": 6
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "self#integrable:/",
+          "to": 18
+         },
+         {
+          "from": 3,
+          "id": "self#integrable:/1/0/0/1",
+          "to": 8
+         },
+         {
+          "from": 9,
+          "id": "self#integrable:/1/1",
+          "to": 18
+         },
+         {
+          "from": 11,
+          "id": "self#integrable:/1/1/0/1",
+          "to": 16
+         }
+        ],
+        "text": "∀ t ∈ Set.Icc 0 T, MeasureTheory.Integrable (M t) P"
+       },
+       "via": []
+      },
+      {
+       "basis": "type",
+       "declared_in": "MVFBSDE.Bridges.IsMartingaleOn",
+       "depends": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+       ],
+       "field": "condExp",
+       "inherited": false,
+       "kind": "proposition",
+       "module": "MVFBSDE.LiteralSpace",
+       "projection": "MVFBSDE.Bridges.IsMartingaleOn.condExp",
+       "range": {
+        "end_line": 57,
+        "line": 57
+       },
+       "structure": "MVFBSDE.Bridges.IsMartingaleOn",
+       "term": "self.condExp",
+       "type": {
+        "id": "self#condExp:/",
+        "math": {
+         "binder": "self#condExp:/",
+         "binder_info": "explicit",
+         "body": {
+          "binder": "self#condExp:/1",
+          "binder_info": "explicit",
+          "body": {
+           "args": [
+            {
+             "args": [
+              {
+               "id": "self#condExp:/1/1/0/0/1",
+               "in": {
+                "id": "self#condExp:/1/1/0/0/1/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "num",
+               "value": "0"
+              },
+              {
+               "binder": "self#condExp:/",
+               "id": "self#condExp:/1/1/0/1",
+               "k": "bound",
+               "name": "s"
+              }
+             ],
+             "id": "self#condExp:/1/1/0",
+             "in": {
+              "id": "self#condExp:/1/1/0/0/0/0/1",
+              "k": "type",
+              "name": "real"
+             },
+             "k": "rel",
+             "op": "le"
+            },
+            {
+             "args": [
+              {
+               "args": [
+                {
+                 "binder": "self#condExp:/",
+                 "id": "self#condExp:/1/1/1/0/0/1",
+                 "k": "bound",
+                 "name": "s"
+                },
+                {
+                 "binder": "self#condExp:/1",
+                 "id": "self#condExp:/1/1/1/0/1",
+                 "k": "bound",
+                 "name": "t"
+                }
+               ],
+               "id": "self#condExp:/1/1/1/0",
+               "in": {
+                "id": "self#condExp:/1/1/1/0/0/0/0/1",
+                "k": "type",
+                "name": "real"
+               },
+               "k": "rel",
+               "op": "le"
+              },
+              {
+               "args": [
+                {
+                 "args": [
+                  {
+                   "binder": "self#condExp:/1",
+                   "id": "self#condExp:/1/1/1/1/0/0/1",
+                   "k": "bound",
+                   "name": "t"
+                  },
+                  {
+                   "id": "self#condExp:/1/1/1/1/0/1",
+                   "k": "var",
+                   "name": "T",
+                   "var": 8
+                  }
+                 ],
+                 "id": "self#condExp:/1/1/1/1/0",
+                 "in": {
+                  "id": "self#condExp:/1/1/1/1/0/0/0/0/1",
+                  "k": "type",
+                  "name": "real"
+                 },
+                 "k": "rel",
+                 "op": "le"
+                },
+                {
+                 "args": [
+                  {
+                   "id": "self#condExp:/1/1/1/1/1/0/1",
+                   "k": "lean",
+                   "text": "P[M t | ↑𝓕 s]"
+                  },
+                  {
+                   "args": [
+                    {
+                     "binder": "self#condExp:/",
+                     "id": "self#condExp:/1/1/1/1/1/1/1",
+                     "k": "bound",
+                     "name": "s"
+                    }
+                   ],
+                   "fn": {
+                    "id": "self#condExp:/1/1/1/1/1/1/0",
+                    "k": "var",
+                    "name": "M",
+                    "var": 9
+                   },
+                   "id": "self#condExp:/1/1/1/1/1/1",
+                   "k": "app"
+                  }
+                 ],
+                 "id": "self#condExp:/1/1/1/1/1",
+                 "k": "rel",
+                 "measure": {
+                  "id": "self#condExp:/1/1/1/1/1/0/0/1/1",
+                  "k": "var",
+                  "name": "P",
+                  "var": 6
+                 },
+                 "op": "ae_eq"
+                }
+               ],
+               "id": "self#condExp:/1/1/1/1",
+               "k": "implies"
+              }
+             ],
+             "id": "self#condExp:/1/1/1",
+             "k": "implies"
+            }
+           ],
+           "id": "self#condExp:/1/1",
+           "k": "implies"
+          },
+          "id": "self#condExp:/1",
+          "k": "forall",
+          "name": "t",
+          "type": {
+           "id": "self#condExp:/1/0",
+           "k": "type",
+           "name": "real"
+          }
+         },
+         "id": "self#condExp:/",
+         "k": "forall",
+         "name": "s",
+         "type": {
+          "id": "self#condExp:/0",
+          "k": "type",
+          "name": "real"
+         }
+        },
+        "segments": [
+         {
+          "t": "∀ ("
+         },
+         {
+          "at": "self#condExp:/.name",
+          "binder": "self#condExp:/",
+          "t": "s "
+         },
+         {
+          "at": "self#condExp:/1.name",
+          "binder": "self#condExp:/1",
+          "t": "t"
+         },
+         {
+          "t": " : "
+         },
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": "), "
+         },
+         {
+          "t": "0"
+         },
+         {
+          "ref": "LE.le",
+          "t": " ≤ "
+         },
+         {
+          "at": "self#condExp:/1/1/0/1",
+          "t": "s"
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "self#condExp:/1/1/1/0/0/1",
+          "t": "s"
+         },
+         {
+          "ref": "LE.le",
+          "t": " ≤ "
+         },
+         {
+          "at": "self#condExp:/1/1/1/0/1",
+          "t": "t"
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/0/0/1",
+          "t": "t"
+         },
+         {
+          "ref": "LE.le",
+          "t": " ≤ "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/0/1",
+          "t": "T",
+          "var": 8
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/0/1",
+          "t": "P",
+          "var": 6
+         },
+         {
+          "ref": "MeasureTheory.condExp",
+          "t": "["
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/1/1",
+          "t": "t"
+         },
+         {
+          "ref": "MeasureTheory.condExp",
+          "t": " | "
+         },
+         {
+          "t": "↑"
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1/0/1",
+          "t": "𝓕",
+          "var": 7
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1/1",
+          "t": "s"
+         },
+         {
+          "ref": "MeasureTheory.condExp",
+          "t": "]"
+         },
+         {
+          "ref": "Filter.EventuallyEq",
+          "t": " =ᵐ["
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/0/0/1/1",
+          "t": "P",
+          "var": 6
+         },
+         {
+          "ref": "Filter.EventuallyEq",
+          "t": "] "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/1/0",
+          "t": "M",
+          "var": 9
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "self#condExp:/1/1/1/1/1/1/1",
+          "t": "s"
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "self#condExp:/",
+          "to": 35
+         },
+         {
+          "from": 6,
+          "id": "self#condExp:/1/1",
+          "to": 35
+         },
+         {
+          "from": 6,
+          "id": "self#condExp:/1/1/0",
+          "to": 9
+         },
+         {
+          "from": 10,
+          "id": "self#condExp:/1/1/1",
+          "to": 35
+         },
+         {
+          "from": 10,
+          "id": "self#condExp:/1/1/1/0",
+          "to": 13
+         },
+         {
+          "from": 14,
+          "id": "self#condExp:/1/1/1/1",
+          "to": 35
+         },
+         {
+          "from": 14,
+          "id": "self#condExp:/1/1/1/1/0",
+          "to": 17
+         },
+         {
+          "from": 18,
+          "id": "self#condExp:/1/1/1/1/1",
+          "to": 35
+         },
+         {
+          "from": 18,
+          "id": "self#condExp:/1/1/1/1/1/0/1",
+          "to": 29
+         },
+         {
+          "from": 20,
+          "id": "self#condExp:/1/1/1/1/1/0/1/1",
+          "to": 23
+         },
+         {
+          "from": 24,
+          "id": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1",
+          "to": 28
+         },
+         {
+          "from": 24,
+          "id": "self#condExp:/1/1/1/1/1/0/1/0/0/0/0/0/1/0",
+          "to": 26
+         },
+         {
+          "from": 32,
+          "id": "self#condExp:/1/1/1/1/1/1",
+          "to": 35
+         }
+        ],
+        "text": "∀ (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ T → P[M t | ↑𝓕 s] =ᵐ[P] M s"
+       },
+       "via": []
+      }
+     ],
+     "fields_omitted": 0,
+     "params": [
+      {
+       "binder": "implicit",
+       "id": "type:/",
+       "name": "Ω",
+       "proposition": false,
+       "type": {
+        "id": "type:/0",
+        "segments": [
+         {
+          "t": "Type u_1"
+         }
+        ],
+        "terms": [],
+        "text": "Type u_1"
+       }
+      },
+      {
+       "binder": "implicit",
+       "id": "type:/1",
+       "name": "m0",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/0",
+        "segments": [
+         {
+          "ref": "MeasurableSpace",
+          "t": "MeasurableSpace"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/0/1",
+          "t": "Ω",
+          "var": 0
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/0",
+          "to": 3
+         }
+        ],
+        "text": "MeasurableSpace Ω"
+       }
+      },
+      {
+       "binder": "implicit",
+       "id": "type:/1/1",
+       "name": "E",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/0",
+        "segments": [
+         {
+          "t": "Type u_2"
+         }
+        ],
+        "terms": [],
+        "text": "Type u_2"
+       }
+      },
+      {
+       "binder": "instance",
+       "id": "type:/1/1/1",
+       "name": "inst",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/0",
+        "segments": [
+         {
+          "ref": "NormedAddCommGroup",
+          "t": "NormedAddCommGroup"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/0/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/0",
+          "to": 3
+         }
+        ],
+        "text": "NormedAddCommGroup E"
+       }
+      },
+      {
+       "binder": "instance",
+       "id": "type:/1/1/1/1",
+       "name": "inst",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "NormedSpace",
+          "t": "NormedSpace"
+         },
+         {
+          "t": " "
+         },
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/0/0/0/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/0",
+          "to": 5
+         }
+        ],
+        "text": "NormedSpace ℝ E"
+       }
+      },
+      {
+       "binder": "instance",
+       "id": "type:/1/1/1/1/1",
+       "name": "inst",
+       "proposition": true,
+       "type": {
+        "id": "type:/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "CompleteSpace",
+          "t": "CompleteSpace"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/1/0/0/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/0",
+          "to": 3
+         }
+        ],
+        "text": "CompleteSpace E"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1",
+       "name": "P",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "MeasureTheory.Measure",
+          "t": "MeasureTheory.Measure"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/0/0/1",
+          "t": "Ω",
+          "var": 0
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/1/0",
+          "to": 3
+         }
+        ],
+        "text": "MeasureTheory.Measure Ω"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1/1",
+       "name": "𝓕",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "MeasureTheory.Filtration",
+          "t": "MeasureTheory.Filtration"
+         },
+         {
+          "t": " "
+         },
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": " "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/1/0/1",
+          "t": "m0",
+          "var": 1
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/1/1/0",
+          "to": 5
+         }
+        ],
+        "text": "MeasureTheory.Filtration ℝ m0"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1/1/1",
+       "name": "T",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         }
+        ],
+        "terms": [],
+        "text": "ℝ"
+       }
+      },
+      {
+       "binder": "explicit",
+       "id": "type:/1/1/1/1/1/1/1/1/1",
+       "name": "M",
+       "proposition": false,
+       "type": {
+        "id": "type:/1/1/1/1/1/1/1/1/1/0",
+        "segments": [
+         {
+          "ref": "Real",
+          "t": "ℝ"
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/1/1/1/0/1/0",
+          "t": "Ω",
+          "var": 0
+         },
+         {
+          "t": " → "
+         },
+         {
+          "at": "type:/1/1/1/1/1/1/1/1/1/0/1/1",
+          "t": "E",
+          "var": 2
+         }
+        ],
+        "terms": [
+         {
+          "from": 0,
+          "id": "type:/1/1/1/1/1/1/1/1/1/0",
+          "to": 5
+         },
+         {
+          "from": 2,
+          "id": "type:/1/1/1/1/1/1/1/1/1/0/1",
+          "to": 5
+         }
+        ],
+        "text": "ℝ → Ω → E"
+       }
+      }
+     ],
+     "parents": [],
+     "declares": [
+      "adapted",
+      "integrable",
+      "condExp"
+     ],
+     "inherits": []
+    },
+    "lean_source": {
+     "end_line": 57,
+     "file": "MVFBSDE/LiteralSpace.lean",
+     "line": 51,
+     "sha256": "77fc174239ab41c75fd6dbb0effbded24d434ae607ff4ce509310aa3fff1325a",
+     "text": "/-- A martingale for the filtration `𝓕` on `[0, T]`: adapted and integrable at every\n`t ∈ [0, T]`, with `𝔼[M_t | 𝓕_s] = M_s` almost surely for `0 ≤ s ≤ t ≤ T`. -/\nstructure IsMartingaleOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (M : ℝ → Ω → E) : Prop where\n  adapted : ∀ t ∈ Set.Icc 0 T, StronglyMeasurable[𝓕 t] (M t)\n  integrable : ∀ t ∈ Set.Icc 0 T, Integrable (M t) P\n  condExp : ∀ s t, 0 ≤ s → s ≤ t → t ≤ T → P[M t | 𝓕 s] =ᵐ[P] M s"
+    },
+    "generated_for": null,
+    "reached_through": "MVFBSDE.Bridges.IsMartingaleOn.mk"
+   }
+  ],
+  "expansions": []
+ },
+ "retrieval": {
+  "included": [
+   "paper",
+   "lean"
+  ],
+  "withheld": [
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   }
+  ],
+  "unavailable": [
+   {
+    "what": "standing assumptions and definitions the passage refers to",
+    "owner": "#69"
+   },
+   {
+    "what": "typed facts inside proofs",
+    "owner": "#145",
+    "request": "`compare --query proof-facts NAME` reads one proof on request"
+   }
+  ],
+  "on_request": [
+   {
+    "what": "where each declaration is used, each application's arguments and the source of each premise",
+    "query": "uses"
+   },
+   {
+    "what": "how each main result uses a linked declaration, and which claims' Lean uses it",
+    "query": "impact"
+   }
+  ],
+  "definitions": {
+   "total": 2,
+   "returned": 2,
+   "complete": true,
+   "after": null,
+   "next": null
+  }
+ },
+ "review": {
+  "step": "compare",
+  "mode": "independent",
+  "reveals": []
+ }
+}

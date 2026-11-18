@@ -1,0 +1,40 @@
+a definition used by 1 claim(s); every one of their passages is included
+
+No passage is recorded as defining it (a definition claim of the inventory mapped to it): every passage below only uses it.
+
+Passages that use it (1):
+
+RSZ:sec5.1:mean-Y  [RSZ:sec5.1:mean-Y]
+The mean of $Y_t$ can  also be explicitly  expressed as
+%\begin{align*}
+$\mathbb{E}[Y_t] = x_0 \bar{\eta}_t e^{- \frac{1}{c_{\alpha}}\int_{0}^{t} \bar{\eta}_u \, {d}u}$
+for all $t \in [0,T]$,
+%\end{align*}
+where
+\begin{align*}
+& \bar{\eta}_t = \frac{-C \left( e^{(\delta^{+} - \delta^{-})(T-t)} -1 \right) - c_g \left( \delta^{+} e^{(\delta^{+} - \delta^{-})(T-t)} - \delta^{-} \right) }{\left( \delta^{-} e^{(\delta^{+} - \delta^{-})(T-t)} - \delta^{+} \right) - c_g B\left(e^{(\delta^{+} - \delta^{-})(T-t)} - 1 \right)}
+\end{align*}
+for $t\in [0,T]$,
+$B={1}/{c_{\alpha}}$, $C=C_x$ and $\delta^{\pm}= -D \pm \sqrt{D^2+BC}$
+with $D=-{\bar{h}}/{(2 c_{\alpha})}$.
+  (LaTeX source, approximate position; mft_fbsde_revision.tex:3323, page 18)
+
+MVFBSDE.lqEtaBarDen  (def)
+  type : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+  value: fun (cα cx h cg T t : ℝ) =>
+  have B := 1 / cα;
+  have C := cx;
+  have D := -h / (2 * cα);
+  have δp := -D + √(D ^ 2 + B * C);
+  have δm := -D - √(D ^ 2 + B * C);
+  have E := Real.exp ((δp - δm) * (T - t));
+  δm * E - δp - cg * B * (E - 1)
+  defined, for (cα : ℝ) (cx : ℝ) (h : ℝ) (cg : ℝ) (T : ℝ) (t : ℝ), as: have B := 1 / cα;
+have C := cx;
+have D := -h / (2 * cα);
+have δp := -D + √(D ^ 2 + B * C);
+have δm := -D - √(D ^ 2 + B * C);
+have E := Real.exp ((δp - δm) * (T - t));
+δm * E - δp - cg * B * (E - 1)
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)

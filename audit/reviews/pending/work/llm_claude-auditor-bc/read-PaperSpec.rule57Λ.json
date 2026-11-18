@@ -1,0 +1,94 @@
+note: reviewing this project's build (.machinechecked/, release r-8dd26927eb13), not its review snapshot review-snapshot/
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "def:MVFBSDE.PaperSpec.rule57Λ",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-8dd26927eb13",
+  "evidence": "8dd26927eb13fce9e45739e80a77202c7d2846c3bcff4f609ba435594a683084",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "def:MVFBSDE.PaperSpec.rule57Λ",
+  "kind": "def",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:eq:TrueError",
+   "paper": "RSZ",
+   "number": "",
+   "kind": "prose-claim"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:eq:TrueError",
+    "number": "",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 3478,
+     "page": 20,
+     "page_end": 20,
+     "position": "approximate",
+     "sha256": "f42569b54bc43696f4e432d845c858b0cd11aef56faa432aee0435ebb799b80f"
+    },
+    "available": true,
+    "text": "Note that, thanks to the explicit expressions of the true decoupling fields \\eqref{eq:decouple_lq}, \nwe can express the squared approximation error of a given numerical solution $(\\hat{X}^P,\\hat{Y}^P,\\hat{Z}^P)$\non the grid as\n\\begin{align}\n& \\max_{0 \\leq i \\leq N} \n\\big( \\mathbb{E}[|X_{i}-\\hat{X}^{P}_i|^2] + \\mathbb{E}[|Y_{i}-\\hat{Y}^{P}_i|^2]\n\\big) + \\sum_{i=0}^{N-1}   \\mathbb{E}[|Z_{i}-\\hat{Z}^{P}_i|^2] \\tau_N \n\\nb\\\\\n& = \\max_{0 \\leq i \\leq N} \\big( \\mathbb{E}[|X^{\\textrm{MS}}_{i}-\\hat{X}^{P}_i|^2] + \\mathbb{E}[|\\eta_{t_i}X^{\\textrm{MS}}_{i} + \\xi_{t_i} -\\hat{Y}^{P}_i|^2]\\big) + \\sum_{i=0}^{N-1}  \\mathbb{E}[|\\sigma \\eta_i-\\hat{Z}^{P}_i|^2]\\tau_N + \\mathcal{O}(N^{-2}),\n\\label{eq:TrueError}\n\\end{align} \nwhere $X^{\\textrm{MS}}$ is an approximation of $X$  obtained by using an explicit Euler scheme \nof \\eqref{eq:fbsde_lq_fwd}\n(which coincides  with the Milstein scheme here)\nwith the drift term $ -\\frac{1}{c_{\\alpha}} Y_t=-\\frac{1}{c_{\\alpha}} (\\eta_tX_t + \\xi_t)$, $t\\in [0,T]$.  ",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   }
+  ],
+  "complete": true,
+  "missing": [],
+  "note": "a definition used by 1 claim(s); every one of their passages is included"
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": []
+ }
+}

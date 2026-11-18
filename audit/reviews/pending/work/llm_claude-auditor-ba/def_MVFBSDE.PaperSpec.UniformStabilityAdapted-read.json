@@ -1,0 +1,119 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "def:MVFBSDE.PaperSpec.UniformStabilityAdapted",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-8dd26927eb13",
+  "evidence": "8dd26927eb13fce9e45739e80a77202c7d2846c3bcff4f609ba435594a683084",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "c7062d92234c7b91b3b74279321f23506b5e5913",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "def:MVFBSDE.PaperSpec.UniformStabilityAdapted",
+  "kind": "def",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:prop:moc_bwd_imp",
+   "paper": "RSZ",
+   "number": "Proposition 2.4",
+   "kind": "proposition"
+  },
+  {
+   "id": "RSZ:thm:stab_exp",
+   "paper": "RSZ",
+   "number": "Proposition 2.1",
+   "kind": "proposition"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:prop:moc_bwd_imp",
+    "number": "Proposition 2.4",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1360,
+     "label": "prop:moc_bwd_imp",
+     "page": 8,
+     "page_end": 8,
+     "position": "exact",
+     "sha256": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+    },
+    "available": true,
+    "text": "\\l{prop:moc_bwd_imp} Suppose (H.\\ref{assum:fbsde_discrete_exp}) holds, let $\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), $N_0\\in \\sN$ be the natural number in Proposition \\ref{thm:stab_exp} and $N\\in\\sN\\cap[ N_0,\\infty)$. Assume further that there exists $\\lambda_0\\in [0,1)$ satisfying for any given $(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma})\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$ and $\\bar{\\eta}\\in L^2(\\cF_T;\\sR^m)$ that \\eqref{eq:MV-fbsde_exp_lambda} with $\\lambda=\\lambda_0$ and $(\\phi,\\psi,\\gamma,\\eta)=(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma},\\bar{\\eta})$ admits a unique solution in $\\cS_N$. Then there exists $c_0\\in (0,1)$, depending only on the constants $T,L,G,\\a,\\b_1,\\b_2$ in (H.\\ref{assum:fbsde_discrete_exp}), such that it holds for all $\\tilde{\\lambda}\\in [\\lambda_0,\\lambda_0+c_0]\\cap [0,1]$, $(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma})\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$ and $\\bar{\\eta}\\in L^2(\\cF_T;\\sR^m)$ that \\eqref{eq:MV-fbsde_exp_lambda} with $\\lambda=\\tilde{\\lambda}$ and $(\\phi,\\psi,\\gamma,\\eta)=(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma},\\bar{\\eta})$ admits a unique solution in $\\cS_N$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   },
+   {
+    "claim": "RSZ:thm:stab_exp",
+    "number": "Proposition 2.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 1203,
+     "label": "thm:stab_exp",
+     "page": 7,
+     "page_end": 7,
+     "position": "exact",
+     "sha256": "13a36deec3b762822adcd783e4fe80895fc2802276a3992af0e2eff321313c4b"
+    },
+    "available": true,
+    "text": "\\l{thm:stab_exp} Suppose the generator $(b,\\sigma,f,g)$ satisfies (H.\\ref{assum:fbsde_discrete_exp}), and let $\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}). Then there exists $N_0\\in \\sN$ and $C>0$ such that, for all $N\\in \\sN\\cap[ N_0,\\infty)$, $\\lambda_0\\in [0,1]$, all 4-tuples $(X,Y, Z, M)\\in \\cS_N$ satisfying \\eqref{eq:MV-fbsde_exp_lambda} defined on $\\pi_N$ with $\\lambda=\\lambda_0$, generator $(b,\\sigma,f,g)$ and some $(\\phi,\\psi,\\gamma)\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\eta\\in L^2(\\cF_T;\\sR^m)$, $\\xi_0\\in L^2(\\cF_0;\\sR^n)$, and all 4-tuples $(\\bar{X},\\bar{Y}, \\bar{Z}, \\bar{M})\\in \\cS_N$ satisfying \\eqref{eq:MV-fbsde_exp_lambda} defined on $\\pi_N$ with $\\lambda=\\lambda_0$, another generator $(\\bar{b},\\bar{\\sigma},\\bar{f},\\bar{g})$ satisfying (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:integrable_exp}), and some $(\\bar{\\phi},\\bar{\\psi},\\bar{\\gamma})\\in \\cM^2(0,T; \\sR^n\\t \\sR^{n\\t d}\\t \\sR^m)$, $\\bar{\\eta}\\in L^2(\\cF_T;\\sR^m)$, $\\bar{\\xi}_0\\in L^2(\\cF_0;\\sR^m)$, \\begin{align*} \\begin{split} &\\max_{i\\in \\cN} \\left( \\sE[|{X}_{i} -\\bar{X}_{i}|^2] + \\sE[|{Y}_{i} -\\bar{Y}_{i}|^2] \\right) + \\sum_{i=0}^{N-1} \\sE [ |{Z}_{i} -\\bar{Z}_{i}|^2]\\tau_N + \\sE[|{M}_{N} -\\bar{M}_{N}|^2] \\\\ &\\le C\\bigg\\{ \\sE[| \\xi_{0}-\\bar{\\xi}_0|^2] + \\sE[ |\\lambda_0(g(\\bar{X}_N,\\sP_{\\bar{X}_N})-\\bar{g}(\\bar{X}_N,\\sP_{\\bar{X}_N})) + \\eta-\\bar{\\eta}|^2] \\\\ &\\quad +\\sum_{i=0}^{N-1} \\bigg( \\sE[|\\lambda_0({f}(t_{i},\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i})-\\bar{f}(t_{i},\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i}))+\\gamma_i-\\bar{\\gamma}_i|^2]\\tau_N \\\\ &\\quad + \\sE[|\\lambda_0({b}(t_{i},\\bar{\\Theta}_{i},\\sP_{\\bar{\\Theta}_{i}})-\\bar{b}(t_{i},\\bar{\\Theta}_{i},\\sP_{\\bar{\\Theta}_{i}})+ \\phi_{i}- \\bar{\\phi}_{i}|^2]\\tau_N \\\\ & \\quad + \\sE [|\\lambda_0({\\sigma}(t_i,\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i})-\\bar{\\sigma}(t_i,\\bar{\\Theta}_i,\\sP_{\\bar{\\Theta}_i}))+\\psi_{i}-\\bar{\\psi}_{i}|^2]\\tau_N \\bigg) \\bigg\\}, \\end{split} \\end{align*} where $\\bar{\\Theta}_i\\coloneqq (\\bar{X}_i,\\bar{Y}_i, \\bar{Z}_i)$ for all $i\\in \\cN_{<N}$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "role": "uses"
+   }
+  ],
+  "complete": true,
+  "missing": [],
+  "note": "a definition used by 2 claim(s); every one of their passages is included"
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": []
+ }
+}

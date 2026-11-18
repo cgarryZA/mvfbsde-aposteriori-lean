@@ -1,0 +1,87 @@
+MVFBSDE.Bridges.BrownianSettingOn  (inductive; unit def:MVFBSDE.Bridges.BrownianSettingOn)
+  doc: The setting of Section 4 on the horizon `[0, T]`: `d` Brownian motions on `[0, T]`, independent as `[0, T]`-indexed paths, and an initial σ-algebra `𝓕₀` independent of `σ(W^k_t : k ≤ d, t ∈ [0, T])`.
+  type: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → ℕ → Type u_1
+  field W : Fin d → ℝ → Ω → ℝ (data)
+    doc: The coordinates `W^1, …, W^d`.
+  field isBrownian : ∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (self.W k)
+  field indep_components : ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => self.W k (↑t) ω) P
+  field initial : MeasurableSpace Ω (data)
+    doc: The initial σ-algebra `𝓕₀`.
+  field initial_le : self.initial ≤ m0
+  field indep_initial : ProbabilityTheory.Indep self.initial
+  (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (self.W k t) inferInstance) P
+
+MVFBSDE.Bridges.BrownianSettingOn.initial  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.initial)
+  doc: The initial σ-algebra `𝓕₀`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasurableSpace Ω
+  defined, for (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (T : ℝ) (d : ℕ) (self : MVFBSDE.Bridges.BrownianSettingOn P T d), as: self.4
+
+MVFBSDE.Bridges.BrownianSettingOn.pathSigma  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.pathSigma)
+  doc: The σ-algebra `σ(W^k_s : k ≤ d, 0 ≤ s ≤ t ∧ T)` of the path up to time `t`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → ℝ → MeasurableSpace Ω
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ} (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (t : ℝ), as: ⨆ (k : Fin d), ⨆ s ∈ Set.Icc 0 (min t T), MeasurableSpace.comap (S.W k s) inferInstance
+
+MVFBSDE.Bridges.BrownianSettingOn.mk  (ctor; unit def:MVFBSDE.Bridges.BrownianSettingOn.mk), used by MVFBSDE.Bridges.BrownianSettingOn
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} →
+        {d : ℕ} →
+          (W : Fin d → ℝ → Ω → ℝ) →
+            (∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (W k)) →
+              ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => W k (↑t) ω) P →
+                (initial : MeasurableSpace Ω) →
+                  initial ≤ m0 →
+                    ProbabilityTheory.Indep initial
+                        (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (W k t) inferInstance) P →
+                      MVFBSDE.Bridges.BrownianSettingOn P T d
+
+MVFBSDE.Bridges.BrownianSettingOn.W  (def; unit def:MVFBSDE.Bridges.BrownianSettingOn.W), used by MVFBSDE.Bridges.BrownianSettingOn.pathSigma
+  doc: The coordinates `W^1, …, W^d`.
+  type: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → Fin d → ℝ → Ω → ℝ
+  defined, for (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (T : ℝ) (d : ℕ) (self : MVFBSDE.Bridges.BrownianSettingOn P T d), as: self.1
+
+MVFBSDE.Bridges.BrownianMotionOn  (inductive; unit def:MVFBSDE.Bridges.BrownianMotionOn), used by MVFBSDE.Bridges.BrownianSettingOn.mk
+  doc: A Brownian motion on `[0, T]`: measurable at every time of `[0, T]` and jointly on `[0, T] × Ω`, `W_0 = 0` almost surely, with Gaussian increments `W_t - W_s ∼ 𝒩(0, t - s)` independent of `σ(W_u : u ∈ [0, s])` for `0 ≤ s < t ≤ T`, and almost surely continuous paths on `[0, T]`.
+  type: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → (ℝ → Ω → ℝ) → Prop
+  field measurable : ∀ t ∈ Set.Icc 0 T, Measurable (W t)
+  field joint_measurable : Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2
+  field initial_zero : ∀ᵐ (ω : Ω) ∂P, W 0 ω = 0
+  field increment_gaussian : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P = ProbabilityTheory.gaussianReal 0 (t - s).toNNReal
+  field continuous_paths : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)
+  field indep_increment : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+          (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P
+
+MVFBSDE.Bridges.BrownianMotionOn.mk  (ctor; unit def:MVFBSDE.Bridges.BrownianMotionOn.mk), used by MVFBSDE.Bridges.BrownianMotionOn
+  type: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {W : ℝ → Ω → ℝ},
+  (∀ t ∈ Set.Icc 0 T, Measurable (W t)) →
+    (Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2) →
+      (∀ᵐ (ω : Ω) ∂P, W 0 ω = 0) →
+        (∀ (s t : ℝ),
+            0 ≤ s →
+              s < t →
+                t ≤ T →
+                  MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P =
+                    ProbabilityTheory.gaussianReal 0 (t - s).toNNReal) →
+          (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)) →
+            (∀ (s t : ℝ),
+                0 ≤ s →
+                  s < t →
+                    t ≤ T →
+                      ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+                        (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P) →
+              MVFBSDE.Bridges.BrownianMotionOn P T W
