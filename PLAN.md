@@ -36,8 +36,9 @@ proved", 6 "refuted as printed; corrected statement proved" (Remark 4.1's cited 
 them), 1 "refuted as printed; corrected statement proved; other clauses open", 1 "refuted as
 printed; other clauses open" (the rate comparison (5.5)), 2 "a printed variant refuted" forms;
 39 definitions "definition: reviewed", 3 "review pending"; 210 out of scope. LevyStochCalc is
-pinned at `cf71949`, which has the finite-horizon energy identities used for uniqueness; the
-library's `master` is at `c44618f` (conditional cell projection of the control process). The
+pinned at `cf71949`, the tip of its `master`, which has the finite-horizon energy identities, the Brownian
+martingale representation with independent initial information and the conditional cell
+projection of the control process. The
 reviews of 18 November are blind reviews by AI models of the author's family, none promoted
 (`audit/reviews/pending/`); the statements added since (the last three rounds) are not
 reviewed. Not covered: see the README. A clean clone of `57d67e1` builds and gives the same
