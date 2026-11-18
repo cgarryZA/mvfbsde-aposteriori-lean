@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `e61f89ea1edab597f91c4daf546b0c77d3515309`
+- Commit: `ecdfdb5b7a6f44e2a4a9ad5c6deebe0f61e04332`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 290 rows (101 accept, 50 refute, 139 witness), 282 distinct declarations; 282 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 295 rows (103 accept, 51 refute, 141 witness), 287 distinct declarations; 287 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -164,6 +164,8 @@ says.
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | uniqueness | accept | `MVFBSDE.Acceptance.fbsde_unique_measurable` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | uniqueness | witness | `MVFBSDE.Acceptance.fbsde_unique_measurable_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness, under (H.2) | accept | `MVFBSDE.Acceptance.fbsde_unique_timeRegular` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness, under (H.2) | witness | `MVFBSDE.Acceptance.fbsde_unique_timeRegular_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-vanishing` | as printed | accept | `MVFBSDE.Acceptance.rmkR_vanishing` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -172,6 +174,9 @@ says.
 | `RSZ:sec4:rmkR-vanishing` | as printed, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.rmkR_vanishing_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-vanishing` | as printed, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.rmkR_vanishing_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-vanishing` | as printed, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.rmkR_vanishing_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmkR-rate-cited` | as printed | refute | `MVFBSDE.Acceptance.rmkR_rate_cited_false` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmkR-rate-cited` | given bounded second moments and first-order L2 time regularity of Z | accept | `MVFBSDE.Acceptance.rmkR_rate_of_zRegularity` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:rmkR-rate-cited` | given bounded second moments and first-order L2 time regularity of Z | witness | `MVFBSDE.Acceptance.rmkR_rate_of_zRegularity_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-rate-decoupling` | as printed | accept | `MVFBSDE.Acceptance.rmkR_rate_decoupling` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-rate-decoupling` | as printed | witness | `MVFBSDE.Acceptance.rmkR_rate_decoupling_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-rate-decoupling` | as printed, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.rmkR_rate_decoupling_on` | `propext`, `Classical.choice`, `Quot.sound` |
