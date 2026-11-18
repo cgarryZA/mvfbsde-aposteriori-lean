@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import MVFBSDE.PaperSpec.Section3
+import MVFBSDE.PaperSpec.PrintedGaps
 
 /-!
 # Theorem 3.1 with the setting fixed before the constant
@@ -16,7 +17,8 @@ and the filtration, then the driver (a family `N ↦ W^N` of grid drivers; read 
 of drivers on `[0, T]` with the solution space of Definition 2.1 on `[0, T]` (`_literal`), or one
 driver on `[0, T]` for every grid (`_single`)), then `L` and `C`, then the initial value and the
 generator with (H.1)(2), `N`, the approximation and the solution. The `_fixed` forms give the
-initial value and the generator before `C`.
+initial value and the generator before `C`. The `nonuniform_` forms are those of the footnote's
+statement on partitions, `nonuniform_error_efficient`, with a family of drivers on the partitions.
 -/
 
 noncomputable section
@@ -148,5 +150,41 @@ def error_efficient_discrete_exp_setting_single_fixed : Prop :=
         estimator P T N ξ₀ gen (Bridges.gridValues T N W)
             (Bridges.literalTuple T N Xa Ya Za Ma) / ENNReal.ofReal C ≤
           errorSq P T N (Bridges.literalTuple T N Xa Ya Za Ma) (Bridges.literalTuple T N X Y Z M)
+
+/-- Theorem 3.1 on a non-uniform partition (the footnote to Theorem 3.1), as printed, with the
+setting fixed first: the statement of `nonuniform_error_efficient` with the dimensions, `T`, the
+probability space, the filtration and a family `(N, π) ↦ W^{N, π}` of driving martingales on the
+partitions given before `L` and `C`, and the initial value, the generator, `N`, `π`, `û` and the
+solution after `C`. -/
+def nonuniform_error_efficient_setting : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0),
+      ∀ W : (N : ℕ) → Partition T N → Fin (N + 1) → Ω → Vec d,
+        (∀ N : ℕ, 1 ≤ N → ∀ π : Partition T N, IsDrivingMartingaleOn P 𝓕 π (W N π)) →
+      ∀ L : ℝ, ∃ C : ℝ, 0 < C ∧
+      ∀ (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      gen.IsMeasurable (m0 := m0) T → LipschitzH1 P T gen L →
+      ∀ N : ℕ, 1 ≤ N → ∀ π : Partition T N,
+      ∀ û : Tuple Ω n m d N, InSNOn P 𝓕 π (W N π) û →
+      ∀ u : Tuple Ω n m d N, IsSolutionOn P 𝓕 π ξ₀ gen (W N π) u →
+        estimatorOn P π ξ₀ gen (W N π) û / ENNReal.ofReal C ≤ errorSqOn P π û u
+
+/-- Theorem 3.1 on a non-uniform partition, as printed, with the setting, the initial value and
+the generator fixed first: the statement of `nonuniform_error_efficient_setting` with the initial
+value and the generator satisfying (H.1)(2) given before `C`. -/
+def nonuniform_error_efficient_setting_fixed : Prop :=
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [m0 : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (𝓕 : Filtration ℝ m0),
+      ∀ W : (N : ℕ) → Partition T N → Fin (N + 1) → Ω → Vec d,
+        (∀ N : ℕ, 1 ≤ N → ∀ π : Partition T N, IsDrivingMartingaleOn P 𝓕 π (W N π)) →
+      ∀ L : ℝ, ∀ (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d),
+      gen.IsMeasurable (m0 := m0) T → LipschitzH1 P T gen L →
+      ∃ C : ℝ, 0 < C ∧
+      ∀ N : ℕ, 1 ≤ N → ∀ π : Partition T N,
+      ∀ û : Tuple Ω n m d N, InSNOn P 𝓕 π (W N π) û →
+      ∀ u : Tuple Ω n m d N, IsSolutionOn P 𝓕 π ξ₀ gen (W N π) u →
+        estimatorOn P π ξ₀ gen (W N π) û / ENNReal.ofReal C ≤ errorSqOn P π û u
 
 end MVFBSDE.PaperSpec

@@ -1,0 +1,703 @@
+NOTE: This shows the Lean of def:MVFBSDE.Bridges.IsContinuousDriver, def:MVFBSDE.Bridges.IsMartingaleOn, def:MVFBSDE.Bridges.IsStepProcess, def:MVFBSDE.Bridges.LiteralInSN, def:MVFBSDE.Bridges.gridValues, def:MVFBSDE.Bridges.literalTuple as well, whose reading you have not locked. Lock those readings first if you will review them: a reading locked after seeing their Lean is not blind, and promotion refuses it unless the maintainer accepts it.
+
+Lemma 2.3  [RSZ:lem:linear_existence]
+\l{lem:linear_existence} Let $\b_1,\b_2\ge 0$, $G\in \sR^{m\t n}$ be a full-rank matrix and $\xi_0\in L^2(\cF_0;\sR^n)$. Then it holds for all $N\in \sN$, $(\phi,\psi,\gamma)\in \cM^2(0,T; \sR^n\t \sR^{n\t d}\t \sR^m)$, $\eta\in L^2(\cF_T;\sR^m)$ that \eqref{eq:MV-fbsde_exp_lambda} with $\lambda=0$ admits a solution in $\cS_N$.
+  (LaTeX source; mft_fbsde_revision.tex:1309, page 8)
+
+MVFBSDE.PaperSpec.linear_existence_literal
+  for all   n : ℕ
+  for all   m : ℕ
+  for all   d : ℕ
+  assume    h1 : 0 < n
+  assume    h2 : 0 < m
+  assume    h3 : 0 < d
+  for all   T : ℝ
+  assume    h4 : 0 < T
+  for all   Ω : Type
+  for all   m0 : MeasurableSpace Ω
+  for all   P : MeasureTheory.Measure Ω
+  assume    h5 : MeasureTheory.IsProbabilityMeasure P
+  for all   𝓕 : MeasureTheory.Filtration ℝ m0
+  for all   β₁ : ℝ
+  for all   β₂ : ℝ
+  assume    h6 : 0 ≤ β₁
+  assume    h7 : 0 ≤ β₂
+  for all   G : Matrix (Fin m) (Fin n) ℝ
+  assume    h8 : G.rank = min m n
+  for all   ξ₀ : Ω → MVFBSDE.Vec n
+  assume    h9 : MVFBSDE.MemL2At P (↑𝓕 0) ξ₀
+  for all   W : ℕ → ℝ → Ω → MVFBSDE.Vec d
+  assume    h10 : ∀ (N : ℕ), 1 ≤ N → MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)
+  for all   N : ℕ
+  assume    h11 : 1 ≤ N
+  for all   s : MVFBSDE.Sources Ω n m d N
+  assume    h12 : MVFBSDE.Sources.Admissible P 𝓕 T N s
+  for all   gen : MVFBSDE.Generator Ω n m d
+  there is  X : ℝ → Ω → MVFBSDE.Vec n
+  there is  Y : ℝ → Ω → MVFBSDE.Vec m
+  there is  Z : ℝ → Ω → MVFBSDE.Mat m d
+  there is  M : ℝ → Ω → MVFBSDE.Vec m
+  then      MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M ∧
+  MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+    (MVFBSDE.Bridges.literalTuple T N X Y Z M)
+  exact: ∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω),
+              MeasureTheory.IsProbabilityMeasure P →
+                ∀ (𝓕 : MeasureTheory.Filtration ℝ m0) (β₁ β₂ : ℝ),
+                  0 ≤ β₁ →
+                    0 ≤ β₂ →
+                      ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                        G.rank = min m n →
+                          ∀ (ξ₀ : Ω → MVFBSDE.Vec n),
+                            MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ →
+                              ∀ (W : ℕ → ℝ → Ω → MVFBSDE.Vec d),
+                                (∀ (N : ℕ), 1 ≤ N → MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)) →
+                                  ∀ (N : ℕ),
+                                    1 ≤ N →
+                                      ∀ (s : MVFBSDE.Sources Ω n m d N),
+                                        MVFBSDE.Sources.Admissible P 𝓕 T N s →
+                                          ∀ (gen : MVFBSDE.Generator Ω n m d),
+                                            ∃ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z :
+                                              ℝ → Ω → MVFBSDE.Mat m d) (M : ℝ → Ω → MVFBSDE.Vec m),
+                                              MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M ∧
+                                                MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s
+                                                  (MVFBSDE.Bridges.gridValues T N (W N))
+                                                  (MVFBSDE.Bridges.literalTuple T N X Y Z M)
+  object n : ℕ  (given)
+    Supplied to the statement.
+    assumed              0 < n   [h1]
+    assumed              G.rank = min m n   [h8]
+  object m : ℕ  (given)
+    Supplied to the statement.
+    assumed              0 < m   [h2]
+    assumed              G.rank = min m n   [h8]
+  object d : ℕ  (given)
+    Supplied to the statement.
+    assumed              0 < d   [h3]
+  object T : ℝ  (given)
+    Supplied to the statement.
+    assumed              0 < T   [h4]
+    assumed              ∀ (N : ℕ), 1 ≤ N → MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)   [h10]
+    assumed              MVFBSDE.Sources.Admissible P 𝓕 T N s   [h12]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ   [field φ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ   [field ψ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ   [field γ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.MemL2At P (↑𝓕 T) s.η   [field η of MVFBSDE.Sources.Admissible]
+    concluded            MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.gridValues T N (W N)) unfolds by MVFBSDE.Bridges.gridValues   [expansion 32f31d5188d6559595e96be4]
+    by definition        (MVFBSDE.Bridges.literalTuple T N X Y Z M) unfolds by MVFBSDE.Bridges.literalTuple   [expansion 0b05ada9395fca7465f960b5]
+  object m0 : MeasurableSpace Ω  (given)
+    Supplied to the statement: the properties its type carries are part of that input.
+    in its type          MeasurableSpace.MeasurableSet' m0 ∅   [field measurableSet_empty of MeasurableSpace]
+    in its type          ∀ (s : Set Ω), MeasurableSpace.MeasurableSet' m0 s → MeasurableSpace.MeasurableSet' m0 sᶜ   [field measurableSet_compl of MeasurableSpace]
+    in its type          ∀ (f : ℕ → Set Ω),
+  (∀ (i : ℕ), MeasurableSpace.MeasurableSet' m0 (f i)) → MeasurableSpace.MeasurableSet' m0 (⋃ (i : ℕ), f i)   [field measurableSet_iUnion of MeasurableSpace]
+    data                 MeasurableSpace.MeasurableSet' m0 : Set Ω → Prop
+  object P : MeasureTheory.Measure Ω  (given)
+    Supplied to the statement: the properties its type carries are part of that input.
+    in its type          P.measureOf ∅ = 0   [field empty of MeasureTheory.Measure, from MeasureTheory.OuterMeasure]
+    in its type          ∀ {s₁ s₂ : Set Ω}, s₁ ⊆ s₂ → P.measureOf s₁ ≤ P.measureOf s₂   [field mono of MeasureTheory.Measure, from MeasureTheory.OuterMeasure]
+    in its type          ∀ (s : ℕ → Set Ω), Pairwise (Function.onFun Disjoint s) → P.measureOf (⋃ (i : ℕ), s i) ≤ ∑' (i : ℕ), P.measureOf (s i)   [field iUnion_nat of MeasureTheory.Measure, from MeasureTheory.OuterMeasure]
+    in its type          ∀ ⦃f : ℕ → Set Ω⦄,
+  (∀ (i : ℕ), MeasurableSet (f i)) →
+    Pairwise (Function.onFun Disjoint f) → P.toOuterMeasure (⋃ (i : ℕ), f i) = ∑' (i : ℕ), P.toOuterMeasure (f i)   [field m_iUnion of MeasureTheory.Measure]
+    in its type          P.trim ≤ P.toOuterMeasure   [field trim_le of MeasureTheory.Measure]
+    assumed              MeasureTheory.IsProbabilityMeasure P   [h5]
+      which states       P Set.univ = 1   [field measure_univ of MeasureTheory.IsProbabilityMeasure]
+    assumed              MVFBSDE.MemL2At P (↑𝓕 0) ξ₀   [h9]
+    by definition        MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ unfolds by MVFBSDE.MemL2At   [expansion a75288e1e5b8f475ef57d5e5]
+    assumed              ∀ (N : ℕ), 1 ≤ N → MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)   [h10]
+    assumed              MVFBSDE.Sources.Admissible P 𝓕 T N s   [h12]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ   [field φ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ   [field ψ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ   [field γ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.MemL2At P (↑𝓕 T) s.η   [field η of MVFBSDE.Sources.Admissible]
+    concluded            MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    data                 P.measureOf : Set Ω → ENNReal
+  object 𝓕 : MeasureTheory.Filtration ℝ m0  (given)
+    Supplied to the statement: the properties its type carries are part of that input.
+    in its type          Monotone ↑𝓕   [field mono' of MeasureTheory.Filtration]
+    in its type          ∀ (i : ℝ), ↑𝓕 i ≤ m0   [field le' of MeasureTheory.Filtration]
+    assumed              MVFBSDE.MemL2At P (↑𝓕 0) ξ₀   [h9]
+    by definition        MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ unfolds by MVFBSDE.MemL2At   [expansion a75288e1e5b8f475ef57d5e5]
+    assumed              ∀ (N : ℕ), 1 ≤ N → MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)   [h10]
+    assumed              MVFBSDE.Sources.Admissible P 𝓕 T N s   [h12]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ   [field φ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ   [field ψ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ   [field γ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.MemL2At P (↑𝓕 T) s.η   [field η of MVFBSDE.Sources.Admissible]
+    concluded            MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    data                 ↑𝓕 : ℝ → MeasurableSpace Ω
+  object β₁ : ℝ  (given)
+    Supplied to the statement.
+    assumed              0 ≤ β₁   [h6]
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+  object β₂ : ℝ  (given)
+    Supplied to the statement.
+    assumed              0 ≤ β₂   [h7]
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+  object G : Matrix (Fin m) (Fin n) ℝ  (given)
+    Supplied to the statement.
+    assumed              G.rank = min m n   [h8]
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+  object ξ₀ : Ω → MVFBSDE.Vec n  (given)
+    Supplied to the statement.
+    assumed              MVFBSDE.MemL2At P (↑𝓕 0) ξ₀   [h9]
+    by definition        MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ unfolds by MVFBSDE.MemL2At   [expansion a75288e1e5b8f475ef57d5e5]
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+  object W : ℕ → ℝ → Ω → MVFBSDE.Vec d  (given)
+    Supplied to the statement.
+    assumed              ∀ (N : ℕ), 1 ≤ N → MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)   [h10]
+    concluded            MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.gridValues T N (W N)) unfolds by MVFBSDE.Bridges.gridValues   [expansion 32f31d5188d6559595e96be4]
+  object N : ℕ  (given)
+    Supplied to the statement.
+    assumed              1 ≤ N   [h11]
+    assumed              MVFBSDE.Sources.Admissible P 𝓕 T N s   [h12]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ   [field φ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ   [field ψ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ   [field γ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.MemL2At P (↑𝓕 T) s.η   [field η of MVFBSDE.Sources.Admissible]
+    concluded            MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.gridValues T N (W N)) unfolds by MVFBSDE.Bridges.gridValues   [expansion 32f31d5188d6559595e96be4]
+    by definition        (MVFBSDE.Bridges.literalTuple T N X Y Z M) unfolds by MVFBSDE.Bridges.literalTuple   [expansion 0b05ada9395fca7465f960b5]
+  object s : MVFBSDE.Sources Ω n m d N  (given)
+    Supplied to the statement.
+    assumed              MVFBSDE.Sources.Admissible P 𝓕 T N s   [h12]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ   [field φ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ   [field ψ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ   [field γ of MVFBSDE.Sources.Admissible]
+      which states       MVFBSDE.MemL2At P (↑𝓕 T) s.η   [field η of MVFBSDE.Sources.Admissible]
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+  object gen : MVFBSDE.Generator Ω n m d  (given)
+    Supplied to the statement.
+    concluded            MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+  object X : ℝ → Ω → MVFBSDE.Vec n  (produced)
+    Introduced by the conclusion: producing it establishes what the conclusion states of it.
+    established          MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    established          MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.literalTuple T N X Y Z M) unfolds by MVFBSDE.Bridges.literalTuple   [expansion 0b05ada9395fca7465f960b5]
+  object Y : ℝ → Ω → MVFBSDE.Vec m  (produced)
+    Introduced by the conclusion: producing it establishes what the conclusion states of it.
+    established          MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    established          MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.literalTuple T N X Y Z M) unfolds by MVFBSDE.Bridges.literalTuple   [expansion 0b05ada9395fca7465f960b5]
+  object Z : ℝ → Ω → MVFBSDE.Mat m d  (produced)
+    Introduced by the conclusion: producing it establishes what the conclusion states of it.
+    established          MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    established          MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.literalTuple T N X Y Z M) unfolds by MVFBSDE.Bridges.literalTuple   [expansion 0b05ada9395fca7465f960b5]
+  object M : ℝ → Ω → MVFBSDE.Vec m  (produced)
+    Introduced by the conclusion: producing it establishes what the conclusion states of it.
+    established          MVFBSDE.Bridges.LiteralInSN P 𝓕 T N (W N) X Y Z M   (within and)
+    established          MVFBSDE.SolvesLambda P T N G β₁ β₂ 0 ξ₀ gen s (MVFBSDE.Bridges.gridValues T N (W N))
+  (MVFBSDE.Bridges.literalTuple T N X Y Z M)   (within and)
+    by definition        (MVFBSDE.Bridges.literalTuple T N X Y Z M) unfolds by MVFBSDE.Bridges.literalTuple   [expansion 0b05ada9395fca7465f960b5]
+  object N : ℕ  (assumed)
+    Bound inside an assumption: it stays inside that assumption.
+    assumed              1 ≤ N
+    assumed              MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N (W N)
+
+MVFBSDE.Bridges.IsContinuousDriver  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {d : ℕ} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → ℕ → (ℝ → Ω → MVFBSDE.Vec d) → Prop
+  fields: adaptedL2 : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (W t); measurable : Measurable fun (p : Ω × ℝ) => W p.2 p.1; martingale : MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T W; condCov : ∀ (i : Fin N),
+  P[fun (ω : Ω) =>
+      MVFBSDE.Mat.outer (MVFBSDE.increment (MVFBSDE.Bridges.gridValues T N W) i ω)
+        (MVFBSDE.increment (MVFBSDE.Bridges.gridValues T N W) i ω) |
+      ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P]
+    fun (x : Ω) => MVFBSDE.stepSize T N • MVFBSDE.Mat.identity d
+
+MVFBSDE.Bridges.IsContinuousDriver.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {W : ℝ → Ω → MVFBSDE.Vec d},
+  (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (W t)) →
+    (Measurable fun (p : Ω × ℝ) => W p.2 p.1) →
+      MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T W →
+        (∀ (i : Fin N),
+            P[fun (ω : Ω) =>
+                MVFBSDE.Mat.outer (MVFBSDE.increment (MVFBSDE.Bridges.gridValues T N W) i ω)
+                  (MVFBSDE.increment (MVFBSDE.Bridges.gridValues T N W) i ω) |
+                ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P]
+              fun (x : Ω) => MVFBSDE.stepSize T N • MVFBSDE.Mat.identity d) →
+          MVFBSDE.Bridges.IsContinuousDriver P 𝓕 T N W
+
+MVFBSDE.Bridges.IsMartingaleOn  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [inst : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] →
+          [CompleteSpace E] → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → E) → Prop
+  fields: adapted : ∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (M t); integrable : ∀ t ∈ Set.Icc 0 T, MeasureTheory.Integrable (M t) P; condExp : ∀ (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ T → P[M t | ↑𝓕 s] =ᵐ[P] M s
+
+MVFBSDE.Bridges.IsMartingaleOn.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {M : ℝ → Ω → E},
+  (∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (M t)) →
+    (∀ t ∈ Set.Icc 0 T, MeasureTheory.Integrable (M t) P) →
+      (∀ (s t : ℝ), 0 ≤ s → s ≤ t → t ≤ T → P[M t | ↑𝓕 s] =ᵐ[P] M s) → MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T M
+
+MVFBSDE.Bridges.IsStepProcess  (def)
+  type : {Ω : Type u_1} → {F : Type u_2} → ℝ → ℕ → (ℝ → Ω → F) → Prop
+  value: fun {Ω : Type u_1} {F : Type u_2} (T : ℝ) (N : ℕ) (U : ℝ → Ω → F) =>
+  ∀ (i : Fin N),
+    ∀ t ∈ Set.Ico (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)), U t = U (MVFBSDE.gridTime T N ↑i)
+  defined, for {Ω : Type u_1} {F : Type u_2} (T : ℝ) (N : ℕ) (U : ℝ → Ω → F), as: ∀ (i : Fin N),
+  ∀ t ∈ Set.Ico (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)), U t = U (MVFBSDE.gridTime T N ↑i)
+
+MVFBSDE.Bridges.LiteralInSN  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ →
+            ℕ →
+              (ℝ → Ω → MVFBSDE.Vec d) →
+                (ℝ → Ω → MVFBSDE.Vec n) →
+                  (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → (ℝ → Ω → MVFBSDE.Vec m) → Prop
+  fields: step_X : MVFBSDE.Bridges.IsStepProcess T N X; step_Y : MVFBSDE.Bridges.IsStepProcess T N Y; step_Z : MVFBSDE.Bridges.IsStepProcess T N Z; step_M : MVFBSDE.Bridges.IsStepProcess T N M; X_L2 : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (X t); Y_L2 : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (Y t); Z_L2 : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (Z t); M_L2 : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (M t); M_zero : M 0 =ᵐ[P] 0; martingale : MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T M; orthogonal : MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T fun (t : ℝ) (ω : Ω) => MVFBSDE.Mat.outer (M t ω) (W t ω)
+
+MVFBSDE.Bridges.LiteralInSN.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {W : ℝ → Ω → MVFBSDE.Vec d} {X : ℝ → Ω → MVFBSDE.Vec n} {Y : ℝ → Ω → MVFBSDE.Vec m}
+  {Z : ℝ → Ω → MVFBSDE.Mat m d} {M : ℝ → Ω → MVFBSDE.Vec m},
+  MVFBSDE.Bridges.IsStepProcess T N X →
+    MVFBSDE.Bridges.IsStepProcess T N Y →
+      MVFBSDE.Bridges.IsStepProcess T N Z →
+        MVFBSDE.Bridges.IsStepProcess T N M →
+          (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (X t)) →
+            (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (Y t)) →
+              (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (Z t)) →
+                (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) (M t)) →
+                  M 0 =ᵐ[P] 0 →
+                    MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T M →
+                      (MVFBSDE.Bridges.IsMartingaleOn P 𝓕 T fun (t : ℝ) (ω : Ω) => MVFBSDE.Mat.outer (M t ω) (W t ω)) →
+                        MVFBSDE.Bridges.LiteralInSN P 𝓕 T N W X Y Z M
+
+MVFBSDE.Bridges.gridValues  (def)
+  type : {Ω : Type u_1} → {F : Type u_2} → ℝ → (N : ℕ) → (ℝ → Ω → F) → Fin (N + 1) → Ω → F
+  value: fun {Ω : Type u_1} {F : Type u_2} (T : ℝ) (N : ℕ) (U : ℝ → Ω → F) (i : Fin (N + 1)) => U (MVFBSDE.gridTime T N ↑i)
+  defined, for {Ω : Type u_1} {F : Type u_2} (T : ℝ) (N : ℕ) (U : ℝ → Ω → F) (i : Fin (N + 1)), as: U (MVFBSDE.gridTime T N ↑i)
+
+MVFBSDE.Bridges.literalTuple  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    ℝ →
+      (N : ℕ) →
+        (ℝ → Ω → MVFBSDE.Vec n) →
+          (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → (ℝ → Ω → MVFBSDE.Vec m) → MVFBSDE.Tuple Ω n m d N
+  value: fun {Ω : Type u_1} {n m d : ℕ} (T : ℝ) (N : ℕ) (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+    (Z : ℝ → Ω → MVFBSDE.Mat m d) (M : ℝ → Ω → MVFBSDE.Vec m) =>
+  { X := MVFBSDE.Bridges.gridValues T N X, Y := MVFBSDE.Bridges.gridValues T N Y,
+    Z := fun (i : Fin N) => Z (MVFBSDE.gridTime T N ↑i), M := MVFBSDE.Bridges.gridValues T N M }
+  defined, for {Ω : Type u_1} {n : ℕ} {m : ℕ} {d : ℕ} (T : ℝ) (N : ℕ) (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d) (M : ℝ → Ω → MVFBSDE.Vec m), as: { X := MVFBSDE.Bridges.gridValues T N X, Y := MVFBSDE.Bridges.gridValues T N Y,
+  Z := fun (i : Fin N) => Z (MVFBSDE.gridTime T N ↑i), M := MVFBSDE.Bridges.gridValues T N M }
+
+MVFBSDE.Generator  (inductive)
+  type : Type u_1 → ℕ → ℕ → ℕ → Type u_1
+  fields: b : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n (data) — The drift `b`.; σ : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d (data) — The diffusion coefficient `σ`.; f : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m (data) — The driver `f`.; g : Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m (data) — The terminal function `g`.
+
+MVFBSDE.Generator.b  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.1
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.1
+
+MVFBSDE.Generator.f  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.3
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.3
+
+MVFBSDE.Generator.g  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} → MVFBSDE.Generator Ω n m d → Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.4
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.4
+
+MVFBSDE.Generator.mk  (ctor)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n) →
+      (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d) →
+        (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m) →
+          (Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m) → MVFBSDE.Generator Ω n m d
+
+MVFBSDE.Generator.σ  (def)
+  type : {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d
+  value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.2
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (self : MVFBSDE.Generator Ω n m d), as: self.2
+
+MVFBSDE.GridAdaptedL2  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → ℕ → {k : ℕ} → (Fin k → Ω → E) → Prop
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) {k : ℕ} (U : Fin k → Ω → E) =>
+  ∀ (i : Fin k), MVFBSDE.MemL2At P (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) {k : ℕ} (U : Fin k → Ω → E), as: ∀ (i : Fin k), MVFBSDE.MemL2At P (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)
+
+MVFBSDE.Mat  (def)
+  type : ℕ → ℕ → Type
+  value: fun (k l : ℕ) => EuclideanSpace ℝ (Fin k × Fin l)
+  defined, for (k : ℕ) (l : ℕ), as: EuclideanSpace ℝ (Fin k × Fin l)
+
+MVFBSDE.Mat.identity  (def)
+  type : (k : ℕ) → MVFBSDE.Mat k k
+  value: fun (k : ℕ) => MVFBSDE.Mat.ofMatrix 1
+  defined, for (k : ℕ), as: MVFBSDE.Mat.ofMatrix 1
+
+MVFBSDE.Mat.leftMul  (def)
+  type : {k l p : ℕ} → Matrix (Fin p) (Fin k) ℝ → MVFBSDE.Mat k l → MVFBSDE.Mat p l
+  value: fun {k l p : ℕ} (A : Matrix (Fin p) (Fin k) ℝ) (z : MVFBSDE.Mat k l) => MVFBSDE.Mat.ofMatrix (A * z.toMatrix)
+  defined, for {k : ℕ} {l : ℕ} {p : ℕ} (A : Matrix (Fin p) (Fin k) ℝ) (z : MVFBSDE.Mat k l), as: MVFBSDE.Mat.ofMatrix (A * z.toMatrix)
+
+MVFBSDE.Mat.mulVec  (def)
+  type : {k l : ℕ} → MVFBSDE.Mat k l → MVFBSDE.Vec l → MVFBSDE.Vec k
+  value: fun {k l : ℕ} (z : MVFBSDE.Mat k l) (w : MVFBSDE.Vec l) => WithLp.toLp 2 (z.toMatrix.mulVec w.ofLp)
+  defined, for {k : ℕ} {l : ℕ} (z : MVFBSDE.Mat k l) (w : MVFBSDE.Vec l), as: WithLp.toLp 2 (z.toMatrix.mulVec w.ofLp)
+
+MVFBSDE.Mat.ofMatrix  (def)
+  type : {k l : ℕ} → Matrix (Fin k) (Fin l) ℝ → MVFBSDE.Mat k l
+  value: fun {k l : ℕ} (A : Matrix (Fin k) (Fin l) ℝ) => WithLp.toLp 2 fun (q : Fin k × Fin l) => A q.1 q.2
+  defined, for {k : ℕ} {l : ℕ} (A : Matrix (Fin k) (Fin l) ℝ), as: WithLp.toLp 2 fun (q : Fin k × Fin l) => A q.1 q.2
+
+MVFBSDE.Mat.outer  (def)
+  type : {k l : ℕ} → MVFBSDE.Vec k → MVFBSDE.Vec l → MVFBSDE.Mat k l
+  value: fun {k l : ℕ} (u : MVFBSDE.Vec k) (w : MVFBSDE.Vec l) => MVFBSDE.Mat.ofMatrix (Matrix.vecMulVec u.ofLp w.ofLp)
+  defined, for {k : ℕ} {l : ℕ} (u : MVFBSDE.Vec k) (w : MVFBSDE.Vec l), as: MVFBSDE.Mat.ofMatrix (Matrix.vecMulVec u.ofLp w.ofLp)
+
+MVFBSDE.Mat.toMatrix  (def)
+  type : {k l : ℕ} → MVFBSDE.Mat k l → Matrix (Fin k) (Fin l) ℝ
+  value: fun {k l : ℕ} (z : MVFBSDE.Mat k l) (i : Fin k) (j : Fin l) => z.ofLp (i, j)
+  defined, for {k : ℕ} {l : ℕ} (z : MVFBSDE.Mat k l) (i : Fin k) (j : Fin l), as: z.ofLp (i, j)
+
+MVFBSDE.MemL2At  (def)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → MeasurableSpace Ω → (Ω → E) → Prop
+  value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (m : MeasurableSpace Ω) (X : Ω → E) =>
+  @MeasureTheory.StronglyMeasurable _ _ _ m X ∧ MeasureTheory.MemLp X 2 P
+  defined, for {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω) (m : MeasurableSpace Ω) (X : Ω → E), as: @MeasureTheory.StronglyMeasurable _ _ _ m X ∧ MeasureTheory.MemLp X 2 P
+
+MVFBSDE.SolvesLambda  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            Matrix (Fin m) (Fin n) ℝ →
+              ℝ →
+                ℝ →
+                  ℝ →
+                    (Ω → MVFBSDE.Vec n) →
+                      MVFBSDE.Generator Ω n m d →
+                        MVFBSDE.Sources Ω n m d N → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+  fields: forward : ∀ (i : Fin N),
+  ∀ᵐ (ω : Ω) ∂P,
+    MVFBSDE.increment u.X i ω =
+      MVFBSDE.stepSize T N •
+          ((1 - lam) • β₁ • -(Matrix.toEuclideanLin G.transpose) (u.Y i.castSucc ω) +
+              lam • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+            s.φ i ω) +
+        ((1 - lam) • β₁ • -MVFBSDE.Mat.leftMul G.transpose (u.Z i ω) +
+                lam • gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+              s.ψ i ω).mulVec
+          (MVFBSDE.increment W i ω); backward : ∀ (i : Fin N),
+  ∀ᵐ (ω : Ω) ∂P,
+    MVFBSDE.increment u.Y i ω =
+      -(MVFBSDE.stepSize T N •
+              ((1 - lam) • β₂ • (Matrix.toEuclideanLin G) (u.X i.castSucc ω) +
+                  lam • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                s.γ i ω)) +
+          (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+        MVFBSDE.increment u.M i ω; initial : u.X 0 =ᵐ[P] ξ₀; terminal : ∀ᵐ (ω : Ω) ∂P,
+  u.Y (Fin.last N) ω =
+    (1 - lam) • (Matrix.toEuclideanLin G) (u.X (Fin.last N) ω) +
+        lam • gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N))) +
+      s.η ω
+
+MVFBSDE.SolvesLambda.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ} {N : ℕ}
+  {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ lam : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d}
+  {s : MVFBSDE.Sources Ω n m d N} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d} {u : MVFBSDE.Tuple Ω n m d N},
+  (∀ (i : Fin N),
+      ∀ᵐ (ω : Ω) ∂P,
+        MVFBSDE.increment u.X i ω =
+          MVFBSDE.stepSize T N •
+              ((1 - lam) • β₁ • -(Matrix.toEuclideanLin G.transpose) (u.Y i.castSucc ω) +
+                  lam • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                s.φ i ω) +
+            ((1 - lam) • β₁ • -MVFBSDE.Mat.leftMul G.transpose (u.Z i ω) +
+                    lam • gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                  s.ψ i ω).mulVec
+              (MVFBSDE.increment W i ω)) →
+    (∀ (i : Fin N),
+        ∀ᵐ (ω : Ω) ∂P,
+          MVFBSDE.increment u.Y i ω =
+            -(MVFBSDE.stepSize T N •
+                    ((1 - lam) • β₂ • (Matrix.toEuclideanLin G) (u.X i.castSucc ω) +
+                        lam • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                      s.γ i ω)) +
+                (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+              MVFBSDE.increment u.M i ω) →
+      u.X 0 =ᵐ[P] ξ₀ →
+        (∀ᵐ (ω : Ω) ∂P,
+            u.Y (Fin.last N) ω =
+              (1 - lam) • (Matrix.toEuclideanLin G) (u.X (Fin.last N) ω) +
+                  lam • gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N))) +
+                s.η ω) →
+          MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u
+
+MVFBSDE.Sources  (inductive)
+  type : Type u_2 → ℕ → ℕ → ℕ → ℕ → Type u_2
+  fields: φ : Fin N → Ω → MVFBSDE.Vec n (data) — The drift source `φ`.; ψ : Fin N → Ω → MVFBSDE.Mat n d (data) — The diffusion source `ψ`.; γ : Fin N → Ω → MVFBSDE.Vec m (data) — The driver source `γ`.; η : Ω → MVFBSDE.Vec m (data) — The terminal source `η`.
+
+MVFBSDE.Sources.Admissible  (inductive)
+  type : {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → MVFBSDE.Sources Ω n m d N → Prop
+  fields: φ : MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ; ψ : MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ; γ : MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ; η : MVFBSDE.MemL2At P (↑𝓕 T) s.η
+
+MVFBSDE.Sources.Admissible.mk  (ctor)
+  type : ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {s : MVFBSDE.Sources Ω n m d N},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ →
+    MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ →
+      MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ → MVFBSDE.MemL2At P (↑𝓕 T) s.η → MVFBSDE.Sources.Admissible P 𝓕 T N s
+
+MVFBSDE.Sources.mk  (ctor)
+  type : {Ω : Type u_2} →
+  {n m d N : ℕ} →
+    (Fin N → Ω → MVFBSDE.Vec n) →
+      (Fin N → Ω → MVFBSDE.Mat n d) → (Fin N → Ω → MVFBSDE.Vec m) → (Ω → MVFBSDE.Vec m) → MVFBSDE.Sources Ω n m d N
+
+MVFBSDE.Sources.γ  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.3
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.3
+
+MVFBSDE.Sources.η  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.4
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.4
+
+MVFBSDE.Sources.φ  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Vec n
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.1
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.1
+
+MVFBSDE.Sources.ψ  (def)
+  type : {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Mat n d
+  value: fun (Ω : Type u_2) (n m d N : ℕ) (self : MVFBSDE.Sources Ω n m d N) => self.2
+  defined, for (Ω : Type u_2) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Sources Ω n m d N), as: self.2
+
+MVFBSDE.Triple  (def)
+  type : ℕ → ℕ → ℕ → Type
+  value: fun (n m d : ℕ) => EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ Fin m × Fin d)
+  defined, for (n : ℕ) (m : ℕ) (d : ℕ), as: EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ Fin m × Fin d)
+
+MVFBSDE.Triple.mk  (def)
+  type : {n m d : ℕ} → MVFBSDE.Vec n → MVFBSDE.Vec m → MVFBSDE.Mat m d → MVFBSDE.Triple n m d
+  value: fun {n m d : ℕ} (x : MVFBSDE.Vec n) (y : MVFBSDE.Vec m) (z : MVFBSDE.Mat m d) =>
+  WithLp.toLp 2
+    (Sum.elim (fun (i : Fin n) => x.ofLp i)
+      (Sum.elim (fun (i : Fin m) => y.ofLp i) fun (q : Fin m × Fin d) => z.ofLp q))
+  defined, for {n : ℕ} {m : ℕ} {d : ℕ} (x : MVFBSDE.Vec n) (y : MVFBSDE.Vec m) (z : MVFBSDE.Mat m d), as: WithLp.toLp 2
+  (Sum.elim (fun (i : Fin n) => x.ofLp i) (Sum.elim (fun (i : Fin m) => y.ofLp i) fun (q : Fin m × Fin d) => z.ofLp q))
+
+MVFBSDE.Tuple  (inductive)
+  type : Type u_1 → ℕ → ℕ → ℕ → ℕ → Type u_1
+  fields: X : Fin (N + 1) → Ω → MVFBSDE.Vec n (data) — The forward component `X`.; Y : Fin (N + 1) → Ω → MVFBSDE.Vec m (data) — The backward component `Y`.; Z : Fin N → Ω → MVFBSDE.Mat m d (data) — The control component `Z`.; M : Fin (N + 1) → Ω → MVFBSDE.Vec m (data) — The orthogonal martingale component `M`.
+
+MVFBSDE.Tuple.M  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.4
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.4
+
+MVFBSDE.Tuple.X  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec n
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.1
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.1
+
+MVFBSDE.Tuple.Y  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.2
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.2
+
+MVFBSDE.Tuple.Z  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Mat m d
+  value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.3
+  defined, for (Ω : Type u_1) (n : ℕ) (m : ℕ) (d : ℕ) (N : ℕ) (self : MVFBSDE.Tuple Ω n m d N), as: self.3
+
+MVFBSDE.Tuple.mk  (ctor)
+  type : {Ω : Type u_1} →
+  {n m d N : ℕ} →
+    (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+      (Fin (N + 1) → Ω → MVFBSDE.Vec m) →
+        (Fin N → Ω → MVFBSDE.Mat m d) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → MVFBSDE.Tuple Ω n m d N
+
+MVFBSDE.Tuple.Θ  (def)
+  type : {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Triple n m d
+  value: fun {Ω : Type u_1} {n m d N : ℕ} (u : MVFBSDE.Tuple Ω n m d N) (i : Fin N) (ω : Ω) =>
+  MVFBSDE.Triple.mk (u.X i.castSucc ω) (u.Y i.castSucc ω) (u.Z i ω)
+  defined, for {Ω : Type u_1} {n : ℕ} {m : ℕ} {d : ℕ} {N : ℕ} (u : MVFBSDE.Tuple Ω n m d N) (i : Fin N) (ω : Ω), as: MVFBSDE.Triple.mk (u.X i.castSucc ω) (u.Y i.castSucc ω) (u.Z i ω)
+
+MVFBSDE.Vec  (def)
+  type : ℕ → Type
+  value: fun (k : ℕ) => EuclideanSpace ℝ (Fin k)
+  defined, for (k : ℕ), as: EuclideanSpace ℝ (Fin k)
+
+MVFBSDE.gridTime  (def)
+  type : ℝ → ℕ → ℕ → ℝ
+  value: fun (T : ℝ) (N k : ℕ) => ↑k * MVFBSDE.stepSize T N
+  defined, for (T : ℝ) (N : ℕ) (k : ℕ), as: ↑k * MVFBSDE.stepSize T N
+
+MVFBSDE.increment  (def)
+  type : {Ω : Type u_1} → {E : Type u_2} → [NormedAddCommGroup E] → {N : ℕ} → (Fin (N + 1) → Ω → E) → Fin N → Ω → E
+  value: fun {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] {N : ℕ} (U : Fin (N + 1) → Ω → E) (i : Fin N) (ω : Ω) =>
+  U i.succ ω - U i.castSucc ω
+  defined, for {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] {N : ℕ} (U : Fin (N + 1) → Ω → E) (i : Fin N) (ω : Ω), as: U i.succ ω - U i.castSucc ω
+
+MVFBSDE.law  (def)
+  type : {E : Type u_1} →
+  [inst : MeasurableSpace E] →
+    {Ω : Type u_2} → [inst_1 : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → E) → MeasureTheory.Measure E
+  value: fun {E : Type u_1} [MeasurableSpace E] {Ω : Type u_2} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → E) =>
+  MeasureTheory.Measure.map X P
+  defined, for {E : Type u_1} [MeasurableSpace E] {Ω : Type u_2} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → E), as: MeasureTheory.Measure.map X P
+  its value carries, established by this definition: empty : (MVFBSDE.law P X).measureOf ∅ = 0; mono : ∀ {s₁ s₂ : Set E}, s₁ ⊆ s₂ → (MVFBSDE.law P X).measureOf s₁ ≤ (MVFBSDE.law P X).measureOf s₂; iUnion_nat : ∀ (s : ℕ → Set E),
+  Pairwise (Function.onFun Disjoint s) →
+    (MVFBSDE.law P X).measureOf (⋃ (i : ℕ), s i) ≤ ∑' (i : ℕ), (MVFBSDE.law P X).measureOf (s i); m_iUnion : ∀ ⦃f : ℕ → Set E⦄,
+  (∀ (i : ℕ), MeasurableSet (f i)) →
+    Pairwise (Function.onFun Disjoint f) →
+      (MVFBSDE.law P X).toOuterMeasure (⋃ (i : ℕ), f i) = ∑' (i : ℕ), (MVFBSDE.law P X).toOuterMeasure (f i); trim_le : (MVFBSDE.law P X).trim ≤ (MVFBSDE.law P X).toOuterMeasure
+
+MVFBSDE.stepSize  (def)
+  type : ℝ → ℕ → ℝ
+  value: fun (T : ℝ) (N : ℕ) => T / ↑N
+  defined, for (T : ℝ) (N : ℕ), as: T / ↑N
+
+Definitions at the arguments of each application above, substituted and checked by Lean:
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1  [expansion e0a9b6bba953c15040a67733]
+  arguments: k := n
+  is: EuclideanSpace ℝ (Fin n)
+MVFBSDE.MemL2At at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0  [expansion a75288e1e5b8f475ef57d5e5]
+  arguments: Ω := Ω, m0 := m0, E := MVFBSDE.Vec n, _ := PiLp.normedAddCommGroup 2 fun (x : Fin n) => ℝ, P := P, m := ↑𝓕 0, X := ξ₀
+  is: MeasureTheory.StronglyMeasurable ξ₀ ∧ MeasureTheory.MemLp ξ₀ 2 P
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1  [expansion 2c7e78df446c83c18daa7355]
+  arguments: k := d
+  is: EuclideanSpace ℝ (Fin d)
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 310dd13b5e6c11f96cad4e85]
+  arguments: k := n
+  is: EuclideanSpace ℝ (Fin n)
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 0fa318e5c1cdb9a4dff89f8d]
+  arguments: k := m
+  is: EuclideanSpace ℝ (Fin m)
+MVFBSDE.Mat at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 022718620c8897e4a032a025]
+  arguments: k := m, l := d
+  is: EuclideanSpace ℝ (Fin m × Fin d)
+MVFBSDE.Vec at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 0e5790bbe6dffe7d0d158857]
+  arguments: k := m
+  is: EuclideanSpace ℝ (Fin m)
+MVFBSDE.Bridges.gridValues at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1  [expansion 32f31d5188d6559595e96be4]
+  arguments: Ω := Ω, F := MVFBSDE.Vec d, T := T, N := N, U := W N
+  still to supply (i : Fin (N + 1)): W N (MVFBSDE.gridTime T N ↑i)
+MVFBSDE.Bridges.literalTuple at the application /1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1  [expansion 0b05ada9395fca7465f960b5]
+  arguments: Ω := Ω, n := n, m := m, d := d, T := T, N := N, X := X, Y := Y, Z := Z, M := M
+  is: { X := MVFBSDE.Bridges.gridValues T N X, Y := MVFBSDE.Bridges.gridValues T N Y,
+  Z := fun (i : Fin N) => Z (MVFBSDE.gridTime T N ↑i), M := MVFBSDE.Bridges.gridValues T N M }
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/0/0/1/0/1  [expansion d270373cebdc2d9d40e1cba7]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/0/0/1/1  [expansion 0e7fcfe2af3e1f2d2b31aaea]
+  arguments: T := T, N := N, k := ↑i + 1
+  is: ↑(↑i + 1) * MVFBSDE.stepSize T N
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1  [expansion cf94d603871dc3da0fd86a34]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1  [expansion 938cd359b188a095a2c01c83]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.Bridges.gridValues at the application /1/1/1/1/1/1/1/1/1/1/0/0/0/1  [expansion 442e976e410610972a462b59]
+  arguments: Ω := Ω, F := MVFBSDE.Vec n, T := T, N := N, U := X
+  still to supply (i : Fin (N + 1)): X (MVFBSDE.gridTime T N ↑i)
+MVFBSDE.Bridges.gridValues at the application /1/1/1/1/1/1/1/1/1/1/0/0/1  [expansion 433f8962beec667316f8ffff]
+  arguments: Ω := Ω, F := MVFBSDE.Vec m, T := T, N := N, U := Y
+  still to supply (i : Fin (N + 1)): Y (MVFBSDE.gridTime T N ↑i)
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1/0/1/1/1  [expansion 5f0309ba60ade4805a05917c]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.Bridges.gridValues at the application /1/1/1/1/1/1/1/1/1/1/1  [expansion 829b1ed35cad3bf2219631f5]
+  arguments: Ω := Ω, F := MVFBSDE.Vec m, T := T, N := N, U := M
+  still to supply (i : Fin (N + 1)): M (MVFBSDE.gridTime T N ↑i)
+MVFBSDE.MemL2At at the application /1/1/1/1/1/1/1/1/1/1/1  [expansion d9d567befc8073bf2fa86c52]
+  arguments: Ω := Ω, m0 := m0, E := E, _ := inst✝, P := P, m := ↑𝓕 (MVFBSDE.gridTime T N ↑i), X := U i
+  is: MeasureTheory.StronglyMeasurable (U i) ∧ MeasureTheory.MemLp (U i) 2 P
+MVFBSDE.gridTime at the application /1/1/1/1/1/1/1/1/1/1/1/0/1/1  [expansion 734da91b7cf2d3194d008503]
+  arguments: T := T, N := N, k := ↑i
+  is: ↑↑i * MVFBSDE.stepSize T N
+MVFBSDE.Mat.ofMatrix at the application /1  [expansion a9397a9923fd19d50249125f]
+  arguments: k := k, l := k, A := 1
+  is: WithLp.toLp 2 fun (q : Fin k × Fin k) => 1 q.1 q.2
+MVFBSDE.Mat.ofMatrix at the application /1/1/1/1/1  [expansion f8b669e75bb0ae0e822e4f6d]
+  arguments: k := p, l := l, A := A * z.toMatrix
+  is: WithLp.toLp 2 fun (q : Fin p × Fin l) => (A * z.toMatrix) q.1 q.2
+MVFBSDE.Mat.toMatrix at the application /1/1/1/1/1/1/1  [expansion 3c6a303e9478b59f7134092d]
+  arguments: k := k, l := l, z := z
+  still to supply (i : Fin k) (j : Fin l): z.ofLp (i, j)
+MVFBSDE.Mat.toMatrix at the application /1/1/1/1/1/0/1  [expansion dc2e020ac157f9f57227e58f]
+  arguments: k := k, l := l, z := z
+  still to supply (i : Fin k) (j : Fin l): z.ofLp (i, j)
+MVFBSDE.Mat.ofMatrix at the application /1/1/1/1  [expansion ced0bb21ab9e6dba9c7b0d80]
+  arguments: k := k, l := l, A := Matrix.vecMulVec u.ofLp w.ofLp
+  is: WithLp.toLp 2 fun (q : Fin k × Fin l) => Matrix.vecMulVec u.ofLp w.ofLp q.1 q.2
+MVFBSDE.Triple.mk at the application /1/1/1/1/1/1/1/1  [expansion 641aba502987f92039ceabf4]
+  arguments: n := n, m := m, d := d, x := u.X i.castSucc ω, y := u.Y i.castSucc ω, z := u.Z i ω
+  is: WithLp.toLp 2
+  (Sum.elim (fun (i_1 : Fin n) => (u.X i.castSucc ω).ofLp i_1)
+    (Sum.elim (fun (i_1 : Fin m) => (u.Y i.castSucc ω).ofLp i_1) fun (q : Fin m × Fin d) => (u.Z i ω).ofLp q))
+MVFBSDE.stepSize at the application /1/1/1/1  [expansion 03d0eb7643528358f2d53b8d]
+  arguments: T := T, N := N
+  is: T / ↑N
+
+(not shown at this stage: interpretations; correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict)
+
+(not shown at this stage: outcome; the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses)

@@ -1,0 +1,66 @@
+[
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.linear_existence_literal",
+  "verdict": "broader",
+  "comparison_file": "cmp-lemma.md",
+  "detail_file": "det-lemma.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.wp_bwd_imp_adapted",
+  "verdict": "broader",
+  "comparison_file": "cmp-wp.md",
+  "detail_file": "det-wp.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted",
+  "verdict": "broader",
+  "comparison_file": "cmp-wplit.md",
+  "detail_file": "det-wplit.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_adapted",
+  "verdict": "mismatched",
+  "comparison_file": "cmp-moc.md",
+  "detail_file": "det-moc.md",
+  "coverage": "changed",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted",
+  "verdict": "narrower",
+  "comparison_file": "cmp-mocdep.md",
+  "detail_file": "det-mocdep.md",
+  "coverage": "partial",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted",
+  "verdict": "mismatched",
+  "comparison_file": "cmp-mocinh.md",
+  "detail_file": "det-mocinh.md",
+  "coverage": "changed",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_dependence_inherited_adapted",
+  "verdict": "broader",
+  "comparison_file": "cmp-mocdepinh.md",
+  "detail_file": "det-mocdepinh.md",
+  "coverage": "full",
+  "basis": "direct"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted",
+  "verdict": "mismatched",
+  "comparison_file": "cmp-moclit.md",
+  "detail_file": "det-moclit.md",
+  "coverage": "changed",
+  "basis": "direct"
+ }
+]

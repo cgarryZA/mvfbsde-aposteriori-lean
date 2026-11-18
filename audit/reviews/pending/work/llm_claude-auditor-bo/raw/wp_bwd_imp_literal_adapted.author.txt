@@ -1,0 +1,12 @@
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:thm:wp_bwd_imp
+clause 1 of RSZ:thm:wp_bwd_imp, “as printed”: refuted
+  the reason given: Inside the paper's standing assumptions: an adapted, jointly measurable generator satisfying (H.1) on a complete Wiener space with its augmented right-continuous filtration (section2_original_setting), whose terminal value is revealed inside the last cell, has no solution in the space of Definition 2.1 on [0, T] on any grid. So the theorem as printed fails through its solution space, and the corrected clause asks the martingale conditions at the grid times.
+  refutation: MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible
+  witness: MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_hypotheses
+
+Scope of the refutation of RSZ:thm:wp_bwd_imp, as its author records it
+the refutation of “as printed” does not cover the theorem with the martingale conditions asked at the grid times, which is proved with adapted coefficients; deterministic coefficients: the generator's terminal function is random (adapted); a deterministic nonlinear terminal function is expected to fail in the same way and is not formalised
+
+This proposition is refuted by MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible: Lean checks that it proves the negation, so no proof of the proposition can follow.

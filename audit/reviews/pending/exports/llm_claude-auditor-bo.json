@@ -1,0 +1,1110 @@
+{
+  "schema": "prooflens/review-reports@1",
+  "project": "mvfbsde-aposteriori-lean",
+  "release": "r-213d755aec9e",
+  "exported_at": "2026-11-18T16:01:42Z",
+  "workspace": {
+    "id": "ws-df0ec95c12b6",
+    "mode": "independent"
+  },
+  "reports": [
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.linear_existence_literal",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.linear_existence_literal",
+        "lean": [
+          "MVFBSDE.PaperSpec.linear_existence_literal"
+        ],
+        "claims": [
+          "RSZ:lem:linear_existence"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1923e5197bd744d01",
+        "fingerprint": "pl-fp-v1:5d1c32e5a58bd98d3c123b443fb31775400d506d14b141f9d29bff55111c1b17",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:lem:linear_existence": "52cf07dbb401f0988f1da7d743447260e3a6080d6c6e88360a28ce80138903cc"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Lemma 2.3 (arXiv v3 line 1309), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nClaim. Fix the setting (Omega, F, filtration, P, W) and dimensions n, m, d. Let beta_1, beta_2 >= 0\n(no further condition: beta_1 + beta_2 > 0 is NOT required, and the H.1 constraints are not\nassumed), G in R^{m x n} full rank (no monotonicity), xi_0 in L^2(F_0; R^n). Then for all N in\nN (N >= 1), all sources (phi,psi,gamma) in M^2(0,T), all eta in L^2(F_T; R^m): system (2.6) with\nlambda = 0 has a solution in S_N.\n\n- Only existence; no uniqueness.\n- No assumption on the generator (b, sigma, f, g): they are multiplied by lambda = 0. The\n  lemma is about the linear system only. A Lean statement may fix a generator (any) or omit it;\n  it must not assume (H.1) or adaptedness of b, sigma, f, g (they do not enter).\n- W: the given driver (martingale in M^2, conditional covariance tau_N I_d at the N in question).\n- Quantifiers: beta's, G, xi_0 first, then forall N, sources, eta; exists a solution.\n- With lambda = 0: Delta X_i = [-b1 G^* Y_i + phi_i] tau + [-b1 G^* Z_i + psi_i] Delta W_i;\n  Delta Y_i = -[b2 G X_i + gamma_i] tau + Z_i Delta W_i + Delta M_i; X_0 = xi_0; Y_N = G X_N + eta.\n- Solution space: printed S_N with conditions on [0,T]. As analysed in common-setting.md this\n  printed claim is false (counterexample with Brownian driver and its filtration,\n  beta_1 = beta_2 = 0). A corrected form asks the conditions at grid times only.\n- A literal (printed-space) Lean statement should be stated as printed (and then expected to be\n  refuted, not proved); a vacuous or weakened hypothesis would make it different.\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:26Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec linear_existence_literal vs Lemma 2.3\n\nForm: PRINTED form. Solution space LiteralInSN: processes on R x Omega, cell-constant on each\n[t_i, t_{i+1}), each value in L^2(F_t) for t in [0,T], M_0 = 0 a.s., M a martingale on [0,T]\n(conditional expectations for all 0 <= s <= t <= T), and (M_t W_t^*) a martingale on [0,T]: this\nis Definition 2.1 read literally (continuous-time conditions). Driver IsContinuousDriver: W_t in\nL^2(F_t) on [0,T], jointly measurable, martingale on [0,T], conditional covariance tau_N I_d at\ngrid times: the paper's W. The family W : N -> driver, one for each N >= 1, is a harmless reading\nof \"for all N\" with a given W (a single W good for all N is an instance: W N = W).\n\nStatement: forall n,m,d,T, probability space, filtration, beta_1,beta_2 >= 0, G of full rank,\nxi_0 in L^2(F_0), drivers, N >= 1, admissible sources, any generator: exists a solution in the\nliteral S_N of (2.6) with lambda = 0. Matches my reading exactly: no assumption on the generator\n(it is multiplied by 0), no H.1 constraints on beta's, only existence.\n\nDifference: the Lean drops completeness of P and the usual conditions (completeness,\nright-continuity) of the filtration, so it asserts the claim over a larger class of settings:\nbroader. A refutation of this proposition refutes the printed lemma only if its counterexample\nuses a complete, right-continuous filtration. My own counterexample (Brownian driver with its\naugmented filtration, beta_1 = beta_2 = 0, eta = B_s^2 with 0 < s < t_1) is of that kind, so\nthe printed lemma is false and a refutation in-scope exists; whether the author's refutation is\nin-scope is for step 3.\n\nOn the paper: I agree that in the printed [0,T] space the existence claim is false (reading\nfile, section \"Can existence hold in the printed space\").\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "broader",
+        "detail": "Instantiation: restrict the Lean proposition to complete probability spaces with a complete,\nright-continuous filtration (and take W N = W for a single driver good for every N). The result is\nthe printed Lemma 2.3 in the printed [0,T] solution space. Consequence: a refutation of the Lean\nproposition refutes the printed lemma only when its counterexample satisfies the usual\nconditions; one that does exists (Brownian filtration).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:52Z",
+        "disagreements": "No disagreement on substance. The author's refutation is stated on a complete Wiener space with its\naugmented filtration, so it lies inside the paper's usual conditions, which the Lean proposition\ndrops (my \"broader\"): the refutation therefore does refute the printed Lemma 2.3. I reached the\nsame conclusion independently (Brownian filtration forces M = 0; a non-linear terminal source is\nnot a discrete stochastic integral). The account could say explicitly that the proposition drops\ncompleteness and right-continuity, so that the in-scope character of the refutation rests on the\ncounterexample, not on the statement."
+      },
+      "refuted_by": [
+        {
+          "checked": true,
+          "claim": "RSZ:lem:linear_existence",
+          "clause": 1,
+          "line": "This proposition is refuted by MVFBSDE.Acceptance.linear_existence_literal_admissible: Lean checks that it proves the negation, so no proof of the proposition can follow.",
+          "theorem": "MVFBSDE.Acceptance.linear_existence_literal_admissible"
+        }
+      ],
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.linear_existence_literal: broader (Lemma 2.3)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.linear_existence_literal`, verdict **broader**.\n\nInstantiation: restrict the Lean proposition to complete probability spaces with a complete,\nright-continuous filtration (and take W N = W for a single driver good for every N). The result is\nthe printed Lemma 2.3 in the printed [0,T] solution space. Consequence: a refutation of the Lean\nproposition refutes the printed lemma only when its counterexample satisfies the usual\nconditions; one that does exists (Brownian filtration)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.Bridges.IsContinuousDriver": "pl-fp-v1:f74f9ad7552e5713106f1bdfbf76da21bd2e0b08cc3e1123b00531d337d331fb",
+        "MVFBSDE.Bridges.IsContinuousDriver.mk": "pl-fp-v1:a836da7e9f464f1c996624bf6ceb103633b6912476a79d6335313955e04d4005",
+        "MVFBSDE.Bridges.IsMartingaleOn": "pl-fp-v1:e0fb5458eea3bb1bcb5f330bb372cf5182c7c91d4410d00a3e636e22ca9e917c",
+        "MVFBSDE.Bridges.IsMartingaleOn.mk": "pl-fp-v1:b0fbd02387b1f190c5dc88b94c1e38961a96b0f05dd770b1477f2fd273f231de",
+        "MVFBSDE.Bridges.IsStepProcess": "pl-fp-v1:9e773ececaf1648ae177416733ba23c5cf39b7a0f6bab7c62b4993b7acca6af8",
+        "MVFBSDE.Bridges.LiteralInSN": "pl-fp-v1:4a6cce5a818e20e87a8c0342eb2af69aa57173d834912516adb03efefed8d89c",
+        "MVFBSDE.Bridges.LiteralInSN.mk": "pl-fp-v1:bf18afe478f8cec38af87c23123f326d07e463d547a1361494e0b422584b5e02",
+        "MVFBSDE.Bridges.gridValues": "pl-fp-v1:27b2ebc19b05e5bd7197f8e3ffc96e1cf66a4c2f442c70ad6dc3d08d35f4e37d",
+        "MVFBSDE.Bridges.literalTuple": "pl-fp-v1:b1fe24cca14b43a6c0ecfa7d0aabad121f42de7a2059f674a96956d790cfe13f",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.wp_bwd_imp_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.wp_bwd_imp_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.wp_bwd_imp_adapted"
+        ],
+        "claims": [
+          "RSZ:thm:wp_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1680b42197d35e607",
+        "fingerprint": "pl-fp-v1:48dd4a01f266901c4b267d95efdc2b1c49f29797f1520c1af6bec78734800578",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:thm:wp_bwd_imp": "6443ecd8db93f921f2c45dad9fe53208325938e2610bed4ba459d238f8ea9fd2"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Theorem 2.5 (arXiv v3 line 1482), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nClaim: under (H.1) (and adaptedness by convention), there exists N_0 such that for every N >= N_0\nthe system (2.1) (= (2.6) with lambda = 1, zero sources: coefficients b, sigma, f, g, X_0 = xi_0,\nY_N = g(X_N, Law X_N)) has a unique solution in S_N: existence AND uniqueness.\n\n- Threshold: \"for all sufficiently large N\": exists N_0, forall N >= N_0. N_0 may depend on the\n  setting (generator, constants, perhaps the driver); the text does not say on what. The proof\n  combines Cor 2.2, Lemma 2.3 and Prop 2.4 (N_0 from Prop 2.1).\n- Driver: the given martingale W with E_i[Delta W_i Delta W_i^*] = tau_N I_d. Because N varies,\n  either W is one process satisfying the covariance condition at every N >= N_0 (e.g. Brownian),\n  or a driver W^N per N; the text leaves this open (\"for each N ... W is a given martingale\").\n  If W may depend on N, N_0 is chosen before W (uniform over drivers). Either reading I accept,\n  but the covariance condition must be required for the N in question, and W a martingale in M^2.\n- xi_0 in L^2(F_0) (part of H.1(3)).\n- Solution space printed: [0,T] conditions; then the existence part is false (common-setting.md,\n  counterexample under H.1 with b = sigma = 0, f = x, g = x + eta). The uniqueness part is\n  true in either space (Cor 2.2). Corrected: grid-time conditions.\n- Uniqueness means: any two solutions in S_N coincide (a.s. at grid times / as processes; the\n  processes are cell-constant, so grid equality determines them up to the value at T and the\n  version).\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:27Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec wp_bwd_imp_adapted vs Theorem 2.5\n\nForm: CORRECTED form. InSN: grid values X_i, Y_i, M_i (i <= N), Z_i (i < N) adapted to F_{t_i}\nand L^2, M_0 = 0 a.s., M a martingale for (F_{t_i})_i, (M_i W_i^*) a martingale for (F_{t_i})_i:\nthe grid solution space of the declared correction. Coefficients adapted (declared convention).\n\nStatement: forall setting, generator, constants with H1 and adaptedness, exists N_0 >= 1, forall\nN >= max(1, N_0), forall grid driver W for N: existence AND uniqueness (a.s. equality of grid\nvalues) of a solution of (2.1) in S_N. Existence and uniqueness: both present. Threshold: \"for all\nsufficiently large N\" as exists N_0 forall N >= N_0. Match. Driver condition for N: present.\n\nDifferences beyond the two declared corrections, all in the direction of a stronger statement:\n1. Driver: Lean asks only a grid martingale W_0..W_N (adapted to F_{t_i}, L^2, E_i[W_{i+1}] = W_i,\n   conditional covariance tau_N I_d). The paper's W is a martingale in M^2(0,T) on all of [0,T];\n   its grid values are such a grid driver. Lean covers more drivers.\n2. N_0 is chosen before W (uniform over all drivers for each N); in the paper W is part of the\n   setting, so N_0 may depend on it. Lean is uniform.\n3. Usual conditions (completeness, right-continuity) and completeness of P dropped.\nEverything else matches (shared-checks below). Not \"faithful to the correction\", because 1-3 differ;\nthey broaden.\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "broader",
+        "detail": "Instantiation: restrict to complete P with a complete right-continuous filtration, fix one\ncontinuous-time driver W in M^2(0,T) (a martingale on [0,T] with the grid covariance condition)\nand apply the Lean conclusion at N to its grid values W_{t_0},...,W_{t_N} (they form a grid\ndriver); the N_0 obtained does not depend on W, which is a fortiori allowed. The result is\nTheorem 2.5 with the declared corrections (adapted coefficients, grid-time solution space).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:53Z",
+        "disagreements": "The account calls this clause the printed claim with two corrections (adapted coefficients, grid\nspace). Two further differences are not mentioned: the driver is only a grid martingale (not a\nmartingale in M^2(0,T) on [0,T]), and N_0 is chosen before the driver, uniformly over all drivers;\nalso the usual conditions are dropped. All three strengthen the statement (so the proof covers\nthe corrected claim), but they should be named in the account. I agree with the reason given for\nthe correction: I found the same failure of the [0,T] space independently."
+      },
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.wp_bwd_imp_adapted: broader (Theorem 2.5)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.wp_bwd_imp_adapted`, verdict **broader**.\n\nInstantiation: restrict to complete P with a complete right-continuous filtration, fix one\ncontinuous-time driver W in M^2(0,T) (a martingale on [0,T] with the grid covariance condition)\nand apply the Lean conclusion at N to its grid values W_{t_0},...,W_{t_N} (they form a grid\ndriver); the N_0 obtained does not depend on W, which is a fortiori allowed. The result is\nTheorem 2.5 with the declared corrections (adapted coefficients, grid-time solution space)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.IsSolution": "pl-fp-v1:81c1f16e5ac5c09049e495c0447b20b51c85697f36d143f5efa61383c857243f",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.SolvesScheme": "pl-fp-v1:9d5dfe8d44f3cfe61ffe3aa929863b8275af93c6e7e1bfc1f04419aaaf65d236",
+        "MVFBSDE.SolvesScheme.mk": "pl-fp-v1:c69bfd32f7cd84eea959da254751301d9ebdfa341e0d344f98b743a48db1aca8",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted"
+        ],
+        "claims": [
+          "RSZ:thm:wp_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba11236285008762d29",
+        "fingerprint": "pl-fp-v1:644dc025c5387cf8575c37f13818ff4957a793d70d99fc6e45e54c7f60d9c174",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:thm:wp_bwd_imp": "6443ecd8db93f921f2c45dad9fe53208325938e2610bed4ba459d238f8ea9fd2"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Theorem 2.5 (arXiv v3 line 1482), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nClaim: under (H.1) (and adaptedness by convention), there exists N_0 such that for every N >= N_0\nthe system (2.1) (= (2.6) with lambda = 1, zero sources: coefficients b, sigma, f, g, X_0 = xi_0,\nY_N = g(X_N, Law X_N)) has a unique solution in S_N: existence AND uniqueness.\n\n- Threshold: \"for all sufficiently large N\": exists N_0, forall N >= N_0. N_0 may depend on the\n  setting (generator, constants, perhaps the driver); the text does not say on what. The proof\n  combines Cor 2.2, Lemma 2.3 and Prop 2.4 (N_0 from Prop 2.1).\n- Driver: the given martingale W with E_i[Delta W_i Delta W_i^*] = tau_N I_d. Because N varies,\n  either W is one process satisfying the covariance condition at every N >= N_0 (e.g. Brownian),\n  or a driver W^N per N; the text leaves this open (\"for each N ... W is a given martingale\").\n  If W may depend on N, N_0 is chosen before W (uniform over drivers). Either reading I accept,\n  but the covariance condition must be required for the N in question, and W a martingale in M^2.\n- xi_0 in L^2(F_0) (part of H.1(3)).\n- Solution space printed: [0,T] conditions; then the existence part is false (common-setting.md,\n  counterexample under H.1 with b = sigma = 0, f = x, g = x + eta). The uniqueness part is\n  true in either space (Cor 2.2). Corrected: grid-time conditions.\n- Uniqueness means: any two solutions in S_N coincide (a.s. at grid times / as processes; the\n  processes are cell-constant, so grid equality determines them up to the value at T and the\n  version).\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:28Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec wp_bwd_imp_literal_adapted vs Theorem 2.5\n\nForm: PRINTED form (solution space LiteralInSN: martingale and orthogonality on [0,T]), with\nadapted coefficients (declared convention). Driver: a family of continuous-time drivers W N,\none for each N >= 1, fixed before N_0 (N_0 may depend on the family: matches the paper, where W\nis part of the setting).\n\nStatement: H1 + adaptedness, drivers -> exists N_0 >= 1, forall N >= N_0: existence in the literal\nS_N of a solution of (2.1) (with W N) AND uniqueness (grid values a.s. equal, which for\ncell-constant processes is equality on [0,T]). Existence and uniqueness: both present.\n\nDrivers for every N >= 1 rather than only for large N: harmless, since a driver for the grid of\nkN is also a driver for the grid of N (cross terms vanish by the martingale property, the k\nconditional covariances add up by the tower property), and every N has a multiple >= N_0. So\nthe hypothesis is implied by \"W is a driver for all large N\" under either reading of W.\n\nDifference: completeness of P and the usual conditions of the filtration are dropped: broader. A\nrefutation refutes the printed theorem only if its counterexample satisfies the usual conditions.\nMy own counterexample (Brownian driver B, augmented Brownian filtration, b = sigma = 0,\nf(x) = x, g(omega, x) = x + B_T(omega)^2; alpha = beta_2 = 1, beta_1 = 0, adapted): in that\nfiltration M must vanish, X = xi_0 is F_0-measurable, and conditioning the backward equation on\nF_{t_1} gives B_{t_1}^2 + T - t_1 = a + c B_{t_1} with a, c deterministic, impossible, for every\nN. It satisfies the usual conditions, so the printed existence part is false in-scope. Uniqueness is true in either space (Corollary 2.2).\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "broader",
+        "detail": "Instantiation: restrict the Lean proposition to complete probability spaces with a complete,\nright-continuous filtration (and take W N = W for a single driver good for every N). The result is\nthe printed Theorem 2.5 (adapted coefficients, printed [0,T] solution space). Consequence: a refutation of the Lean\nproposition refutes the printed theorem only when its counterexample satisfies the usual\nconditions; one that does exists (Brownian filtration).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:53Z",
+        "disagreements": "None on substance: the refutation's setting (complete Wiener space, augmented right-continuous\nfiltration, adapted jointly measurable H.1 generator) is inside the paper's assumptions, so it\nrefutes the printed theorem's existence part, as my own counterexample (b = sigma = 0, f = x,\ng = x + B_T^2, conditioning on the first cell) does. Note only that the proposition drops the\nusual conditions, and that its uniqueness half is true in either space."
+      },
+      "refuted_by": [
+        {
+          "checked": true,
+          "claim": "RSZ:thm:wp_bwd_imp",
+          "clause": 1,
+          "line": "This proposition is refuted by MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible: Lean checks that it proves the negation, so no proof of the proposition can follow.",
+          "theorem": "MVFBSDE.Acceptance.wp_bwd_imp_literal_adapted_admissible"
+        }
+      ],
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted: broader (Theorem 2.5)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.wp_bwd_imp_literal_adapted`, verdict **broader**.\n\nInstantiation: restrict the Lean proposition to complete probability spaces with a complete,\nright-continuous filtration (and take W N = W for a single driver good for every N). The result is\nthe printed Theorem 2.5 (adapted coefficients, printed [0,T] solution space). Consequence: a refutation of the Lean\nproposition refutes the printed theorem only when its counterexample satisfies the usual\nconditions; one that does exists (Brownian filtration)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.Bridges.IsContinuousDriver": "pl-fp-v1:f74f9ad7552e5713106f1bdfbf76da21bd2e0b08cc3e1123b00531d337d331fb",
+        "MVFBSDE.Bridges.IsContinuousDriver.mk": "pl-fp-v1:a836da7e9f464f1c996624bf6ceb103633b6912476a79d6335313955e04d4005",
+        "MVFBSDE.Bridges.IsMartingaleOn": "pl-fp-v1:e0fb5458eea3bb1bcb5f330bb372cf5182c7c91d4410d00a3e636e22ca9e917c",
+        "MVFBSDE.Bridges.IsMartingaleOn.mk": "pl-fp-v1:b0fbd02387b1f190c5dc88b94c1e38961a96b0f05dd770b1477f2fd273f231de",
+        "MVFBSDE.Bridges.IsStepProcess": "pl-fp-v1:9e773ececaf1648ae177416733ba23c5cf39b7a0f6bab7c62b4993b7acca6af8",
+        "MVFBSDE.Bridges.LiteralInSN": "pl-fp-v1:4a6cce5a818e20e87a8c0342eb2af69aa57173d834912516adb03efefed8d89c",
+        "MVFBSDE.Bridges.LiteralInSN.mk": "pl-fp-v1:bf18afe478f8cec38af87c23123f326d07e463d547a1361494e0b422584b5e02",
+        "MVFBSDE.Bridges.gridValues": "pl-fp-v1:27b2ebc19b05e5bd7197f8e3ffc96e1cf66a4c2f442c70ad6dc3d08d35f4e37d",
+        "MVFBSDE.Bridges.literalTuple": "pl-fp-v1:b1fe24cca14b43a6c0ecfa7d0aabad121f42de7a2059f674a96956d790cfe13f",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.SolvesScheme": "pl-fp-v1:9d5dfe8d44f3cfe61ffe3aa929863b8275af93c6e7e1bfc1f04419aaaf65d236",
+        "MVFBSDE.SolvesScheme.mk": "pl-fp-v1:c69bfd32f7cd84eea959da254751301d9ebdfa341e0d344f98b743a48db1aca8",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.moc_bwd_imp_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.moc_bwd_imp_adapted"
+        ],
+        "claims": [
+          "RSZ:prop:moc_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1016d19fe80ca04b7",
+        "fingerprint": "pl-fp-v1:dde7bed168d8fd6f3f27393794142add1124bf1e09ceb176d77dff736ca04a8b",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:prop:moc_bwd_imp": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.4 (arXiv v3 line 1360), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nHypotheses: (H.1) for the generator (b, sigma, f, g) with constants G, alpha, beta_1, beta_2, L,\nT; (adaptedness by convention). N_0 is \"the natural number in Proposition 2.1\": Prop 2.1 asserts\nthere exist N_0 and C > 0 such that its stability estimate holds for all N >= N_0, lambda_0 in\n[0,1] and all pairs of solutions in S_N (the second with any generator satisfying H.1(3)). So N_0\nis a number for which Prop 2.1's conclusion holds (with some C); \"the\" is ambiguous (any such\nN_0 / the one from its proof). A faithful statement must tie N_0 to Prop 2.1's estimate in some\nway (e.g. assume N_0 is a threshold for which the stability estimate holds), not let N_0 be\narbitrary. Taking N_0 from the uniqueness Corollary 2.2 instead would be a weaker link.\n\nLet N >= N_0. Hypothesis on lambda_0: lambda_0 in [0,1) such that for every source (phi,psi,\ngamma) in M^2 and eta in L^2(F_T), system (2.6) with lambda = lambda_0 has a unique solution in\nS_N. (xi_0 fixed throughout, from the system; it is not quantified in the passage.)\n\nConclusion: there exists c_0 in (0,1), depending only on T, L, G, alpha, beta_1, beta_2, such that\nfor all lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] and all sources/eta, system (2.6) with\nlambda = lambda~ has a unique solution in S_N (existence and uniqueness).\n\nQuantifiers and dependence of c_0:\n- \"depending only on T, L, G, alpha, beta_1, beta_2\" means at least that c_0 does not depend on\n  lambda_0, N (>= N_0), the sources, eta, xi_0; the sentence before the proposition says \"for some\n  c > 0, independent of lambda_0\", and Theorem 2.5's continuation needs exactly this uniformity\n  in lambda_0 (finitely many steps of fixed length).\n- Strong reading (R1): c_0 is a function of (T, L, G, alpha, beta_1, beta_2) alone, the same for\n  every generator, driver, filtration and xi_0 with those constants. Middle reading (R2): for the\n  fixed setting, one c_0 serves all N >= N_0 and all lambda_0. Weak reading (R3): c_0 chosen after\n  N and lambda_0: this drops \"independent of lambda_0\" and is not what the text says. Note that c_0\n  must also be independent of the hypothesis about lambda_0 in reading R2 (c_0 chosen before\n  lambda_0, the implication inside). The proof takes c_0 = 1/sqrt(2C) with C from Prop 2.1\n  (claimed to depend only on the H.1 constants), which supports R1/R2; Prop 2.1 itself does not\n  print what C or N_0 depend on.\n- Order I take as the paper's: forall setting & generator under H.1, [N_0 from Prop 2.1],\n  exists c_0 (dep. only on constants) forall N >= N_0, forall lambda_0 in [0,1),\n  (wellposed(lambda_0, N) -> forall lambda~ in [lambda_0, lambda_0+c_0] cap [0,1], wellposed(lambda~,N)).\n  The printed order places c_0 after N and lambda_0 grammatically, with the dependence clause\n  making it uniform.\n- Solution space: printed = [0,T] conditions. Printed claim is plausibly true (contraction in a\n  closed subspace), but its hypothesis fails in settings where existence fails in that space\n  (common-setting.md), so it is vacuous there. A grid-space version is the corrected one.\n- c_0 in (0,1) open interval; lambda~ range closed and intersected with [0,1]; lambda_0 < 1.\n- \"unique solution\": existence and uniqueness in S_N.\n- Edge: if a statement makes the hypothesis on lambda_0 unsatisfiable or N_0 arbitrary\n  (e.g. N_0 = 0 with no tie), I count it as a deviation.\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:26Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec moc_bwd_imp_adapted vs Proposition 2.4\n\nForm: CORRECTED (grid S_N), adapted coefficients.\nQuantifiers in Lean: setting, generator, constants, H1, adapted -> EXISTS N_0 >= 1, forall N >= N_0,\nforall grid driver W, forall lambda_0 in [0,1), (well-posed at lambda_0) -> EXISTS c_0 in (0,1),\nforall lambda~ in range, well-posed at lambda~.\n\nDifferences from the printed claim (beyond the corrections):\n1. c_0 is chosen after N, W and lambda_0, so it may depend on lambda_0, N, W, the generator and\n   xi_0. The paper says c_0 depends only on T, L, G, alpha, beta_1, beta_2 (and, in the sentence\n   before, \"independent of lambda_0\"); this uniformity is what the continuation in Theorem 2.5\n   needs. Lost: the conclusion is weaker (my reading R3, which I said the text does not support).\n2. N_0 is existential and not tied to Proposition 2.1. The paper asserts the conclusion for every\n   N >= the threshold of Proposition 2.1; Lean only for N above some threshold of its own choice.\n   Lost cases: N between Prop 2.1's threshold and Lean's.\n3. Broader in other directions: grid driver, N_0 uniform over drivers, no usual conditions.\nNot vacuous. Because the conclusion is weakened in the quantifier order and the threshold is\ndetached, I record mismatched (coverage changed).\nCommon to the Proposition 2.4 units: lambda_0 in [0,1) (Ico) ✓; the well-posedness hypothesis at\nlambda_0 is, for every admissible source, existence AND uniqueness in S_N ✓; xi_0 fixed ✓;\nc_0 in (0,1) (Ioo) ✓; lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] ✓; conclusion existence\nAND uniqueness for every admissible source ✓; G, beta_1, beta_2 those of H1(1) ✓.\nGrid-form units: InSN with grid-time martingale and orthogonality = the declared correction;\nthe driver is quantified per N, after N_0, as a grid driver (grid martingale with the\ncovariance condition): broader than the paper's continuous-time W, and N_0 uniform over\ndrivers. Vacuity: the lambda_0 hypothesis is satisfiable in the grid space (lambda_0 = 0 by a\ngrid version of Lemma 2.3 plus Corollary 2.2), so no unit is vacuous through it.\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "problem",
+        "value": "mismatched",
+        "detail": "What the Lean states instead: under H1 with adapted coefficients there is SOME threshold N_0 such\nthat for every N >= N_0, every grid driver and every lambda_0 in [0,1) at which (2.6) is uniquely\nsolvable for all sources, there is a c_0 in (0,1) — allowed to depend on lambda_0, N, W, the\ngenerator and xi_0 — with unique solvability on [lambda_0, lambda_0 + c_0] cap [0,1]. Missing: c_0\ndepending only on T, L, G, alpha, beta_1, beta_2 (uniform in lambda_0 and N), and N_0 being the\nthreshold of Proposition 2.1. Fix: put c_0 before N_0/N/lambda_0 as a function of the constants\n(as the dependence unit does) and take N_0 from the stability estimate (as the inherited units do).\n"
+      },
+      "correspondence": {
+        "coverage": "changed",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:53Z",
+        "disagreements": "The account presents this clause as clause 1 \"with two corrections\"; it is also weaker than the\nprinted claim in two further ways, which the account does mention but which make it more than a\ncorrection: c_0 is chosen after N, W and lambda_0 (the printed \"depending only on the constants\" /\n\"independent of lambda_0\" is lost) and N_0 is a fresh threshold. I therefore keep \"mismatched\": the\nclause is not the printed claim with the declared corrections only. Also unmentioned: grid driver\nand N_0 uniform over drivers (strengthenings)."
+      },
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "defect",
+        "title": "MVFBSDE.PaperSpec.moc_bwd_imp_adapted: mismatched (Proposition 2.4)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.moc_bwd_imp_adapted`, verdict **mismatched**.\n\nWhat the Lean states instead: under H1 with adapted coefficients there is SOME threshold N_0 such\nthat for every N >= N_0, every grid driver and every lambda_0 in [0,1) at which (2.6) is uniquely\nsolvable for all sources, there is a c_0 in (0,1) — allowed to depend on lambda_0, N, W, the\ngenerator and xi_0 — with unique solvability on [lambda_0, lambda_0 + c_0] cap [0,1]. Missing: c_0\ndepending only on T, L, G, alpha, beta_1, beta_2 (uniform in lambda_0 and N), and N_0 being the\nthreshold of Proposition 2.1. Fix: put c_0 before N_0/N/lambda_0 as a function of the constants\n(as the dependence unit does) and take N_0 from the stability estimate (as the inherited units do)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted"
+        ],
+        "claims": [
+          "RSZ:prop:moc_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba190fad369dea67628",
+        "fingerprint": "pl-fp-v1:14b278cc7c7f4b06c0bf0fd199eccb68b46a006164a1a12f516a1b87469e9533",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:prop:moc_bwd_imp": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.4 (arXiv v3 line 1360), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nHypotheses: (H.1) for the generator (b, sigma, f, g) with constants G, alpha, beta_1, beta_2, L,\nT; (adaptedness by convention). N_0 is \"the natural number in Proposition 2.1\": Prop 2.1 asserts\nthere exist N_0 and C > 0 such that its stability estimate holds for all N >= N_0, lambda_0 in\n[0,1] and all pairs of solutions in S_N (the second with any generator satisfying H.1(3)). So N_0\nis a number for which Prop 2.1's conclusion holds (with some C); \"the\" is ambiguous (any such\nN_0 / the one from its proof). A faithful statement must tie N_0 to Prop 2.1's estimate in some\nway (e.g. assume N_0 is a threshold for which the stability estimate holds), not let N_0 be\narbitrary. Taking N_0 from the uniqueness Corollary 2.2 instead would be a weaker link.\n\nLet N >= N_0. Hypothesis on lambda_0: lambda_0 in [0,1) such that for every source (phi,psi,\ngamma) in M^2 and eta in L^2(F_T), system (2.6) with lambda = lambda_0 has a unique solution in\nS_N. (xi_0 fixed throughout, from the system; it is not quantified in the passage.)\n\nConclusion: there exists c_0 in (0,1), depending only on T, L, G, alpha, beta_1, beta_2, such that\nfor all lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] and all sources/eta, system (2.6) with\nlambda = lambda~ has a unique solution in S_N (existence and uniqueness).\n\nQuantifiers and dependence of c_0:\n- \"depending only on T, L, G, alpha, beta_1, beta_2\" means at least that c_0 does not depend on\n  lambda_0, N (>= N_0), the sources, eta, xi_0; the sentence before the proposition says \"for some\n  c > 0, independent of lambda_0\", and Theorem 2.5's continuation needs exactly this uniformity\n  in lambda_0 (finitely many steps of fixed length).\n- Strong reading (R1): c_0 is a function of (T, L, G, alpha, beta_1, beta_2) alone, the same for\n  every generator, driver, filtration and xi_0 with those constants. Middle reading (R2): for the\n  fixed setting, one c_0 serves all N >= N_0 and all lambda_0. Weak reading (R3): c_0 chosen after\n  N and lambda_0: this drops \"independent of lambda_0\" and is not what the text says. Note that c_0\n  must also be independent of the hypothesis about lambda_0 in reading R2 (c_0 chosen before\n  lambda_0, the implication inside). The proof takes c_0 = 1/sqrt(2C) with C from Prop 2.1\n  (claimed to depend only on the H.1 constants), which supports R1/R2; Prop 2.1 itself does not\n  print what C or N_0 depend on.\n- Order I take as the paper's: forall setting & generator under H.1, [N_0 from Prop 2.1],\n  exists c_0 (dep. only on constants) forall N >= N_0, forall lambda_0 in [0,1),\n  (wellposed(lambda_0, N) -> forall lambda~ in [lambda_0, lambda_0+c_0] cap [0,1], wellposed(lambda~,N)).\n  The printed order places c_0 after N and lambda_0 grammatically, with the dependence clause\n  making it uniform.\n- Solution space: printed = [0,T] conditions. Printed claim is plausibly true (contraction in a\n  closed subspace), but its hypothesis fails in settings where existence fails in that space\n  (common-setting.md), so it is vacuous there. A grid-space version is the corrected one.\n- c_0 in (0,1) open interval; lambda~ range closed and intersected with [0,1]; lambda_0 < 1.\n- \"unique solution\": existence and uniqueness in S_N.\n- Edge: if a statement makes the hypothesis on lambda_0 unsatisfiable or N_0 arbitrary\n  (e.g. N_0 = 0 with no tie), I count it as a deviation.\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:26Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec moc_bwd_imp_dependence_adapted vs Proposition 2.4\n\nForm: CORRECTED (grid S_N), adapted coefficients.\nQuantifiers: forall n, m, T, G, alpha, beta_1, beta_2, L, EXISTS c_0 in (0,1), forall d, setting,\nxi_0, generator with H1 (these constants) and adapted, EXISTS N_0 >= 1, forall N >= N_0, forall\ngrid drivers, forall lambda_0 in [0,1), wellposed(lambda_0) -> forall lambda~ in [lambda_0,\nlambda_0 + c_0] cap [0,1], wellposed(lambda~).\n\nc_0: depends only on T, L, G, alpha, beta_1, beta_2 (n, m are the dimensions of G); independent\nof d, the probability space, filtration, generator, xi_0, N, W, lambda_0: my strong reading R1,\nwhich the text prints. ✓\nN_0: existential, chosen after c_0 and the generator, not tied to Proposition 2.1. The paper's\nclaim holds for all N >= Prop 2.1's threshold; Lean only above a threshold of its own. Cases lost:\nN in [N_0(Prop 2.1), N_0(Lean)). (The theorem is still useful for Theorem 2.5, which needs only\nsome threshold, but it is not the printed link.)\nBroader: grid driver, N_0 uniform over drivers, no usual conditions. Not vacuous.\nVerdict: narrower (the cases of N lost through the detached threshold).\nCommon to the Proposition 2.4 units: lambda_0 in [0,1) (Ico) ✓; the well-posedness hypothesis at\nlambda_0 is, for every admissible source, existence AND uniqueness in S_N ✓; xi_0 fixed ✓;\nc_0 in (0,1) (Ioo) ✓; lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] ✓; conclusion existence\nAND uniqueness for every admissible source ✓; G, beta_1, beta_2 those of H1(1) ✓.\nGrid-form units: InSN with grid-time martingale and orthogonality = the declared correction;\nthe driver is quantified per N, after N_0, as a grid driver (grid martingale with the\ncovariance condition): broader than the paper's continuous-time W, and N_0 uniform over\ndrivers. Vacuity: the lambda_0 hypothesis is satisfiable in the grid space (lambda_0 = 0 by a\ngrid version of Lemma 2.3 plus Corollary 2.2), so no unit is vacuous through it.\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "problem",
+        "value": "narrower",
+        "detail": "Cases excluded: the printed claim holds for every N >= N_0, N_0 the threshold of Proposition 2.1;\nthe Lean asserts it only for N >= some N_0 that the statement itself chooses (existential, after\nthe generator), with no relation to Proposition 2.1, so the N between the two thresholds are\nlost. Everything else matches or is broader (c_0 depends only on the constants, as printed).\nFix: assume N_0 is a threshold from which Proposition 2.1's estimate holds, as the inherited\nunits do.\n"
+      },
+      "correspondence": {
+        "coverage": "partial",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:53Z",
+        "disagreements": "Agreement: the author says this clause takes a fresh N_0. That is exactly my \"narrower\" (cases of N\nbetween Prop 2.1's threshold and the fresh one are lost). The c_0 dependence is as printed."
+      },
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "defect",
+        "title": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted: narrower (Proposition 2.4)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.moc_bwd_imp_dependence_adapted`, verdict **narrower**.\n\nCases excluded: the printed claim holds for every N >= N_0, N_0 the threshold of Proposition 2.1;\nthe Lean asserts it only for N >= some N_0 that the statement itself chooses (existential, after\nthe generator), with no relation to Proposition 2.1, so the N between the two thresholds are\nlost. Everything else matches or is broader (c_0 depends only on the constants, as printed).\nFix: assume N_0 is a threshold from which Proposition 2.1's estimate holds, as the inherited\nunits do."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted"
+        ],
+        "claims": [
+          "RSZ:prop:moc_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba18e5bd12259ba9f72",
+        "fingerprint": "pl-fp-v1:3469a58936951c99eb63ae41bdea7d3e5fef55f8975490f7d003b0dfb83d119c",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:prop:moc_bwd_imp": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.4 (arXiv v3 line 1360), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nHypotheses: (H.1) for the generator (b, sigma, f, g) with constants G, alpha, beta_1, beta_2, L,\nT; (adaptedness by convention). N_0 is \"the natural number in Proposition 2.1\": Prop 2.1 asserts\nthere exist N_0 and C > 0 such that its stability estimate holds for all N >= N_0, lambda_0 in\n[0,1] and all pairs of solutions in S_N (the second with any generator satisfying H.1(3)). So N_0\nis a number for which Prop 2.1's conclusion holds (with some C); \"the\" is ambiguous (any such\nN_0 / the one from its proof). A faithful statement must tie N_0 to Prop 2.1's estimate in some\nway (e.g. assume N_0 is a threshold for which the stability estimate holds), not let N_0 be\narbitrary. Taking N_0 from the uniqueness Corollary 2.2 instead would be a weaker link.\n\nLet N >= N_0. Hypothesis on lambda_0: lambda_0 in [0,1) such that for every source (phi,psi,\ngamma) in M^2 and eta in L^2(F_T), system (2.6) with lambda = lambda_0 has a unique solution in\nS_N. (xi_0 fixed throughout, from the system; it is not quantified in the passage.)\n\nConclusion: there exists c_0 in (0,1), depending only on T, L, G, alpha, beta_1, beta_2, such that\nfor all lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] and all sources/eta, system (2.6) with\nlambda = lambda~ has a unique solution in S_N (existence and uniqueness).\n\nQuantifiers and dependence of c_0:\n- \"depending only on T, L, G, alpha, beta_1, beta_2\" means at least that c_0 does not depend on\n  lambda_0, N (>= N_0), the sources, eta, xi_0; the sentence before the proposition says \"for some\n  c > 0, independent of lambda_0\", and Theorem 2.5's continuation needs exactly this uniformity\n  in lambda_0 (finitely many steps of fixed length).\n- Strong reading (R1): c_0 is a function of (T, L, G, alpha, beta_1, beta_2) alone, the same for\n  every generator, driver, filtration and xi_0 with those constants. Middle reading (R2): for the\n  fixed setting, one c_0 serves all N >= N_0 and all lambda_0. Weak reading (R3): c_0 chosen after\n  N and lambda_0: this drops \"independent of lambda_0\" and is not what the text says. Note that c_0\n  must also be independent of the hypothesis about lambda_0 in reading R2 (c_0 chosen before\n  lambda_0, the implication inside). The proof takes c_0 = 1/sqrt(2C) with C from Prop 2.1\n  (claimed to depend only on the H.1 constants), which supports R1/R2; Prop 2.1 itself does not\n  print what C or N_0 depend on.\n- Order I take as the paper's: forall setting & generator under H.1, [N_0 from Prop 2.1],\n  exists c_0 (dep. only on constants) forall N >= N_0, forall lambda_0 in [0,1),\n  (wellposed(lambda_0, N) -> forall lambda~ in [lambda_0, lambda_0+c_0] cap [0,1], wellposed(lambda~,N)).\n  The printed order places c_0 after N and lambda_0 grammatically, with the dependence clause\n  making it uniform.\n- Solution space: printed = [0,T] conditions. Printed claim is plausibly true (contraction in a\n  closed subspace), but its hypothesis fails in settings where existence fails in that space\n  (common-setting.md), so it is vacuous there. A grid-space version is the corrected one.\n- c_0 in (0,1) open interval; lambda~ range closed and intersected with [0,1]; lambda_0 < 1.\n- \"unique solution\": existence and uniqueness in S_N.\n- Edge: if a statement makes the hypothesis on lambda_0 unsatisfiable or N_0 arbitrary\n  (e.g. N_0 = 0 with no tie), I count it as a deviation.\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:27Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec moc_bwd_imp_inherited_adapted vs Proposition 2.4\n\nForm: CORRECTED (grid S_N), adapted coefficients.\nQuantifiers: setting, generator, H1, adapted -> forall N_0 >= 1, forall C > 0,\nStabilityFromAdapted(N_0, C) -> forall N >= N_0, forall grid driver, forall lambda_0,\nwellposed(lambda_0) -> EXISTS c_0 in (0,1) forall lambda~ ... wellposed(lambda~).\n\nN_0: tied to Proposition 2.1: any N_0 (with some C > 0) from which Prop 2.1's estimate holds.\nStabilityFromAdapted checked against Prop 2.1: N >= N_0, every grid driver, lambda in [0,1],\nevery solution u of (2.6) for (gen, s, xi_0) in S_N and every solution u' for (gen', s', xi_0')\nwith gen' measurable, H1(3)-integrable and adapted; errorSq = max_i (E|dX_i|^2 + E|dY_i|^2) +\nsum E|dZ_i|^2 tau + E|dM_N|^2 <= C (E|d xi_0|^2 + E|lam(g - g') + eta - eta'|^2 + sum tau (...)\nfor f, b, sigma) with the coefficients evaluated at u'. Matches Prop 2.1, except that gen' is\nalso required measurable and adapted (Prop 2.1 asks only H1(3)) and xi_0' in L^2(F_0; R^n) (the\npaper's R^m is a typo); the drift line is read as lam(b - b') + phi - phi' (the arXiv text has an\nunclosed parenthesis), consistent with the f and sigma lines. These make the hypothesis weaker\n(more N_0 qualify): broader, harmless. Link to Prop 2.1: ✓ (my reading: N_0 any threshold for\nwhich Prop 2.1's estimate holds with some C).\nc_0: chosen after N_0, C, N, W, lambda_0: may depend on lambda_0 and N (reading R3). The printed\n\"depending only on T, L, G, alpha, beta_1, beta_2\" / \"independent of lambda_0\" is lost.\nBroader: grid driver, no usual conditions. Not vacuous (StabilityFromAdapted is satisfiable if\nProp 2.1 holds; the lambda_0 hypothesis is satisfiable).\nVerdict: mismatched (coverage changed): the quantifier order weakens the conclusion.\nCommon to the Proposition 2.4 units: lambda_0 in [0,1) (Ico) ✓; the well-posedness hypothesis at\nlambda_0 is, for every admissible source, existence AND uniqueness in S_N ✓; xi_0 fixed ✓;\nc_0 in (0,1) (Ioo) ✓; lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] ✓; conclusion existence\nAND uniqueness for every admissible source ✓; G, beta_1, beta_2 those of H1(1) ✓.\nGrid-form units: InSN with grid-time martingale and orthogonality = the declared correction;\nthe driver is quantified per N, after N_0, as a grid driver (grid martingale with the\ncovariance condition): broader than the paper's continuous-time W, and N_0 uniform over\ndrivers. Vacuity: the lambda_0 hypothesis is satisfiable in the grid space (lambda_0 = 0 by a\ngrid version of Lemma 2.3 plus Corollary 2.2), so no unit is vacuous through it.\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "problem",
+        "value": "mismatched",
+        "detail": "What the Lean states instead: for every threshold N_0 (with constant C) of Proposition 2.1's\nestimate, every N >= N_0, grid driver and lambda_0 in [0,1) with unique solvability at lambda_0,\nthere is a c_0 in (0,1) — allowed to depend on lambda_0, N, W, N_0, C, the generator, xi_0 — with\nunique solvability on [lambda_0, lambda_0 + c_0] cap [0,1]. Missing: c_0 depending only on\nT, L, G, alpha, beta_1, beta_2 (uniform in lambda_0, N). Fix: quantify c_0 before the setting as\na function of the constants (as the dependence-inherited unit does).\n"
+      },
+      "correspondence": {
+        "coverage": "changed",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:54Z",
+        "disagreements": "Agreement: the author says this clause does not state what c_0 depends on. That is my reason for\n\"mismatched\" (c_0 after lambda_0 and N). The N_0 link to Proposition 2.1 is right; note that\nStabilityFromAdapted asks the second generator to be measurable and adapted and reads the drift\nline as lam(b - b') + phi - phi' (the arXiv parenthesis is unclosed): both make the hypothesis weaker,\nso harmless."
+      },
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "defect",
+        "title": "MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted: mismatched (Proposition 2.4)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.moc_bwd_imp_inherited_adapted`, verdict **mismatched**.\n\nWhat the Lean states instead: for every threshold N_0 (with constant C) of Proposition 2.1's\nestimate, every N >= N_0, grid driver and lambda_0 in [0,1) with unique solvability at lambda_0,\nthere is a c_0 in (0,1) — allowed to depend on lambda_0, N, W, N_0, C, the generator, xi_0 — with\nunique solvability on [lambda_0, lambda_0 + c_0] cap [0,1]. Missing: c_0 depending only on\nT, L, G, alpha, beta_1, beta_2 (uniform in lambda_0, N). Fix: quantify c_0 before the setting as\na function of the constants (as the dependence-inherited unit does)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.PaperSpec.StabilityFromAdapted": "pl-fp-v1:0b73c8fe075371226796b97420c4892afb77bd31932808631e2fe871e8d929ff",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.errorSq": "pl-fp-v1:1852dd0391e20b9774adfe1eabd2989f85bb490efecf56c155e63d7e5ef4694e",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_dependence_inherited_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_inherited_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_inherited_adapted"
+        ],
+        "claims": [
+          "RSZ:prop:moc_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba171aeb80751bd858b",
+        "fingerprint": "pl-fp-v1:22592ac807c1d07fbd24e1b6c6e95fd1a2c06fcbef94c207ebfaff4cbb7b87f2",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:prop:moc_bwd_imp": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.4 (arXiv v3 line 1360), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nHypotheses: (H.1) for the generator (b, sigma, f, g) with constants G, alpha, beta_1, beta_2, L,\nT; (adaptedness by convention). N_0 is \"the natural number in Proposition 2.1\": Prop 2.1 asserts\nthere exist N_0 and C > 0 such that its stability estimate holds for all N >= N_0, lambda_0 in\n[0,1] and all pairs of solutions in S_N (the second with any generator satisfying H.1(3)). So N_0\nis a number for which Prop 2.1's conclusion holds (with some C); \"the\" is ambiguous (any such\nN_0 / the one from its proof). A faithful statement must tie N_0 to Prop 2.1's estimate in some\nway (e.g. assume N_0 is a threshold for which the stability estimate holds), not let N_0 be\narbitrary. Taking N_0 from the uniqueness Corollary 2.2 instead would be a weaker link.\n\nLet N >= N_0. Hypothesis on lambda_0: lambda_0 in [0,1) such that for every source (phi,psi,\ngamma) in M^2 and eta in L^2(F_T), system (2.6) with lambda = lambda_0 has a unique solution in\nS_N. (xi_0 fixed throughout, from the system; it is not quantified in the passage.)\n\nConclusion: there exists c_0 in (0,1), depending only on T, L, G, alpha, beta_1, beta_2, such that\nfor all lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] and all sources/eta, system (2.6) with\nlambda = lambda~ has a unique solution in S_N (existence and uniqueness).\n\nQuantifiers and dependence of c_0:\n- \"depending only on T, L, G, alpha, beta_1, beta_2\" means at least that c_0 does not depend on\n  lambda_0, N (>= N_0), the sources, eta, xi_0; the sentence before the proposition says \"for some\n  c > 0, independent of lambda_0\", and Theorem 2.5's continuation needs exactly this uniformity\n  in lambda_0 (finitely many steps of fixed length).\n- Strong reading (R1): c_0 is a function of (T, L, G, alpha, beta_1, beta_2) alone, the same for\n  every generator, driver, filtration and xi_0 with those constants. Middle reading (R2): for the\n  fixed setting, one c_0 serves all N >= N_0 and all lambda_0. Weak reading (R3): c_0 chosen after\n  N and lambda_0: this drops \"independent of lambda_0\" and is not what the text says. Note that c_0\n  must also be independent of the hypothesis about lambda_0 in reading R2 (c_0 chosen before\n  lambda_0, the implication inside). The proof takes c_0 = 1/sqrt(2C) with C from Prop 2.1\n  (claimed to depend only on the H.1 constants), which supports R1/R2; Prop 2.1 itself does not\n  print what C or N_0 depend on.\n- Order I take as the paper's: forall setting & generator under H.1, [N_0 from Prop 2.1],\n  exists c_0 (dep. only on constants) forall N >= N_0, forall lambda_0 in [0,1),\n  (wellposed(lambda_0, N) -> forall lambda~ in [lambda_0, lambda_0+c_0] cap [0,1], wellposed(lambda~,N)).\n  The printed order places c_0 after N and lambda_0 grammatically, with the dependence clause\n  making it uniform.\n- Solution space: printed = [0,T] conditions. Printed claim is plausibly true (contraction in a\n  closed subspace), but its hypothesis fails in settings where existence fails in that space\n  (common-setting.md), so it is vacuous there. A grid-space version is the corrected one.\n- c_0 in (0,1) open interval; lambda~ range closed and intersected with [0,1]; lambda_0 < 1.\n- \"unique solution\": existence and uniqueness in S_N.\n- Edge: if a statement makes the hypothesis on lambda_0 unsatisfiable or N_0 arbitrary\n  (e.g. N_0 = 0 with no tie), I count it as a deviation.\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:27Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec moc_bwd_imp_dependence_inherited_adapted vs Proposition 2.4\n\nForm: CORRECTED (grid S_N), adapted coefficients.\nQuantifiers: forall n, m, T, G, alpha, beta_1, beta_2, L, EXISTS C > 0, EXISTS c_0 in (0,1) with\n(A) UniformStabilityAdapted(C): for every d, setting and adapted generator with H1 for these\n    constants there is N_0 >= 1 from which Prop 2.1's estimate holds with this C; and\n(B) forall d, setting, xi_0, generator with H1 and adapted, forall N_0 >= 1 with\n    StabilityFromAdapted(N_0, C), forall N >= N_0, grid driver, lambda_0 in [0,1),\n    wellposed(lambda_0) -> forall lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1], wellposed(lambda~).\n\nc_0: depends only on T, L, G, alpha, beta_1, beta_2 (and n, m) ✓ (R1), independent of d, setting,\ngenerator, xi_0, N, W, lambda_0 ✓.\nN_0: any threshold from which Prop 2.1's estimate holds with the constant C ✓; (A) guarantees that\none exists for every setting, so (B) is not vacuous. The pairing (N_0, C) is the paper's: the proof\ntakes c_0 = 1/sqrt(2C) with C of Prop 2.1 \"depending only on the constants\". Reading \"the N_0 of\nProp 2.1\" as \"a threshold for this uniform C\" excludes thresholds that work only with a larger\nconstant; I take this as the paper's own pairing of N_0 and C (its c_0 depends on C), not a loss.\nStabilityFromAdapted: as in the inherited unit (gen' also measurable and adapted; drift line\nlam(b - b') + phi - phi'): weaker hypothesis, broader, harmless.\nExtra content: conjunct (A) asserts a uniform version of Proposition 2.1 (C depending only on the\nconstants). Proposition 2.4 does not print it (its proof asserts it). This is an additional\nconclusion: broader.\nAlso broader: grid driver, no usual conditions.\nVerdict: broader. Closest of the five to the printed claim.\nCommon to the Proposition 2.4 units: lambda_0 in [0,1) (Ico) ✓; the well-posedness hypothesis at\nlambda_0 is, for every admissible source, existence AND uniqueness in S_N ✓; xi_0 fixed ✓;\nc_0 in (0,1) (Ioo) ✓; lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] ✓; conclusion existence\nAND uniqueness for every admissible source ✓; G, beta_1, beta_2 those of H1(1) ✓.\nGrid-form units: InSN with grid-time martingale and orthogonality = the declared correction;\nthe driver is quantified per N, after N_0, as a grid driver (grid martingale with the\ncovariance condition): broader than the paper's continuous-time W, and N_0 uniform over\ndrivers. Vacuity: the lambda_0 hypothesis is satisfiable in the grid space (lambda_0 = 0 by a\ngrid version of Lemma 2.3 plus Corollary 2.2), so no unit is vacuous through it.\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "broader",
+        "detail": "Instantiation: drop conjunct (A) (the uniform Proposition 2.1 with constant C); restrict to complete\nright-continuous filtrations and to grid values of a continuous-time driver. What remains is\nProposition 2.4 with the declared corrections: c_0 depending only on T, L, G, alpha, beta_1,\nbeta_2; N_0 a threshold of Proposition 2.1 (with the constant C that c_0 is built from); for every\nN >= N_0 and lambda_0 in [0,1) with unique solvability, unique solvability on\n[lambda_0, lambda_0 + c_0] cap [0,1].\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:54Z",
+        "disagreements": "Mostly agreement: this is the clause closest to the printed proposition (c_0 depending only on the\nconstants, N_0 a threshold of Prop 2.1). Where I differ from \"states the proposition in full\": it\nstates more. The conjunct UniformStabilityAdapted asserts a uniform Proposition 2.1 (one C for all\nsettings with the same constants), which Proposition 2.4 does not print (its proof claims it); the\ndriver is only a grid martingale; the usual conditions are dropped. Hence \"broader\", not merely\n\"faithful to the correction\". The conjunct is a good guard against vacuity of the N_0 hypothesis;\nit should be named in the account as an added conclusion."
+      },
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.moc_bwd_imp_dependence_inherited_adapted: broader (Proposition 2.4)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.moc_bwd_imp_dependence_inherited_adapted`, verdict **broader**.\n\nInstantiation: drop conjunct (A) (the uniform Proposition 2.1 with constant C); restrict to complete\nright-continuous filtrations and to grid values of a continuous-time driver. What remains is\nProposition 2.4 with the declared corrections: c_0 depending only on T, L, G, alpha, beta_1,\nbeta_2; N_0 a threshold of Proposition 2.1 (with the constant C that c_0 is built from); for every\nN >= N_0 and lambda_0 in [0,1) with unique solvability, unique solvability on\n[lambda_0, lambda_0 + c_0] cap [0,1]."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.PaperSpec.StabilityFromAdapted": "pl-fp-v1:0b73c8fe075371226796b97420c4892afb77bd31932808631e2fe871e8d929ff",
+        "MVFBSDE.PaperSpec.UniformStabilityAdapted": "pl-fp-v1:1fd56c263e8df610af538534e289ead78cc206e06e3938c24f5dbc9ff66f3736",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.errorSq": "pl-fp-v1:1852dd0391e20b9774adfe1eabd2989f85bb490efecf56c155e63d7e5ef4694e",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted"
+        ],
+        "claims": [
+          "RSZ:prop:moc_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-213d755aec9e",
+        "project_commit": "d2ff8fef2597aff17751d88a8d53ea66f51a78a8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba18338ea6e5e457e9f",
+        "fingerprint": "pl-fp-v1:333c8fe7c4ddc00a2815a79bdb893d5ecbfd85ab03e5ef317c21953da1d6f168",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:prop:moc_bwd_imp": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bo",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bo",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.4 (arXiv v3 line 1360), my interpretation\n\nSee common-setting.md (included below) for the setting.\n\nHypotheses: (H.1) for the generator (b, sigma, f, g) with constants G, alpha, beta_1, beta_2, L,\nT; (adaptedness by convention). N_0 is \"the natural number in Proposition 2.1\": Prop 2.1 asserts\nthere exist N_0 and C > 0 such that its stability estimate holds for all N >= N_0, lambda_0 in\n[0,1] and all pairs of solutions in S_N (the second with any generator satisfying H.1(3)). So N_0\nis a number for which Prop 2.1's conclusion holds (with some C); \"the\" is ambiguous (any such\nN_0 / the one from its proof). A faithful statement must tie N_0 to Prop 2.1's estimate in some\nway (e.g. assume N_0 is a threshold for which the stability estimate holds), not let N_0 be\narbitrary. Taking N_0 from the uniqueness Corollary 2.2 instead would be a weaker link.\n\nLet N >= N_0. Hypothesis on lambda_0: lambda_0 in [0,1) such that for every source (phi,psi,\ngamma) in M^2 and eta in L^2(F_T), system (2.6) with lambda = lambda_0 has a unique solution in\nS_N. (xi_0 fixed throughout, from the system; it is not quantified in the passage.)\n\nConclusion: there exists c_0 in (0,1), depending only on T, L, G, alpha, beta_1, beta_2, such that\nfor all lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] and all sources/eta, system (2.6) with\nlambda = lambda~ has a unique solution in S_N (existence and uniqueness).\n\nQuantifiers and dependence of c_0:\n- \"depending only on T, L, G, alpha, beta_1, beta_2\" means at least that c_0 does not depend on\n  lambda_0, N (>= N_0), the sources, eta, xi_0; the sentence before the proposition says \"for some\n  c > 0, independent of lambda_0\", and Theorem 2.5's continuation needs exactly this uniformity\n  in lambda_0 (finitely many steps of fixed length).\n- Strong reading (R1): c_0 is a function of (T, L, G, alpha, beta_1, beta_2) alone, the same for\n  every generator, driver, filtration and xi_0 with those constants. Middle reading (R2): for the\n  fixed setting, one c_0 serves all N >= N_0 and all lambda_0. Weak reading (R3): c_0 chosen after\n  N and lambda_0: this drops \"independent of lambda_0\" and is not what the text says. Note that c_0\n  must also be independent of the hypothesis about lambda_0 in reading R2 (c_0 chosen before\n  lambda_0, the implication inside). The proof takes c_0 = 1/sqrt(2C) with C from Prop 2.1\n  (claimed to depend only on the H.1 constants), which supports R1/R2; Prop 2.1 itself does not\n  print what C or N_0 depend on.\n- Order I take as the paper's: forall setting & generator under H.1, [N_0 from Prop 2.1],\n  exists c_0 (dep. only on constants) forall N >= N_0, forall lambda_0 in [0,1),\n  (wellposed(lambda_0, N) -> forall lambda~ in [lambda_0, lambda_0+c_0] cap [0,1], wellposed(lambda~,N)).\n  The printed order places c_0 after N and lambda_0 grammatically, with the dependence clause\n  making it uniform.\n- Solution space: printed = [0,T] conditions. Printed claim is plausibly true (contraction in a\n  closed subspace), but its hypothesis fails in settings where existence fails in that space\n  (common-setting.md), so it is vacuous there. A grid-space version is the corrected one.\n- c_0 in (0,1) open interval; lambda~ range closed and intersected with [0,1]; lambda_0 < 1.\n- \"unique solution\": existence and uniqueness in S_N.\n- Edge: if a statement makes the hypothesis on lambda_0 unsatisfiable or N_0 arbitrary\n  (e.g. N_0 = 0 with no tie), I count it as a deviation.\n## Common setting of Section 2 (my reading; arXiv v3, lines 729-1170)\n\n- (Omega, F, P) complete; filtration F = (F_t)_{t in [0,T]} complete and right-continuous, in\n  general larger than the filtration of W. T > 0. Grid pi_N: t_i = i tau_N, tau_N = T/N,\n  i in {0..N}; Delta U_i = U_{t_{i+1}} - U_{t_i}; E_i = E[. | F_{t_i}].\n- M^2(0,T; R^k): F-adapted, square-integrable processes on [0,T] (continuous time).\n- Driver W in M^2(0,T; R^d), a martingale (on [0,T]) \"possibly piecewise-constant\", with\n  E_i[Delta W_i (Delta W_i)^*] = tau_N I_d for every i < N. W is introduced \"for each N\" (line\n  ~845-873): the text admits that W is given for the N at hand; whether W may vary with N is left\n  open. A Brownian motion is an admissible W for every N.\n- Definition 2.1 (S_N): 4-tuples (X,Y,Z,M) in M^2(0,T; R^n x R^m x R^{m x d} x R^m) \"defined on\n  pi_N\", constant on each [t_i, t_{i+1}) (i<N), with M_0 = 0, M a martingale and strongly\n  orthogonal to W, the footnote defining orthogonality as (M_t W_t^*)_{0<=t<=T} a martingale.\n  Read literally the martingale and orthogonality conditions are on all of [0,T] (continuous\n  time). The words \"defined on pi_N\" give a weak hint toward a grid reading; \"constant on the\n  intervals\" and the footnote's \"0<=t<=T\" support the continuous one. My reading: printed = [0,T].\n- Solution: an element of S_N satisfying the system (equalities a.s., for all i < N).\n- System (2.6) (eq:MV-fbsde_exp_lambda), lambda in [0,1], sources (phi,psi,gamma) in M^2(0,T)\n  (only their grid values enter), eta in L^2(F_T; R^m), xi_0 in L^2(F_0; R^n), G, beta_1, beta_2:\n  Delta X_i = [(1-l) b1 (-G^* Y_i) + l b(t_i, Theta_i, Law Theta_i) + phi_i] tau\n             + [(1-l) b1 (-G^* Z_i) + l sigma(...) + psi_i] Delta W_i,\n  Delta Y_i = -[(1-l) b2 G X_i + l f(...) + gamma_i] tau + Z_i Delta W_i + Delta M_i,\n  X_0 = xi_0, Y_N = (1-l) G X_N + l g(X_N, Law X_N) + eta.\n  System (2.1) (eq:MV-fbsde_exp) is (2.6) with lambda = 1 and zero sources.\n- (H.1): measurable (possibly random) b, sigma, f, g; (1) monotonicity with full-rank G in\n  R^{m x n}, alpha >= 0, beta_1, beta_2 >= 0, alpha+beta_1 > 0, beta_1+beta_2 > 0, beta_1 > 0 if\n  m < n, alpha > 0 and beta_2 > 0 if m > n, the two expectation inequalities for all L^2 inputs\n  and all t; (2) Lipschitz with L in (theta, W_2); (3) integrability of the coefficients at 0 and\n  delta_0, xi_0 in L^2(F_0). Adaptedness of the coefficients: not printed; a standing assumption\n  by the declared convention.\n\n### Can existence hold in the printed space (conditions on [0,T])? My own analysis.\n\nLet (X,Y,Z,M) be in S_N. For t in [t_i, t_{i+1}) we have M_t = M_{t_i}, and the martingale\nproperty gives M_{t_i} = E[M_{t_{i+1}} | F_t] for all such t. Letting t increase to t_{i+1},\nE[Delta M_i | F_{t_{i+1}-}] = 0: each increment of M must be orthogonal to everything known\nstrictly before the next grid time. In the filtration of a Brownian motion (W = B, admissible\nfor every N, and F_{t-} = F_t there) this forces Delta M_i = 0, i.e. M = 0. Then the backward\nequation requires the terminal value to be Y_0 + sum_i (Z_i Delta W_i - (...) tau) with Z_i\nF_{t_i}-measurable: a discrete stochastic integral, which a general F_T-variable is not.\nCounterexample (Lemma 2.3, any N): n=m=d=1, G=1, beta_1=beta_2=0, xi_0=0, phi=psi=gamma=0,\neta = B_s^2 with 0 < s < t_1. Then X = 0, Y_N = eta, and conditioning on F_{t_1} gives\nB_s^2 = Y_0 + Z_0 B_{t_1} with Y_0, Z_0 deterministic: impossible. The same works for the full\nsystem under (H.1): b = sigma = 0, f(x) = x, g(omega, x) = x + eta(omega) (alpha = beta_2 = 1,\nbeta_1 = 0, m = n, eta F_T-measurable, so adapted): X = xi_0 is F_0-measurable and the same\nconditioning contradiction occurs, for every N. Even with a piecewise-constant W, information\narriving strictly inside a cell (an independent Brownian motion in F) breaks existence the same\nway. So I AGREE with the project: with the [0,T] solution space the existence claims (Lemma 2.3,\nTheorem 2.5's existence part) are false in admissible settings; with martingale/orthogonality\nconditions asked only at grid times (discrete Kunita-Watanabe), they are plausible.\nProposition 2.4 printed is an implication; it is not refuted by this, since its hypothesis\n(well-posedness at lambda_0) then fails in such settings and the contraction argument works in\neither space (S_N with [0,T] conditions is closed in the grid norm, because a cell-constant\nprocess is determined by grid values and L^2 limits keep the martingale property). So printed\nProp 2.4 is plausibly true, but vacuously so in the Brownian-filtration settings above.\n",
+        "locked_at": "2026-11-18T15:54:27Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: spec moc_bwd_imp_literal_adapted vs Proposition 2.4\n\nForm: PRINTED (LiteralInSN, conditions on [0,T]), adapted coefficients.\nQuantifiers: setting, generator, H1, adapted, forall family of continuous-time drivers W N for\nEVERY N >= 1 -> EXISTS N_0 >= 1, forall N >= N_0, forall lambda_0 in [0,1),\nwellposed_lit(lambda_0, N) -> EXISTS c_0 in (0,1), forall lambda~ ..., wellposed_lit(lambda~, N).\n\nDifferences:\n1. c_0 after N and lambda_0 (R3): the \"depending only on the constants\"/\"independent of lambda_0\"\n   uniformity is lost (as in the base grid unit).\n2. N_0 existential, not Proposition 2.1's: cases N between the thresholds lost.\n3. Added hypothesis: a continuous-time driver for every N >= 1. Prop 2.4 concerns ONE N with the\n   setting's driver for that N. The settings in which the printed (literal) well-posedness\n   hypothesis can hold at all are of the kind where information arrives only at grid times of\n   that N (e.g. a filtration constant on each cell, a W that jumps at grid times), since every\n   increment of M must be orthogonal to F_{t_{i+1}-}. Requiring drivers for all N forces\n   non-degenerate information strictly inside every cell, and my sketch (reading file and here:\n   every F_{t_{i+1}-}-measurable variable must be affine in the left-limit increment of W given\n   F_{t_i}; finer drivers then force their increments to be F_{t_i+}-measurable, contradicting the\n   covariance condition under right-continuity) suggests that under the paper's usual conditions\n   the lambda_0 hypothesis can then never hold, making the Lean statement vacuous on exactly the\n   settings the paper intends; it may have content only through filtrations that are not\n   right-continuous, which the Lean admits and the paper excludes. I did not complete this\n   argument rigorously.\n4. Broader: usual conditions dropped.\nVerdict: mismatched (coverage changed): weakened quantifiers, a detached threshold and an added\nhypothesis that likely removes all non-vacuous in-scope instances.\nCommon to the Proposition 2.4 units: lambda_0 in [0,1) (Ico) ✓; the well-posedness hypothesis at\nlambda_0 is, for every admissible source, existence AND uniqueness in S_N ✓; xi_0 fixed ✓;\nc_0 in (0,1) (Ioo) ✓; lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] ✓; conclusion existence\nAND uniqueness for every admissible source ✓; G, beta_1, beta_2 those of H1(1) ✓.\nGrid-form units: InSN with grid-time martingale and orthogonality = the declared correction;\nthe driver is quantified per N, after N_0, as a grid driver (grid martingale with the\ncovariance condition): broader than the paper's continuous-time W, and N_0 uniform over\ndrivers. Vacuity: the lambda_0 hypothesis is satisfiable in the grid space (lambda_0 = 0 by a\ngrid version of Lemma 2.3 plus Corollary 2.2), so no unit is vacuous through it.\n### Items checked that are common to the units (my comparison)\n\n- Grid, step size: gridTime k = k * (T/N), N >= 1; Fin N for i < N, Fin (N+1) for i <= N. Match.\n- SolvesLambda: forward, backward, initial and terminal equations of (2.6) term by term, with\n  G^* as G.transpose, (1-lam) beta_1 (-G^* Y_i), (1-lam) beta_1 (-G^* Z_i) (n x d), (1-lam) beta_2 G X_i,\n  (1-lam) G X_N + lam g(X_N, Law X_N) + eta; Theta_i = (X_i, Y_i, Z_i), law = pushforward.\n  Match. SolvesScheme is (2.1) term by term. Match.\n- Sources: grid values phi_i, psi_i, gamma_i in L^2(F_{t_i}), eta in L^2(F_T). Only grid values\n  of the paper's M^2 sources enter the system, and every grid family is the grid values of a\n  cell-constant M^2 process, so this is a harmless representation.\n- AssumptionH1: constants conditions (full rank as rank = min m n, alpha, beta signs and the\n  m<n / m>n cases), monotonicity inequality and terminal inequality as Bochner integrals over all\n  L^2 triples (integrands are integrable under the other parts of H1: measurability of\n  (omega,theta) maps, a.e. Lipschitz, L^2 at zero), Lipschitz with W_2 on P_2 (laws of L^2\n  variables are in P_2, so values of the coefficients off P_2 never matter), integrability at\n  (0, delta_0) for every t in [0,T] in L^2(F_t) (the paper's \"M^2\" read pointwise in t, which is\n  what the scheme needs at grid times), xi_0 in L^2(F_0). The paper's meaningless \"for P-a.s.\n  omega\" in (H.1)(1) is dropped. Measurability asked jointly in (omega, theta) for each fixed\n  (t, mu): weaker than joint measurability in all arguments (broadens, harmless).\n  IsAdapted: F_t (x) Borel measurability for each t and mu in P_2, g with F_T: the declared\n  convention. Match.\n- Probability space and filtration: Lean takes any probability space and any filtration indexed\n  by R; the paper assumes P complete and F complete and right-continuous. Lean is broader here.\n- Uniqueness: Tuple.AEEq = a.s. equality of every grid value; S_N elements are cell-constant, so\n  this is equality of the processes on [0,T]. Match.\n- No totalised operation can matter: T/N with N >= 1; W_2's toReal only on P_2 laws.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T16:00:44Z"
+      },
+      "verdict": {
+        "group": "problem",
+        "value": "mismatched",
+        "detail": "What the Lean states instead: if the setting carries a continuous-time driver for EVERY grid size\nN >= 1, then there is some threshold N_0 (not Prop 2.1's) such that for N >= N_0 and lambda_0 in\n[0,1) with literal unique solvability, there is a c_0 (allowed to depend on lambda_0, N) with\nliteral unique solvability on [lambda_0, lambda_0 + c_0] cap [0,1]. Missing: c_0 uniform (depending\nonly on T, L, G, alpha, beta_1, beta_2); N_0 from Prop 2.1; the settings with a driver only for the\nN at hand, which are the settings where the printed hypothesis can be met (likely the only\nin-scope non-vacuous ones). Fix: quantify the driver per N, put c_0 first as a function of the\nconstants, tie N_0 to Prop 2.1's estimate.\n"
+      },
+      "correspondence": {
+        "coverage": "changed",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T16:00:54Z",
+        "disagreements": "Disagreement on what the clause tells us about the printed claim. The author reports the clause\nvacuous at lambda_0 = 0 for every generator \"on every space with a family of drivers\" and at every\nlambda_0 for affine-type generators. That vacuity comes from the statement's hypothesis that the\nsetting carries a continuous-time driver for EVERY N >= 1, which Proposition 2.4 does not assume:\nit concerns one N with the setting's driver for that N. In settings with a driver only for that N\n(e.g. a filtration constant on each cell and a W jumping at grid times) the printed literal\nhypothesis can hold, and the printed literal Proposition 2.4 is then plausibly TRUE by the paper's\nown contraction argument (the literal S_N is closed in the grid norm). So the \"open\" status of this\nclause says little about the printed proposition; a literal clause with a driver for the given N\nonly would be the faithful one and likely provable. Also, as in the base clause, c_0 comes after\nlambda_0 and N, and N_0 is fresh. My verdict (mismatched) stands."
+      },
+      "submitted_at": "2026-11-18T16:01:42Z",
+      "issue_draft": {
+        "kind": "defect",
+        "title": "MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted: mismatched (Proposition 2.4)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.moc_bwd_imp_literal_adapted`, verdict **mismatched**.\n\nWhat the Lean states instead: if the setting carries a continuous-time driver for EVERY grid size\nN >= 1, then there is some threshold N_0 (not Prop 2.1's) such that for N >= N_0 and lambda_0 in\n[0,1) with literal unique solvability, there is a c_0 (allowed to depend on lambda_0, N) with\nliteral unique solvability on [lambda_0, lambda_0 + c_0] cap [0,1]. Missing: c_0 uniform (depending\nonly on T, L, G, alpha, beta_1, beta_2); N_0 from Prop 2.1; the settings with a driver only for the\nN at hand, which are the settings where the printed hypothesis can be met (likely the only\nin-scope non-vacuous ones). Fix: quantify the driver per N, put c_0 first as a function of the\nconstants, tie N_0 to Prop 2.1's estimate."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.Bridges.IsContinuousDriver": "pl-fp-v1:f74f9ad7552e5713106f1bdfbf76da21bd2e0b08cc3e1123b00531d337d331fb",
+        "MVFBSDE.Bridges.IsContinuousDriver.mk": "pl-fp-v1:a836da7e9f464f1c996624bf6ceb103633b6912476a79d6335313955e04d4005",
+        "MVFBSDE.Bridges.IsMartingaleOn": "pl-fp-v1:e0fb5458eea3bb1bcb5f330bb372cf5182c7c91d4410d00a3e636e22ca9e917c",
+        "MVFBSDE.Bridges.IsMartingaleOn.mk": "pl-fp-v1:b0fbd02387b1f190c5dc88b94c1e38961a96b0f05dd770b1477f2fd273f231de",
+        "MVFBSDE.Bridges.IsStepProcess": "pl-fp-v1:9e773ececaf1648ae177416733ba23c5cf39b7a0f6bab7c62b4993b7acca6af8",
+        "MVFBSDE.Bridges.LiteralInSN": "pl-fp-v1:4a6cce5a818e20e87a8c0342eb2af69aa57173d834912516adb03efefed8d89c",
+        "MVFBSDE.Bridges.LiteralInSN.mk": "pl-fp-v1:bf18afe478f8cec38af87c23123f326d07e463d547a1361494e0b422584b5e02",
+        "MVFBSDE.Bridges.gridValues": "pl-fp-v1:27b2ebc19b05e5bd7197f8e3ffc96e1cf66a4c2f442c70ad6dc3d08d35f4e37d",
+        "MVFBSDE.Bridges.literalTuple": "pl-fp-v1:b1fe24cca14b43a6c0ecfa7d0aabad121f42de7a2059f674a96956d790cfe13f",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    }
+  ]
+}

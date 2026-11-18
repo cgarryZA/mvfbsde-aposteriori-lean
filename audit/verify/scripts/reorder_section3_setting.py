@@ -13,12 +13,17 @@ from `error_efficient_discrete_exp` (grid solution space) and from the efficienc
   and then `∃ C` (`_fixed`, the order of the sentence, which assumes (H.1)(2) first);
 * then `N`, the approximation and the solution.
 
+The same moves are made on `nonuniform_error_efficient` (the footnote's Theorem 3.1 on
+partitions), whose driver is a family `(N, π) ↦ W^{N, π}` of driving martingales on the
+partitions, given with the setting.
+
 Run: python3 -I audit/verify/scripts/reorder_section3_setting.py
 """
 import re
 
 ROOT = "/home/user/mvfbsde-aposteriori-lean/"
 SRC = ROOT + "MVFBSDE/PaperSpec/Section3.lean"
+SRC_NU = ROOT + "MVFBSDE/PaperSpec/PrintedGaps.lean"
 OUT = ROOT + "MVFBSDE/PaperSpec/Section3Setting.lean"
 
 
@@ -83,6 +88,17 @@ def literal_space(single):
 SINGLE_W = ["      ∀ W : ℝ → Ω → Vec d, "
             "(∀ N : ℕ, 1 ≤ N → Bridges.IsContinuousDriver P 𝓕 T N W) →"]
 
+# The footnote's statement on partitions.
+nu = body(open(SRC_NU, encoding="utf-8").read(), "nonuniform_error_efficient")
+assert nu[:4] == [G_HEAD, G_DIMS, G_SPACE, G_GEN] and nu[4] == G_HYP
+NU_N = take(nu, "      ∀ N : ℕ, 1 ≤ N → ∀ π : Partition T N,")
+NU_W = take(nu, "      ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingaleOn P 𝓕 π W →")
+NU_REST = nu[nu.index(NU_W) + 1:]
+assert len(nu) == 10 and len(NU_REST) == 3
+NU_FAM = ["      ∀ W : (N : ℕ) → Partition T N → Fin (N + 1) → Ω → Vec d,",
+          "        (∀ N : ℕ, 1 ≤ N → ∀ π : Partition T N, IsDrivingMartingaleOn P 𝓕 π (W N π)) →"]
+NU_REST2 = [re.sub(r"\bW\b", "(W N π)", l) for l in NU_REST]
+
 out = {}
 for fixed in (False, True):
     sfx = "_fixed" if fixed else ""
@@ -95,6 +111,8 @@ for fixed in (False, True):
     sp, eff = literal_space(True)
     out["error_efficient_discrete_exp_setting_single" + sfx] = \
         [HEAD] + SPACE + SINGLE_W + gen + [N_ONLY] + sp + eff
+    out["nonuniform_error_efficient_setting" + sfx] = \
+        [HEAD] + SPACE + NU_FAM + gen + [NU_N] + NU_REST2
 
 DOC = {
 "error_efficient_discrete_exp_setting":
@@ -122,6 +140,16 @@ initial value and the generator satisfying (H.1)(2) given before `C`. -/""",
 """/-- Theorem 3.1 as printed, read literally with one driver, with the setting, the initial value
 and the generator fixed first: the statement of `error_efficient_discrete_exp_setting_single`
 with the initial value and the generator satisfying (H.1)(2) given before `C`. -/""",
+"nonuniform_error_efficient_setting":
+"""/-- Theorem 3.1 on a non-uniform partition (the footnote to Theorem 3.1), as printed, with the
+setting fixed first: the statement of `nonuniform_error_efficient` with the dimensions, `T`, the
+probability space, the filtration and a family `(N, π) ↦ W^{N, π}` of driving martingales on the
+partitions given before `L` and `C`, and the initial value, the generator, `N`, `π`, `û` and the
+solution after `C`. -/""",
+"nonuniform_error_efficient_setting_fixed":
+"""/-- Theorem 3.1 on a non-uniform partition, as printed, with the setting, the initial value and
+the generator fixed first: the statement of `nonuniform_error_efficient_setting` with the initial
+value and the generator satisfying (H.1)(2) given before `C`. -/""",
 }
 
 HEADER = """/-
@@ -130,6 +158,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
 import MVFBSDE.PaperSpec.Section3
+import MVFBSDE.PaperSpec.PrintedGaps
 
 /-!
 # Theorem 3.1 with the setting fixed before the constant
@@ -142,7 +171,8 @@ and the filtration, then the driver (a family `N ↦ W^N` of grid drivers; read 
 of drivers on `[0, T]` with the solution space of Definition 2.1 on `[0, T]` (`_literal`), or one
 driver on `[0, T]` for every grid (`_single`)), then `L` and `C`, then the initial value and the
 generator with (H.1)(2), `N`, the approximation and the solution. The `_fixed` forms give the
-initial value and the generator before `C`.
+initial value and the generator before `C`. The `nonuniform_` forms are those of the footnote's
+statement on partitions, `nonuniform_error_efficient`, with a family of drivers on the partitions.
 -/
 
 noncomputable section
@@ -158,7 +188,8 @@ ORDER = ["error_efficient_discrete_exp_setting", "error_efficient_discrete_exp_s
          "error_efficient_discrete_exp_setting_single",
          "error_efficient_discrete_exp_setting_fixed",
          "error_efficient_discrete_exp_setting_literal_fixed",
-         "error_efficient_discrete_exp_setting_single_fixed"]
+         "error_efficient_discrete_exp_setting_single_fixed",
+         "nonuniform_error_efficient_setting", "nonuniform_error_efficient_setting_fixed"]
 parts = [HEADER]
 for k in ORDER:
     parts.append(DOC[k] + "\ndef " + k + " : Prop :=\n" + "\n".join(out[k]) + "\n\n")

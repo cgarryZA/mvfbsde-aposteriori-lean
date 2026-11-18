@@ -1,0 +1,5 @@
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:prop:moc_bwd_imp
+clause 7 of RSZ:prop:moc_bwd_imp, “as printed, solution space of Definition 2.1 on [0, T], with adapted coefficients”: open
+  the author expects it to be undecided: With the space on [0, T] the hypothesis (unique solvability at lambda_0 for all sources) fails at lambda_0 = 0 for every generator, and at every lambda_0 for adapted generators in the class IsAffinePerturbation (affine terminal function, and more), so the clause holds there vacuously (moc_bwd_imp_literal_adapted_iff). For adapted generators outside that class (a terminal function not affine in the state) at lambda_0 > 0 it is neither proved nor refuted.

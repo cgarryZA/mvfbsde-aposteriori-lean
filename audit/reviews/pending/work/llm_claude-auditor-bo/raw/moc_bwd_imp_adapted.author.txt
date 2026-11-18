@@ -1,0 +1,8 @@
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:prop:moc_bwd_imp
+clause 2 of RSZ:prop:moc_bwd_imp, “with adapted coefficients”: proved
+  corrects clause 1, “as printed”
+  the reason given: Two corrections. The coefficients are adapted, the paper's standing assumption. The solution space is the grid one: the martingale and orthogonality conditions of Definition 2.1 are asked at the grid times, not on all of [0, T]. For a claim of existence and uniqueness neither space gives a statement implying the other, and with the space on [0, T] the claim is false: on a Brownian filtration a martingale on [0, T] orthogonal to W is constant, so a terminal value revealed inside the last cell has no solution (wp_bwd_imp_literal_admissible; for the linear system at lambda = 0, moc_bwd_imp_literal_hypothesis_zero, on every space with a family of drivers). This clause takes a fresh threshold N_0 and does not state what c_0 depends on; the clause with N_0 and C those of Proposition 2.1 states both.
+  proof: MVFBSDE.Acceptance.moc_bwd_imp_adapted
+  witness: MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses
