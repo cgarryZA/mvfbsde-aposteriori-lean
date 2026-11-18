@@ -137,6 +137,12 @@ import MVFBSDEContinuous.PaperSpec.ContStability
 import MVFBSDEContinuous.PaperSpec.ContExistence
 import MVFBSDEContinuous.Acceptance.ContStability
 import MVFBSDEContinuous.Acceptance.ContExistence
+import MVFBSDEContinuous.Bridges.ItoIntegralOn
+import MVFBSDEContinuous.Bridges.ItoIntegralOnClosed
+import MVFBSDEContinuous.Bridges.AverageSnd
+import MVFBSDEContinuous.Bridges.RepresentationOn
+import MVFBSDEContinuous.PaperSpec.ContItoIntegral
+import MVFBSDEContinuous.Acceptance.ContItoIntegral
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
