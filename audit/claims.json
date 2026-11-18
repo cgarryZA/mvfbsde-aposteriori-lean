@@ -2646,9 +2646,24 @@
      "refute": "MVFBSDE.Acceptance.moc_bwd_imp_admissible",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "the reading in which N_0 is the threshold of Proposition 2.1 for the same generator: the clause quantifies a fresh threshold, and the estimate of Proposition 2.1 as printed holds from no threshold for the counterexample's generator (moc_bwd_imp_inherited_futureDrift), so that reading (moc_bwd_imp_inherited, outside the inventory) holds vacuously there and is neither proved nor refuted in general (issue #19)",
-      "the reading of the solution space in continuous time (moc_bwd_imp_literal, outside the inventory)"
+      "the reading of (H.1) with adapted coefficients: under it the claim is the clause with adapted coefficients, which is proved",
+      "the reading in which N_0 is the number of Proposition 2.1: the counterexample's generator satisfies the estimate of Proposition 2.1 from no threshold (moc_bwd_imp_inherited_futureDrift), so the counterexample is outside that reading; the reading itself (moc_bwd_imp_inherited, outside the inventory) is proved for adapted generators and on Brownian settings, where it holds vacuously, and is open otherwise (issue #19)",
+      "the reading of the solution space with martingales on [0, T]: unique solvability at lambda_0 = 0 is proved for the counterexample in the grid solution space only, and fails in the space on [0, T] (moc_bwd_imp_literal_hypothesis_zero); that reading (moc_bwd_imp_literal, outside the inventory) is open outside a class of generators"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "N_0 is the number of Proposition 2.1 for the same data",
+      "the solution space of Definition 2.1 with martingales on [0, T]"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "N_0 is the number of Proposition 2.1 for the same data",
+       "state": "not-addressed"
+      },
+      {
+       "assumption": "the solution space of Definition 2.1 with martingales on [0, T]",
+       "state": "not-addressed"
+      }
      ]
     },
     {
@@ -2671,8 +2686,24 @@
      "refute": "MVFBSDE.Acceptance.moc_bwd_imp_dependence_admissible",
      "witness": "MVFBSDE.Acceptance.moc_bwd_imp_hypotheses",
      "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "the reading in which N_0 is the threshold of Proposition 2.1 for the same generator (issue #19)"
+      "the reading of (H.1) with adapted coefficients: under it the claim is the clause with adapted coefficients, which is proved",
+      "the reading in which N_0 is the number of Proposition 2.1: the counterexample's generator satisfies the estimate of Proposition 2.1 from no threshold (moc_bwd_imp_inherited_futureDrift), so the counterexample is outside that reading; the reading itself (moc_bwd_imp_inherited, outside the inventory) is proved for adapted generators and on Brownian settings, where it holds vacuously, and is open otherwise (issue #19)",
+      "the reading of the solution space with martingales on [0, T]: unique solvability at lambda_0 = 0 is proved for the counterexample in the grid solution space only, and fails in the space on [0, T] (moc_bwd_imp_literal_hypothesis_zero); that reading (moc_bwd_imp_literal, outside the inventory) is open outside a class of generators"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "N_0 is the number of Proposition 2.1 for the same data",
+      "the solution space of Definition 2.1 with martingales on [0, T]"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "N_0 is the number of Proposition 2.1 for the same data",
+       "state": "not-addressed"
+      },
+      {
+       "assumption": "the solution space of Definition 2.1 with martingales on [0, T]",
+       "state": "not-addressed"
+      }
      ]
     },
     {
@@ -6661,7 +6692,18 @@
      "refute": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg",
      "reason": "at c_g = -4 a solution exists and the integral of eta-bar diverges at its pole",
      "refutation_does_not_cover": [
-      "a wrong finite value of the mean formula, or the model with c_g >= 0: the counterexample is the undefinedness of the printed expression at a pole, for c_g < 0"
+      "a wrong finite value of the mean formula, or the model with c_g >= 0: the counterexample is the undefinedness of the printed expression at a pole, at c_g = -4",
+      "the reading in which the example is taken under (H.1): at c_g < 0 the terminal function is decreasing and (H.1)(1) fails for every scalar G and every choice of constants (an argument of the independent review of 18 November, issue #16, not in Lean), so the counterexample lies in the extension of the passage's parameter list to all c_g"
+     ],
+     "refute_scope": "outside-standing-assumptions",
+     "standing_assumptions": [
+      "(H.1) for the example, which Section 5.1 asserts"
+     ],
+     "class_lemmas": [
+      {
+       "assumption": "(H.1) for the example, which Section 5.1 asserts",
+       "state": "not-addressed"
+      }
      ]
     },
     {
