@@ -1,0 +1,8 @@
+note: reviewing this project's build (.machinechecked/, release r-11dc76d68d91), not its review snapshot review-snapshot/
+No review by the author is recorded for this unit.
+
+The author's account of this proposition, for RSZ:eq:efficient_T
+clause 4 of RSZ:eq:efficient_T, “with adapted coefficients, in the paper's setting (a solution in M2 on [0, T])”: proved
+  corrects clause 1, “as printed”
+  proof: MVFBSDE.Acceptance.efficient_T_adapted_paperAE
+  witness: MVFBSDE.Acceptance.efficient_T_adapted_paperAE_hypotheses

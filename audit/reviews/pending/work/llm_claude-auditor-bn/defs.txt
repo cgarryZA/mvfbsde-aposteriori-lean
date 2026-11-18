@@ -1,0 +1,1950 @@
+================= MVFBSDE.AssumptionH1 | inductive
+doc: Assumption (H.1) with the constants `G, α, β₁, β₂` of (H.1)(1) and `L` of (H.1)(2): the
+measurability of its preamble and its items (1), (2), (3). 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ → (Ω → MVFBSDE.Vec n) → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+  field measurable : MVFBSDE.Generator.IsMeasurable T gen
+  field monotone : MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂
+  field lipschitz : MVFBSDE.LipschitzH1 P T gen L
+  field integrable : MVFBSDE.IntegrabilityH1 P 𝓕 T ξ₀ gen
+  extra lean_source {'end_line': 156, 'file': 'MVFBSDE/Generator.lean', 'line': 149, 'sha256': '1f95aa47897ca2882341c4edd5c73577d5c8c5676c10b88c719cd8c7ac4eabb2', 'text': '/-- Assumption (H.1) with the constants `G, α, β₁, β₂` of (H.1)(1) and `L` of (H.1)(2): the\nmeasurability of its preamble and its items (1), (2), (
+  extra generated_for None
+================= MVFBSDE.AssumptionH1.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ L : ℝ},
+  MVFBSDE.Generator.IsMeasurable T gen →
+    MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂ →
+      MVFBSDE.LipschitzH1 P T gen L →
+        MVFBSDE.IntegrabilityH1 P 𝓕 T ξ₀ gen → MVFBSDE.AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L
+  extra lean_source {'end_line': 151, 'file': 'MVFBSDE/Generator.lean', 'line': 151, 'sha256': '87c1999d667c9b03e8339983bd8cf0bf3a066e9d16126875c3a36a22ff15bf11', 'text': 'structure AssumptionH1 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (ξ₀ : Ω → Vec n)'}
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianMotionOn | inductive
+doc: A Brownian motion on `[0, T]`: measurable at every time of `[0, T]` and jointly on
+`[0, T] × Ω`, `W_0 = 0` almost surely, with Gaussian increments `W_t - W_s ∼ 𝒩(0, t - s)`
+independent of `σ(W_u : u ∈ [0, s])` for `0 ≤ s < t ≤ T`, and almost surely continuous paths
+on `[0, T]`. 
+sig: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → (ℝ → Ω → ℝ) → Prop
+  field measurable : ∀ t ∈ Set.Icc 0 T, Measurable (W t)
+  field joint_measurable : Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2
+  field initial_zero : ∀ᵐ (ω : Ω) ∂P, W 0 ω = 0
+  field increment_gaussian : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P = ProbabilityTheory.gaussianReal 0 (t - s).toNNReal
+  field continuous_paths : ∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)
+  field indep_increment : ∀ (s t : ℝ),
+  0 ≤ s →
+    s < t →
+      t ≤ T →
+        ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+          (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P
+  extra lean_source {'end_line': 154, 'file': 'MVFBSDEContinuous/Bridges/BrownianExtension.lean', 'line': 141, 'sha256': 'b26cab3063722b71c74f4b094760eeb19ffddd4f6c53731c665a98ec9c64c65e', 'text': '/-- A Brownian motion on `[0, T]`: measurable at every time of `[0, T]` and jointly on\n`[0, T] × Ω`, `W_0 = 0` almost sur
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianMotionOn.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {W : ℝ → Ω → ℝ},
+  (∀ t ∈ Set.Icc 0 T, Measurable (W t)) →
+    (Measurable fun (p : ↑(Set.Icc 0 T) × Ω) => W (↑p.1) p.2) →
+      (∀ᵐ (ω : Ω) ∂P, W 0 ω = 0) →
+        (∀ (s t : ℝ),
+            0 ≤ s →
+              s < t →
+                t ≤ T →
+                  MeasureTheory.Measure.map (fun (ω : Ω) => W t ω - W s ω) P =
+                    ProbabilityTheory.gaussianReal 0 (t - s).toNNReal) →
+          (∀ᵐ (ω : Ω) ∂P, ContinuousOn (fun (t : ℝ) => W t ω) (Set.Icc 0 T)) →
+            (∀ (s t : ℝ),
+                0 ≤ s →
+                  s < t →
+                    t ≤ T →
+                      ProbabilityTheory.Indep (⨆ u ∈ Set.Icc 0 s, MeasurableSpace.comap (W u) inferInstance)
+                        (MeasurableSpace.comap (fun (ω : Ω) => W t ω - W s ω) inferInstance) P) →
+              MVFBSDE.Bridges.BrownianMotionOn P T W
+  extra lean_source {'end_line': 145, 'file': 'MVFBSDEContinuous/Bridges/BrownianExtension.lean', 'line': 145, 'sha256': '6fe8cdfd22cbf630fefce46a6cb0efd7175fa3d51f4852b50a49747b2a797e66', 'text': 'structure BrownianMotionOn (P : Measure Ω) (T : ℝ) (W : ℝ → Ω → ℝ) : Prop where'}
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn | inductive
+doc: The setting of Section 4 on the horizon `[0, T]`: `d` Brownian motions on `[0, T]`,
+independent as `[0, T]`-indexed paths, and an initial σ-algebra `𝓕₀` independent of
+`σ(W^k_t : k ≤ d, t ∈ [0, T])`. 
+sig: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → MeasureTheory.Measure Ω → ℝ → ℕ → Type u_1
+  field W : Fin d → ℝ → Ω → ℝ
+  field isBrownian : ∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (self.W k)
+  field indep_components : ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => self.W k (↑t) ω) P
+  field initial : MeasurableSpace Ω
+  field initial_le : self.initial ≤ m0
+  field indep_initial : ProbabilityTheory.Indep self.initial
+  (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (self.W k t) inferInstance) P
+  extra lean_source {'end_line': 168, 'file': 'MVFBSDEContinuous/Bridges/BrownianExtension.lean', 'line': 156, 'sha256': 'c8ce668e63c86fad94f31d351df90ac2856570425aab71e3c14ef35ddb747dfd', 'text': '/-- The setting of Section 4 on the horizon `[0, T]`: `d` Brownian motions on `[0, T]`,\nindependent as `[0, T]`-indexed p
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.W | def
+doc: The coordinates `W^1, …, W^d`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → Fin d → ℝ → Ω → ℝ
+value: fun (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (T : ℝ) (d : ℕ)
+    (self : MVFBSDE.Bridges.BrownianSettingOn P T d) =>
+  self.1
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'field': 'W', 'id': '/1/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 5}, 'structure': 'MVFBSDE.Bridges.BrownianSettingOn'}, 'segments': [{'at': '/1/1/1/1/1/1/0', 't': 'self', 'var': 5}, {'t': '.1'}], 'terms': [{'from': 0,
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'Fin', 't': 'Fin'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/1', 't': 'd', 'var': 4}, {'t': ' → '}, {'ref': 'Real', 't': 'ℝ'}, {'t': ' → '}, {'at': 'type:/1/1/1/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'Real', 't': 'ℝ'}], 'terms': [{'fr
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.W.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 161, 'file': 'MVFBSDEContinuous/Bridges/BrownianExtension.lean', 'line': 161, 'sha256': 'c933c0eb612a8ab04560accd8b8852d9e39977ed0147f9f83d2a46a914ae6600', 'text': '  W : Fin d → ℝ → Ω → ℝ'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.W.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'field': 'W', 'id': 'MVFBSDE.Bridges.BrownianSettingOn.W.eq_1:/1/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.W.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.Wv | def
+doc: The motion at time `t`, a random vector in `ℝ^d`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → ℝ → Ω → MVFBSDE.Vec d
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ}
+    (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (t : ℝ) (ω : Ω) =>
+  WithLp.toLp 2 fun (k : Fin d) => S.W k t ω
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1/1/1', 'math': {'id': '/1/1/1/1/1/1/1/1', 'k': 'lean', 'text': 'WithLp.toLp 2 fun k => S.W k t ω'}, 'segments': [{'ref': 'WithLp.toLp', 't': 'WithLp.toLp'}, {'t': ' '}, {'t': '2'}, {'t': ' '}, {'t': 'fun ('}, {'at': '/1/1/1/1/1/1/1/1/1.name', 'binder': '/1/1/1/1/1/1/1/1/1', 't': 
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1', 't': 'd', 'var': 4}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1/1/1', 'to': 3}], 'text': 'MVFBSDE.Vec d'}
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.Wv.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 79, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 78, 'sha256': '3276949829a14cd15820951ecb03829889ab22c7dc858665667543854cf55790', 'text': '/-- The motion at time `t`, a random vector in `ℝ^d`. -/\ndef Wv (t : ℝ) (ω : Ω) : Vec d := WithLp.toLp 2 fun k => S.W k t ω'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.Wv.eq_1:/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Bridges.BrownianSettingOn.Wv.eq_1:/1/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'S', 'var': 5}, {'id': 'MVFBSDE.Bridges.BrownianSettingOn.Wv.eq_1:/1/1/1/1/1/1/1/1/0/1/0/1
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.filtration | def
+doc: The filtration of Section 4 on `[0, T]`: the augmentation of `𝓕₀ ⊔ σ(W_s : 0 ≤ s ≤ t ∧ T)`
+by the `P`-null sets. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasureTheory.Filtration ℝ m0
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ}
+    (S : MVFBSDE.Bridges.BrownianSettingOn P T d) =>
+  { seq := fun (t : ℝ) => LevyStochCalc.Probability.aug (↑S.rawFiltration t) m0 P, mono' := ⋯, le' := ⋯ }
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/0/0/1/1/0/0/1/0/1', 'id': '/1/1/1/1/1/1/0/0/1/1/0/0/1/0/1=', 'key': '2aee638063653f63bf1baa59', 'name': 'MVFBSDE.Bridges.BrownianSettingOn.rawFiltration'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1', 'math': {'args': [{'binder': '/1/1/1/1/1/1/0/0/1', 'binder_
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'MeasureTheory.Filtration', 't': 'MeasureTheory.Filtration'}, {'t': ' '}, {'ref': 'Real', 't': 'ℝ'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1', 't': 'm0', 'var': 1}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1', 'to': 5}], 'text': 'MeasureTheory.Fi
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.filtration.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 67, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 62, 'sha256': 'e7138bd7d29efe86ef7da2dd2a46fc941cf72786b6e67e539288bfaa8e1acb9b', 'text': "/-- The filtration of Section 4 on `[0, T]`: the augmentation of `𝓕₀ ⊔ σ(W_s : 0 ≤ s ≤ t ∧ T)`\nby the `P`-null sets. -/\ndef filtrati
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.filtration.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Bridges.BrownianSettingOn.filtration.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'S', 'var': 5}], 'class': False, 'id': 'MVFBSDE.Bridges.BrownianSettingOn.filtration.e
+  extra result_properties [{'basis': 'definition', 'declared_in': 'MeasureTheory.Filtration', 'depends': [0], 'field': 'seq', 'inherited': False, 'kind': 'data', 'module': 'Mathlib.Probability.Process.Filtration', 'projection': 'MeasureTheory.Filtration.seq', 'range': {'end_line': 52, 'line': 52}, 'structure': 'MeasureTheory
+  extra result_properties_omitted 0
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.gridW | def
+doc: The values `W_{t_0}, …, W_{t_N}` of the motion on the grid `π_N` of `[0, T]`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → (N : ℕ) → Fin (N + 1) → Ω → MVFBSDE.Vec d
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ}
+    (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (N : ℕ) (i : Fin (N + 1)) =>
+  S.Wv (MVFBSDE.gridTime T N ↑i)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1=', 'key': 'aa5f4cadec31b958d1ab5ae7', 'name': 'MVFBSDE.Bridges.BrownianSettingOn.Wv'}, {'at': '/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1=', 'key': 'aa4c3599cc0616f1ffa253c7', 'name': 'MVFBSDE.gridTime'}], 'expansions_omitted': 0
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1', 't': 'd', 'var': 4}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1/1/1', 'to': 5}, {'from': 
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.gridW.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 82, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 81, 'sha256': '7a1f6b6c90df63defea3ccee6dc2dae65a5f1b1bd3f97b363ed31d2d7f4970b1', 'text': '/-- The values `W_{t_0}, …, W_{t_N}` of the motion on the grid `π_N` of `[0, T]`. -/\ndef gridW (N : ℕ) (i : Fin (N + 1)) : Ω → Vec d 
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.gridW.eq_1:/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Bridges.BrownianSettingOn.gridW.eq_1:/1/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'S', 'var': 5}, {'id': 'MVFBSDE.Bridges.BrownianSettingOn.gridW.eq_1:/1/1/1/1/1/1/1/
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.initial | def
+doc: The initial σ-algebra `𝓕₀`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasurableSpace Ω
+value: fun (Ω : Type u_1) (m0 : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (T : ℝ) (d : ℕ)
+    (self : MVFBSDE.Bridges.BrownianSettingOn P T d) =>
+  self.4
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'field': 'initial', 'id': '/1/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 5}, 'structure': 'MVFBSDE.Bridges.BrownianSettingOn'}, 'segments': [{'at': '/1/1/1/1/1/1/0', 't': 'self', 'var': 5}, {'t': '.4'}], 'terms': [{'fro
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'MeasurableSpace', 't': 'MeasurableSpace'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1', 't': 'Ω', 'var': 0}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1', 'to': 3}], 'text': 'MeasurableSpace Ω'}
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.initial.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 165, 'file': 'MVFBSDEContinuous/Bridges/BrownianExtension.lean', 'line': 165, 'sha256': '58a2bfe81882a2d626fdce8c26995ed05b598c0ecc50e8b4de7eb61d856f46a7', 'text': '  initial : MeasurableSpace Ω'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.initial.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'field': 'initial', 'id': 'MVFBSDE.Bridges.BrownianSettingOn.initial.eq_1:/1/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.initial.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'va
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.mk | ctor
+doc: None
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} →
+        {d : ℕ} →
+          (W : Fin d → ℝ → Ω → ℝ) →
+            (∀ (k : Fin d), MVFBSDE.Bridges.BrownianMotionOn P T (W k)) →
+              ProbabilityTheory.iIndepFun (fun (k : Fin d) (ω : Ω) (t : ↑(Set.Icc 0 T)) => W k (↑t) ω) P →
+                (initial : MeasurableSpace Ω) →
+                  initial ≤ m0 →
+                    ProbabilityTheory.Indep initial
+                        (⨆ (k : Fin d), ⨆ t ∈ Set.Icc 0 T, MeasurableSpace.comap (W k t) inferInstance) P →
+                      MVFBSDE.Bridges.BrownianSettingOn P T d
+  extra lean_source {'end_line': 159, 'file': 'MVFBSDEContinuous/Bridges/BrownianExtension.lean', 'line': 159, 'sha256': 'a6de0804d9a47712532474c947284ff623d6966bdf71fda5f98edb2ead74ffab', 'text': 'structure BrownianSettingOn (P : Measure Ω) (T : ℝ) (d : ℕ) where'}
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.pathSigma | def
+doc: The σ-algebra `σ(W^k_s : k ≤ d, 0 ≤ s ≤ t ∧ T)` of the path up to time `t`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} → {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → ℝ → MeasurableSpace Ω
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ}
+    (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (t : ℝ) =>
+  ⨆ (k : Fin d), ⨆ s ∈ Set.Icc 0 (min t T), MeasurableSpace.comap (S.W k s) inferInstance
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1/1', 'math': {'id': '/1/1/1/1/1/1/1', 'k': 'lean', 'text': '⨆ k, ⨆ s ∈ Set.Icc 0 (min t T), MeasurableSpace.comap (S.W k s) inferInstance'}, 'segments': [{'t': '⨆ ('}, {'at': '/1/1/1/1/1/1/1/1.name', 'binder': '/1/1/1/1/1/1/1/1', 't': 'k'}, {'t': ' : '}, {'ref': 'Fin', 't': 'Fin'
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'ref': 'MeasurableSpace', 't': 'MeasurableSpace'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1', 't': 'Ω', 'var': 0}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1/1', 'to': 3}], 'text': 'MeasurableSpace Ω'}
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.pathSigma.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 47, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 45, 'sha256': '06ea8698989058f7d214250935499b06f1a4fa0e0581840ebf7dcdd1dc3c20c8', 'text': '/-- The σ-algebra `σ(W^k_s : k ≤ d, 0 ≤ s ≤ t ∧ T)` of the path up to time `t`. -/\n@[reducible] def pathSigma (t : ℝ) : MeasurableSpa
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.pathSigma.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Bridges.BrownianSettingOn.pathSigma.eq_1:/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'S', 'var': 5}, {'id': 'MVFBSDE.Bridges.BrownianSettingOn.pathSigma.eq_1:/1/1/1/1/
+  extra result_properties [{'basis': 'definition', 'declared_in': 'MeasurableSpace', 'depends': [0], 'field': "MeasurableSet'", 'inherited': False, 'kind': 'data', 'module': 'Mathlib.MeasureTheory.MeasurableSpace.Defs', 'projection': "MeasurableSpace.MeasurableSet'", 'range': {'end_line': 52, 'line': 52}, 'structure': 'Measu
+  extra result_properties_omitted 0
+  extra generated_for None
+================= MVFBSDE.Bridges.BrownianSettingOn.rawFiltration | def
+doc: The filtration `t ↦ 𝓕₀ ⊔ σ(W_s : 0 ≤ s ≤ t ∧ T)` before augmentation. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {T : ℝ} → {d : ℕ} → MVFBSDE.Bridges.BrownianSettingOn P T d → MeasureTheory.Filtration ℝ m0
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {T : ℝ} {d : ℕ}
+    (S : MVFBSDE.Bridges.BrownianSettingOn P T d) =>
+  { seq := fun (t : ℝ) => S.initial ⊔ S.pathSigma t, mono' := ⋯, le' := ⋯ }
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/0/0/1/1/1', 'id': '/1/1/1/1/1/1/0/0/1/1/1=', 'key': 'bf10e7dd3d7e3e699a7c1dee', 'name': 'MVFBSDE.Bridges.BrownianSettingOn.pathSigma'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1', 'math': {'args': [{'binder': '/1/1/1/1/1/1/0/0/1', 'binder_info': 'explicit', '
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'MeasureTheory.Filtration', 't': 'MeasureTheory.Filtration'}, {'t': ' '}, {'ref': 'Real', 't': 'ℝ'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1', 't': 'm0', 'var': 1}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1', 'to': 5}], 'text': 'MeasureTheory.Fi
+  extra equation_names ['MVFBSDE.Bridges.BrownianSettingOn.rawFiltration.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 60, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 56, 'sha256': 'e29ce3de439e4c7de1c749bed9c06f797907ed9d1ac4564c6a9c6da21f0dc253', 'text': "/-- The filtration `t ↦ 𝓕₀ ⊔ σ(W_s : 0 ≤ s ≤ t ∧ T)` before augmentation. -/\ndef rawFiltration : Filtration ℝ m0 where\n  seq t := S.
+  extra equations [{'equation': {'id': 'MVFBSDE.Bridges.BrownianSettingOn.rawFiltration.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Bridges.BrownianSettingOn.rawFiltration.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'S', 'var': 5}], 'class': False, 'id': 'MVFBSDE.Bridges.BrownianSettingOn.rawFil
+  extra result_properties [{'basis': 'definition', 'declared_in': 'MeasureTheory.Filtration', 'depends': [0], 'field': 'seq', 'inherited': False, 'kind': 'data', 'module': 'Mathlib.Probability.Process.Filtration', 'projection': 'MeasureTheory.Filtration.seq', 'range': {'end_line': 52, 'line': 52}, 'structure': 'MeasureTheory
+  extra result_properties_omitted 0
+  extra generated_for None
+================= MVFBSDE.CoeffIntegrability | inductive
+doc: The part of (H.1)(3) on the coefficients: for every `t ∈ [0, T]`, `b(·, t, 0, δ₀)`,
+`σ(·, t, 0, δ₀)`, `f(·, t, 0, δ₀)` lie in `L²(𝓕_t)`, and `g(·, 0, δ₀) ∈ L²(𝓕_T; ℝ^m)`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Prop
+  field b : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.b ω t 0 (MeasureTheory.Measure.dirac 0)
+  field σ : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.σ ω t 0 (MeasureTheory.Measure.dirac 0)
+  field f : ∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.f ω t 0 (MeasureTheory.Measure.dirac 0)
+  field g : MVFBSDE.MemL2At P (↑𝓕 T) fun (ω : Ω) => gen.g ω 0 (MeasureTheory.Measure.dirac 0)
+  extra lean_source {'end_line': 140, 'file': 'MVFBSDE/Generator.lean', 'line': 133, 'sha256': 'a5c0186ace82e1fd60a144c147d64130afc38c3a01d7ab78c9c51f2e7a5e1cab', 'text': '/-- The part of (H.1)(3) on the coefficients: for every `t ∈ [0, T]`, `b(·, t, 0, δ₀)`,\n`σ(·, t, 0, δ₀)`, `f(·, t, 0, δ₀)` lie in `L²(𝓕_t)`, and `g
+  extra generated_for None
+================= MVFBSDE.CoeffIntegrability.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.b ω t 0 (MeasureTheory.Measure.dirac 0)) →
+    (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.σ ω t 0 (MeasureTheory.Measure.dirac 0)) →
+      (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.f ω t 0 (MeasureTheory.Measure.dirac 0)) →
+        (MVFBSDE.MemL2At P (↑𝓕 T) fun (ω : Ω) => gen.g ω 0 (MeasureTheory.Measure.dirac 0)) →
+          MVFBSDE.CoeffIntegrability P 𝓕 T gen
+  extra lean_source {'end_line': 135, 'file': 'MVFBSDE/Generator.lean', 'line': 135, 'sha256': '7d2cd0b1cf1b7e7124b53646ca887b2372291dbb3a2f90e461a62f95da24a5f6', 'text': 'structure CoeffIntegrability (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ)'}
+  extra generated_for None
+================= MVFBSDE.Generator | inductive
+doc: The generator `(b, σ, f, g)` of the discrete MV-FBSDE (2.1): random coefficients, the first
+three functions of `(ω, t, θ, μ)` with `θ = (x, y, z)` and `μ` a law on the triples, the last a
+function of `(ω, x, ν)` with `ν` a law on `ℝ^n`. 
+sig: Type u_1 → ℕ → ℕ → ℕ → Type u_1
+  field b : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n
+  field σ : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d
+  field f : Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m
+  field g : Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m
+  extra lean_source {'end_line': 47, 'file': 'MVFBSDE/Generator.lean', 'line': 36, 'sha256': 'b588fbf951d37348423fc3fc1a0aa910c0cc45634ddf0505c946fdc9edf52fe7', 'text': '/-- The generator `(b, σ, f, g)` of the discrete MV-FBSDE (2.1): random coefficients, the first\nthree functions of `(ω, t, θ, μ)` with `θ = (x, y, z)
+  extra generated_for None
+================= MVFBSDE.Generator.IsAdapted | inductive
+doc: The adaptedness of the generator, which (H.1) does not state: for every `t ∈ [0, T]` and
+`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ, μ)`, `f(ω, t, θ, μ)` are measurable for
+`𝓕_t ⊗ 𝓑`, and for `ν ∈ 𝒫₂` the map `(ω, x) ↦ g(ω, x, ν)` is measurable for `𝓕_T ⊗ 𝓑`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {n m d : ℕ} → MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Prop
+  field b : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+    @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ
+  field σ : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+    @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ
+  field f : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+    @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ
+  field g : ∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+  @Measurable _ _ ((↑𝓕 T).prod inferInstance) _ fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν
+  extra lean_source {'end_line': 77, 'file': 'MVFBSDE/Generator.lean', 'line': 65, 'sha256': '7c3f76b29c382623ba9d01655c9b3b522a58e77f79d957daea5d6efb00428f48', 'text': '/-- The adaptedness of the generator, which (H.1) does not state: for every `t ∈ [0, T]` and\n`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ,
+  extra generated_for None
+================= MVFBSDE.Generator.IsAdapted.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T,
+      ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+        @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ) →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+          @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ) →
+      (∀ t ∈ Set.Icc 0 T,
+          ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+            @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ) →
+        (∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+            @Measurable _ _ ((↑𝓕 T).prod inferInstance) _ fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν) →
+          MVFBSDE.Generator.IsAdapted 𝓕 T gen
+  extra lean_source {'end_line': 68, 'file': 'MVFBSDE/Generator.lean', 'line': 68, 'sha256': 'edb4857b1b4bc09659dd26afbb510cee68022fa80d8abfb48ec848cea51db078', 'text': 'structure IsAdapted (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (gen : Generator Ω n m d) :'}
+  extra generated_for None
+================= MVFBSDE.Generator.IsMeasurable | inductive
+doc: The measurability of the generator in (H.1)'s preamble: for every `t ∈ [0, T]` and every law
+`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ, μ)`, `f(ω, t, θ, μ)` are measurable,
+and for every `ν ∈ 𝒫₂` the map `(ω, x) ↦ g(ω, x, ν)` is measurable. 
+sig: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → {n m d : ℕ} → ℝ → MVFBSDE.Generator Ω n m d → Prop
+  field b : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ
+  field σ : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ
+  field f : ∀ t ∈ Set.Icc 0 T,
+  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ
+  field g : ∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n), Measurable fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν
+  extra lean_source {'end_line': 63, 'file': 'MVFBSDE/Generator.lean', 'line': 53, 'sha256': '89f04cee9cb9725e63f6db896c74f8b363b9f08b72aea6a49381b557706aaac8', 'text': "/-- The measurability of the generator in (H.1)'s preamble: for every `t ∈ [0, T]` and every law\n`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t
+  extra generated_for None
+================= MVFBSDE.Generator.IsMeasurable.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {T : ℝ} {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T,
+      ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ) →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ) →
+      (∀ t ∈ Set.Icc 0 T,
+          ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ) →
+        (∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n), Measurable fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν) →
+          MVFBSDE.Generator.IsMeasurable T gen
+  extra lean_source {'end_line': 56, 'file': 'MVFBSDE/Generator.lean', 'line': 56, 'sha256': '8d9c9ac8f23b4ca11bd48c03a8b12bf090cda7fb56461d316ae6cf4487a4b4ef', 'text': 'structure IsMeasurable (T : ℝ) (gen : Generator Ω n m d) : Prop where'}
+  extra generated_for None
+================= MVFBSDE.Generator.SigmaMeasurableW2 | def
+doc: The paper's printed measurability of the diffusion: the map
+`(ω, s, θ, μ) ↦ 1_{[0, T]}(s) σ(ω, s, θ, μ)` is measurable on `Ω × ℝ × Triple × 𝒫₂`, where
+`𝒫₂` carries the Borel σ-algebra of the 2-Wasserstein distance (`p2W2Borel`). 
+sig: {n m d : ℕ} → {Ω : Type u_2} → [MeasurableSpace Ω] → ℝ → MVFBSDE.Generator Ω n m d → Prop
+value: fun {n m d : ℕ} {Ω : Type u_2} [MeasurableSpace Ω] (T : ℝ) (gen : MVFBSDE.Generator Ω n m d) =>
+  @Measurable _ _ (inferInstance.prod (inferInstance.prod (MVFBSDE.p2W2Borel n m d))) _
+    fun
+      (q :
+        (Ω × ℝ) ×
+          MVFBSDE.Triple n m d ×
+            { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) }) =>
+    (Set.Icc 0 T).indicator (fun (s : ℝ) => gen.σ q.1.1 s q.2.1 ↑q.2.2) q.1.2
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/0/1/0/1', 'id': '/1/1/1/1/1/1/1/1/0/1/0/1=', 'key': '3034f5010d3161772a7b81c1', 'name': 'MVFBSDE.Triple'}, {'at': '/1/1/1/1/1/1/1/1/0/1/1/1/0/0/1', 'id': '/1/1/1/1/1/1/1/1/0/1/1/1/0/0/1=', 'key': 'c8eabc7d93bc505367ca3a27', 'name': 'MVFBSDE.Triple'}, {'at': '
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.Generator.SigmaMeasurableW2.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 90, 'file': 'MVFBSDEContinuous/Horizon/SolutionM2.lean', 'line': 82, 'sha256': '5cf08403766ea7f3913de7107b4292350b1e73436d59fb15192c3feb0a929cef', 'text': "/-- The paper's printed measurability of the diffusion: the map\n`(ω, s, θ, μ) ↦ 1_{[0, T]}(s) σ(ω, s, θ, μ)` is measurable on `Ω ×
+  extra equations [{'equation': {'id': 'MVFBSDE.Generator.SigmaMeasurableW2.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Generator.SigmaMeasurableW2.eq_1:/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'T', 'var': 5}, {'id': 'MVFBSDE.Generator.SigmaMeasurableW2.eq_1:/1/1/1/1/1/1/1/0/1/1', 'k': 'var'
+  extra generated_for None
+================= MVFBSDE.Generator.b | def
+doc: The drift `b`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n
+value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.1
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1', 'math': {'field': 'b', 'id': '/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 4}, 'structure': 'MVFBSDE.Generator'}, 'segments': [{'at': '/1/1/1/1/1/0', 't': 'self', 'var': 4}, {'t': '.1'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1', 'to
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'Real', 't': 'ℝ'}, {'t': ' → '}, {'ref': 'MVFBSDE.Triple', 't': 'MVFBSDE.Triple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/0/0/0/1', 't': 'n', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/
+  extra equation_names ['MVFBSDE.Generator.b.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 41, 'file': 'MVFBSDE/Generator.lean', 'line': 41, 'sha256': '032070fd9172a42f1911630d1c66ba00a55dbef7f4d40a2790b189c586c87403', 'text': '  b : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec n'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Generator.b.eq_1:/1/1/1/1/1', 'math': {'args': [{'field': 'b', 'id': 'MVFBSDE.Generator.b.eq_1:/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Generator.b.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 4}, 'projection': 'MVFBSDE.Generator.b', 'structure
+  extra generated_for None
+================= MVFBSDE.Generator.f | def
+doc: The driver `f`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m
+value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.3
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1', 'math': {'field': 'f', 'id': '/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 4}, 'structure': 'MVFBSDE.Generator'}, 'segments': [{'at': '/1/1/1/1/1/0', 't': 'self', 'var': 4}, {'t': '.3'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1', 'to
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'Real', 't': 'ℝ'}, {'t': ' → '}, {'ref': 'MVFBSDE.Triple', 't': 'MVFBSDE.Triple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/0/0/0/1', 't': 'n', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/
+  extra equation_names ['MVFBSDE.Generator.f.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 45, 'file': 'MVFBSDE/Generator.lean', 'line': 45, 'sha256': 'c8fe2396fecbc0f8308c0ee22c3a30a4c91fab4067e34983b46ad7c81a19585d', 'text': '  f : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec m'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Generator.f.eq_1:/1/1/1/1/1', 'math': {'args': [{'field': 'f', 'id': 'MVFBSDE.Generator.f.eq_1:/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Generator.f.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 4}, 'projection': 'MVFBSDE.Generator.f', 'structure
+  extra generated_for None
+================= MVFBSDE.Generator.g | def
+doc: The terminal function `g`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} → MVFBSDE.Generator Ω n m d → Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m
+value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.4
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1', 'math': {'field': 'g', 'id': '/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 4}, 'structure': 'MVFBSDE.Generator'}, 'segments': [{'at': '/1/1/1/1/1/0', 't': 'self', 'var': 4}, {'t': '.4'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1', 'to
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/1', 't': 'n', 'var': 1}, {'t': ' → '}, {'ref': 'MeasureTheory.Measure', 't': 'MeasureTheory.Measure'}, {'t': ' '},
+  extra equation_names ['MVFBSDE.Generator.g.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 47, 'file': 'MVFBSDE/Generator.lean', 'line': 47, 'sha256': '5a352aad7d2cc70b755a32bb3e765ce136df074d28a40666841525c91dfa0d98', 'text': '  g : Ω → Vec n → Measure (Vec n) → Vec m'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Generator.g.eq_1:/1/1/1/1/1', 'math': {'args': [{'field': 'g', 'id': 'MVFBSDE.Generator.g.eq_1:/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Generator.g.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 4}, 'projection': 'MVFBSDE.Generator.g', 'structure
+  extra generated_for None
+================= MVFBSDE.Generator.mk | ctor
+doc: None
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n) →
+      (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d) →
+        (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m) →
+          (Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m) → MVFBSDE.Generator Ω n m d
+  extra lean_source {'end_line': 39, 'file': 'MVFBSDE/Generator.lean', 'line': 39, 'sha256': '03bf315a36207b943ed2777916ce00bf3f431fbaa4cbfc50626e748bb653809a', 'text': 'structure Generator (Ω : Type*) (n m d : ℕ) where'}
+  extra generated_for None
+================= MVFBSDE.Generator.σ | def
+doc: The diffusion coefficient `σ`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d
+value: fun (Ω : Type u_1) (n m d : ℕ) (self : MVFBSDE.Generator Ω n m d) => self.2
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1', 'math': {'field': 'σ', 'id': '/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 4}, 'structure': 'MVFBSDE.Generator'}, 'segments': [{'at': '/1/1/1/1/1/0', 't': 'self', 'var': 4}, {'t': '.2'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1', 'to
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'Real', 't': 'ℝ'}, {'t': ' → '}, {'ref': 'MVFBSDE.Triple', 't': 'MVFBSDE.Triple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/0/0/0/1', 't': 'n', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/
+  extra equation_names ['MVFBSDE.Generator.σ.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 43, 'file': 'MVFBSDE/Generator.lean', 'line': 43, 'sha256': 'ff87fc50d9459be1f1495101b05b30987df3d2e0dde8dd0edb95e4d9e40871bc', 'text': '  σ : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Mat n d'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Generator.σ.eq_1:/1/1/1/1/1', 'math': {'args': [{'field': 'σ', 'id': 'MVFBSDE.Generator.σ.eq_1:/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Generator.σ.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 4}, 'projection': 'MVFBSDE.Generator.σ', 'structure
+  extra generated_for None
+================= MVFBSDE.GridAdaptedL2 | def
+doc: A process on the grid lies in `L²(𝓕_{t_i})` at every grid index `i`: it is adapted to the grid
+σ-algebras and square integrable. The index type `Fin k` is `Fin (N + 1)` or `Fin N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → ℕ → {k : ℕ} → (Fin k → Ω → E) → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) {k : ℕ} (U : Fin k → Ω → E) =>
+  ∀ (i : Fin k), MVFBSDE.MemL2At P (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1=', 'key': 'd9d567befc8073bf2fa86c52', 'name': 'MVFBSDE.MemL2At'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/0/1/1=', 'key': '734da91b7cf2d3194d008503', 'name': 'MVFBSDE.gridTime'}], 'expansions_
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.GridAdaptedL2.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 68, 'file': 'MVFBSDE/Setting.lean', 'line': 64, 'sha256': '05dbfefa040409d7109fae93b36c2d22cd038d43c62e1c7d1de1bb78411d48b6', 'text': '/-- A process on the grid lies in `L²(𝓕_{t_i})` at every grid index `i`: it is adapted to the grid\nσ-algebras and square integrable. The index type `Fi
+  extra equations [{'equation': {'id': 'MVFBSDE.GridAdaptedL2.eq_1:/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.GridAdaptedL2.eq_1:/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 4}, {'id': 'MVFBSDE.GridAdaptedL2.eq_1:/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k': 'var', 'name'
+  extra generated_for None
+================= MVFBSDE.InM2 | inductive
+doc: The space `ℳ²(0, T)` of the paper (lines 806–808) for a process on `[0, T]`: `U_t` is
+`𝓕_t`-measurable for every `t ∈ [0, T]`, `(ω, s) ↦ U_s(ω)` is measurable on `Ω × [0, T]`, and
+`𝔼 ∫_0^T |U_s|² ds < ∞`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        [MeasurableSpace E] → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → E) → Prop
+  field adapted : ∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (U t)
+  field measurable : Measurable fun (p : Ω × ℝ) => MVFBSDE.extendByZero T U p.2 p.1
+  field sq_integrable : ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 T, ‖U s ω‖ₑ ^ 2 ∂P < ⊤
+  extra lean_source {'end_line': 45, 'file': 'MVFBSDEContinuous/Equation.lean', 'line': 39, 'sha256': 'c410115878f5dc79196cc08c0bba06ba973fd7711cc2f37d49685830d26ffdb2', 'text': '/-- The space `ℳ²(0, T)` of the paper (lines 806–808) for a process on `[0, T]`: `U_t` is\n`𝓕_t`-measurable for every `t ∈ [0, T]`, `(ω, s) ↦
+  extra generated_for None
+================= MVFBSDE.InM2.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : MeasurableSpace E]
+  {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {U : ℝ → Ω → E},
+  (∀ t ∈ Set.Icc 0 T, @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 t) (U t)) →
+    (Measurable fun (p : Ω × ℝ) => MVFBSDE.extendByZero T U p.2 p.1) →
+      ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 T, ‖U s ω‖ₑ ^ 2 ∂P < ⊤ → MVFBSDE.InM2 P 𝓕 T U
+  extra lean_source {'end_line': 42, 'file': 'MVFBSDEContinuous/Equation.lean', 'line': 42, 'sha256': '79e549387bf621347c9afdb4c67b084b07283ccbd23fdee4158dc09c47fbea8c', 'text': 'structure InM2 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (U : ℝ → Ω → E) : Prop where'}
+  extra generated_for None
+================= MVFBSDE.InSN | inductive
+doc: Membership in `𝒮_N` (Definition 2.1): the four components are adapted to the grid
+σ-algebras and square integrable, `M_0 = 0` almost surely, and `M` is a martingale strongly
+orthogonal to `W`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+  field X : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.X
+  field Y : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Y
+  field Z : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Z
+  field M : MVFBSDE.GridAdaptedL2 P 𝓕 T N u.M
+  field M_zero : u.M 0 =ᵐ[P] 0
+  field martingale : MVFBSDE.IsGridMartingale P 𝓕 T N u.M
+  field orthogonal : MVFBSDE.StronglyOrthogonal P 𝓕 T N u.M W
+  extra lean_source {'end_line': 83, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 72, 'sha256': 'e1fe6634f8ac0e912791f40c985c576742c465462e758e5a3322c94e02eacb8b', 'text': '/-- Membership in `𝒮_N` (Definition 2.1): the four components are adapted to the grid\nσ-algebras and square integrable, `M_0 = 0` almost surely, 
+  extra generated_for None
+================= MVFBSDE.InSN.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d} {u : MVFBSDE.Tuple Ω n m d N},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N u.X →
+    MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Y →
+      MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Z →
+        MVFBSDE.GridAdaptedL2 P 𝓕 T N u.M →
+          u.M 0 =ᵐ[P] 0 →
+            MVFBSDE.IsGridMartingale P 𝓕 T N u.M → MVFBSDE.StronglyOrthogonal P 𝓕 T N u.M W → MVFBSDE.InSN P 𝓕 T N W u
+  extra lean_source {'end_line': 75, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 75, 'sha256': 'f6c3d4b5041cd8d9959fe65eaa93400fc2db089cc4d8f74c34279cf1355e0b8c', 'text': 'structure InSN (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ)'}
+  extra generated_for None
+================= MVFBSDE.InSN0 | def
+doc: Membership in `𝒮_N^0` (Definition 2.1): membership in `𝒮_N` with `M = 0`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (u : MVFBSDE.Tuple Ω n m d N) =>
+  MVFBSDE.InSN P 𝓕 T N W u ∧ ∀ (i : Fin (N + 1)), u.M i =ᵐ[P] 0
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': '/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': '/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k': 'var', 'name': '𝓕', 'var': 6}, {'id': '/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/1', 'k': 'var', 'name': 'T', '
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.InSN0.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 88, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 85, 'sha256': 'f21fc35f38f71869dc743babb5d94bff3b103ed4f39c992d956fa02aca61f4c4', 'text': '/-- Membership in `𝒮_N^0` (Definition 2.1): membership in `𝒮_N` with `M = 0`. -/\ndef InSN0 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ)\
+  extra equations [{'equation': {'id': 'MVFBSDE.InSN0.eq_1:/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.InSN0.eq_1:/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.InSN0.eq_1:/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k': 'var', 'name': '𝓕', 'var': 6}, 
+  extra generated_for None
+================= MVFBSDE.IntegrabilityH1 | inductive
+doc: (H.1)(3), integrability: `ξ₀ ∈ L²(𝓕_0; ℝ^n)`, and the coefficients at `(0, δ₀)` are as in
+`CoeffIntegrability`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (Ω → MVFBSDE.Vec n) → MVFBSDE.Generator Ω n m d → Prop
+  field init : MVFBSDE.MemL2At P (↑𝓕 0) ξ₀
+  field coeff : MVFBSDE.CoeffIntegrability P 𝓕 T gen
+  extra lean_source {'end_line': 147, 'file': 'MVFBSDE/Generator.lean', 'line': 142, 'sha256': '2ff42316abfb6d014b8a011c79b07f35fd8d644699e03858d8c09e5b01ca10b7', 'text': '/-- (H.1)(3), integrability: `ξ₀ ∈ L²(𝓕_0; ℝ^n)`, and the coefficients at `(0, δ₀)` are as in\n`CoeffIntegrability`. -/\nstructure IntegrabilityH1 (
+  extra generated_for None
+================= MVFBSDE.IntegrabilityH1.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d},
+  MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ → MVFBSDE.CoeffIntegrability P 𝓕 T gen → MVFBSDE.IntegrabilityH1 P 𝓕 T ξ₀ gen
+  extra lean_source {'end_line': 144, 'file': 'MVFBSDE/Generator.lean', 'line': 144, 'sha256': '0947d3df8a1618cbe412bfc5a3a0b85063656b83a0a33f0f7f7483091f076280', 'text': 'structure IntegrabilityH1 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (ξ₀ : Ω → Vec n)'}
+  extra generated_for None
+================= MVFBSDE.IsGridMartingale | inductive
+doc: A martingale for the grid σ-algebras `(𝓕_{t_i})_{i ≤ N}`: adapted, integrable, and
+`𝔼_i[U_{i+1}] = U_i` almost surely for every `i < N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [inst : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] →
+          [CompleteSpace E] →
+            MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → E) → Prop
+  field adapted : ∀ (i : Fin (N + 1)), @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)
+  field integrable : ∀ (i : Fin (N + 1)), MeasureTheory.Integrable (U i) P
+  field condExp_succ : ∀ (i : Fin N), P[U i.succ | ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P] U i.castSucc
+  extra lean_source {'end_line': 76, 'file': 'MVFBSDE/Setting.lean', 'line': 70, 'sha256': 'c381110c4542ca18bd703ae6d9a0067cb50fa9f834b9170be23c49804a6d21d0', 'text': '/-- A martingale for the grid σ-algebras `(𝓕_{t_i})_{i ≤ N}`: adapted, integrable, and\n`𝔼_i[U_{i+1}] = U_i` almost surely for every `i < N`. -/\nstruct
+  extra generated_for None
+================= MVFBSDE.IsGridMartingale.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {N : ℕ}
+  {U : Fin (N + 1) → Ω → E},
+  (∀ (i : Fin (N + 1)), @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)) →
+    (∀ (i : Fin (N + 1)), MeasureTheory.Integrable (U i) P) →
+      (∀ (i : Fin N), P[U i.succ | ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P] U i.castSucc) →
+        MVFBSDE.IsGridMartingale P 𝓕 T N U
+  extra lean_source {'end_line': 72, 'file': 'MVFBSDE/Setting.lean', 'line': 72, 'sha256': '9392b7e66e388011fae968636fd98ddc8243999ea8311bacf41ff86291b27fba', 'text': 'structure IsGridMartingale [NormedSpace ℝ E] [CompleteSpace E] (P : Measure Ω)'}
+  extra generated_for None
+================= MVFBSDE.IsItoIntegralAt | def
+doc: `J` is the Itô integral `∫_0^t h_s dw_s` for the filtration `𝓕`: a random variable such
+that for every sequence of step integrands on `[0, T]`, adapted to `𝓕`, that converges to `h` in
+`L²(Ω × [0, t])`, the elementary integrals at `t` converge to `J` in `L²(Ω)`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (ℝ → Ω → ℝ) → (Ω → ℝ → ℝ) → ℝ → (Ω → ℝ) → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ)
+    (w : ℝ → Ω → ℝ) (h : Ω → ℝ → ℝ) (t : ℝ) (J : Ω → ℝ) =>
+  MeasureTheory.AEStronglyMeasurable J P ∧
+    ∀ (G : ℕ → LevyStochCalc.Brownian.Ito.SimplePredictable Ω T),
+      (∀ (n : ℕ) (i : Fin (G n).N),
+          @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 ((G n).partition i.castSucc)) ((G n).ξ i)) →
+        Filter.Tendsto (fun (n : ℕ) => ∫⁻ (ω : Ω), ∫⁻ (s : ℝ) in Set.Icc 0 t, ↑‖(G n).eval s ω - h ω s‖₊ ^ 2 ∂P)
+            Filter.atTop (nhds 0) →
+          Filter.Tendsto (fun (n : ℕ) => ∫⁻ (ω : Ω), ↑‖MVFBSDE.elemIntegral w (G n) t ω - J ω‖₊ ^ 2 ∂P) Filter.atTop
+            (nhds 0)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/0/1/1/1/1/0/1/1/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/0/1/1/1/1/0/1/1/1/0/1=', 'key': 'bda0263a3c6ad5c5f3c64a39', 'name': 'MVFBSDE.elemIntegral'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': '/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.IsItoIntegralAt.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 108, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 99, 'sha256': '4a7bec0c20d1ae845e531d2c444f84b3e83f932151ec92993a99390b5c850b65', 'text': '/-- `J` is the Itô integral `∫_0^t h_s dw_s` for the filtration `𝓕`: a random variable such\nthat for every sequence of step integran
+  extra equations [{'equation': {'id': 'MVFBSDE.IsItoIntegralAt.eq_1:/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.IsItoIntegralAt.eq_1:/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 2}, {'id': 'MVFBSDE.IsItoIntegralAt.eq_1:/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'n
+  extra generated_for None
+================= MVFBSDE.IsLipschitzW2 | def
+doc: Lipschitz continuity in the state and the law with constant `L`:
+`|φ(θ₁, μ₁) - φ(θ₂, μ₂)| ≤ L (|θ₁ - θ₂| + 𝒲₂(μ₁, μ₂))` for all states and all `μ₁, μ₂ ∈ 𝒫₂`. 
+sig: {E : Type u_2} →
+  {F : Type u_3} →
+    [NormedAddCommGroup E] →
+      [inst : MeasurableSpace E] → [NormedAddCommGroup F] → ℝ → (E → MeasureTheory.Measure E → F) → Prop
+value: fun {E : Type u_2} {F : Type u_3} [NormedAddCommGroup E] [MeasurableSpace E] [NormedAddCommGroup F] (L : ℝ)
+    (φ : E → MeasureTheory.Measure E → F) =>
+  ∀ (θ₁ θ₂ : E),
+    ∀ μ₁ ∈ MVFBSDE.P2 E,
+      ∀ μ₂ ∈ MVFBSDE.P2 E, ‖φ θ₁ μ₁ - φ θ₂ μ₂‖ ≤ L * (‖θ₁ - θ₂‖ + (MVFBSDE.wasserstein2 μ₁ μ₂).toReal)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'E', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_2'}, 'segments': [{'t': 'Type u_2'}], 'terms': [], 'text': 'Type u_2'}}, {'binder': 'implicit', 'id': '/1', 'name': 'F', 'proposition': False, 'type': {'id': '
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/0/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/0/0/1=', 'key': 'd61d8a9ef0d7d0deb4649ff8', 'name': 'MVFBSDE.P2'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/0/1=', 'key': 'd2c2b3e0f5c2cfa51af24f83', 'name': 'MVFBSDE.P2'}, {'at': '/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.IsLipschitzW2.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 86, 'file': 'MVFBSDE/Generator.lean', 'line': 81, 'sha256': '1e77923de461b4c5633c65558dca7dd8bdab47b63682a747ff61ae9b7c99d2b7', 'text': '/-- Lipschitz continuity in the state and the law with constant `L`:\n`|φ(θ₁, μ₁) - φ(θ₂, μ₂)| ≤ L (|θ₁ - θ₂| + 𝒲₂(μ₁, μ₂))` for all states and all `μ
+  extra equations [{'equation': {'id': 'MVFBSDE.IsLipschitzW2.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.IsLipschitzW2.eq_1:/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'L', 'var': 5}, {'id': 'MVFBSDE.IsLipschitzW2.eq_1:/1/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'φ', 'var': 6}], 'class': False,
+  extra generated_for None
+================= MVFBSDE.IsMatItoIntegralAt | def
+doc: `J` is the Itô integral `∫_0^t H_s dW_s ∈ ℝ^k` of an integrand with values in `ℝ^{k×d}`
+against the coordinates `W^1, …, W^d`, for the filtration `𝓕`: almost surely its row `a` is
+`∑_j J^{aj}`, where `J^{aj}` is the Itô integral of the entry `H^{aj}` (extended by zero outside
+`[0, T]`) against `W^j`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    MeasureTheory.Measure Ω →
+      MeasureTheory.Filtration ℝ m0 →
+        ℝ → {k d : ℕ} → (Fin d → ℝ → Ω → ℝ) → (ℝ → Ω → MVFBSDE.Mat k d) → ℝ → (Ω → MVFBSDE.Vec k) → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ)
+    {k d : ℕ} (W : Fin d → ℝ → Ω → ℝ) (H : ℝ → Ω → MVFBSDE.Mat k d) (t : ℝ) (J : Ω → MVFBSDE.Vec k) =>
+  ∃ (Jaj : Fin k → Fin d → Ω → ℝ),
+    (∀ (a : Fin k) (j : Fin d),
+        MVFBSDE.IsItoIntegralAt P 𝓕 T (W j) (fun (ω : Ω) (s : ℝ) => (MVFBSDE.extendByZero T H s ω).ofLp (a, j)) t
+          (Jaj a j)) ∧
+      J =ᵐ[P] fun (ω : Ω) => WithLp.toLp 2 fun (a : Fin k) => ∑ j : Fin d, Jaj a j ω
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1=', 'key': 'b98efe1952c28c76857dd5f6', 'name': 'MVFBSDE.IsItoIntegralAt'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/0/0/1/1/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/0/0/1/1/1/0/1=', 'key'
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.IsMatItoIntegralAt.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 118, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 110, 'sha256': '14f996d21f2ad4f3fcfc8299b27309a8772ac077583a100d3907eb6660708390', 'text': '/-- `J` is the Itô integral `∫_0^t H_s dW_s ∈ ℝ^k` of an integrand with values in `ℝ^{k×d}`\nagainst the coordinates `W^1, …, W^d`, 
+  extra equations [{'equation': {'id': 'MVFBSDE.IsMatItoIntegralAt.eq_1:/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.IsMatItoIntegralAt.eq_1:/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 2}, {'id': 'MVFBSDE.IsMatItoIntegralAt.eq_1:/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0
+  extra generated_for None
+================= MVFBSDE.LipschitzH1 | inductive
+doc: (H.1)(2), Lipschitz continuity with constant `L ≥ 0`: outside one `P`-null set of `ω`, for all
+`t ∈ [0, T]`, the coefficients `b, σ, f` at `(ω, t)` and `g` at `ω` satisfy `IsLipschitzW2 L`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → ℝ → Prop
+  field nonneg : 0 ≤ L
+  field ae : ∀ᵐ (ω : Ω) ∂P,
+  (∀ t ∈ Set.Icc 0 T,
+      MVFBSDE.IsLipschitzW2 L (gen.b ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.σ ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.f ω t)) ∧
+    MVFBSDE.IsLipschitzW2 L (gen.g ω)
+  extra lean_source {'end_line': 131, 'file': 'MVFBSDE/Generator.lean', 'line': 126, 'sha256': '466809f4eb854b42ae04a8f66304baa63314104b6b5ff59a86400f8e43a7936b', 'text': '/-- (H.1)(2), Lipschitz continuity with constant `L ≥ 0`: outside one `P`-null set of `ω`, for all\n`t ∈ [0, T]`, the coefficients `b, σ, f` at `(ω,
+  extra generated_for None
+================= MVFBSDE.LipschitzH1.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {L : ℝ},
+  0 ≤ L →
+    (∀ᵐ (ω : Ω) ∂P,
+        (∀ t ∈ Set.Icc 0 T,
+            MVFBSDE.IsLipschitzW2 L (gen.b ω t) ∧
+              MVFBSDE.IsLipschitzW2 L (gen.σ ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.f ω t)) ∧
+          MVFBSDE.IsLipschitzW2 L (gen.g ω)) →
+      MVFBSDE.LipschitzH1 P T gen L
+  extra lean_source {'end_line': 128, 'file': 'MVFBSDE/Generator.lean', 'line': 128, 'sha256': '1f28d4c8e4d4e243a728cff3ba2867deae55f89c7782d55d1e6237e1342739f5', 'text': 'structure LipschitzH1 (P : Measure Ω) (T : ℝ) (gen : Generator Ω n m d) (L : ℝ) : Prop where'}
+  extra generated_for None
+================= MVFBSDE.Mat | def
+doc: The space `ℝ^{k×l}` of real `k × l` matrices with the trace inner product
+`⟨z₁, z₂⟩ = tr(z₁^* z₂)` and the Frobenius norm, as a Euclidean space over the index pairs. 
+sig: ℕ → ℕ → Type
+value: fun (k l : ℕ) => EuclideanSpace ℝ (Fin k × Fin l)
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1', 'math': {'field': {'id': '/1/1/0/1', 'k': 'type', 'name': 'real'}, 'id': '/1/1', 'index': {'id': '/1/1/1', 'k': 'prod_type', 'left': {'id': '/1/1/1/0/1', 'k': 'fin', 'n': {'id': '/1/1/1/0/1/1', 'k': 'var', 'name': 'k', 'var': 0}}, 'right': {'id': '/1/1/1/1', 'k': 'fin', 'n': {'id': '/
+  extra result {'id': 'type:/1/1', 'segments': [{'t': 'Type'}], 'terms': [], 'text': 'Type'}
+  extra equation_names ['MVFBSDE.Mat.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 42, 'file': 'MVFBSDE/Basic.lean', 'line': 40, 'sha256': '7dd7d6f48729d6121194c2d7bd14a8857c6f576e492c9d8442e59cce6dbf0e90', 'text': '/-- The space `ℝ^{k×l}` of real `k × l` matrices with the trace inner product\n`⟨z₁, z₂⟩ = tr(z₁^* z₂)` and the Frobenius norm, as a Euclidean space over 
+  extra equations [{'equation': {'id': 'MVFBSDE.Mat.eq_1:/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Mat.eq_1:/1/1/0/1/0/1', 'k': 'var', 'name': 'k', 'var': 0}, {'id': 'MVFBSDE.Mat.eq_1:/1/1/0/1/1', 'k': 'var', 'name': 'l', 'var': 1}], 'class': False, 'id': 'MVFBSDE.Mat.eq_1:/1/1/0/1', 'k': 'apply', 'name': 'M
+  extra generated_for None
+================= MVFBSDE.Mat.leftMul | def
+doc: The product `A z ∈ ℝ^{p×l}` of a real `p × k` matrix `A` with `z ∈ ℝ^{k×l}`. 
+sig: {k l p : ℕ} → Matrix (Fin p) (Fin k) ℝ → MVFBSDE.Mat k l → MVFBSDE.Mat p l
+value: fun {k l p : ℕ} (A : Matrix (Fin p) (Fin k) ℝ) (z : MVFBSDE.Mat k l) => MVFBSDE.Mat.ofMatrix (A * z.toMatrix)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'expansions': [{'at': '/1/1/1/1/1', 'id': '/1/1/1/1/1=', 'key': 'f8b669e75bb0ae0e822e4f6d', 'name': 'MVFBSDE.Mat.ofMatrix'}, {'at': '/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1=', 'key': '3c6a303e9478b59f7134092d', 'name': 'MVFBSDE.Mat.toMatrix'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1', 'math': {'
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Mat', 't': 'MVFBSDE.Mat'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/0/1', 't': 'p', 'var': 2}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1', 't': 'l', 'var': 1}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1', 'to': 5}], 'text': 'MVFBSDE.Mat p l'}
+  extra equation_names ['MVFBSDE.Mat.leftMul.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 76, 'file': 'MVFBSDE/Basic.lean', 'line': 75, 'sha256': 'e437b3f93175cd7833fe6d18dd384f380d93564e5e176c0aecc2c47987ac06ed', 'text': '/-- The product `A z ∈ ℝ^{p×l}` of a real `p × k` matrix `A` with `z ∈ ℝ^{k×l}`. -/\ndef leftMul (A : Matrix (Fin p) (Fin k) ℝ) (z : Mat k l) : Mat p l :=
+  extra equations [{'equation': {'id': 'MVFBSDE.Mat.leftMul.eq_1:/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Mat.leftMul.eq_1:/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'A', 'var': 3}, {'id': 'MVFBSDE.Mat.leftMul.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'z', 'var': 4}], 'class': False, 'id': 'MVFBSDE.Ma
+  extra generated_for None
+================= MVFBSDE.Mat.mulVec | def
+doc: The product `z w ∈ ℝ^k` of a matrix `z ∈ ℝ^{k×l}` with a vector `w ∈ ℝ^l`. 
+sig: {k l : ℕ} → MVFBSDE.Mat k l → MVFBSDE.Vec l → MVFBSDE.Vec k
+value: fun {k l : ℕ} (z : MVFBSDE.Mat k l) (w : MVFBSDE.Vec l) => WithLp.toLp 2 (z.toMatrix.mulVec w.ofLp)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'expansions': [{'at': '/1/1/1/1/1/0/1', 'id': '/1/1/1/1/1/0/1=', 'key': 'dc2e020ac157f9f57227e58f', 'name': 'MVFBSDE.Mat.toMatrix'}], 'expansions_omitted': 0, 'id': '/1/1/1/1', 'math': {'id': '/1/1/1/1', 'k': 'lean', 'text': 'WithLp.toLp 2 (z.toMatrix.mulVec w.ofLp)'}, 'segments': [{'ref': 'WithLp.
+  extra result {'id': 'type:/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1', 't': 'k', 'var': 0}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1', 'to': 3}], 'text': 'MVFBSDE.Vec k'}
+  extra equation_names ['MVFBSDE.Mat.mulVec.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 70, 'file': 'MVFBSDE/Basic.lean', 'line': 69, 'sha256': '4520f09ccabc0a1b5ad5f95a0d1a25e3b3b47df6dca981320a4d46e192ef1d72', 'text': '/-- The product `z w ∈ ℝ^k` of a matrix `z ∈ ℝ^{k×l}` with a vector `w ∈ ℝ^l`. -/\ndef mulVec (z : Mat k l) (w : Vec l) : Vec k := WithLp.toLp 2 ((toMatri
+  extra equations [{'equation': {'id': 'MVFBSDE.Mat.mulVec.eq_1:/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Mat.mulVec.eq_1:/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'z', 'var': 2}, {'id': 'MVFBSDE.Mat.mulVec.eq_1:/1/1/1/1/0/1/1', 'k': 'var', 'name': 'w', 'var': 3}], 'class': False, 'id': 'MVFBSDE.Mat.mulVec.
+  extra generated_for None
+================= MVFBSDE.Mat.ofMatrix | def
+doc: The element of `Mat k l` with the entries of a real `k × l` matrix. 
+sig: {k l : ℕ} → Matrix (Fin k) (Fin l) ℝ → MVFBSDE.Mat k l
+value: fun {k l : ℕ} (A : Matrix (Fin k) (Fin l) ℝ) => WithLp.toLp 2 fun (q : Fin k × Fin l) => A q.1 q.2
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1', 'math': {'id': '/1/1/1', 'k': 'lean', 'text': 'WithLp.toLp 2 fun q => A q.1 q.2'}, 'segments': [{'ref': 'WithLp.toLp', 't': 'WithLp.toLp'}, {'t': ' '}, {'t': '2'}, {'t': ' '}, {'t': 'fun ('}, {'at': '/1/1/1/1.name', 'binder': '/1/1/1/1', 't': 'q'}, {'t': ' : '}, {'ref': 'Fin', 't': 
+  extra result {'id': 'type:/1/1/1', 'segments': [{'ref': 'MVFBSDE.Mat', 't': 'MVFBSDE.Mat'}, {'t': ' '}, {'at': 'type:/1/1/1/0/1', 't': 'k', 'var': 0}, {'t': ' '}, {'at': 'type:/1/1/1/1', 't': 'l', 'var': 1}], 'terms': [{'from': 0, 'id': 'type:/1/1/1', 'to': 5}], 'text': 'MVFBSDE.Mat k l'}
+  extra equation_names ['MVFBSDE.Mat.ofMatrix.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 54, 'file': 'MVFBSDE/Basic.lean', 'line': 53, 'sha256': '9666252bfe834c84c1628472c9db61f38d030dd7db21e85b0fc76bc569224a3a', 'text': '/-- The element of `Mat k l` with the entries of a real `k × l` matrix. -/\ndef ofMatrix (A : Matrix (Fin k) (Fin l) ℝ) : Mat k l := WithLp.toLp 2 fun q =
+  extra equations [{'equation': {'id': 'MVFBSDE.Mat.ofMatrix.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Mat.ofMatrix.eq_1:/1/1/1/0/1/1', 'k': 'var', 'name': 'A', 'var': 2}], 'class': False, 'id': 'MVFBSDE.Mat.ofMatrix.eq_1:/1/1/1/0/1', 'k': 'apply', 'name': 'MVFBSDE.Mat.ofMatrix'}, {'id': 'MVFBSDE.Mat.
+  extra generated_for None
+================= MVFBSDE.Mat.outer | def
+doc: The outer product `u w^* ∈ ℝ^{k×l}` of `u ∈ ℝ^k` and `w ∈ ℝ^l`. 
+sig: {k l : ℕ} → MVFBSDE.Vec k → MVFBSDE.Vec l → MVFBSDE.Mat k l
+value: fun {k l : ℕ} (u : MVFBSDE.Vec k) (w : MVFBSDE.Vec l) => MVFBSDE.Mat.ofMatrix (Matrix.vecMulVec u.ofLp w.ofLp)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'expansions': [{'at': '/1/1/1/1', 'id': '/1/1/1/1=', 'key': 'ced0bb21ab9e6dba9c7b0d80', 'name': 'MVFBSDE.Mat.ofMatrix'}], 'expansions_omitted': 0, 'id': '/1/1/1/1', 'math': {'args': [{'args': [{'field': 'ofLp', 'id': '/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0/1/1', 'k': 'var', 'name
+  extra result {'id': 'type:/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Mat', 't': 'MVFBSDE.Mat'}, {'t': ' '}, {'at': 'type:/1/1/1/1/0/1', 't': 'k', 'var': 0}, {'t': ' '}, {'at': 'type:/1/1/1/1/1', 't': 'l', 'var': 1}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1', 'to': 5}], 'text': 'MVFBSDE.Mat k l'}
+  extra equation_names ['MVFBSDE.Mat.outer.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 79, 'file': 'MVFBSDE/Basic.lean', 'line': 78, 'sha256': '517a06006f3f31c0fe3b4d903249236b5335ef90fdcbbd5f8730a38d96d81a85', 'text': '/-- The outer product `u w^* ∈ ℝ^{k×l}` of `u ∈ ℝ^k` and `w ∈ ℝ^l`. -/\ndef outer (u : Vec k) (w : Vec l) : Mat k l := ofMatrix (Matrix.vecMulVec u w)'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Mat.outer.eq_1:/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Mat.outer.eq_1:/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'u', 'var': 2}, {'id': 'MVFBSDE.Mat.outer.eq_1:/1/1/1/1/0/1/1', 'k': 'var', 'name': 'w', 'var': 3}], 'class': False, 'id': 'MVFBSDE.Mat.outer.eq_1
+  extra generated_for None
+================= MVFBSDE.Mat.toMatrix | def
+doc: The real `k × l` matrix with the entries of an element of `Mat k l`. 
+sig: {k l : ℕ} → MVFBSDE.Mat k l → Matrix (Fin k) (Fin l) ℝ
+value: fun {k l : ℕ} (z : MVFBSDE.Mat k l) (i : Fin k) (j : Fin l) => z.ofLp (i, j)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1/1/1', 'math': {'args': [{'id': '/1/1/1/1/1/1', 'k': 'lean', 'text': '(i, j)'}], 'fn': {'field': 'ofLp', 'id': '/1/1/1/1/1/0', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0/1', 'k': 'var', 'name': 'z', 'var': 2}, 'projection': 'WithLp.ofLp', 'structure': 'WithLp', 'via': []}, 'id': '/1/1/1/
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}
+  extra equation_names ['MVFBSDE.Mat.toMatrix.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 57, 'file': 'MVFBSDE/Basic.lean', 'line': 56, 'sha256': '0e21ca9f6d25a8efafb5597356e466058158bbe9bf2feb37e977c38ba0ed81f7', 'text': '/-- The real `k × l` matrix with the entries of an element of `Mat k l`. -/\ndef toMatrix (z : Mat k l) : Matrix (Fin k) (Fin l) ℝ := fun i j => z (i, j)'
+  extra equations [{'equation': {'id': 'MVFBSDE.Mat.toMatrix.eq_1:/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Mat.toMatrix.eq_1:/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'z', 'var': 2}, {'id': 'MVFBSDE.Mat.toMatrix.eq_1:/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'i', 'var': 3}, {'id': 'MVFBSDE.Mat.toMatri
+  extra generated_for None
+================= MVFBSDE.MemL2At | def
+doc: `X ∈ L²(m; E)`: `X` is strongly measurable for the σ-algebra `m` and square integrable. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → MeasurableSpace Ω → (Ω → E) → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (m : MeasurableSpace Ω) (X : Ω → E) =>
+  @MeasureTheory.StronglyMeasurable _ _ _ m X ∧ MeasureTheory.MemLp X 2 P
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': '/1/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'X', 'var': 6}], 'class': False, 'id': '/1/1/1/1/1/1/1/0/1', 'instances': [{'id': '/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'm', 'var': 5}], 'k': 'apply', 'name': 'MeasureTheory.StronglyMeasur
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.MemL2At.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 62, 'file': 'MVFBSDE/Setting.lean', 'line': 60, 'sha256': 'e49265773f711d522e4c6bfe843526b278d238805f78bb6ec945c38030a0414e', 'text': '/-- `X ∈ L²(m; E)`: `X` is strongly measurable for the σ-algebra `m` and square integrable. -/\ndef MemL2At (P : Measure Ω) (m : MeasurableSpace Ω) (X :
+  extra equations [{'equation': {'id': 'MVFBSDE.MemL2At.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.MemL2At.eq_1:/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'P', 'var': 4}, {'id': 'MVFBSDE.MemL2At.eq_1:/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'm', 'var': 5}, {'id': 'MVFBSDE.MemL2At.eq_1:/
+  extra generated_for None
+================= MVFBSDE.MonotonicityConstants | inductive
+doc: The conditions of (H.1)(1) on the constants: `G ∈ ℝ^{m×n}` has full rank, `α, β₁, β₂ ≥ 0`,
+`α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` when `m < n`, and `α > 0`, `β₂ > 0` when `m > n`. 
+sig: {n m : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → Prop
+  field rank : G.rank = min m n
+  field alpha_nonneg : 0 ≤ α
+  field beta₁_nonneg : 0 ≤ β₁
+  field beta₂_nonneg : 0 ≤ β₂
+  field alpha_add_beta₁_pos : 0 < α + β₁
+  field beta₁_add_beta₂_pos : 0 < β₁ + β₂
+  field beta₁_pos_of_lt : m < n → 0 < β₁
+  field alpha_pos_of_gt : n < m → 0 < α
+  field beta₂_pos_of_gt : n < m → 0 < β₂
+  extra lean_source {'end_line': 99, 'file': 'MVFBSDE/Generator.lean', 'line': 88, 'sha256': 'bf5854f0f0ca08d699eda1a9a399c5225c24768ae9b0f2d31a19fdfb4f3bd1b7', 'text': '/-- The conditions of (H.1)(1) on the constants: `G ∈ ℝ^{m×n}` has full rank, `α, β₁, β₂ ≥ 0`,\n`α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` when `m < n`, an
+  extra generated_for None
+================= MVFBSDE.MonotonicityConstants.mk | ctor
+doc: None
+sig: ∀ {n m : ℕ} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ},
+  G.rank = min m n →
+    0 ≤ α →
+      0 ≤ β₁ →
+        0 ≤ β₂ →
+          0 < α + β₁ →
+            0 < β₁ + β₂ →
+              (m < n → 0 < β₁) → (n < m → 0 < α) → (n < m → 0 < β₂) → MVFBSDE.MonotonicityConstants G α β₁ β₂
+  extra lean_source {'end_line': 90, 'file': 'MVFBSDE/Generator.lean', 'line': 90, 'sha256': '4d4ceb093b09cf01a0abbd2ee7d9d33aecd62ffc0faef6c596454ba4be8dcd71', 'text': 'structure MonotonicityConstants (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ : ℝ) : Prop where'}
+  extra generated_for None
+================= MVFBSDE.MonotonicityH1 | inductive
+doc: (H.1)(1), monotonicity, with the constants `G, α, β₁, β₂`: the conditions on the constants,
+and for every `t ∈ [0, T]` and all square-integrable random triples `Θᵢ = (Xᵢ, Yᵢ, Zᵢ)` the
+inequality (2.2) between expectations and the inequality for `g`; here `δX = X₁ - X₂` etc. and
+the laws are the laws of `Θᵢ` and of `Xᵢ`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → Prop
+  field constants : MVFBSDE.MonotonicityConstants G α β₁ β₂
+  field coeff : ∀ t ∈ Set.Icc 0 T,
+  ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n) (Y₁ Y₂ : Ω → MVFBSDE.Vec m) (Z₁ Z₂ : Ω → MVFBSDE.Mat m d),
+    MeasureTheory.MemLp X₁ 2 P →
+      MeasureTheory.MemLp X₂ 2 P →
+        MeasureTheory.MemLp Y₁ 2 P →
+          MeasureTheory.MemLp Y₂ 2 P →
+            MeasureTheory.MemLp Z₁ 2 P →
+              MeasureTheory.MemLp Z₂ 2 P →
+                let Θ₁ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₁ ω) (Y₁ ω) (Z₁ ω);
+                let Θ₂ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₂ ω) (Y₂ ω) (Z₂ ω);
+                ∫ (ω : Ω),
+                        inner ℝ (gen.b ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.b ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                          ((Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)) ∂P +
+                      ∫ (ω : Ω),
+                        inner ℝ (gen.σ ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.σ ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                          (MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)) ∂P +
+                    ∫ (ω : Ω),
+                      inner ℝ (-gen.f ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) + gen.f ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                        ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P ≤
+                  -β₁ *
+                      (∫ (ω : Ω), ‖(Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)‖ ^ 2 ∂P +
+                        ∫ (ω : Ω), ‖MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)‖ ^ 2 ∂P) -
+                    β₂ * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P
+  field terminal : ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n),
+  MeasureTheory.MemLp X₁ 2 P →
+    MeasureTheory.MemLp X₂ 2 P →
+      α * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P ≤
+        ∫ (ω : Ω),
+          inner ℝ (gen.g ω (X₁ ω) (MVFBSDE.law P X₁) - gen.g ω (X₂ ω) (MVFBSDE.law P X₂))
+            ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P
+  extra lean_source {'end_line': 124, 'file': 'MVFBSDE/Generator.lean', 'line': 101, 'sha256': '1a3a046c19a5f281fd285ffb00ff9fff37b5e63ba436d3382d011507d84ad284', 'text': '/-- (H.1)(1), monotonicity, with the constants `G, α, β₁, β₂`: the conditions on the constants,\nand for every `t ∈ [0, T]` and all square-integrabl
+  extra generated_for None
+================= MVFBSDE.MonotonicityH1.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ},
+  MVFBSDE.MonotonicityConstants G α β₁ β₂ →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n) (Y₁ Y₂ : Ω → MVFBSDE.Vec m) (Z₁ Z₂ : Ω → MVFBSDE.Mat m d),
+          MeasureTheory.MemLp X₁ 2 P →
+            MeasureTheory.MemLp X₂ 2 P →
+              MeasureTheory.MemLp Y₁ 2 P →
+                MeasureTheory.MemLp Y₂ 2 P →
+                  MeasureTheory.MemLp Z₁ 2 P →
+                    MeasureTheory.MemLp Z₂ 2 P →
+                      let Θ₁ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₁ ω) (Y₁ ω) (Z₁ ω);
+                      let Θ₂ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₂ ω) (Y₂ ω) (Z₂ ω);
+                      ∫ (ω : Ω),
+                              inner ℝ (gen.b ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.b ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                                ((Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)) ∂P +
+                            ∫ (ω : Ω),
+                              inner ℝ (gen.σ ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.σ ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                                (MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)) ∂P +
+                          ∫ (ω : Ω),
+                            inner ℝ (-gen.f ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) + gen.f ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                              ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P ≤
+                        -β₁ *
+                            (∫ (ω : Ω), ‖(Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)‖ ^ 2 ∂P +
+                              ∫ (ω : Ω), ‖MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)‖ ^ 2 ∂P) -
+                          β₂ * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P) →
+      (∀ (X₁ X₂ : Ω → MVFBSDE.Vec n),
+          MeasureTheory.MemLp X₁ 2 P →
+            MeasureTheory.MemLp X₂ 2 P →
+              α * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P ≤
+                ∫ (ω : Ω),
+                  inner ℝ (gen.g ω (X₁ ω) (MVFBSDE.law P X₁) - gen.g ω (X₂ ω) (MVFBSDE.law P X₂))
+                    ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P) →
+        MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂
+  extra lean_source {'end_line': 105, 'file': 'MVFBSDE/Generator.lean', 'line': 105, 'sha256': '595718136a3dd0e28ebe7f7eaa721066a6d84399605fce7f90b291ec5310d582', 'text': 'structure MonotonicityH1 (P : Measure Ω) (T : ℝ) (gen : Generator Ω n m d)'}
+  extra generated_for None
+================= MVFBSDE.P2 | def
+doc: `𝒫₂(E)`: the probability measures on `E` with finite second moment `∫ |x|² dμ(x) < ∞`. 
+sig: (E : Type u_2) → [NormedAddCommGroup E] → [inst : MeasurableSpace E] → Set (MeasureTheory.Measure E)
+value: fun (E : Type u_2) [NormedAddCommGroup E] [MeasurableSpace E] =>
+  {μ : MeasureTheory.Measure E | MeasureTheory.IsProbabilityMeasure μ ∧ ∫⁻ (x : E), ‖x‖ₑ ^ 2 ∂μ < ⊤}
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'E', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_2'}, 'segments': [{'t': 'Type u_2'}], 'terms': [], 'text': 'Type u_2'}}, {'binder': 'instance', 'id': '/1', 'name': 'inst', 'proposition': False, 'type': {'id'
+  extra body {'id': '/1/1/1', 'math': {'binder': '/1/1/1/1', 'binder_info': 'explicit', 'body': {'args': [{'id': '/1/1/1/1/1/0/1', 'k': 'probability_measure', 'measure': {'binder': '/1/1/1/1', 'id': '/1/1/1/1/1/0/1/1', 'k': 'bound', 'name': 'μ'}}, {'args': [{'binder': '/1/1/1/1/1/1/0/1/1', 'binder_info': 'explic
+  extra result {'id': 'type:/1/1/1', 'segments': [{'ref': 'Set', 't': 'Set'}, {'t': ' '}, {'t': '('}, {'ref': 'MeasureTheory.Measure', 't': 'MeasureTheory.Measure'}, {'t': ' '}, {'at': 'type:/1/1/1/1/0/1', 't': 'E', 'var': 0}, {'t': ')'}], 'terms': [{'from': 0, 'id': 'type:/1/1/1', 'to': 7}, {'from': 2, 'id': 'typ
+  extra equation_names ['MVFBSDE.P2.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 38, 'file': 'MVFBSDE/Wasserstein.lean', 'line': 36, 'sha256': 'c895fcd7bc5d4badda1e8e9392d7f55b3111032e45e2e081157eb73b46a21870', 'text': '/-- `𝒫₂(E)`: the probability measures on `E` with finite second moment `∫ |x|² dμ(x) < ∞`. -/\ndef P2 (E : Type*) [NormedAddCommGroup E] [Measurable
+  extra equations [{'equation': {'id': 'MVFBSDE.P2.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.P2.eq_1:/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'E', 'var': 0}], 'class': False, 'id': 'MVFBSDE.P2.eq_1:/1/1/1/0/1', 'k': 'apply', 'name': 'MVFBSDE.P2'}, {'binder': 'MVFBSDE.P2.eq_1:/1/1/1/1/1', 'binder_info': 
+  extra generated_for None
+================= MVFBSDE.PaperSolutionAE | inductive
+doc: A solution of the MV-FBSDE (1.1) on `[0, T]` in the paper's class `ℳ²`, in the finite-horizon
+setting `S`, with the diffusion along the solution read up to a `dt ⊗ dP`-null set: `X, Y, Z ∈ ℳ²`,
+the evaluated diffusion `σ(·, Θ, ℙ_Θ)` agrees `dt ⊗ dP`-almost everywhere on `[0, T]` with some
+process in `ℳ²`, `b(·, Θ, ℙ_Θ)` and `f(·, Θ, ℙ_Θ)` are almost surely integrable on `[0, T]`, and
+for every `t ∈ [0, T]`, almost surely, the two equations of (1.1) hold with the Itô integrals of
+`IsMatItoIntegralAt`.
+
+It differs from `PaperSolution` in the field `σ_mem` only. `PaperSolution` asks the evaluated
+diffusion itself to lie in `ℳ²`: `𝓕_t`-measurable at every `t ∈ [0, T]` and jointly measurable.
+At the (Lebesgue-null) times where `𝔼|Z_t|² = ∞` the law `ℙ_{Θ_t}` is outside `𝒫₂`, where the
+diffusion is unconstrained, so that requirement can fail for a version of a solution of the
+paper. The Itô integral of `IsMatItoIntegralAt` and the Lebesgue integrals of the drift and the
+driver depend only on the `dt ⊗ dP`-class of their integrands on `[0, T]`, so the equations and
+the integrability of `b` and `f` read the same for the evaluated coefficients as for any of their
+versions; in particular the Itô integral of the forward equation is that of the `ℳ²`
+representative of `σ_mem`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {P : MeasureTheory.Measure Ω} →
+      {n m d : ℕ} →
+        {T : ℝ} →
+          MVFBSDE.Bridges.BrownianSettingOn P T d →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (ℝ → Ω → MVFBSDE.Vec n) → (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → Prop
+  field X_mem : MVFBSDE.InM2 P S.filtration T X
+  field Y_mem : MVFBSDE.InM2 P S.filtration T Y
+  field Z_mem : MVFBSDE.InM2 P S.filtration T Z
+  field σ_mem : ∃ (D : ℝ → Ω → MVFBSDE.Mat n d),
+  MVFBSDE.InM2 P S.filtration T D ∧
+    ∀ᵐ (ω : Ω) ∂P,
+      ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 T),
+        D s ω = gen.σ ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))
+  field b_integrable : ∀ᵐ (ω : Ω) ∂P,
+  MeasureTheory.IntegrableOn
+    (fun (s : ℝ) => gen.b ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+    (Set.Icc 0 T) MeasureTheory.volume
+  field f_integrable : ∀ᵐ (ω : Ω) ∂P,
+  MeasureTheory.IntegrableOn
+    (fun (s : ℝ) => gen.f ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+    (Set.Icc 0 T) MeasureTheory.volume
+  field forward : ∀ t ∈ Set.Icc 0 T,
+  ∃ (J : Ω → MVFBSDE.Vec n),
+    MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W
+        (fun (s : ℝ) (ω : Ω) =>
+          gen.σ ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+        t J ∧
+      X t =ᵐ[P] fun (ω : Ω) =>
+        (ξ₀ ω +
+            ∫ (s : ℝ) in Set.Icc 0 t,
+              gen.b ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) +
+          J ω
+  field backward : ∀ t ∈ Set.Icc 0 T,
+  ∃ (JT : Ω → MVFBSDE.Vec m) (Jt : Ω → MVFBSDE.Vec m),
+    MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W Z T JT ∧
+      MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W Z t Jt ∧
+        Y t =ᵐ[P] fun (ω : Ω) =>
+          (gen.g ω (X T ω) (MVFBSDE.law P (X T)) +
+              ∫ (s : ℝ) in Set.Icc t T,
+                gen.f ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) -
+            (JT ω - Jt ω)
+  extra lean_source {'end_line': 70, 'file': 'MVFBSDEContinuous/Horizon/SolutionM2Weak.lean', 'line': 28, 'sha256': '0b7773633b5cb5b8150146d5f08fb5d893961ba9b6f5298f80053376a35ea6a4', 'text': "/-- A solution of the MV-FBSDE (1.1) on `[0, T]` in the paper's class `ℳ²`, in the finite-horizon\nsetting `S`, with the diffus
+  extra generated_for None
+================= MVFBSDE.PaperSolutionAE.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {n m d : ℕ} {T : ℝ}
+  {S : MVFBSDE.Bridges.BrownianSettingOn P T d} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d}
+  {X : ℝ → Ω → MVFBSDE.Vec n} {Y : ℝ → Ω → MVFBSDE.Vec m} {Z : ℝ → Ω → MVFBSDE.Mat m d},
+  MVFBSDE.InM2 P S.filtration T X →
+    MVFBSDE.InM2 P S.filtration T Y →
+      MVFBSDE.InM2 P S.filtration T Z →
+        (∃ (D : ℝ → Ω → MVFBSDE.Mat n d),
+            MVFBSDE.InM2 P S.filtration T D ∧
+              ∀ᵐ (ω : Ω) ∂P,
+                ∀ᵐ (s : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 T),
+                  D s ω = gen.σ ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) →
+          (∀ᵐ (ω : Ω) ∂P,
+              MeasureTheory.IntegrableOn
+                (fun (s : ℝ) =>
+                  gen.b ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+                (Set.Icc 0 T) MeasureTheory.volume) →
+            (∀ᵐ (ω : Ω) ∂P,
+                MeasureTheory.IntegrableOn
+                  (fun (s : ℝ) =>
+                    gen.f ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+                  (Set.Icc 0 T) MeasureTheory.volume) →
+              (∀ t ∈ Set.Icc 0 T,
+                  ∃ (J : Ω → MVFBSDE.Vec n),
+                    MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W
+                        (fun (s : ℝ) (ω : Ω) =>
+                          gen.σ ω s (MVFBSDE.tripleProcess X Y Z s ω) (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s)))
+                        t J ∧
+                      X t =ᵐ[P] fun (ω : Ω) =>
+                        (ξ₀ ω +
+                            ∫ (s : ℝ) in Set.Icc 0 t,
+                              gen.b ω s (MVFBSDE.tripleProcess X Y Z s ω)
+                                (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) +
+                          J ω) →
+                (∀ t ∈ Set.Icc 0 T,
+                    ∃ (JT : Ω → MVFBSDE.Vec m) (Jt : Ω → MVFBSDE.Vec m),
+                      MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W Z T JT ∧
+                        MVFBSDE.IsMatItoIntegralAt P S.filtration T S.W Z t Jt ∧
+                          Y t =ᵐ[P] fun (ω : Ω) =>
+                            (gen.g ω (X T ω) (MVFBSDE.law P (X T)) +
+                                ∫ (s : ℝ) in Set.Icc t T,
+                                  gen.f ω s (MVFBSDE.tripleProcess X Y Z s ω)
+                                    (MVFBSDE.law P (MVFBSDE.tripleProcess X Y Z s))) -
+                              (JT ω - Jt ω)) →
+                  MVFBSDE.PaperSolutionAE S ξ₀ gen X Y Z
+  extra lean_source {'end_line': 44, 'file': 'MVFBSDEContinuous/Horizon/SolutionM2Weak.lean', 'line': 44, 'sha256': '690754d0c07a8c5f53fe465eafc3988de248eea6b8ef9605a9ef6edb248da622', 'text': 'structure PaperSolutionAE {T : ℝ} (S : Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → Vec n)'}
+  extra generated_for None
+================= MVFBSDE.StronglyOrthogonal | def
+doc: Strong orthogonality of `M` to `W` (footnote of Definition 2.1): the `ℝ^{m×d}`-valued
+process `(M_i W_i^*)_i` is a martingale for the grid σ-algebras. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {m d : ℕ} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0)
+    (T : ℝ) (N : ℕ) (M : Fin (N + 1) → Ω → MVFBSDE.Vec m) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d) =>
+  MVFBSDE.IsGridMartingale P 𝓕 T N fun (i : Fin (N + 1)) (ω : Ω) => MVFBSDE.Mat.outer (M i ω) (W i ω)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1=', 'key': '18caba7ea31167b9ef45c3b8', 'name': 'MVFBSDE.Mat.outer'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'id': '/1/1/1/1/1/1/1/1/1/1/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var'
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.StronglyOrthogonal.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 70, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 66, 'sha256': '558cfde932b8b5b7f0b23366a4a3abd7cd4f6c9d0ef6e42615c141349cb613e1', 'text': '/-- Strong orthogonality of `M` to `W` (footnote of Definition 2.1): the `ℝ^{m×d}`-valued\nprocess `(M_i W_i^*)_i` is a martingale for the grid σ-
+  extra equations [{'equation': {'id': 'MVFBSDE.StronglyOrthogonal.eq_1:/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.StronglyOrthogonal.eq_1:/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 4}, {'id': 'MVFBSDE.StronglyOrthogonal.eq_1:/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k'
+  extra generated_for None
+================= MVFBSDE.TimeRegularity | inductive
+doc: Assumption (H.2), time regularity, with the modulus `ρ : [0, ∞] → [0, ∞]` (the paper's
+`ω̄`): `ρ` is
+monotone, vanishes at `0` and is continuous at `0`, and outside one `P`-null set of `ω`, for all
+`t, s ∈ [0, T]`, all states `θ` and all laws `μ ∈ 𝒫₂`,
+`|φ(t, θ, μ) - φ(s, θ, μ)| ≤ ρ(|t - s|)` for `φ = b, σ, f`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → (ENNReal → ENNReal) → Prop
+  field monotone : Monotone ρ
+  field map_zero : ρ 0 = 0
+  field continuousAt_zero : ContinuousAt ρ 0
+  field ae : ∀ᵐ (ω : Ω) ∂P,
+  ∀ t ∈ Set.Icc 0 T,
+    ∀ s ∈ Set.Icc 0 T,
+      ∀ (θ : MVFBSDE.Triple n m d),
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+          ‖gen.b ω t θ μ - gen.b ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|) ∧
+            ‖gen.σ ω t θ μ - gen.σ ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|) ∧
+              ‖gen.f ω t θ μ - gen.f ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)
+  extra lean_source {'end_line': 95, 'file': 'MVFBSDEContinuous/Equation.lean', 'line': 81, 'sha256': 'b7a02eb044c283fee3329d27f5f0e573d8b281066601b68f1aa50144af833309', 'text': "/-- Assumption (H.2), time regularity, with the modulus `ρ : [0, ∞] → [0, ∞]` (the paper's\n`ω̄`): `ρ` is\nmonotone, vanishes at `0` and is c
+  extra generated_for None
+================= MVFBSDE.TimeRegularity.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {ρ : ENNReal → ENNReal},
+  Monotone ρ →
+    ρ 0 = 0 →
+      ContinuousAt ρ 0 →
+        (∀ᵐ (ω : Ω) ∂P,
+            ∀ t ∈ Set.Icc 0 T,
+              ∀ s ∈ Set.Icc 0 T,
+                ∀ (θ : MVFBSDE.Triple n m d),
+                  ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+                    ‖gen.b ω t θ μ - gen.b ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|) ∧
+                      ‖gen.σ ω t θ μ - gen.σ ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|) ∧
+                        ‖gen.f ω t θ μ - gen.f ω s θ μ‖ₑ ≤ ρ (ENNReal.ofReal |t - s|)) →
+          MVFBSDE.TimeRegularity P T gen ρ
+  extra lean_source {'end_line': 86, 'file': 'MVFBSDEContinuous/Equation.lean', 'line': 86, 'sha256': 'a3cad08cf69ecea0a91f68a0f106bdd791da7bbb0c72a93a98efda4ad9476e9d', 'text': 'structure TimeRegularity (P : Measure Ω) (T : ℝ) (gen : Generator Ω n m d)'}
+  extra generated_for None
+================= MVFBSDE.Triple | def
+doc: The space of triples `(x, y, z) ∈ ℝ^n × ℝ^m × ℝ^{m×d}` with the inner product
+`⟨θ₁, θ₂⟩ = ⟨x₁, x₂⟩ + ⟨y₁, y₂⟩ + ⟨z₁, z₂⟩`, as a Euclidean space over
+`Fin n ⊕ Fin m ⊕ (Fin m × Fin d)`. 
+sig: ℕ → ℕ → ℕ → Type
+value: fun (n m d : ℕ) => EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ Fin m × Fin d)
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1', 'math': {'field': {'id': '/1/1/1/0/1', 'k': 'type', 'name': 'real'}, 'id': '/1/1/1', 'index': {'id': '/1/1/1/1', 'k': 'lean', 'text': 'Fin n ⊕ Fin m ⊕ Fin m × Fin d'}, 'k': 'euclidean'}, 'segments': [{'ref': 'EuclideanSpace', 't': 'EuclideanSpace'}, {'t': ' '}, {'ref': 'Real', 't': 
+  extra result {'id': 'type:/1/1/1', 'segments': [{'t': 'Type'}], 'terms': [], 'text': 'Type'}
+  extra equation_names ['MVFBSDE.Triple.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 47, 'file': 'MVFBSDE/Basic.lean', 'line': 44, 'sha256': '3389a9d558106705d57536a2744ac760f3011f39a2d684359a055ceae085b9d0', 'text': '/-- The space of triples `(x, y, z) ∈ ℝ^n × ℝ^m × ℝ^{m×d}` with the inner product\n`⟨θ₁, θ₂⟩ = ⟨x₁, x₂⟩ + ⟨y₁, y₂⟩ + ⟨z₁, z₂⟩`, as a Euclidean space over\
+  extra equations [{'equation': {'id': 'MVFBSDE.Triple.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Triple.eq_1:/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'n', 'var': 0}, {'id': 'MVFBSDE.Triple.eq_1:/1/1/1/0/1/0/1', 'k': 'var', 'name': 'm', 'var': 1}, {'id': 'MVFBSDE.Triple.eq_1:/1/1/1/0/1/1', 'k': 'var', 'n
+  extra generated_for None
+================= MVFBSDE.Triple.mk | def
+doc: The triple `(x, y, z)`. 
+sig: {n m d : ℕ} → MVFBSDE.Vec n → MVFBSDE.Vec m → MVFBSDE.Mat m d → MVFBSDE.Triple n m d
+value: fun {n m d : ℕ} (x : MVFBSDE.Vec n) (y : MVFBSDE.Vec m) (z : MVFBSDE.Mat m d) =>
+  WithLp.toLp 2
+    (Sum.elim (fun (i : Fin n) => x.ofLp i)
+      (Sum.elim (fun (i : Fin m) => y.ofLp i) fun (q : Fin m × Fin d) => z.ofLp q))
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'id': '/1/1/1/1/1/1', 'k': 'lean', 'text': 'WithLp.toLp 2 (Sum.elim (fun i => x.ofLp i) (Sum.elim (fun i => y.ofLp i) fun q => z.ofLp q))'}, 'segments': [{'ref': 'WithLp.toLp', 't': 'WithLp.toLp'}, {'t': ' '}, {'t': '2'}, {'t': '\n  '}, {'t': '('}, {'ref': 'Sum.elim',
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Triple', 't': 'MVFBSDE.Triple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/0/1', 't': 'n', 'var': 0}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/1', 't': 'm', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1', 't': 'd', 'var': 2}], 'terms': [{'f
+  extra equation_names ['MVFBSDE.Triple.mk.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 135, 'file': 'MVFBSDE/Basic.lean', 'line': 133, 'sha256': 'c63da32b82d399204dfedccd3ef51141e40407fadd48cb3520ba94c3b1b370c5', 'text': '/-- The triple `(x, y, z)`. -/\ndef mk (x : Vec n) (y : Vec m) (z : Mat m d) : Triple n m d :=\n  WithLp.toLp 2 (Sum.elim (fun i => x i) (Sum.elim (fun 
+  extra equations [{'equation': {'id': 'MVFBSDE.Triple.mk.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Triple.mk.eq_1:/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'x', 'var': 3}, {'id': 'MVFBSDE.Triple.mk.eq_1:/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'y', 'var': 4}, {'id': 'MVFBSDE.Triple.mk.eq_1
+  extra generated_for None
+================= MVFBSDE.Tuple | inductive
+doc: A 4-tuple `(X, Y, Z, M)` of processes on the grid `π_N`, with values in `ℝ^n`, `ℝ^m`,
+`ℝ^{m×d}`, `ℝ^m`: `X, Y, M` indexed by `{0, …, N}` and `Z` by `{0, …, N - 1}`. 
+sig: Type u_1 → ℕ → ℕ → ℕ → ℕ → Type u_1
+  field X : Fin (N + 1) → Ω → MVFBSDE.Vec n
+  field Y : Fin (N + 1) → Ω → MVFBSDE.Vec m
+  field Z : Fin N → Ω → MVFBSDE.Mat m d
+  field M : Fin (N + 1) → Ω → MVFBSDE.Vec m
+  extra lean_source {'end_line': 41, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 31, 'sha256': 'dc52012ac0e419dc3c5b7cc0b76f564a0d472e985b2c1b7f11cfdc57dee84ac1', 'text': '/-- A 4-tuple `(X, Y, Z, M)` of processes on the grid `π_N`, with values in `ℝ^n`, `ℝ^m`,\n`ℝ^{m×d}`, `ℝ^m`: `X, Y, M` indexed by `{0, …, N}` and 
+  extra generated_for None
+================= MVFBSDE.Tuple.M | def
+doc: The orthogonal martingale component `M`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.4
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'field': 'M', 'id': '/1/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 5}, 'structure': 'MVFBSDE.Tuple'}, 'segments': [{'at': '/1/1/1/1/1/1/0', 't': 'self', 'var': 5}, {'t': '.4'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'Fin', 't': 'Fin'}, {'t': ' '}, {'ref': 'HAdd.hAdd', 't': '('}, {'at': 'type:/1/1/1/1/1/1/0/1/0/1', 't': 'N', 'var': 4}, {'ref': 'HAdd.hAdd', 't': ' + '}, {'t': '1'}, {'ref': 'HAdd.hAdd', 't': ')'}, {'t': ' → '}, {'at': 'type:/1/1/1/1/1/1/1/0', 't': '
+  extra equation_names ['MVFBSDE.Tuple.M.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 41, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 41, 'sha256': 'c2c7ae7c00342b450c89a2257cb57a8c8c7fb737306e55fa718f44df953e6d67', 'text': '  M : Fin (N + 1) → Ω → Vec m'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Tuple.M.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'field': 'M', 'id': 'MVFBSDE.Tuple.M.eq_1:/1/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Tuple.M.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 5}, 'projection': 'MVFBSDE.Tuple.M', 'structure': 'MVFBSD
+  extra generated_for None
+================= MVFBSDE.Tuple.X | def
+doc: The forward component `X`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec n
+value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.1
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'field': 'X', 'id': '/1/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 5}, 'structure': 'MVFBSDE.Tuple'}, 'segments': [{'at': '/1/1/1/1/1/1/0', 't': 'self', 'var': 5}, {'t': '.1'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'Fin', 't': 'Fin'}, {'t': ' '}, {'ref': 'HAdd.hAdd', 't': '('}, {'at': 'type:/1/1/1/1/1/1/0/1/0/1', 't': 'N', 'var': 4}, {'ref': 'HAdd.hAdd', 't': ' + '}, {'t': '1'}, {'ref': 'HAdd.hAdd', 't': ')'}, {'t': ' → '}, {'at': 'type:/1/1/1/1/1/1/1/0', 't': '
+  extra equation_names ['MVFBSDE.Tuple.X.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 35, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 35, 'sha256': '5695f38a29d2b730083bdb6f96a9a358d2b68324c80dec7f77ceae94393bcd28', 'text': '  X : Fin (N + 1) → Ω → Vec n'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Tuple.X.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'field': 'X', 'id': 'MVFBSDE.Tuple.X.eq_1:/1/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Tuple.X.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 5}, 'projection': 'MVFBSDE.Tuple.X', 'structure': 'MVFBSD
+  extra generated_for None
+================= MVFBSDE.Tuple.Y | def
+doc: The backward component `Y`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.2
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'field': 'Y', 'id': '/1/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 5}, 'structure': 'MVFBSDE.Tuple'}, 'segments': [{'at': '/1/1/1/1/1/1/0', 't': 'self', 'var': 5}, {'t': '.2'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'Fin', 't': 'Fin'}, {'t': ' '}, {'ref': 'HAdd.hAdd', 't': '('}, {'at': 'type:/1/1/1/1/1/1/0/1/0/1', 't': 'N', 'var': 4}, {'ref': 'HAdd.hAdd', 't': ' + '}, {'t': '1'}, {'ref': 'HAdd.hAdd', 't': ')'}, {'t': ' → '}, {'at': 'type:/1/1/1/1/1/1/1/0', 't': '
+  extra equation_names ['MVFBSDE.Tuple.Y.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 37, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 37, 'sha256': '4730fb98b35e0b29639670942e1d1416db11aedf19b63f50c13abb28ac2a4bbd', 'text': '  Y : Fin (N + 1) → Ω → Vec m'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Tuple.Y.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'field': 'Y', 'id': 'MVFBSDE.Tuple.Y.eq_1:/1/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Tuple.Y.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 5}, 'projection': 'MVFBSDE.Tuple.Y', 'structure': 'MVFBSD
+  extra generated_for None
+================= MVFBSDE.Tuple.Z | def
+doc: The control component `Z`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Mat m d
+value: fun (Ω : Type u_1) (n m d N : ℕ) (self : MVFBSDE.Tuple Ω n m d N) => self.3
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'explicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'field': 'Z', 'id': '/1/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 5}, 'structure': 'MVFBSDE.Tuple'}, 'segments': [{'at': '/1/1/1/1/1/1/0', 't': 'self', 'var': 5}, {'t': '.3'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'Fin', 't': 'Fin'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/1', 't': 'N', 'var': 4}, {'t': ' → '}, {'at': 'type:/1/1/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'MVFBSDE.Mat', 't': 'MVFBSDE.Mat'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1
+  extra equation_names ['MVFBSDE.Tuple.Z.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 39, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 39, 'sha256': '09ba8def4873090f1e9e9252d24ee1300a97edd18a42fdcc7f1d3919068d9d75', 'text': '  Z : Fin N → Ω → Mat m d'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Tuple.Z.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'field': 'Z', 'id': 'MVFBSDE.Tuple.Z.eq_1:/1/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Tuple.Z.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 5}, 'projection': 'MVFBSDE.Tuple.Z', 'structure': 'MVFBSD
+  extra generated_for None
+================= MVFBSDE.Tuple.mk | ctor
+doc: None
+sig: {Ω : Type u_1} →
+  {n m d N : ℕ} →
+    (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+      (Fin (N + 1) → Ω → MVFBSDE.Vec m) →
+        (Fin N → Ω → MVFBSDE.Mat m d) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → MVFBSDE.Tuple Ω n m d N
+  extra lean_source {'end_line': 33, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 33, 'sha256': '1a82be1589e9aa62f07bd77af6dee5706dd380c4694154f98dea6fe3d5b993ad', 'text': 'structure Tuple (Ω : Type*) (n m d N : ℕ) where'}
+  extra generated_for None
+================= MVFBSDE.Tuple.ofTriple | def
+doc: The 4-tuple `(X, Y, Z, 0)` of a triple `(X, Y, Z)`. 
+sig: {Ω : Type u_1} →
+  {n m d N : ℕ} →
+    (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+      (Fin (N + 1) → Ω → MVFBSDE.Vec m) → (Fin N → Ω → MVFBSDE.Mat m d) → MVFBSDE.Tuple Ω n m d N
+value: fun {Ω : Type u_1} {n m d N : ℕ} (X : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Y : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+    (Z : Fin N → Ω → MVFBSDE.Mat m d) =>
+  { X := X, Y := Y, Z := Z, M := fun (x : Fin (N + 1)) (x_1 : Ω) => 0 }
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1/1/1', 'math': {'args': [{'id': '/1/1/1/1/1/1/1/1/0/0/0/1', 'k': 'var', 'name': 'X', 'var': 5}, {'id': '/1/1/1/1/1/1/1/1/0/0/1', 'k': 'var', 'name': 'Y', 'var': 6}, {'id': '/1/1/1/1/1/1/1/1/0/1', 'k': 'var', 'name': 'Z', 'var': 7}, {'binder': '/1/1/1/1/1/1/1/1/1', 'binder_info': 
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Tuple', 't': 'MVFBSDE.Tuple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/0/0/0/0/1', 't': 'Ω', 'var': 0}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/0/0/0/1', 't': 'n', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/0/0/1', 't': 'm',
+  extra equation_names ['MVFBSDE.Tuple.ofTriple.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 54, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 51, 'sha256': 'c3dc6dc8e119e9d3c0ab850b7e85886dee5d68e6932a05ee17db894b64e4d238', 'text': '/-- The 4-tuple `(X, Y, Z, 0)` of a triple `(X, Y, Z)`. -/\ndef ofTriple (X : Fin (N + 1) → Ω → Vec n) (Y : Fin (N + 1) → Ω → Vec m)\n    (Z : Fin
+  extra equations [{'equation': {'id': 'MVFBSDE.Tuple.ofTriple.eq_1:/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Tuple.ofTriple.eq_1:/1/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'X', 'var': 5}, {'id': 'MVFBSDE.Tuple.ofTriple.eq_1:/1/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'Y', 'var': 6}, {'i
+  extra generated_for None
+================= MVFBSDE.Tuple.Θ | def
+doc: The triple `Θ_i = (X_i, Y_i, Z_i)` at a grid index `i < N`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Triple n m d
+value: fun {Ω : Type u_1} {n m d N : ℕ} (u : MVFBSDE.Tuple Ω n m d N) (i : Fin N) (ω : Ω) =>
+  MVFBSDE.Triple.mk (u.X i.castSucc ω) (u.Y i.castSucc ω) (u.Z i ω)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1=', 'key': '641aba502987f92039ceabf4', 'name': 'MVFBSDE.Triple.mk'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'args': [{'id': '/1/1/1/1/1/1/1/1/0/0/1/0/1/1', 'k': 'var', 'name': 'i', 'var': 6}],
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Triple', 't': 'MVFBSDE.Triple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/0/0/1', 't': 'n', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/0/1', 't': 'm', 'var': 2}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1', 't': 'd', 'var': 3}
+  extra equation_names ['MVFBSDE.Tuple.Θ.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 49, 'file': 'MVFBSDE/SolutionSpace.lean', 'line': 47, 'sha256': '7fe93a3bc13718b98f2db6c1fb88b62bb6d0b1e40a3fb4e279085a06bb6244ab', 'text': '/-- The triple `Θ_i = (X_i, Y_i, Z_i)` at a grid index `i < N`. -/\ndef Θ (u : Tuple Ω n m d N) (i : Fin N) : Ω → Triple n m d :=\n  fun ω => Trip
+  extra equations [{'equation': {'id': 'MVFBSDE.Tuple.Θ.eq_1:/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Tuple.Θ.eq_1:/1/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'u', 'var': 5}, {'id': 'MVFBSDE.Tuple.Θ.eq_1:/1/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'i', 'var': 6}, {'id': 'MVFBSDE.Tuple.Θ.
+  extra generated_for None
+================= MVFBSDE.Vec | def
+doc: The space `ℝ^k` with its Euclidean inner product and norm. 
+sig: ℕ → Type
+value: fun (k : ℕ) => EuclideanSpace ℝ (Fin k)
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}]
+  extra body {'id': '/1', 'math': {'field': {'id': '/1/0/1', 'k': 'type', 'name': 'real'}, 'id': '/1', 'index': {'id': '/1/1', 'k': 'fin', 'n': {'id': '/1/1/1', 'k': 'var', 'name': 'k', 'var': 0}}, 'k': 'euclidean'}, 'segments': [{'ref': 'EuclideanSpace', 't': 'EuclideanSpace'}, {'t': ' '}, {'ref': 'Real', 't': 
+  extra result {'id': 'type:/1', 'segments': [{'t': 'Type'}], 'terms': [], 'text': 'Type'}
+  extra equation_names ['MVFBSDE.Vec.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 38, 'file': 'MVFBSDE/Basic.lean', 'line': 37, 'sha256': '9447a411b4fb4299d536251135f61aec61381f19da312a025b42a379b9d3e9c2', 'text': '/-- The space `ℝ^k` with its Euclidean inner product and norm. -/\nabbrev Vec (k : ℕ) : Type := EuclideanSpace ℝ (Fin k)'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Vec.eq_1:/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.Vec.eq_1:/1/0/1/1', 'k': 'var', 'name': 'k', 'var': 0}], 'class': False, 'id': 'MVFBSDE.Vec.eq_1:/1/0/1', 'k': 'apply', 'name': 'MVFBSDE.Vec'}, {'field': {'id': 'MVFBSDE.Vec.eq_1:/1/1/0/1', 'k': 'type', 'name': '
+  extra generated_for None
+================= MVFBSDE.couplings | def
+doc: The couplings `Π(μ, ν)` of two measures: the probability measures on `E × E` whose first
+marginal is `μ` and whose second marginal is `ν`. 
+sig: {E : Type u_1} →
+  [inst : MeasurableSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → Set (MeasureTheory.Measure (E × E))
+value: fun {E : Type u_1} [MeasurableSpace E] (μ ν : MeasureTheory.Measure E) =>
+  {π : MeasureTheory.Measure (E × E) |
+    MeasureTheory.IsProbabilityMeasure π ∧
+      MeasureTheory.Measure.map Prod.fst π = μ ∧ MeasureTheory.Measure.map Prod.snd π = ν}
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'E', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'instance', 'id': '/1', 'name': 'inst', 'proposition': False, 'type': {'id'
+  extra body {'id': '/1/1/1/1', 'math': {'binder': '/1/1/1/1/1', 'binder_info': 'explicit', 'body': {'args': [{'id': '/1/1/1/1/1/1/0/1', 'k': 'probability_measure', 'measure': {'binder': '/1/1/1/1/1', 'id': '/1/1/1/1/1/1/0/1/1', 'k': 'bound', 'name': 'π'}}, {'args': [{'args': [{'args': [{'id': '/1/1/1/1/1/1/1/0/
+  extra result {'id': 'type:/1/1/1/1', 'segments': [{'ref': 'Set', 't': 'Set'}, {'t': ' '}, {'t': '('}, {'ref': 'MeasureTheory.Measure', 't': 'MeasureTheory.Measure'}, {'t': ' '}, {'ref': 'Prod', 't': '('}, {'at': 'type:/1/1/1/1/1/0/1/0/1', 't': 'E', 'var': 0}, {'ref': 'Prod', 't': ' × '}, {'at': 'type:/1/1/1/1/1/
+  extra equation_names ['MVFBSDE.couplings.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 43, 'file': 'MVFBSDE/Wasserstein.lean', 'line': 40, 'sha256': '08d150a52eee695f97a9b5b6b3bf22b5ac5fd17fa6898442fecfdc7b40fb9595', 'text': '/-- The couplings `Π(μ, ν)` of two measures: the probability measures on `E × E` whose first\nmarginal is `μ` and whose second marginal is `ν`. -/\n
+  extra equations [{'equation': {'id': 'MVFBSDE.couplings.eq_1:/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.couplings.eq_1:/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'μ', 'var': 2}, {'id': 'MVFBSDE.couplings.eq_1:/1/1/1/1/0/1/1', 'k': 'var', 'name': 'ν', 'var': 3}], 'class': False, 'id': 'MVFBSDE.couplings.eq_1
+  extra generated_for None
+================= MVFBSDE.elemIntegral | def
+doc: The elementary integral `∑_i ξ_i (w_{t_{i+1} ∧ t} - w_{t_i ∧ t})` of a step integrand
+against a real process `w`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → (ℝ → Ω → ℝ) → {T₀ : ℝ} → LevyStochCalc.Brownian.Ito.SimplePredictable Ω T₀ → ℝ → Ω → ℝ
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} (w : ℝ → Ω → ℝ) {T₀ : ℝ}
+    (G : LevyStochCalc.Brownian.Ito.SimplePredictable Ω T₀) (t : ℝ) (ω : Ω) =>
+  ∑ i : Fin G.N, G.ξ i ω * (w (min (G.partition i.succ) t) ω - w (min (G.partition i.castSucc) t) ω)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1/1', 'math': {'binder': '/1/1/1/1/1/1/1/1', 'binder_info': 'explicit', 'body': {'args': [{'args': [{'binder': '/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/0/1/0/1', 'k': 'bound', 'name': 'i'}, {'id': '/1/1/1/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'ω', 'var': 6}], 'fn': {'field'
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}
+  extra equation_names ['MVFBSDE.elemIntegral.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 93, 'file': 'MVFBSDEContinuous/Horizon/Setting.lean', 'line': 90, 'sha256': '05a6e503f5d917a75ebb51a3aee4da5dffc588d31a39db7c38cde5433fb6b24f', 'text': '/-- The elementary integral `∑_i ξ_i (w_{t_{i+1} ∧ t} - w_{t_i ∧ t})` of a step integrand\nagainst a real process `w`. -/\ndef elemInt
+  extra equations [{'equation': {'id': 'MVFBSDE.elemIntegral.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.elemIntegral.eq_1:/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k': 'var', 'name': 'w', 'var': 2}, {'id': 'MVFBSDE.elemIntegral.eq_1:/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'G', 'var': 4}, {'id': 'M
+  extra generated_for None
+================= MVFBSDE.errCont | def
+doc: The squared error `ERR(X̂, Ŷ, Ẑ)` (Section 4, lines 2480–2512) of a triple on `π_N` against
+processes `(X, Y, Z)` on `[0, T]`:
+`max_{i<N} sup_{t ∈ [t_i, t_{i+1}]} (𝔼|X_t - X̂_i|² + 𝔼|Y_t - Ŷ_i|²)
++ ∑_{i<N} 𝔼 ∫_{t_i}^{t_{i+1}} |Z_t - Ẑ_i|² dt`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (ℝ → Ω → MVFBSDE.Vec n) →
+              (ℝ → Ω → MVFBSDE.Vec m) →
+                (ℝ → Ω → MVFBSDE.Mat m d) →
+                  (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+                    (Fin (N + 1) → Ω → MVFBSDE.Vec m) → (Fin N → Ω → MVFBSDE.Mat m d) → ENNReal
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d)
+    (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m) (Zh : Fin N → Ω → MVFBSDE.Mat m d) =>
+  (⨆ (i : Fin N),
+      ⨆ t ∈ Set.Icc (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)),
+        (MVFBSDE.meanSq P fun (ω : Ω) => X t ω - Xh i.castSucc ω) +
+          MVFBSDE.meanSq P fun (ω : Ω) => Y t ω - Yh i.castSucc ω) +
+    ∑ i : Fin N,
+      ∫⁻ (ω : Ω),
+        ∫⁻ (t : ℝ) in Set.Icc (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)), ‖Z t ω - Zh i ω‖ₑ ^ 2 ∂P
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1/0/0/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1/0/0/1/0/1=', 'key': '6104cc2de4e5e617bbda99fc', 'name': 'MVFBSDE.gridTime'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1/0/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.errCont.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 51, 'file': 'MVFBSDEContinuous/Error.lean', 'line': 41, 'sha256': '39b31e703c91b4af9d6b6c78fdf3e4e8029ee6de666ff3fc268d63afc32c43cd', 'text': '/-- The squared error `ERR(X̂, Ŷ, Ẑ)` (Section 4, lines 2480–2512) of a triple on `π_N` against\nprocesses `(X, Y, Z)` on `[0, T]`:\n`max_{i<N} 
+  extra equations [{'equation': {'id': 'MVFBSDE.errCont.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.errCont.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.errCont.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/1', 
+  extra generated_for None
+================= MVFBSDE.errGrid | def
+doc: The squared error `ERR_π(X̂, Ŷ, Ẑ)` on the grid (Section 4, lines 2513–2543) of a triple on
+`π_N` against processes `(X, Y, Z)` on `[0, T]`:
+`max_{i ≤ N} (𝔼|X_{t_i} - X̂_i|² + 𝔼|Y_{t_i} - Ŷ_i|²) + ∑_{i<N} 𝔼|Z̄_i - Ẑ_i|² τ_N`, with
+`Z̄_i = zBar P 𝓕 T N Z i`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ →
+            (N : ℕ) →
+              (ℝ → Ω → MVFBSDE.Vec n) →
+                (ℝ → Ω → MVFBSDE.Vec m) →
+                  (ℝ → Ω → MVFBSDE.Mat m d) →
+                    (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+                      (Fin (N + 1) → Ω → MVFBSDE.Vec m) → (Fin N → Ω → MVFBSDE.Mat m d) → ENNReal
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+    (Z : ℝ → Ω → MVFBSDE.Mat m d) (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+    (Zh : Fin N → Ω → MVFBSDE.Mat m d) =>
+  (⨆ (i : Fin (N + 1)),
+      (MVFBSDE.meanSq P fun (ω : Ω) => X (MVFBSDE.gridTime T N ↑i) ω - Xh i ω) +
+        MVFBSDE.meanSq P fun (ω : Ω) => Y (MVFBSDE.gridTime T N ↑i) ω - Yh i ω) +
+    ∑ i : Fin N,
+      (MVFBSDE.meanSq P fun (ω : Ω) => MVFBSDE.zBar P 𝓕 T N Z i ω - Zh i ω) * ENNReal.ofReal (MVFBSDE.stepSize T N)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/0/1=', 'key': '9c75d35a407c504670940caf', 'name': 'MVFBSDE.meanSq'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/0/1/1/1/0/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/0/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.errGrid.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 63, 'file': 'MVFBSDEContinuous/Error.lean', 'line': 53, 'sha256': '7d5137374a664f639f5dee88179d09684e55209df9ad508fd789e516ee0ff113', 'text': '/-- The squared error `ERR_π(X̂, Ŷ, Ẑ)` on the grid (Section 4, lines 2513–2543) of a triple on\n`π_N` against processes `(X, Y, Z)` on `[0, T]`
+  extra equations [{'equation': {'id': 'MVFBSDE.errGrid.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.errGrid.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.errGrid.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/
+  extra generated_for None
+================= MVFBSDE.estimator | def
+doc: The a posteriori error estimator (3.1) of a 4-tuple `u = (X̂, Ŷ, Ẑ, M̂)` on `π_N`, for the
+initial value `ξ₀`, the generator `gen` and the driving martingale `W`: the sum of
+`𝔼|X̂_0 - ξ₀|²`, `𝔼|Ŷ_N - g(X̂_N, ℙ_{X̂_N})|²`,
+`max_{i<N} 𝔼|X̂_{i+1} - X̂_0 - ∑_{j=0}^{i} (b(t_j, Θ̂_j, ℙ_{Θ̂_j}) τ_N
++ σ(t_j, Θ̂_j, ℙ_{Θ̂_j}) ΔW_j)|²` and
+`max_{i<N} 𝔼|Ŷ_{i+1} - Ŷ_0 + ∑_{j=0}^{i} (f(t_j, Θ̂_j, ℙ_{Θ̂_j}) τ_N - Ẑ_j ΔW_j) - M̂_{i+1}|²`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → ENNReal
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (u : MVFBSDE.Tuple Ω n m d N) =>
+  (((MVFBSDE.meanSq P fun (ω : Ω) => u.X 0 ω - ξ₀ ω) +
+        MVFBSDE.meanSq P fun (ω : Ω) =>
+          u.Y (Fin.last N) ω - gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N)))) +
+      ⨆ (i : Fin N),
+        MVFBSDE.meanSq P fun (ω : Ω) =>
+          u.X i.succ ω - u.X 0 ω -
+            ∑ j ∈ Finset.Iic i,
+              (MVFBSDE.stepSize T N • gen.b ω (MVFBSDE.gridTime T N ↑j) (u.Θ j ω) (MVFBSDE.law P (u.Θ j)) +
+                (gen.σ ω (MVFBSDE.gridTime T N ↑j) (u.Θ j ω) (MVFBSDE.law P (u.Θ j))).mulVec
+                  (MVFBSDE.increment W j ω))) +
+    ⨆ (i : Fin N),
+      MVFBSDE.meanSq P fun (ω : Ω) =>
+        u.Y i.succ ω - u.Y 0 ω +
+            ∑ j ∈ Finset.Iic i,
+              (MVFBSDE.stepSize T N • gen.f ω (MVFBSDE.gridTime T N ↑j) (u.Θ j ω) (MVFBSDE.law P (u.Θ j)) -
+                (u.Z j ω).mulVec (MVFBSDE.increment W j ω)) -
+          u.M i.succ ω
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/0/1=', 'key': 'b87614694ca7726bd44033d0', 'name': 'MVFBSDE.meanSq'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/1/1=', 'key': '1db45b0574680b74657f1036', 'na
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.estimator.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 54, 'file': 'MVFBSDE/Estimator.lean', 'line': 34, 'sha256': '5fd74fb9ed0ceaa3bc1ee6913dcab0cf13eec37b0241b2f6f0692f9e906580a2', 'text': '/-- The a posteriori error estimator (3.1) of a 4-tuple `u = (X̂, Ŷ, Ẑ, M̂)` on `π_N`, for the\ninitial value `ξ₀`, the generator `gen` and the drivin
+  extra equations [{'equation': {'id': 'MVFBSDE.estimator.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.estimator.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.estimator.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'n
+  extra generated_for None
+================= MVFBSDE.extendByZero | def
+doc: The process `H` on `[0, T]`, extended by zero to all times. 
+sig: {Ω : Type u_1} → {E : Type u_2} → [NormedAddCommGroup E] → ℝ → (ℝ → Ω → E) → ℝ → Ω → E
+value: fun {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] (T : ℝ) (H : ℝ → Ω → E) (s : ℝ) (ω : Ω) =>
+  (Set.Icc 0 T).indicator (fun (s : ℝ) => H s ω) s
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'E', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1/1', 'math': {'args': [{'hi': {'id': '/1/1/1/1/1/1/1/0/0/1/1', 'k': 'var', 'name': 'T', 'var': 3}, 'id': '/1/1/1/1/1/1/1/0/0/1', 'in': {'id': '/1/1/1/1/1/1/1/0/0/1/0/0/0/1', 'k': 'type', 'name': 'real'}, 'k': 'interval', 'kind': 'Icc', 'lo': {'id': '/1/1/1/1/1/1/1/0/0/1/0/1', 'in
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/1/1', 't': 'E', 'var': 1}], 'terms': [], 'text': 'E'}
+  extra equation_names ['MVFBSDE.extendByZero.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 42, 'file': 'MVFBSDEContinuous/Ito.lean', 'line': 40, 'sha256': '49bc10013c4a09a341b2d1c13c4d5b44ae67f38df00e1f9b5191a4148491b00c', 'text': '/-- The process `H` on `[0, T]`, extended by zero to all times. -/\ndef extendByZero (T : ℝ) (H : ℝ → Ω → E) (s : ℝ) (ω : Ω) : E :=\n  (Set.Icc 0 
+  extra equations [{'equation': {'id': 'MVFBSDE.extendByZero.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.extendByZero.eq_1:/1/1/1/1/1/1/1/0/1/0/0/0/1', 'k': 'var', 'name': 'T', 'var': 3}, {'id': 'MVFBSDE.extendByZero.eq_1:/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'H', 'var': 4}, {'id': 'MVF
+  extra generated_for None
+================= MVFBSDE.gridTime | def
+doc: The grid time `t_k = k τ_N` of the uniform grid `π_N` of `[0, T]`. 
+sig: ℝ → ℕ → ℕ → ℝ
+value: fun (T : ℝ) (N k : ℕ) => ↑k * MVFBSDE.stepSize T N
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'T', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'real'}, 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'N', 'proposition': False, 'type': {'id': '/1/
+  extra body {'expansions': [{'at': '/1/1/1/1', 'id': '/1/1/1/1=', 'key': '03d0eb7643528358f2d53b8d', 'name': 'MVFBSDE.stepSize'}], 'expansions_omitted': 0, 'id': '/1/1/1', 'math': {'args': [{'fn': 'Nat.cast', 'from': {'k': 'type', 'name': 'nat'}, 'id': '/1/1/1/0/1', 'k': 'coe', 'kind': 'coe', 'of': {'id': '/1/1
+  extra result {'id': 'type:/1/1/1', 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}
+  extra equation_names ['MVFBSDE.gridTime.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 47, 'file': 'MVFBSDE/Setting.lean', 'line': 46, 'sha256': '07d15d12d54e4661d2eb62d00edccddcda68322b66698e1f11ff2ca8499a22a3', 'text': '/-- The grid time `t_k = k τ_N` of the uniform grid `π_N` of `[0, T]`. -/\ndef gridTime (T : ℝ) (N : ℕ) (k : ℕ) : ℝ := k * stepSize T N'}
+  extra equations [{'equation': {'id': 'MVFBSDE.gridTime.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.gridTime.eq_1:/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'T', 'var': 0}, {'id': 'MVFBSDE.gridTime.eq_1:/1/1/1/0/1/0/1', 'k': 'var', 'name': 'N', 'var': 1}, {'id': 'MVFBSDE.gridTime.eq_1:/1/1/1/0/1/1', 'k': '
+  extra generated_for None
+================= MVFBSDE.increment | def
+doc: The difference `ΔU_i = U_{i+1} - U_i` of a process `U` on the grid `t_0, …, t_N`,
+for `i ∈ {0, …, N - 1}`. 
+sig: {Ω : Type u_1} → {E : Type u_2} → [NormedAddCommGroup E] → {N : ℕ} → (Fin (N + 1) → Ω → E) → Fin N → Ω → E
+value: fun {Ω : Type u_1} {E : Type u_2} [NormedAddCommGroup E] {N : ℕ} (U : Fin (N + 1) → Ω → E) (i : Fin N) (ω : Ω) =>
+  U i.succ ω - U i.castSucc ω
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'E', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'args': [{'id': '/1/1/1/1/1/1/1/0/1/0/1/1', 'k': 'var', 'name': 'i', 'var': 5}], 'class': False, 'id': '/1/1/1/1/1/1/1/0/1/0/1', 'k': 'apply', 'name': 'Fin.succ'}, {'id': '/1/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'ω', 'var': 6}], 'fn': {'id': '
+  extra result {'id': 'type:/1/1/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/1/1', 't': 'E', 'var': 1}], 'terms': [], 'text': 'E'}
+  extra equation_names ['MVFBSDE.increment.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 52, 'file': 'MVFBSDE/Setting.lean', 'line': 49, 'sha256': 'a95ef7f8a2240c2cbf0c18868007df603d713e37c040cab319478a89582499f7', 'text': '/-- The difference `ΔU_i = U_{i+1} - U_i` of a process `U` on the grid `t_0, …, t_N`,\nfor `i ∈ {0, …, N - 1}`. -/\ndef increment {N : ℕ} (U : Fin (N + 
+  extra equations [{'equation': {'id': 'MVFBSDE.increment.eq_1:/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.increment.eq_1:/1/1/1/1/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'U', 'var': 4}, {'id': 'MVFBSDE.increment.eq_1:/1/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'i', 'var': 5}, {'id': 'MVFBSDE.incremen
+  extra generated_for None
+================= MVFBSDE.law | def
+doc: The law `ℙ_X` of a random variable `X : Ω → E` under `P`. 
+sig: {E : Type u_1} →
+  [inst : MeasurableSpace E] →
+    {Ω : Type u_2} → [inst_1 : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → E) → MeasureTheory.Measure E
+value: fun {E : Type u_1} [MeasurableSpace E] {Ω : Type u_2} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → E) =>
+  MeasureTheory.Measure.map X P
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'E', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'instance', 'id': '/1', 'name': 'inst', 'proposition': False, 'type': {'id'
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'args': [{'id': '/1/1/1/1/1/1/0/1', 'k': 'var', 'name': 'X', 'var': 5}, {'id': '/1/1/1/1/1/1/1', 'k': 'var', 'name': 'P', 'var': 4}], 'class': False, 'id': '/1/1/1/1/1/1', 'k': 'apply', 'name': 'MeasureTheory.Measure.map'}, 'segments': [{'ref': 'MeasureTheory.Measure.
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'MeasureTheory.Measure', 't': 'MeasureTheory.Measure'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/1', 't': 'E', 'var': 0}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1', 'to': 3}], 'text': 'MeasureTheory.Measure E'}
+  extra equation_names ['MVFBSDE.law.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 51, 'file': 'MVFBSDE/Wasserstein.lean', 'line': 50, 'sha256': 'ca5bac5b514e7b3004820888a8a286afa8c1213792b1bc43adf904d437c5c18e', 'text': '/-- The law `ℙ_X` of a random variable `X : Ω → E` under `P`. -/\ndef law {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X : Ω → E) : Measure E :=
+  extra equations [{'equation': {'id': 'MVFBSDE.law.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.law.eq_1:/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'P', 'var': 4}, {'id': 'MVFBSDE.law.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'X', 'var': 5}], 'class': False, 'id': 'MVFBSDE.law.eq_1:/1/1/1/1/1/
+  extra result_properties [{'basis': 'definition', 'declared_in': 'MeasureTheory.OuterMeasure', 'depends': [0], 'field': 'measureOf', 'inherited': True, 'kind': 'data', 'module': 'Mathlib.MeasureTheory.OuterMeasure.Defs', 'projection': 'MeasureTheory.OuterMeasure.measureOf', 'range': {'end_line': 53, 'line': 53}, 'structure'
+  extra result_properties_omitted 0
+  extra generated_for None
+================= MVFBSDE.meanSq | def
+doc: The second moment `𝔼|U|²` of a random variable, as an element of `[0, ∞]`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → (Ω → E) → ENNReal
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [NormedAddCommGroup E] (P : MeasureTheory.Measure Ω)
+    (U : Ω → E) =>
+  ∫⁻ (ω : Ω), ‖U ω‖ₑ ^ 2 ∂P
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'binder': '/1/1/1/1/1/1/1', 'binder_info': 'explicit', 'body': {'args': [{'id': '/1/1/1/1/1/1/1/1/0/1', 'k': 'lean', 'text': '‖U ω‖ₑ'}, {'id': '/1/1/1/1/1/1/1/1/1', 'in': {'id': '/1/1/1/1/1/1/1/1/1/0/0/1', 'k': 'type', 'name': 'nat'}, 'k': 'num', 'value': '2'}], 'id':
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.meanSq.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 58, 'file': 'MVFBSDE/Setting.lean', 'line': 57, 'sha256': 'e2f7918652f085fde9ab1c85544d6839d63a63d55ee6241efec8cdf177d46788', 'text': '/-- The second moment `𝔼|U|²` of a random variable, as an element of `[0, ∞]`. -/\ndef meanSq (P : Measure Ω) (U : Ω → E) : ℝ≥0∞ := ∫⁻ ω, ‖U ω‖ₑ ^ 2 ∂P'
+  extra equations [{'equation': {'id': 'MVFBSDE.meanSq.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.meanSq.eq_1:/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'P', 'var': 4}, {'id': 'MVFBSDE.meanSq.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'U', 'var': 5}], 'class': False, 'id': 'MVFBSDE.meanSq.eq_1
+  extra generated_for None
+================= MVFBSDE.p2BallTopology | def
+doc: The topology of the 2-Wasserstein distance on `𝒫₂(ℝ^n × ℝ^m × ℝ^{m×d})`: the topology
+generated by the open balls `{ν : 𝒲₂(ν, μ) < ε}`. 
+sig: (n m d : ℕ) →
+  TopologicalSpace { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) }
+value: fun (n m d : ℕ) =>
+  TopologicalSpace.generateFrom
+    {U : Set { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) } |
+      ∃ (μ : { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) }) (ε :
+        ENNReal),
+        U =
+          {ν : { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) } |
+            MVFBSDE.wasserstein2 ↑ν ↑μ < ε}}
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'expansions': [{'at': '/1/1/1/1/1/0/1/1/0/0/1', 'id': '/1/1/1/1/1/0/1/1/0/0/1=', 'key': '8fc09b75e9f435b8c77561ae', 'name': 'MVFBSDE.Triple'}, {'at': '/1/1/1/1/1/0/1/1/1/0/1', 'id': '/1/1/1/1/1/0/1/1/1/0/1=', 'key': '5abc994f3b0a5db8f466f897', 'name': 'MVFBSDE.P2'}, {'at': '/1/1/1/1/1/0/1/1/1/0/1/0
+  extra result {'id': 'type:/1/1/1', 'segments': [{'ref': 'TopologicalSpace', 't': 'TopologicalSpace'}, {'t': ' '}, {'ref': 'Subtype', 't': '{ '}, {'at': 'type:/1/1/1/1/1.name', 'binder': 'type:/1/1/1/1/1', 't': 'μ'}, {'ref': 'Subtype', 't': ' : '}, {'ref': 'MeasureTheory.Measure', 't': 'MeasureTheory.Measure'}, {
+  extra equation_names ['MVFBSDE.p2BallTopology.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 74, 'file': 'MVFBSDEContinuous/Horizon/SolutionM2.lean', 'line': 68, 'sha256': '2bf1c8002ca97862e25aa837ad12f6717d9f3478edac2f927bcfe333fbaeb0a2', 'text': '/-- The topology of the 2-Wasserstein distance on `𝒫₂(ℝ^n × ℝ^m × ℝ^{m×d})`: the topology\ngenerated by the open balls `{ν : 𝒲₂(ν, 
+  extra equations [{'equation': {'id': 'MVFBSDE.p2BallTopology.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.p2BallTopology.eq_1:/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'n', 'var': 0}, {'id': 'MVFBSDE.p2BallTopology.eq_1:/1/1/1/0/1/0/1', 'k': 'var', 'name': 'm', 'var': 1}, {'id': 'MVFBSDE.p2BallTopology.eq
+  extra result_properties [{'basis': 'definition', 'declared_in': 'TopologicalSpace', 'depends': [0, 1, 2], 'field': 'IsOpen', 'inherited': False, 'kind': 'data', 'module': 'Mathlib.Topology.Defs.Basic', 'projection': 'TopologicalSpace.IsOpen', 'range': {'end_line': 75, 'line': 75}, 'structure': 'TopologicalSpace', 'term': '
+  extra result_properties_omitted 0
+  extra generated_for None
+================= MVFBSDE.p2W2Borel | def
+doc: The Borel σ-algebra of the 2-Wasserstein distance on `𝒫₂(ℝ^n × ℝ^m × ℝ^{m×d})`. 
+sig: (n m d : ℕ) →
+  MeasurableSpace { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) }
+value: fun (n m d : ℕ) =>
+  @borel { μ : MeasureTheory.Measure (MVFBSDE.Triple n m d) // μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d) }
+    (MVFBSDE.p2BallTopology n m d)
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'expansions': [{'at': '/1/1/1/0/1/1/0/0/1', 'id': '/1/1/1/0/1/1/0/0/1=', 'key': '610420a5d226632fef261ba4', 'name': 'MVFBSDE.Triple'}, {'at': '/1/1/1/0/1/1/1/0/1', 'id': '/1/1/1/0/1/1/1/0/1=', 'key': 'f80f4501aab079a7c9ff66d7', 'name': 'MVFBSDE.P2'}, {'at': '/1/1/1/0/1/1/1/0/1/0/0/1', 'id': '/1/1/1
+  extra result {'id': 'type:/1/1/1', 'segments': [{'ref': 'MeasurableSpace', 't': 'MeasurableSpace'}, {'t': ' '}, {'ref': 'Subtype', 't': '{ '}, {'at': 'type:/1/1/1/1/1.name', 'binder': 'type:/1/1/1/1/1', 't': 'μ'}, {'ref': 'Subtype', 't': ' : '}, {'ref': 'MeasureTheory.Measure', 't': 'MeasureTheory.Measure'}, {'t
+  extra equation_names ['MVFBSDE.p2W2Borel.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 80, 'file': 'MVFBSDEContinuous/Horizon/SolutionM2.lean', 'line': 77, 'sha256': '0c8374589267e47d6271ccc3f27da61d484a29221c17f232dabd92fbb283514e', 'text': '/-- The Borel σ-algebra of the 2-Wasserstein distance on `𝒫₂(ℝ^n × ℝ^m × ℝ^{m×d})`. -/\n@[reducible] def p2W2Borel :\n    Measurabl
+  extra equations [{'equation': {'id': 'MVFBSDE.p2W2Borel.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.p2W2Borel.eq_1:/1/1/1/0/1/0/0/1', 'k': 'var', 'name': 'n', 'var': 0}, {'id': 'MVFBSDE.p2W2Borel.eq_1:/1/1/1/0/1/0/1', 'k': 'var', 'name': 'm', 'var': 1}, {'id': 'MVFBSDE.p2W2Borel.eq_1:/1/1/1/0/1/1', 'k
+  extra result_properties [{'basis': 'definition', 'declared_in': 'MeasurableSpace', 'depends': [0, 1, 2], 'field': "MeasurableSet'", 'inherited': False, 'kind': 'data', 'module': 'Mathlib.MeasureTheory.MeasurableSpace.Defs', 'projection': "MeasurableSpace.MeasurableSet'", 'range': {'end_line': 52, 'line': 52}, 'structure': 
+  extra result_properties_omitted 0
+  extra generated_for None
+================= MVFBSDE.pathRegularity | def
+doc: The path regularity `R_π(X, Y, Z)` (Section 4, lines 2553–2590) of processes on `[0, T]`:
+`max_{i<N} sup_{t ∈ [t_i, t_{i+1}]} (𝔼|X_t - X_{t_i}|² + 𝔼|Y_t - Y_{t_i}|²)
++ ∑_{i<N} 𝔼 ∫_{t_i}^{t_{i+1}} |Z_t - Z̄_i|² dt`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ → ℕ → (ℝ → Ω → MVFBSDE.Vec n) → (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → ENNReal
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+    (Z : ℝ → Ω → MVFBSDE.Mat m d) =>
+  (⨆ (i : Fin N),
+      ⨆ t ∈ Set.Icc (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)),
+        (MVFBSDE.meanSq P fun (ω : Ω) => X t ω - X (MVFBSDE.gridTime T N ↑i) ω) +
+          MVFBSDE.meanSq P fun (ω : Ω) => Y t ω - Y (MVFBSDE.gridTime T N ↑i) ω) +
+    ∑ i : Fin N,
+      ∫⁻ (ω : Ω),
+        ∫⁻ (t : ℝ) in Set.Icc (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)),
+          ‖Z t ω - MVFBSDE.zBar P 𝓕 T N Z i ω‖ₑ ^ 2 ∂P
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1/0/0/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1/0/0/1/0/1=', 'key': '2123e3e3f821aea1520e659e', 'name': 'MVFBSDE.gridTime'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1/0/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/1/1/1/1
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.pathRegularity.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 74, 'file': 'MVFBSDEContinuous/Error.lean', 'line': 65, 'sha256': 'e1c3874a2a064fde14b36500449cbfe079825c33cb065f1939b796046a5dc7f0', 'text': '/-- The path regularity `R_π(X, Y, Z)` (Section 4, lines 2553–2590) of processes on `[0, T]`:\n`max_{i<N} sup_{t ∈ [t_i, t_{i+1}]} (𝔼|X_t - X_{t
+  extra equations [{'equation': {'id': 'MVFBSDE.pathRegularity.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.pathRegularity.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.pathRegularity.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1',
+  extra generated_for None
+================= MVFBSDE.stepSize | def
+doc: The step size `τ_N = T / N` of the uniform grid `π_N` of `[0, T]`. 
+sig: ℝ → ℕ → ℝ
+value: fun (T : ℝ) (N : ℕ) => T / ↑N
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'T', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'real'}, 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'N', 'proposition': False, 'type': {'id': '/1/
+  extra body {'id': '/1/1', 'math': {'args': [{'id': '/1/1/0/1', 'k': 'var', 'name': 'T', 'var': 0}, {'fn': 'Nat.cast', 'from': {'k': 'type', 'name': 'nat'}, 'id': '/1/1/1', 'k': 'coe', 'kind': 'coe', 'of': {'id': '/1/1/1/1', 'k': 'var', 'name': 'N', 'var': 1}, 'to': {'k': 'type', 'name': 'real'}}], 'id': '/1/1'
+  extra result {'id': 'type:/1/1', 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}
+  extra equation_names ['MVFBSDE.stepSize.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 44, 'file': 'MVFBSDE/Setting.lean', 'line': 43, 'sha256': '78a8ab28343aae7bf046583f9d7f6af147432b8219109cfa137a91d43ba69353', 'text': '/-- The step size `τ_N = T / N` of the uniform grid `π_N` of `[0, T]`. -/\ndef stepSize (T : ℝ) (N : ℕ) : ℝ := T / N'}
+  extra equations [{'equation': {'id': 'MVFBSDE.stepSize.eq_1:/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.stepSize.eq_1:/1/1/0/1/0/1', 'k': 'var', 'name': 'T', 'var': 0}, {'id': 'MVFBSDE.stepSize.eq_1:/1/1/0/1/1', 'k': 'var', 'name': 'N', 'var': 1}], 'class': False, 'id': 'MVFBSDE.stepSize.eq_1:/1/1/0/1', 'k':
+  extra generated_for None
+================= MVFBSDE.tripleProcess | def
+doc: The triple `Θ_s = (X_s, Y_s, Z_s)` of three processes. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (ℝ → Ω → MVFBSDE.Vec n) → (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → ℝ → Ω → MVFBSDE.Triple n m d
+value: fun {Ω : Type u_1} {n m d : ℕ} (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d)
+    (s : ℝ) (ω : Ω) =>
+  MVFBSDE.Triple.mk (X s ω) (Y s ω) (Z s ω)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'n', 'proposition': False, 'type': {'id': '
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1=', 'key': '50a421d629bab6244efd3c74', 'name': 'MVFBSDE.Triple.mk'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': '/1/1/1/1/1/1/1/1/1/0/0/1/0/1', 'k': 'var', 'name': 's', 'var': 7}, {'id
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Triple', 't': 'MVFBSDE.Triple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/0/0/1', 't': 'n', 'var': 1}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/0/1', 't': 'm', 'var': 2}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1', 't': 'd', '
+  extra equation_names ['MVFBSDE.tripleProcess.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 52, 'file': 'MVFBSDEContinuous/Equation.lean', 'line': 49, 'sha256': 'b86dc5f1a081ff2bd97abb754645c0e2fd857f38d0735732d4184d7f070b52bd', 'text': '/-- The triple `Θ_s = (X_s, Y_s, Z_s)` of three processes. -/\ndef tripleProcess (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d
+  extra equations [{'equation': {'id': 'MVFBSDE.tripleProcess.eq_1:/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.tripleProcess.eq_1:/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k': 'var', 'name': 'X', 'var': 4}, {'id': 'MVFBSDE.tripleProcess.eq_1:/1/1/1/1/1/1/1/1/1/0/1/0/0/0/1', 'k': 'var', 'name': 'Y', 'va
+  extra generated_for None
+================= MVFBSDE.wasserstein2 | def
+doc: The 2-Wasserstein distance `𝒲₂(μ, ν) = inf_{π ∈ Π(μ, ν)} (∫ |x - y|² dπ(x, y))^{1/2}`,
+with values in `[0, ∞]`. 
+sig: {E : Type u_1} →
+  [NormedAddCommGroup E] → [inst : MeasurableSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → ENNReal
+value: fun {E : Type u_1} [NormedAddCommGroup E] [MeasurableSpace E] (μ ν : MeasureTheory.Measure E) =>
+  ⨅ π ∈ MVFBSDE.couplings μ ν, (∫⁻ (p : E × E), ‖p.1 - p.2‖ₑ ^ 2 ∂π) ^ (1 / 2)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'E', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'instance', 'id': '/1', 'name': 'inst', 'proposition': False, 'type': {'id'
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/0/0/1', 'id': '/1/1/1/1/1/1/1/1/0/0/1=', 'key': 'eb1bc4ffa11452473738df82', 'name': 'MVFBSDE.couplings'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1', 'math': {'id': '/1/1/1/1/1', 'k': 'lean', 'text': '⨅ π ∈ MVFBSDE.couplings μ ν, (∫⁻ (p : E × E), ‖p.1 - p.2
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.wasserstein2.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 48, 'file': 'MVFBSDE/Wasserstein.lean', 'line': 45, 'sha256': '948647e91f7d7da63d8898db2631db6fd8bf77d56f176d544761aabdb2d7c9b3', 'text': '/-- The 2-Wasserstein distance `𝒲₂(μ, ν) = inf_{π ∈ Π(μ, ν)} (∫ |x - y|² dπ(x, y))^{1/2}`,\nwith values in `[0, ∞]`. -/\ndef wasserstein2 (μ ν : Mea
+  extra equations [{'equation': {'id': 'MVFBSDE.wasserstein2.eq_1:/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.wasserstein2.eq_1:/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': 'μ', 'var': 3}, {'id': 'MVFBSDE.wasserstein2.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'ν', 'var': 4}], 'class': False, 'id': 'MVFBSDE
+  extra generated_for None
+================= MVFBSDE.zBar | def
+doc: The `𝓕_{t_i}`-conditional time average `Z̄_i = τ_N⁻¹ 𝔼_i[∫_{t_i}^{t_{i+1}} Z_s ds]` of a
+process `Z` over the `i`-th step of `π_N`, for `i < N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (ℝ → Ω → MVFBSDE.Mat m d) → Fin N → Ω → MVFBSDE.Mat m d
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {m d : ℕ} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ m0)
+    (T : ℝ) (N : ℕ) (Z : ℝ → Ω → MVFBSDE.Mat m d) (i : Fin N) (ω : Ω) =>
+  (MVFBSDE.stepSize T N)⁻¹ •
+    P[fun (ω' : Ω) => ∫ (s : ℝ) in Set.Icc (MVFBSDE.gridTime T N ↑i) (MVFBSDE.gridTime T N (↑i + 1)), Z s ω' |
+        ↑𝓕 (MVFBSDE.gridTime T N ↑i)]
+      ω
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/0/1/1=', 'key': 'e1506f2ce33cae36ad77269d', 'name': 'MVFBSDE.stepSize'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/0/0/0/0/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/0/0/0/0/0/1/1=', 'key': 'cbd2db676d4cd76260f493fe', 'name
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Mat', 't': 'MVFBSDE.Mat'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/0/1', 't': 'm', 'var': 2}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1', 't': 'd', 'var': 3}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1/1/1/1/1/1
+  extra equation_names ['MVFBSDE.zBar.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 39, 'file': 'MVFBSDEContinuous/Error.lean', 'line': 34, 'sha256': '2af8d599e6d6aebd18fa8090d1cc61db5d5cc0d76fea47b9c81d20e96d843e5f', 'text': "/-- The `𝓕_{t_i}`-conditional time average `Z̄_i = τ_N⁻¹ 𝔼_i[∫_{t_i}^{t_{i+1}} Z_s ds]` of a\nprocess `Z` over the `i`-th step of `π_N`, for `i 
+  extra equations [{'equation': {'id': 'MVFBSDE.zBar.eq_1:/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.zBar.eq_1:/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 4}, {'id': 'MVFBSDE.zBar.eq_1:/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'name': '𝓕', 'var': 5},
+  extra generated_for None
+================= MVFBSDE.specNorm | def
+doc: The spectral norm of a real `k × l` matrix: the operator norm of the linear map between the
+Euclidean spaces `ℝ^l → ℝ^k` that it defines. 
+sig: {k l : ℕ} → Matrix (Fin k) (Fin l) ℝ → ℝ
+value: fun {k l : ℕ} (A : Matrix (Fin k) (Fin l) ℝ) => ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin A)‖
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'k', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'l', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1', 'math': {'args': [{'args': [{'args': [{'id': '/1/1/1/1/1/1', 'k': 'var', 'name': 'A', 'var': 2}], 'id': '/1/1/1/1/1', 'k': 'map_apply', 'map': {'args': [], 'class': False, 'id': '/1/1/1/1/1/0/1', 'k': 'apply', 'name': 'Matrix.toEuclideanLin'}}], 'id': '/1/1/1/1', 'k': 'map_apply', '
+  extra result {'id': 'type:/1/1/1', 'segments': [{'ref': 'Real', 't': 'ℝ'}], 'terms': [], 'text': 'ℝ'}
+  extra equation_names ['MVFBSDE.specNorm.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 24, 'file': 'MVFBSDE/SpectralNorm.lean', 'line': 21, 'sha256': 'd4e2ef584e1067b363070441e0329d948c058ff8925aeed8434a253ed7db73fb', 'text': '/-- The spectral norm of a real `k × l` matrix: the operator norm of the linear map between the\nEuclidean spaces `ℝ^l → ℝ^k` that it defines. -/\n
+  extra equations [{'equation': {'id': 'MVFBSDE.specNorm.eq_1:/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.specNorm.eq_1:/1/1/1/0/1/1', 'k': 'var', 'name': 'A', 'var': 2}], 'class': False, 'id': 'MVFBSDE.specNorm.eq_1:/1/1/1/0/1', 'k': 'apply', 'name': 'MVFBSDE.specNorm'}, {'args': [{'args': [{'args': [{'id':
+  extra generated_for None
+================= MVFBSDE.IsSolution | def
+doc: A solution of (2.1) on `π_N` (Definition 2.1): a 4-tuple in `𝒮_N` that satisfies (2.1). 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ →
+            (N : ℕ) →
+              (Ω → MVFBSDE.Vec n) →
+                MVFBSDE.Generator Ω n m d → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω)
+    (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (N : ℕ) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+    (W : Fin (N + 1) → Ω → MVFBSDE.Vec d) (u : MVFBSDE.Tuple Ω n m d N) =>
+  MVFBSDE.InSN P 𝓕 T N W u ∧ MVFBSDE.SolvesScheme P T N ξ₀ gen W u
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/1', 'k': 'var', 'name': '𝓕', 'var': 6}, {'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/1', 'k': 'var'
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.IsSolution.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 52, 'file': 'MVFBSDE/Scheme.lean', 'line': 49, 'sha256': '6dc28c0d532308c4a3433ce4180a258b1e4e21f830650decf0db4abe31528245', 'text': '/-- A solution of (2.1) on `π_N` (Definition 2.1): a 4-tuple in `𝒮_N` that satisfies (2.1). -/\ndef IsSolution (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T :
+  extra equations [{'equation': {'id': 'MVFBSDE.IsSolution.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.IsSolution.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.IsSolution.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', '
+  extra generated_for None
+================= MVFBSDE.PaperSpec.AprioriTimeErrorBound | def
+doc: The inequality of Lemma A.3 for a solution `(X, Y, Z)` of (1.1) and a 4-tuple
+`u = (X^π, Y^π, Z^π, M^π)` on `π_N`, with `δX_i = X_{t_i} - X^π_i`, `δY_i = Y_{t_i} - Y^π_i`,
+`δZ_i = Z̄_i - Z^π_i`: `α 𝔼|GδX_N|² + ∑_{i<N} 𝔼[β₂|GδX_i|² + β₁(|G^*δY_i|² + |G^*δZ_i|²)] τ_N` is
+at most `∑_{i<N} 𝔼[ε₁(|δY_i|² + |δZ_i|²) + ε₂|δX_i|²] τ_N + C(ω̄(τ_N)² + R_π(X, Y, Z))
++ C τ_N^{1/2} (∑_{i<N} 𝔼[|δX_i|² + |δY_i|² + |δZ_i|²] τ_N + 𝔼|M^π_N|²)`. 
+sig: {Ω : Type} →
+  [inst : MeasurableSpace Ω] →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ inst →
+          ℝ →
+            (N : ℕ) →
+              Matrix (Fin m) (Fin n) ℝ →
+                ℝ →
+                  ℝ →
+                    ℝ →
+                      ℝ →
+                        ℝ →
+                          ℝ →
+                            (ENNReal → ENNReal) →
+                              (ℝ → Ω → MVFBSDE.Vec n) →
+                                (ℝ → Ω → MVFBSDE.Vec m) → (ℝ → Ω → MVFBSDE.Mat m d) → MVFBSDE.Tuple Ω n m d N → Prop
+value: fun {Ω : Type} [MeasurableSpace Ω] {n m d : ℕ} (P : MeasureTheory.Measure Ω) (𝓕 : MeasureTheory.Filtration ℝ inst)
+    (T : ℝ) (N : ℕ) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ ε₁ ε₂ C : ℝ) (ρ : ENNReal → ENNReal)
+    (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d)
+    (u : MVFBSDE.Tuple Ω n m d N) =>
+  have τ := MVFBSDE.stepSize T N;
+  have Gx := ⇑(Matrix.toEuclideanLin G);
+  have Gty := ⇑(Matrix.toEuclideanLin G.transpose);
+  have Gtz := MVFBSDE.Mat.leftMul G.transpose;
+  have δX := fun (i : Fin (N + 1)) (ω : Ω) => X (MVFBSDE.gridTime T N ↑i) ω - u.X i ω;
+  have δY := fun (i : Fin (N + 1)) (ω : Ω) => Y (MVFBSDE.gridTime T N ↑i) ω - u.Y i ω;
+  have δZ := fun (i : Fin N) (ω : Ω) => MVFBSDE.zBar P 𝓕 T N Z i ω - u.Z i ω;
+  (ENNReal.ofReal α * MVFBSDE.meanSq P fun (ω : Ω) => Gx (δX (Fin.last N) ω)) +
+      ∑ i : Fin N,
+        (∫⁻ (ω : Ω),
+            ENNReal.ofReal β₂ * ‖Gx (δX i.castSucc ω)‖ₑ ^ 2 +
+              ENNReal.ofReal β₁ * (‖Gty (δY i.castSucc ω)‖ₑ ^ 2 + ‖Gtz (δZ i ω)‖ₑ ^ 2) ∂P) *
+          ENNReal.ofReal τ ≤
+    ∑ i : Fin N,
+          (∫⁻ (ω : Ω),
+              ENNReal.ofReal ε₁ * (‖δY i.castSucc ω‖ₑ ^ 2 + ‖δZ i ω‖ₑ ^ 2) +
+                ENNReal.ofReal ε₂ * ‖δX i.castSucc ω‖ₑ ^ 2 ∂P) *
+            ENNReal.ofReal τ +
+        ENNReal.ofReal C * (ρ (ENNReal.ofReal τ) ^ 2 + MVFBSDE.pathRegularity P 𝓕 T N X Y Z) +
+      ENNReal.ofReal C * ENNReal.ofReal √τ *
+        (∑ i : Fin N,
+            (∫⁻ (ω : Ω), ‖δX i.castSucc ω‖ₑ ^ 2 + ‖δY i.castSucc ω‖ₑ ^ 2 + ‖δZ i ω‖ₑ ^ 2 ∂P) * ENNReal.ofReal τ +
+          MVFBSDE.meanSq P (u.M (Fin.last N)))
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': '0'}, 'segments': [{'t': 'Type'}], 'terms': [], 'text': 'Type'}}, {'binder': 'instance', 'id': '/1', 'name': 'inst', 'proposition': False, 'type': {'id': '/1/0', 
+  extra body {'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'k': 'lean', 'text': 'have τ := MVFBSDE.stepSize T N;\nhave Gx := ⇑(Matrix.toEuclideanLin G);\nhave Gty := ⇑(Matrix.toEuclideanLin G.transpose);\nhave Gtz := MVFBSDE.Mat.leftMul G.transp
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.PaperSpec.AprioriTimeErrorBound.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 52, 'file': 'MVFBSDEContinuous/PaperSpec/AppendixA3.lean', 'line': 25, 'sha256': '841e2caa5be73153ebe4af8b40b0c9009c9bbd146a3c0a02c8d04208205b37f7', 'text': '/-- The inequality of Lemma A.3 for a solution `(X, Y, Z)` of (1.1) and a 4-tuple\n`u = (X^π, Y^π, Z^π, M^π)` on `π_N`, with `δX_
+  extra equations [{'equation': {'id': 'MVFBSDE.PaperSpec.AprioriTimeErrorBound.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.PaperSpec.AprioriTimeErrorBound.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', '
+  extra generated_for None
+================= MVFBSDE.SolvesScheme | inductive
+doc: The discrete MV-FBSDE (2.1) on `π_N` with initial value `ξ₀`, generator `gen` and driving
+martingale `W`: almost surely, for every `i < N`,
+`ΔX_i = b(t_i, Θ_i, ℙ_{Θ_i}) τ_N + σ(t_i, Θ_i, ℙ_{Θ_i}) ΔW_i` and
+`ΔY_i = -f(t_i, Θ_i, ℙ_{Θ_i}) τ_N + Z_i ΔW_i + ΔM_i`, with `X_0 = ξ₀` and
+`Y_N = g(X_N, ℙ_{X_N})`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+  field forward : ∀ (i : Fin N),
+  ∀ᵐ (ω : Ω) ∂P,
+    MVFBSDE.increment u.X i ω =
+      MVFBSDE.stepSize T N • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+        (gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i))).mulVec (MVFBSDE.increment W i ω)
+  field backward : ∀ (i : Fin N),
+  ∀ᵐ (ω : Ω) ∂P,
+    MVFBSDE.increment u.Y i ω =
+      -(MVFBSDE.stepSize T N • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i))) +
+          (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+        MVFBSDE.increment u.M i ω
+  field initial : u.X 0 =ᵐ[P] ξ₀
+  field terminal : ∀ᵐ (ω : Ω) ∂P, u.Y (Fin.last N) ω = gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N)))
+  extra lean_source {'end_line': 47, 'file': 'MVFBSDE/Scheme.lean', 'line': 32, 'sha256': 'a3f6368d62d9a1cbdb4254bd95a12a59ada458cd991b0fe9445066fe23e47e7c', 'text': '/-- The discrete MV-FBSDE (2.1) on `π_N` with initial value `ξ₀`, generator `gen` and driving\nmartingale `W`: almost surely, for every `i < N`,\n`ΔX_i =
+  extra generated_for None
+================= MVFBSDE.SolvesScheme.mk | ctor
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ} {N : ℕ}
+  {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d}
+  {u : MVFBSDE.Tuple Ω n m d N},
+  (∀ (i : Fin N),
+      ∀ᵐ (ω : Ω) ∂P,
+        MVFBSDE.increment u.X i ω =
+          MVFBSDE.stepSize T N • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+            (gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i))).mulVec (MVFBSDE.increment W i ω)) →
+    (∀ (i : Fin N),
+        ∀ᵐ (ω : Ω) ∂P,
+          MVFBSDE.increment u.Y i ω =
+            -(MVFBSDE.stepSize T N • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i))) +
+                (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+              MVFBSDE.increment u.M i ω) →
+      u.X 0 =ᵐ[P] ξ₀ →
+        (∀ᵐ (ω : Ω) ∂P, u.Y (Fin.last N) ω = gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N)))) →
+          MVFBSDE.SolvesScheme P T N ξ₀ gen W u
+  extra lean_source {'end_line': 37, 'file': 'MVFBSDE/Scheme.lean', 'line': 37, 'sha256': '8a08eee0069c8810eee103e4370b427ecc88454b8eb1131a7bd40a0707564a0d', 'text': 'structure SolvesScheme (P : Measure Ω) (T : ℝ) (N : ℕ) (ξ₀ : Ω → Vec n)'}
+  extra generated_for None
+================= MVFBSDE.LinearGrowth | def
+doc: A function `φ : E → F` of linear growth: `|φ(x)| ≤ K (1 + |x|)` for some `K`. 
+sig: {E : Type u_2} → {F : Type u_3} → [Norm E] → [Norm F] → (E → F) → Prop
+value: fun {E : Type u_2} {F : Type u_3} [Norm E] [Norm F] (φ : E → F) => ∃ (K : ℝ), ∀ (x : E), ‖φ x‖ ≤ K * (1 + ‖x‖)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'E', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_2'}, 'segments': [{'t': 'Type u_2'}], 'terms': [], 'text': 'Type u_2'}}, {'binder': 'implicit', 'id': '/1', 'name': 'F', 'proposition': False, 'type': {'id': '
+  extra body {'id': '/1/1/1/1/1', 'math': {'binder': '/1/1/1/1/1/1', 'binder_info': 'explicit', 'body': {'binder': '/1/1/1/1/1/1/1', 'binder_info': 'explicit', 'body': {'args': [{'args': [{'args': [{'binder': '/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/0/1/1/1', 'k': 'bound', 'name': 'x'}], 'fn': {'id': '/1/1/1/1/
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'t': 'Prop'}], 'terms': [], 'text': 'Prop'}
+  extra equation_names ['MVFBSDE.LinearGrowth.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 49, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 47, 'sha256': 'd2d74447fea75b67866dc2452968e534a9c7e45074d707e08c52c703a82005d3', 'text': '/-- A function `φ : E → F` of linear growth: `|φ(x)| ≤ K (1 + |x|)` for some `K`. -/\ndef LinearGrowth {E F : Type*} [Norm E] [Norm F] (φ : E
+  extra equations [{'equation': {'id': 'MVFBSDE.LinearGrowth.eq_1:/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.LinearGrowth.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'φ', 'var': 4}], 'class': False, 'id': 'MVFBSDE.LinearGrowth.eq_1:/1/1/1/1/1/0/1', 'k': 'apply', 'name': 'MVFBSDE.LinearGrowth'}, {'binder
+  extra generated_for None
+================= MVFBSDE.Trial | inductive
+doc: The trial functions of the Deep BSDE Solver on `π_N`: `y₀ : ℝ^n → ℝ^m` and
+`z_i : ℝ^n → ℝ^{m×d}` for `i < N`. 
+sig: ℕ → ℕ → ℕ → ℕ → Type
+  field y₀ : MVFBSDE.Vec n → MVFBSDE.Vec m
+  field z : Fin N → MVFBSDE.Vec n → MVFBSDE.Mat m d
+  extra lean_source {'end_line': 39, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 33, 'sha256': '2a1dc4c33e2a9c6de8e1e74047392d17ee17027e3920685abd668e4e35aaa27a', 'text': '/-- The trial functions of the Deep BSDE Solver on `π_N`: `y₀ : ℝ^n → ℝ^m` and\n`z_i : ℝ^n → ℝ^{m×d}` for `i < N`. -/\nstructure Trial (n m d
+  extra generated_for None
+================= MVFBSDE.Trial.Admissible | inductive
+doc: The trial functions `y₀` and `z_i`, `i < N`, are measurable. 
+sig: {n m d N : ℕ} → MVFBSDE.Trial n m d N → Prop
+  field measurable_y₀ : Measurable c.y₀
+  field measurable_z : ∀ (i : Fin N), Measurable (c.z i)
+  extra lean_source {'end_line': 54, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 51, 'sha256': '2f09b01ae0172aafe341a91027596b2f2d5d1f4f22ba0e8ebf0895cdaa66504e', 'text': '/-- The trial functions `y₀` and `z_i`, `i < N`, are measurable. -/\nstructure Trial.Admissible (c : Trial n m d N) : Prop where\n  measurabl
+  extra generated_for None
+================= MVFBSDE.Trial.Admissible.mk | ctor
+doc: None
+sig: ∀ {n m d N : ℕ} {c : MVFBSDE.Trial n m d N}, Measurable c.y₀ → (∀ (i : Fin N), Measurable (c.z i)) → c.Admissible
+  extra lean_source {'end_line': 52, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 52, 'sha256': '0bda3ad9a30fbbfd1ee938a1efb25da1075621e831e7712be6aac54faeb6e130', 'text': 'structure Trial.Admissible (c : Trial n m d N) : Prop where'}
+  extra generated_for None
+================= MVFBSDE.Trial.mk | ctor
+doc: None
+sig: {n m d N : ℕ} → (MVFBSDE.Vec n → MVFBSDE.Vec m) → (Fin N → MVFBSDE.Vec n → MVFBSDE.Mat m d) → MVFBSDE.Trial n m d N
+  extra lean_source {'end_line': 35, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 35, 'sha256': '0860b6159363419bdf880f3aad2af647126d1248b20de9cf9ac2c4e36708926e', 'text': 'structure Trial (n m d N : ℕ) where'}
+  extra generated_for None
+================= MVFBSDE.Trial.y₀ | def
+doc: The initial value function `y₀`. 
+sig: {n m d N : ℕ} → MVFBSDE.Trial n m d N → MVFBSDE.Vec n → MVFBSDE.Vec m
+value: fun (n m d N : ℕ) (self : MVFBSDE.Trial n m d N) => self.1
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1/1/1', 'math': {'field': 'y₀', 'id': '/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 4}, 'structure': 'MVFBSDE.Trial'}, 'segments': [{'at': '/1/1/1/1/1/0', 't': 'self', 'var': 4}, {'t': '.1'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1', 'to': 
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/0/1', 't': 'n', 'var': 0}, {'t': ' → '}, {'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1', 't': 'm', 'var': 1}], 'terms': [{'from': 0, 'id': 'typ
+  extra equation_names ['MVFBSDE.Trial.y₀.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 37, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 37, 'sha256': 'c6fae0d1c2f6572f762805d59ff0646a6f887c4d1024ae59350e60bca4883077', 'text': '  y₀ : Vec n → Vec m'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Trial.y₀.eq_1:/1/1/1/1/1', 'math': {'args': [{'field': 'y₀', 'id': 'MVFBSDE.Trial.y₀.eq_1:/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Trial.y₀.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 4}, 'projection': 'MVFBSDE.Trial.y₀', 'structure': 'MVFBSDE
+  extra generated_for None
+================= MVFBSDE.Trial.z | def
+doc: The control functions `z_i`. 
+sig: {n m d N : ℕ} → MVFBSDE.Trial n m d N → Fin N → MVFBSDE.Vec n → MVFBSDE.Mat m d
+value: fun (n m d N : ℕ) (self : MVFBSDE.Trial n m d N) => self.2
+  extra defined_by body
+  extra params [{'binder': 'explicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'explicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1/1/1', 'math': {'field': 'z', 'id': '/1/1/1/1/1', 'k': 'field', 'of': {'id': '/1/1/1/1/1/0', 'k': 'var', 'name': 'self', 'var': 4}, 'structure': 'MVFBSDE.Trial'}, 'segments': [{'at': '/1/1/1/1/1/0', 't': 'self', 'var': 4}, {'t': '.2'}], 'terms': [{'from': 0, 'id': '/1/1/1/1/1', 'to': 2
+  extra result {'id': 'type:/1/1/1/1/1', 'segments': [{'ref': 'Fin', 't': 'Fin'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/0/1', 't': 'N', 'var': 3}, {'t': ' → '}, {'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/0/1', 't': 'n', 'var': 0}, {'t': ' → '}, {'ref': 'MVFBSDE.Mat', 't': 'MVFB
+  extra equation_names ['MVFBSDE.Trial.z.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 39, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 39, 'sha256': '08b56c78f69b233ef3c0edfbf80d5ef30134f7b73e9ed37f87470240f7fed661', 'text': '  z : Fin N → Vec n → Mat m d'}
+  extra equations [{'equation': {'id': 'MVFBSDE.Trial.z.eq_1:/1/1/1/1/1', 'math': {'args': [{'field': 'z', 'id': 'MVFBSDE.Trial.z.eq_1:/1/1/1/1/1/0/1', 'k': 'field', 'of': {'id': 'MVFBSDE.Trial.z.eq_1:/1/1/1/1/1/0/1/1', 'k': 'var', 'name': 'self', 'var': 4}, 'projection': 'MVFBSDE.Trial.z', 'structure': 'MVFBSDE.Tria
+  extra generated_for None
+================= MVFBSDE.deepState | def
+doc: The pair `(X̂_i, Ŷ_i)` of the scheme (lines 3031–3054) driven by `W` from `ξ₀`:
+`X̂_0 = ξ₀`, `Ŷ_0 = y₀(X̂_0)`, `Ẑ_i = z_i(X̂_i)`, and for `i < N`
+`ΔX̂_i = b(t_i, Θ̂_i, ℙ_{Θ̂_i}) τ_N + σ(t_i, Θ̂_i, ℙ_{Θ̂_i}) ΔW_i`,
+`ΔŶ_i = -f(t_i, Θ̂_i, ℙ_{Θ̂_i}) τ_N + Ẑ_i ΔW_i`, with `Θ̂_i = (X̂_i, Ŷ_i, Ẑ_i)`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (Fin (N + 1) → Ω → MVFBSDE.Vec d) →
+                  MVFBSDE.Trial n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec n × MVFBSDE.Vec m
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (c : MVFBSDE.Trial n m d N) (i : Fin (N + 1)) =>
+  Fin.induction (motive := fun (x : Fin (N + 1)) => Ω → MVFBSDE.Vec n × MVFBSDE.Vec m)
+    (fun (ω : Ω) => (ξ₀ ω, c.y₀ (ξ₀ ω)))
+    (fun (i : Fin N) (XY : Ω → MVFBSDE.Vec n × MVFBSDE.Vec m) (ω : Ω) =>
+      have Θ := fun (ω' : Ω) => MVFBSDE.Triple.mk (XY ω').1 (XY ω').2 (c.z i (XY ω').1);
+      ((XY ω).1 +
+          (MVFBSDE.stepSize T N • gen.b ω (MVFBSDE.gridTime T N ↑i) (Θ ω) (MVFBSDE.law P Θ) +
+            (gen.σ ω (MVFBSDE.gridTime T N ↑i) (Θ ω) (MVFBSDE.law P Θ)).mulVec (MVFBSDE.increment W i ω)),
+        (XY ω).2 +
+          (-(MVFBSDE.stepSize T N • gen.f ω (MVFBSDE.gridTime T N ↑i) (Θ ω) (MVFBSDE.law P Θ)) +
+            (c.z i (XY ω).1).mulVec (MVFBSDE.increment W i ω))))
+    i
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/0/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/0/1/0/1=', 'key': '5deb822a4fe10d0cdc22e332', 'name': 'MVFBSDE.Vec'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/0/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1/0/1/1=', 'key': 'b39368e3d2a2338d3
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/0', 't': 'Ω', 'var': 0}, {'t': ' → '}, {'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/1', 't': 'n', 'var': 2}, {'ref': 'Prod', 't': ' × '}, {'ref': 'M
+  extra equation_names ['MVFBSDE.deepState.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 67, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 56, 'sha256': 'acc911bdddec3f445bef119877f65062a9cb490615d8a382dc6384e66ca74f4a', 'text': "/-- The pair `(X̂_i, Ŷ_i)` of the scheme (lines 3031–3054) driven by `W` from `ξ₀`:\n`X̂_0 = ξ₀`, `Ŷ_0 = y₀(X̂_0)`, `Ẑ_i = z_i(X̂_i)`, and fo
+  extra equations [{'equation': {'id': 'MVFBSDE.deepState.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.deepState.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.deepState.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k':
+  extra generated_for None
+================= MVFBSDE.deepX | def
+doc: The forward component `X̂^{y,z}` of the deep BSDE scheme. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Trial n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec n
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (c : MVFBSDE.Trial n m d N) (i : Fin (N + 1)) (ω : Ω) =>
+  (MVFBSDE.deepState P T N ξ₀ gen W c i ω).1
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1=', 'key': 'e770baa28f7a36239f2e86ff', 'name': 'MVFBSDE.deepState'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'field': 'fst', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'k': 'fiel
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 't': 'n', 'var': 2}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'to': 3}], 'text': 'MVFBSDE.Vec n'}
+  extra equation_names ['MVFBSDE.deepX.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 72, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 69, 'sha256': 'dcb5867e98a4872c7673196ea6c409cd9d9bcf45395a4589bffa3f742398dea7', 'text': '/-- The forward component `X̂^{y,z}` of the deep BSDE scheme. -/\ndef deepX (P : Measure Ω) (T : ℝ) (N : ℕ) (ξ₀ : Ω → Vec n) (gen : Generator
+  extra equations [{'equation': {'id': 'MVFBSDE.deepX.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.deepX.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.deepX.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/1', 'k': '
+  extra generated_for None
+================= MVFBSDE.deepY | def
+doc: The backward component `Ŷ^{y,z}` of the deep BSDE scheme. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Trial n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (c : MVFBSDE.Trial n m d N) (i : Fin (N + 1)) (ω : Ω) =>
+  (MVFBSDE.deepState P T N ξ₀ gen W c i ω).2
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1=', 'key': 'e770baa28f7a36239f2e86ff', 'name': 'MVFBSDE.deepState'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'field': 'snd', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'k': 'fiel
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Vec', 't': 'MVFBSDE.Vec'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 't': 'm', 'var': 3}], 'terms': [{'from': 0, 'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'to': 3}], 'text': 'MVFBSDE.Vec m'}
+  extra equation_names ['MVFBSDE.deepY.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 77, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 74, 'sha256': 'd0c80baeaf0821ce481c7119f0e509025a487296320eb023c86ce0fd600a4e95', 'text': '/-- The backward component `Ŷ^{y,z}` of the deep BSDE scheme. -/\ndef deepY (P : Measure Ω) (T : ℝ) (N : ℕ) (ξ₀ : Ω → Vec n) (gen : Generator
+  extra equations [{'equation': {'id': 'MVFBSDE.deepY.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.deepY.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.deepY.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/1', 'k': '
+  extra generated_for None
+================= MVFBSDE.deepZ | def
+doc: The control component `Ẑ^{y,z}_i = z_i(X̂^{y,z}_i)`, `i < N`, of the deep BSDE scheme. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Trial n m d N → Fin N → Ω → MVFBSDE.Mat m d
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (c : MVFBSDE.Trial n m d N) (i : Fin N) (ω : Ω) =>
+  c.z i (MVFBSDE.deepX P T N ξ₀ gen W c i.castSucc ω)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1=', 'key': '98849bbe04f1ff068ecd848b', 'name': 'MVFBSDE.deepX'}], 'expansions_omitted': 0, 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1', 'k': 'var', 'nam
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Mat', 't': 'MVFBSDE.Mat'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1', 't': 'm', 'var': 3}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 't': 'd', 'var': 4}], 'terms': [{'from': 0, 'id': 'type:/1/1
+  extra equation_names ['MVFBSDE.deepZ.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 82, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 79, 'sha256': 'c96fd00ec2bca6437470e0c418ee35a0d3c47abd2d9c3eba15992ed39ad85d3b', 'text': '/-- The control component `Ẑ^{y,z}_i = z_i(X̂^{y,z}_i)`, `i < N`, of the deep BSDE scheme. -/\ndef deepZ (P : Measure Ω) (T : ℝ) (N : ℕ) (ξ₀ 
+  extra equations [{'equation': {'id': 'MVFBSDE.deepZ.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.deepZ.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.deepZ.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/0/1', 'k': '
+  extra generated_for None
+================= MVFBSDE.terminalLoss | def
+doc: The terminal loss `𝔼|Ŷ^{y,z}_N - g(X̂^{y,z}_N, ℙ_{X̂^{y,z}_N})|²` of the deep BSDE scheme,
+in `[0, ∞]`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Trial n m d N → ENNReal
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (c : MVFBSDE.Trial n m d N) =>
+  MVFBSDE.meanSq P fun (ω : Ω) =>
+    MVFBSDE.deepY P T N ξ₀ gen W c (Fin.last N) ω -
+      gen.g ω (MVFBSDE.deepX P T N ξ₀ gen W c (Fin.last N) ω)
+        (MVFBSDE.law P (MVFBSDE.deepX P T N ξ₀ gen W c (Fin.last N)))
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1=', 'key': '5a6019622c044367b3008f88', 'name': 'MVFBSDE.meanSq'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/1/1/0/1=', 'key': 'd497e94bee5394341a74082d', 'name': 'MVFBSDE.deepY'}, {'at'
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'ENNReal', 't': 'ENNReal'}], 'terms': [], 'text': 'ENNReal'}
+  extra equation_names ['MVFBSDE.terminalLoss.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 96, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 90, 'sha256': 'b4809770ac246c6b2f446e7c980144a20a76b6bfe09b6e999c406db8d5c8cf19', 'text': '/-- The terminal loss `𝔼|Ŷ^{y,z}_N - g(X̂^{y,z}_N, ℙ_{X̂^{y,z}_N})|²` of the deep BSDE scheme,\nin `[0, ∞]`. -/\ndef terminalLoss (P : Measur
+  extra equations [{'equation': {'id': 'MVFBSDE.terminalLoss.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.terminalLoss.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.terminalLoss.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 
+  extra generated_for None
+================= MVFBSDE.trialFamily | def
+doc: The trial family `𝒞 = 𝒴 × ∏_{i<N} 𝒵_i` of families `𝒴` of functions `ℝ^n → ℝ^m` and `𝒵_i`
+of functions `ℝ^n → ℝ^{m×d}`. 
+sig: {n m d N : ℕ} →
+  Set (MVFBSDE.Vec n → MVFBSDE.Vec m) → (Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)) → Set (MVFBSDE.Trial n m d N)
+value: fun {n m d N : ℕ} (𝒴 : Set (MVFBSDE.Vec n → MVFBSDE.Vec m)) (𝒵 : Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)) =>
+  {c : MVFBSDE.Trial n m d N | c.y₀ ∈ 𝒴 ∧ ∀ (i : Fin N), c.z i ∈ 𝒵 i}
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'n', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'type', 'name': 'nat'}, 'segments': [{'ref': 'Nat', 't': 'ℕ'}], 'terms': [], 'text': 'ℕ'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm', 'proposition': False, 'type': {'id': '/1/0'
+  extra body {'id': '/1/1/1/1/1/1', 'math': {'binder': '/1/1/1/1/1/1/1', 'binder_info': 'explicit', 'body': {'args': [{'args': [{'field': 'y₀', 'id': '/1/1/1/1/1/1/1/1/0/1/1', 'k': 'field', 'of': {'binder': '/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/0/1/1/1', 'k': 'bound', 'name': 'c'}, 'projection': 'MVFBSDE.Tri
+  extra result {'id': 'type:/1/1/1/1/1/1', 'segments': [{'ref': 'Set', 't': 'Set'}, {'t': ' '}, {'t': '('}, {'ref': 'MVFBSDE.Trial', 't': 'MVFBSDE.Trial'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/0/0/0/1', 't': 'n', 'var': 0}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/0/0/1', 't': 'm', 'var': 1}, {'t': ' '}, {'at': 
+  extra equation_names ['MVFBSDE.trialFamily.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 45, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 41, 'sha256': 'dd09a922ac24a66d44e51e8c1925c5ae9323ed7ae99afdbbab9a191452d2a6f8', 'text': '/-- The trial family `𝒞 = 𝒴 × ∏_{i<N} 𝒵_i` of families `𝒴` of functions `ℝ^n → ℝ^m` and `𝒵_i`\nof functions `ℝ^n → ℝ^{m×d}`. -/\ndef trialFam
+  extra equations [{'equation': {'id': 'MVFBSDE.trialFamily.eq_1:/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.trialFamily.eq_1:/1/1/1/1/1/1/0/1/0/1', 'k': 'var', 'name': '𝒴', 'var': 4}, {'id': 'MVFBSDE.trialFamily.eq_1:/1/1/1/1/1/1/0/1/1', 'k': 'var', 'name': '𝒵', 'var': 5}], 'class': False, 'id': 'MVFB
+  extra generated_for None
+================= MVFBSDE.deepTuple | def
+doc: The output `(X̂^{y,z}, Ŷ^{y,z}, Ẑ^{y,z}, 0)` of the deep BSDE scheme as a 4-tuple on
+`π_N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d →
+                (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Trial n m d N → MVFBSDE.Tuple Ω n m d N
+value: fun {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} (P : MeasureTheory.Measure Ω) (T : ℝ) (N : ℕ)
+    (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d) (W : Fin (N + 1) → Ω → MVFBSDE.Vec d)
+    (c : MVFBSDE.Trial n m d N) =>
+  MVFBSDE.Tuple.ofTriple (MVFBSDE.deepX P T N ξ₀ gen W c) (MVFBSDE.deepY P T N ξ₀ gen W c)
+    (MVFBSDE.deepZ P T N ξ₀ gen W c)
+  extra defined_by body
+  extra params [{'binder': 'implicit', 'id': '/', 'name': 'Ω', 'proposition': False, 'type': {'id': '/0', 'math': {'id': '/0', 'k': 'universe', 'level': 'u_1'}, 'segments': [{'t': 'Type u_1'}], 'terms': [], 'text': 'Type u_1'}}, {'binder': 'implicit', 'id': '/1', 'name': 'm0', 'proposition': False, 'type': {'id': 
+  extra body {'expansions': [{'at': '/1/1/1/1/1/1/1/1/1/1/1/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1=', 'key': 'fbaf98789eaa791c6109b4df', 'name': 'MVFBSDE.Tuple.ofTriple'}, {'at': '/1/1/1/1/1/1/1/1/1/1/1/1/0/0/1', 'id': '/1/1/1/1/1/1/1/1/1/1/1/1/0/0/1=', 'key': 'dc17f50e272b2c472d603527', 'name': 'MVFBSDE.deepX'}, {
+  extra result {'id': 'type:/1/1/1/1/1/1/1/1/1/1/1/1', 'segments': [{'ref': 'MVFBSDE.Tuple', 't': 'MVFBSDE.Tuple'}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/0/0/0/0/1', 't': 'Ω', 'var': 0}, {'t': ' '}, {'at': 'type:/1/1/1/1/1/1/1/1/1/1/1/1/0/0/0/1', 't': 'n', 'var': 2}, {'t': ' '}, {'at': 'type:/1/1/1/1/1
+  extra equation_names ['MVFBSDE.deepTuple.eq_1']
+  extra equations_omitted 0
+  extra lean_source {'end_line': 88, 'file': 'MVFBSDEContinuous/DeepBSDE.lean', 'line': 84, 'sha256': '12b64c543b1513bfd22b97b44d36cab326c83ce5bfb89c6d4772b5e60729ace5', 'text': '/-- The output `(X̂^{y,z}, Ŷ^{y,z}, Ẑ^{y,z}, 0)` of the deep BSDE scheme as a 4-tuple on\n`π_N`. -/\ndef deepTuple (P : Measure Ω) (T : ℝ) (N
+  extra equations [{'equation': {'id': 'MVFBSDE.deepTuple.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1', 'math': {'args': [{'args': [{'id': 'MVFBSDE.deepTuple.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/0/1', 'k': 'var', 'name': 'P', 'var': 5}, {'id': 'MVFBSDE.deepTuple.eq_1:/1/1/1/1/1/1/1/1/1/1/1/1/0/1/0/0/0/0/0/1', 'k': 'var', 'n
+  extra generated_for None
