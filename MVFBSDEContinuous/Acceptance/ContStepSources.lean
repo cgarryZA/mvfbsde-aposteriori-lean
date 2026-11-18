@@ -62,7 +62,8 @@ lemma exists_inM2_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
     (δ : ℝ) (hx : InM2 P S.filtration T x) (hy : InM2 P S.filtration T y)
     (hz : InM2 P S.filtration T z) :
     ∃ U : ℝ → Ω → E, InM2 P S.filtration T U ∧
-      AeEqOn P T U (fun s ω => a s ω + δ • (alongSol P φ x y z s ω + ℓ s ω)) := by
+      ∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))),
+        U p.2 p.1 = a p.2 p.1 + δ • (alongSol P φ x y z p.2 p.1 + ℓ p.2 p.1) := by
   have hA := aestronglyMeasurable_alongSol (φ := φ) hm hx hy hz
   have h1 := memLp_prod_alongSol hlip h0 hA hx hy hz
   have hM : MemLp (fun p : Ω × ℝ => a p.2 p.1 + δ • (alongSol P φ x y z p.2 p.1 + ℓ p.2 p.1)) 2
@@ -79,7 +80,7 @@ lemma exists_inM2_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
       (hx.adapted s hs) (hy.adapted s hs) (hz.adapted s hs)).aestronglyMeasurable (μ := P)
     exact h1.add ((h3.add h2).const_smul δ)
   obtain ⟨U, hU, hUe⟩ := exists_inM2_of_memLp S hM hAd
-  exact ⟨U, hU, Measure.ae_ae_of_ae_prod hUe⟩
+  exact ⟨U, hU, hUe⟩
 
 /-- A continuous linear image of a process in `ℳ²` is square integrable for `P ⊗ dt` and
 adapted at every time of `[0, T]`. -/
@@ -130,7 +131,7 @@ lemma memL2At_shift_η {G : Matrix (Fin m) (Fin n) ℝ} {L : ℝ} (hL : 0 ≤ L)
 /-- **The shifted sources are admissible up to versions.** Under the hypotheses of
 `cont_step`, for admissible sources `src`, `δ ∈ ℝ`, an `ℳ²` triple `(x, y, z)` and
 `ξ ∈ L²(𝓕_T)`, there are admissible sources whose drift, diffusion and driver sources agree
-`dt ⊗ dP`-almost everywhere with `φ + δ (b(Θ) + β₁ G^* y)`, `ψ + δ (σ(Θ) + β₁ G^* z)`,
+`P ⊗ dt`-almost everywhere on `Ω × [0, T]` with `φ + δ (b(Θ) + β₁ G^* y)`, `ψ + δ (σ(Θ) + β₁ G^* z)`,
 `γ + δ (f(Θ) - β₂ G x)`, and whose terminal source is `η + δ (g(ξ, ℙ_ξ) - G ξ)`. -/
 theorem exists_shifted_sources {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ L : ℝ}
     (hH : AssumptionH1 P S.filtration T 0 gen G α β₁ β₂ L)
@@ -143,12 +144,13 @@ theorem exists_shifted_sources {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ 
     (hx : InM2 P S.filtration T x) (hy : InM2 P S.filtration T y)
     (hz : InM2 P S.filtration T z) {ξ : Ω → Vec n} (hξ : MemL2At P (S.filtration T) ξ) :
     ∃ src' : ContSources Ω n m d, src'.Admissible P S.filtration T ∧
-      AeEqOn P T src'.φ (fun s ω => src.φ s ω + δ • (alongSol P gen.b x y z s ω
-        + β₁ • Matrix.toEuclideanLin G.transpose (y s ω))) ∧
-      AeEqOn P T src'.ψ (fun s ω => src.ψ s ω + δ • (alongSol P gen.σ x y z s ω
-        + β₁ • Mat.leftMul G.transpose (z s ω))) ∧
-      AeEqOn P T src'.γ (fun s ω => src.γ s ω + δ • (alongSol P gen.f x y z s ω
-        - β₂ • Matrix.toEuclideanLin G (x s ω))) ∧
+      (∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), src'.φ p.2 p.1 = src.φ p.2 p.1
+        + δ • (alongSol P gen.b x y z p.2 p.1
+          + β₁ • Matrix.toEuclideanLin G.transpose (y p.2 p.1))) ∧
+      (∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), src'.ψ p.2 p.1 = src.ψ p.2 p.1
+        + δ • (alongSol P gen.σ x y z p.2 p.1 + β₁ • Mat.leftMul G.transpose (z p.2 p.1))) ∧
+      (∀ᵐ p ∂(P.prod (volume.restrict (Set.Icc (0 : ℝ) T))), src'.γ p.2 p.1 = src.γ p.2 p.1
+        + δ • (alongSol P gen.f x y z p.2 p.1 - β₂ • Matrix.toEuclideanLin G (x p.2 p.1))) ∧
       src'.η = fun ω => src.η ω + δ • (gen.g ω (ξ ω) (law P ξ)
         - Matrix.toEuclideanLin G (ξ ω)) := by
   have hL := hH.lipschitz.nonneg
@@ -180,17 +182,14 @@ theorem exists_shifted_sources {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ 
   refine ⟨⟨U₁, U₂, U₃, fun ω => src.η ω + δ • (gen.g ω (ξ ω) (law P ξ)
     - Matrix.toEuclideanLin G (ξ ω))⟩, ⟨hU₁, hU₂, hU₃, memL2At_shift_η hL hlg hH.measurable.g
     hAd.g hH.integrable.coeff.g δ hsrc.η hξ⟩, ?_, ?_, ?_, rfl⟩
-  · filter_upwards [hU₁e] with ω hω
-    filter_upwards [hω] with s hs
-    rw [hs]
+  · filter_upwards [hU₁e] with p hp
+    rw [hp]
     rfl
-  · filter_upwards [hU₂e] with ω hω
-    filter_upwards [hω] with s hs
-    rw [hs]
+  · filter_upwards [hU₂e] with p hp
+    rw [hp]
     rfl
-  · filter_upwards [hU₃e] with ω hω
-    filter_upwards [hω] with s hs
-    rw [hs]
+  · filter_upwards [hU₃e] with p hp
+    rw [hp]
     simp [sub_eq_add_neg, G']
 
 end ContStep

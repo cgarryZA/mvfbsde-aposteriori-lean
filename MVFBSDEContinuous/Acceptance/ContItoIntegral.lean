@@ -5,9 +5,10 @@ Authors: Christian Garry
 -/
 import MVFBSDEContinuous.PaperSpec.ContItoIntegral
 import MVFBSDEContinuous.Bridges.ItoIntegralOnClosed
+import MVFBSDEContinuous.Bridges.RepresentationOn
 
 /-!
-# The Itô integral on a finite horizon: existence and closedness
+# The Itô integral on a finite horizon: existence, closedness and representation
 
 * `itoIntegral_exists_on`: every `H ∈ ℳ²(0, T)` has a family of Itô integrals in `ℳ²(0, T)`.
 * `not_itoIntegral_closed_on`: the closedness statement `itoIntegral_closed_on` is false. On a
@@ -17,6 +18,13 @@ import MVFBSDEContinuous.Bridges.ItoIntegralOnClosed
   hypothesis, and the only Itô integral of the zero integrand is `0` up to a null set.
 * `itoIntegral_closed_on_aesm`: the statement with the limit almost everywhere strongly
   measurable holds.
+* `martingale_representation_cited`: the representation theorem that Section 4 cites, on the
+  filtration of a finite-horizon setting (the augmentation of `𝓕₀ ⊔ σ(W_s : s ≤ t)`).
+* `martingale_representation_on`: the same as a family, `𝔼[ξ | 𝓕_t] - 𝔼[ξ | 𝓕_0] = ∫_0^t Z dW` at
+  every `t ∈ [0, T]` with one `Z ∈ ℳ²`.
+* `linear_decoupled_reduction_iff`: the decoupled base case follows from the representation and
+  the existence of the integral, both of which hold, so `linear_decoupled_reduction` reduces to
+  `linear_fbsde_solvable_decoupled`.
 -/
 
 noncomputable section
@@ -37,6 +45,22 @@ theorem itoIntegral_exists_on : PaperSpec.itoIntegral_exists_on :=
 theorem itoIntegral_closed_on_aesm : PaperSpec.itoIntegral_closed_on_aesm :=
   fun _ _ _ hT _ _ _ _ S _ _ _ _ _ ht hH hH' hJ hHl hJl hm =>
     S.isMatItoIntegralAt_of_tendsto hT ht hH hH' hJ hHl hJl hm
+
+/-- **The martingale representation theorem on a finite horizon**
+(`PaperSpec.martingale_representation_cited`). -/
+theorem martingale_representation_cited : PaperSpec.martingale_representation_cited :=
+  fun _ _ _ _ _ hT _ _ _ _ S _ hξ => S.exists_representation hT hξ
+
+/-- **The martingale representation theorem on a finite horizon, as a family**
+(`PaperSpec.martingale_representation_on`). -/
+theorem martingale_representation_on : PaperSpec.martingale_representation_on :=
+  fun _ _ _ _ _ hT _ _ _ _ S _ hξ => S.exists_representation_on hT hξ
+
+/-- Both premises of `linear_decoupled_reduction` hold, so it is equivalent to the decoupled
+base case. -/
+theorem linear_decoupled_reduction_iff :
+    PaperSpec.linear_decoupled_reduction ↔ PaperSpec.linear_fbsde_solvable_decoupled :=
+  ⟨fun h => h martingale_representation_cited itoIntegral_exists_on, fun h _ _ => h⟩
 
 section Coarse
 
