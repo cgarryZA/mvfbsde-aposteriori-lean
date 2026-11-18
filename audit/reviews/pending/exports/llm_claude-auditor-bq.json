@@ -1,0 +1,859 @@
+{
+  "schema": "prooflens/review-reports@1",
+  "project": "mvfbsde-aposteriori-lean",
+  "release": "r-95bb4733dff7",
+  "exported_at": "2026-11-18T17:02:25Z",
+  "workspace": {
+    "id": "ws-61268f778b39",
+    "mode": "independent"
+  },
+  "reports": [
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted"
+        ],
+        "claims": [
+          "RSZ:prop:moc_bwd_imp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1ff60af199ac8ec2c",
+        "fingerprint": "pl-fp-v1:206129ea121ef655818e90c0b3b13ffa52460326835af7bf42427554bb9281a6",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:prop:moc_bwd_imp": "3d28e5e582b674d9a77167a249a8934c1d52d2bad334f8e1851b1c8840374912"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.4 (arXiv v3, line 1360), as printed (my interpretation)\n\nSetting (Section 2): filtered probability space; T > 0; uniform grid pi_N, tau_N = T/N;\na given square-integrable martingale W (possibly piecewise constant) with\nE_i[dW_i dW_i^*] = tau_N I_d on the grid; a generator (b, sigma, f, g), possibly random,\nsatisfying (H.1) with constants G (full rank m x n), alpha, beta_1, beta_2 (with the sign\nconditions of (H.1)(1)), L, and integrability (H.1)(3), which includes a fixed initial value\nxi_0 in L^2(F_0). Adaptedness of the coefficients: standing assumption (owner's convention).\n\nSolution space S_N (Definition 2.1, printed): 4-tuples (X,Y,Z,M) in M^2 (adapted, square\nintegrable) on pi_N, constant on each [t_i, t_{i+1}), M_0 = 0, M a martingale on [0,T],\nstrongly orthogonal to W (M W^* a martingale on [0,T]). Printed: on the whole interval.\n\nThe lambda-system (2.3): forward and backward difference equations with coefficients\n(1-lambda) beta_1(-G^* Y) + lambda b + phi, (1-lambda) beta_1(-G^* Z) + lambda sigma + psi,\n(1-lambda) beta_2 G X + lambda f + gamma, X_0 = xi_0, Y_N = (1-lambda) G X_N + lambda g + eta,\nwith dM in the backward equation.\n\nStatement:\n- Hypotheses: (H.1) holds; N_0 is \"the natural number in Proposition 2.1\" (for this\n  generator); N is any natural number >= N_0 (fixed). There is lambda_0 in [0,1) such that\n  FOR EVERY source (phi, psi, gamma) in M^2 and eta in L^2(F_T), the lambda_0-system with these\n  sources (and the fixed xi_0, the given W, the given generator) has a unique solution in S_N\n  (existence and uniqueness).\n- Conclusion: there is c_0 in (0,1), depending only on T, L, G, alpha, beta_1, beta_2, such\n  that for every lambda~ in [lambda_0, lambda_0 + c_0] cap [0,1] and every source, the\n  lambda~-system has a unique solution in S_N (existence and uniqueness).\n\nQuantifiers and dependence:\n- c_0 depends only on (T, L, G, alpha, beta_1, beta_2); so in particular not on N, not on\n  lambda_0 (the text before the statement says \"independent of lambda_0\"), not on xi_0, W,\n  the probability space, or the generator beyond these constants. A Lean statement in which\n  c_0 is chosen after N or lambda_0 or the generator would be weaker. A statement with c_0\n  chosen after the generator but before N and lambda_0 is weaker than the printed\n  \"depending only on\" but matches the proof's use for Theorem 2.5 (which needs only\n  independence from lambda_0). I count the printed dependence as part of the claim.\n- How N_0 is tied to Proposition 2.1: Proposition 2.1 asserts existence of N_0 and C; \"the\n  natural number\" is any N_0 for which Prop 2.1's conclusion holds (for some C). Prop 2.1's\n  conclusion is the full stability estimate: for all N >= N_0, all lambda_0 in [0,1], all\n  sources and initial values xi_0, xi_0bar, and all second generators satisfying (H.1)(3).\n  The proof of 2.4 uses only the special case: same generator, xi_0bar = xi_0, same lambda_0.\n  The proof sets c_0 = 1/sqrt(2C) with C the constant of Prop 2.1 (after Lipschitz bounds),\n  \"depending only on constants in (H.1)\". A Lean premise \"Prop 2.1's estimate holds with\n  N_0 and C\" is a faithful way to name N_0; a premise that includes more than that (a\n  stronger estimate, or uniformity over spaces) would be an added hypothesis; one that is\n  only the same-generator special case is weaker as a premise, which makes the claim\n  stronger (fine). Whether c_0 may depend on C is a question: printed c_0 depends only on\n  the listed constants, which is consistent only if C does (Remark 3.1 says so).\n- Sources: phi, psi, gamma adapted square-integrable processes (on the grid), eta\n  F_T-measurable square integrable. xi_0 is NOT varied: it is the fixed one from (H.1)(3).\n- Nothing else is concluded (no estimate, no continuity in lambda).\n\nVacuity: with the printed S_N (martingale conditions on all of [0,T]) and a filtration that\nis not piecewise constant (e.g. Brownian), the hypothesis \"unique solvability for all\nsources\" may be unsatisfiable (the martingale M constant between grid points must have\nincrements orthogonal to F_s for s < t_{i+1}, which can force dM = 0; then existence fails\nfor general sources). In such settings the implication is vacuously true. That is the\nprinted statement's own feature, not a defect of a faithful formalisation, but it should be\nrecorded. In a piecewise-constant filtration the hypothesis holds at lambda_0 = 0 (Lemma\n2.3 with Corollary 2.2), so the statement is not vacuous in general.\n",
+        "locked_at": "2026-11-18T16:54:05Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: moc_bwd_imp_original_adapted vs Proposition 2.4 (arXiv v3)\n\nLean shape: for all n, m > 0, T > 0, G, alpha, beta_1, beta_2, L: there exist C > 0 and\nc_0 in (0,1) such that (A) UniformStabilityAdapted n m T G alpha beta_1 beta_2 L C and (B) for\nevery d > 0, probability space, filtration, xi_0 and generator with AssumptionH1 (these\nconstants) and IsAdapted, every N_0 >= 1 with StabilityFromAdapted (this space, this\ngenerator, N_0, C), every N >= N_0, every driver W with IsContinuousDriver, every lambda_0 in\n[0,1): LiteralUniquelySolvable at lambda_0 implies LiteralUniquelySolvable at every\nlambda in [lambda_0, lambda_0 + c_0] cap [0,1].\n\nWhat matches:\n- Solution space: the printed one. LiteralInSN asks step processes on [0,T], each value in\n  L^2(F_t), M_0 = 0, M and M W^* martingales on the whole [0,T]. The driver W is a martingale on\n  [0,T] with the grid conditional covariance, as printed (plus joint measurability in (omega,t),\n  a harmless reading of \"process in M^2\").\n- One grid N and its driving martingale W, fixed before lambda_0; the generator, xi_0 and W are\n  the same in hypothesis and conclusion.\n- Hypothesis: for ALL admissible sources (phi, psi, gamma at grid times in L^2(F_{t_i}),\n  eta in L^2(F_T)), existence of a literal member whose grid tuple solves (2.3) at lambda_0, and\n  uniqueness of grid tuples among literal members (which determines the step processes on\n  [0,T); Z_T is unconstrained, as in the paper). xi_0 fixed, as printed. Existence and\n  uniqueness both, at lambda_0 and in the conclusion. lambda_0 in [0,1), lambda range\n  [lambda_0, lambda_0+c_0] cap [0,1]: as printed.\n- c_0 in (0,1) is chosen after (n, m, T, G, alpha, beta_1, beta_2, L) only, before d, the space,\n  the generator, N_0, N, W, lambda_0: this is \"depending only on T, L, G, alpha, beta_1,\n  beta_2\" (n, m are fixed by G's type) and also gives independence of lambda_0.\n- Adapted generator: the standing convention, as intended for this clause.\n- Nothing else is concluded inside (B).\n\nWhat differs:\n1. Conjunct (A) is not printed in Proposition 2.4. It asserts that Proposition 2.1's estimate\n   (in the grid form StabilityFromAdapted: tuples in the grid space InSN, every grid driving\n   martingale, adapted second generators) holds with ONE constant C for every dimension d,\n   probability space, filtration and adapted generator with these constants, from some\n   threshold N_0 (which may depend on the generator and space). That is Proposition 2.1 with\n   Remark 3.1's dependence, in a form stronger than printed (grid space, all W). The Lean is\n   therefore stronger than Proposition 2.4: it would be false if that uniform grid-form\n   estimate failed, whatever Proposition 2.4 says. (It also guards the premise in (B) against\n   being made unsatisfiable by a small C, which is presumably why it is there.)\n2. The threshold: printed \"N_0 the natural number in Proposition 2.1\" is formalised as \"any\n   N_0 >= 1 from which StabilityFromAdapted holds with the constant C of (A)\". The premise is\n   Proposition 2.1's conclusion for THIS generator (second generators, all sources and initial\n   values: that much is Proposition 2.1's own conclusion), but (i) over the grid space and all\n   grid driving martingales, not the literal space with the given W, and (ii) with the specific\n   C of (A), not Proposition 2.1's own existential C. Read against the printed Proposition 2.1\n   (literal space, W fixed in the setting, its own C), the Lean premise is stronger, so for an\n   N_0 that satisfies only the printed Proposition 2.1 the Lean says nothing for N between that\n   N_0 and the first N_0 satisfying the grid premise with C. The constant c_0 is built from is\n   the C of (A), and the premise uses that same C: consistent with the proof (c_0 =\n   1/sqrt(2C)).\n3. Vacuity: with the printed space, in a filtration that is not piecewise constant (e.g.\n   Brownian), the martingale condition on [0,T] forces dM = 0 and existence fails for general\n   sources, so the solvability hypothesis can be unsatisfiable and (B) vacuous there. The\n   printed statement has the same feature, so this does not affect faithfulness to the print;\n   the hypothesis is satisfiable in a piecewise-constant filtration (Lemma 2.3 with Corollary\n   2.2), and the threshold premise is satisfiable by (A). I did not check a Lean witness.\n\nVerdict: mismatched. The Lean is Proposition 2.4 with \"the N_0 of Proposition 2.1\" read as a\nthreshold of the grid-form estimate with a uniform C, conjoined with the existence of that\nuniform C. Neither the Lean nor the printed statement implies the other as written (conjunct\n(A) one way, the threshold premise the other). If the maintainer reads \"the N_0 of Proposition\n2.1\" as the project's grid-form Proposition 2.1 with Remark 3.1's uniform constant, the only\nremaining difference is conjunct (A), and the verdict would be broader (drop (A)).\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:51Z"
+      },
+      "verdict": {
+        "group": "problem",
+        "value": "mismatched",
+        "detail": "What the Lean establishes: there are C > 0 and c_0 in (0,1), depending only on\n(n, m, T, G, alpha, beta_1, beta_2, L), such that (A) the grid-form estimate of Proposition 2.1\nwith adapted coefficients holds with C for every dimension d, space and adapted generator with\nthese constants, from some threshold; and (B) for every such adapted generator, every N_0 from\nwhich that grid-form estimate holds with this C on the given space, every N >= N_0 and every\ndriver W on [0,T], unique solvability in the printed space S_N (martingale conditions on all of\n[0,T]) for all sources at lambda_0 in [0,1) gives it on [lambda_0, lambda_0+c_0] cap [0,1].\nDifferences from the print: (A) is not printed in Proposition 2.4; the threshold premise is\nstronger than \"N_0 from the printed Proposition 2.1\" (grid space, all grid drivers, the fixed C).\n"
+      },
+      "correspondence": {
+        "coverage": "changed",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:00:58Z",
+        "disagreements": "Disagreements with the author's account (clause 1 of RSZ:prop:moc_bwd_imp, \"as printed\"):\n\n1. The account calls the clause \"as printed\" and describes N_0 as \"any threshold from which\n   Proposition 2.1 holds with its constant C\". The statement also CONCLUDES, as a conjunct, that\n   such a uniform C exists (UniformStabilityAdapted): Proposition 2.1 in the grid form with\n   Remark 3.1's uniformity over d, spaces and generators. Proposition 2.4 does not print that\n   conjunct; the account does not mention it. It should be named as an addition (it is what\n   keeps the threshold premise from being emptied by a small C).\n2. \"Proposition 2.1 holds\" in the premise is the grid-form adapted estimate (grid space, every\n   grid driver), not the printed literal-space statement. Per audit/READINGS.md row 79 the\n   literal Proposition 2.1 is refuted in the project, so a threshold \"of the printed\n   Proposition 2.1\" may not exist and the grid form is the only available referent. If the\n   maintainer accepts that, the second leg of my \"mismatched\" (stronger threshold premise) falls\n   away and the remaining difference is conjunct (A): the verdict would then be \"broader\".\n   The account should say explicitly which Proposition 2.1 the premise refers to.\n3. Satisfiability of the hypothesis: my comparison said the literal solvability hypothesis is\n   satisfiable on a filtration constant on the cells (by Lemma 2.3 and Corollary 2.2). The\n   account says no such setting is known and that the hypothesis fails \"at every lambda for\n   adapted generators with an affine terminal function\". READINGS row 22 says existence\n   transfers from the grid space to the literal one on a filtration constant on the cells\n   (LiteralInSN.of_inSN), and uniqueness always transfers. These seem to conflict unless\n   not_literalUniquelySolvable_affine restricts the setting (e.g. Brownian). If it holds on every\n   setting, the clause is vacuous in Lean and its proof establishes nothing; this should be\n   settled and stated. Either way, faithfulness to the print is unaffected: the printed\n   hypothesis is the same."
+      },
+      "submitted_at": "2026-11-18T17:02:13Z",
+      "issue_draft": {
+        "kind": "defect",
+        "title": "MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted: mismatched (Proposition 2.4)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted`, verdict **mismatched**.\n\nWhat the Lean establishes: there are C > 0 and c_0 in (0,1), depending only on\n(n, m, T, G, alpha, beta_1, beta_2, L), such that (A) the grid-form estimate of Proposition 2.1\nwith adapted coefficients holds with C for every dimension d, space and adapted generator with\nthese constants, from some threshold; and (B) for every such adapted generator, every N_0 from\nwhich that grid-form estimate holds with this C on the given space, every N >= N_0 and every\ndriver W on [0,T], unique solvability in the printed space S_N (martingale conditions on all of\n[0,T]) for all sources at lambda_0 in [0,1) gives it on [lambda_0, lambda_0+c_0] cap [0,1].\nDifferences from the print: (A) is not printed in Proposition 2.4; the threshold premise is\nstronger than \"N_0 from the printed Proposition 2.1\" (grid space, all grid drivers, the fixed C)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.Bridges.IsContinuousDriver": "pl-fp-v1:f74f9ad7552e5713106f1bdfbf76da21bd2e0b08cc3e1123b00531d337d331fb",
+        "MVFBSDE.Bridges.IsContinuousDriver.mk": "pl-fp-v1:a836da7e9f464f1c996624bf6ceb103633b6912476a79d6335313955e04d4005",
+        "MVFBSDE.Bridges.IsMartingaleOn": "pl-fp-v1:e0fb5458eea3bb1bcb5f330bb372cf5182c7c91d4410d00a3e636e22ca9e917c",
+        "MVFBSDE.Bridges.IsMartingaleOn.mk": "pl-fp-v1:b0fbd02387b1f190c5dc88b94c1e38961a96b0f05dd770b1477f2fd273f231de",
+        "MVFBSDE.Bridges.IsStepProcess": "pl-fp-v1:9e773ececaf1648ae177416733ba23c5cf39b7a0f6bab7c62b4993b7acca6af8",
+        "MVFBSDE.Bridges.LiteralInSN": "pl-fp-v1:4a6cce5a818e20e87a8c0342eb2af69aa57173d834912516adb03efefed8d89c",
+        "MVFBSDE.Bridges.LiteralInSN.mk": "pl-fp-v1:bf18afe478f8cec38af87c23123f326d07e463d547a1361494e0b422584b5e02",
+        "MVFBSDE.Bridges.gridValues": "pl-fp-v1:27b2ebc19b05e5bd7197f8e3ffc96e1cf66a4c2f442c70ad6dc3d08d35f4e37d",
+        "MVFBSDE.Bridges.literalTuple": "pl-fp-v1:b1fe24cca14b43a6c0ecfa7d0aabad121f42de7a2059f674a96956d790cfe13f",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.PaperSpec.LiteralUniquelySolvable": "pl-fp-v1:b861b091827a963093743b381ca41e4b68f5e20165cdb37e67dda24e53395a09",
+        "MVFBSDE.PaperSpec.StabilityFromAdapted": "pl-fp-v1:0b73c8fe075371226796b97420c4892afb77bd31932808631e2fe871e8d929ff",
+        "MVFBSDE.PaperSpec.UniformStabilityAdapted": "pl-fp-v1:1fd56c263e8df610af538534e289ead78cc206e06e3938c24f5dbc9ff66f3736",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.AEEq": "pl-fp-v1:eccd0f0fcff15ebcc0f606dff13c914d5ca1e3bf355b4d48bdd482894fd60e3a",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.errorSq": "pl-fp-v1:1852dd0391e20b9774adfe1eabd2989f85bb490efecf56c155e63d7e5ef4694e",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.stab_exp_dependence_adapted",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.stab_exp_dependence_adapted",
+        "lean": [
+          "MVFBSDE.PaperSpec.stab_exp_dependence_adapted"
+        ],
+        "claims": [
+          "RSZ:thm:stab_exp"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba150405c769022c75c",
+        "fingerprint": "pl-fp-v1:ff8496a6dda41bec97e1c82eeea33738c4df85e3bc87a9dec3ffc0268cc79308",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:thm:stab_exp": "13a36deec3b762822adcd783e4fe80895fc2802276a3992af0e2eff321313c4b"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Proposition 2.1 (arXiv v3 line 1203) with the dependence of its constant per\n# Remark 3.1 (line ~2140) and the proofs (my interpretation)\n\nSetting as for Section 2: grid pi_N, driving martingale W with E_i[dW dW^*] = tau_N I_d,\ngenerator (b, sigma, f, g) satisfying (H.1) with G, alpha, beta_1, beta_2, L. Adapted\ncoefficients (standing convention), for both generators.\n\nPrinted statement: there exist N_0 in N and C > 0 such that for all N >= N_0, all\nlambda_0 in [0,1], every (X,Y,Z,M) in S_N solving the lambda_0-system (2.3) with generator\n(b,sigma,f,g), sources (phi,psi,gamma) in M^2, eta in L^2(F_T), xi_0 in L^2(F_0;R^n), and\nevery (Xbar,...,Mbar) in S_N solving (2.3) with lambda_0, ANOTHER generator\n(bbar,...,gbar) satisfying only (H.1)(3) (integrability; plus measurability), and sources\nphibar..., etabar, xibar_0 (printed in L^2(F_0;R^m): a typo for R^n, since X_0 = xibar_0),\n  max_i (E|X_i - Xbar_i|^2 + E|Y_i - Ybar_i|^2) + sum_i E|Z_i - Zbar_i|^2 tau_N\n   + E|M_N - Mbar_N|^2\n  <= C { E|xi_0 - xibar_0|^2 + E|lambda_0 (g - gbar)(Xbar_N, law) + eta - etabar|^2\n   + sum_{i<N} ( E|lambda_0 (f - fbar)(t_i, Thetabar_i, law) + gamma_i - gammabar_i|^2\n   + E|lambda_0 (b - bbar)(...) + phi_i - phibar_i|^2\n   + E|lambda_0 (sigma - sigmabar)(...) + psi_i - psibar_i|^2 ) tau_N }.\nTypesetting: the drift term prints \"lambda_0(b - bbar + phi - phibar\" with the parenthesis\nnot closed; Lemma A.2 and the proof write lambda_0(bhat - bbar) + delta phi, so I read the\nparenthesis as closing after bbar, matching the f and sigma terms. A reading with lambda_0\nmultiplying (b - bbar + phi - phibar) differs when lambda_0 < 1; I take the lemma's reading\nas the intended one, and note the other.\n\nNote: the second generator is evaluated at Thetabar; both laws are of Thetabar.\n\nDependence (Remark 3.1 and the proofs): C depends only on T, alpha, beta_1, beta_2, L,\nthe spectral norm of G, the spectral norm of (G^*G)^{-1}G^* if m >= n and of (GG^*)^{-1}G\nif n >= m; not explicitly on the dimensions m, n, d. The proof of Prop 2.1 also takes N_0\n\"depending only on the constants in (H.1)\" (K_2 there). So the claim with dependence:\nC (and N_0) are functions of the constants (T, L, G, alpha, beta_1, beta_2) only: uniform\nover generators sharing these constants, over W, xi_0, the probability space and filtration,\nthe sources, lambda_0, N >= N_0, and the second generator. Order: N_0 and C chosen from the\nconstants, before the generator, W, the space, N, lambda_0 and all tuples.\nAmbiguities: (i) whether the dependence also allows m, n, d (Remark 3.1 says \"not\nexplicitly\"; a statement in fixed dimensions with C depending on G is fine since G fixes\nm, n but d is free: C must not depend on d unless through nothing; I read \"not explicitly\"\nas a soft remark and would accept dependence through G only; dependence on d is an\nover-reach of the Lean only if the remark is read strictly). (ii) Whether N_0 depending on\nthe constants is printed: it is in the proof (K_2), not in Remark 3.1, which speaks of C.\nA Lean statement where N_0 depends on the generator is weaker than the proof's but matches\nRemark 3.1's literal scope.\nAdaptedness: the first generator satisfies (H.1) and is adapted; the second generator\nsatisfies (H.1)(3) and (convention) is adapted.\n",
+        "locked_at": "2026-11-18T16:54:06Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: stab_exp_dependence_adapted vs Proposition 2.1 with Remark 3.1\n\nLean: for all n, m > 0, T > 0, G, alpha, beta_1, beta_2, L there is C > 0 with\nUniformStabilityAdapted: for every d > 0, probability space, filtration and generator that is\nmeasurable, satisfies MonotonicityH1 (G, alpha, beta_1, beta_2, with the sign/rank conditions),\nLipschitzH1 (L), the coefficient part of (H.1)(3) and is adapted, there is N_0 >= 1 such that\nStabilityFromAdapted holds with C: for all N >= N_0, every grid driving martingale W, every\nlambda in [0,1], every grid tuple u in InSN solving (2.3) with (gen, s, xi_0), xi_0 in\nL^2(F_0;R^n), and every u' in InSN solving (2.3) with a second generator gen' (measurable,\ncoefficient integrability, adapted), sources s', xi_0' in L^2(F_0;R^n): errorSq(u,u') <= C x\n{E|xi_0-xi_0'|^2 + E|lambda(g-g')(X'_N, law) + eta - eta'|^2 + sum_i (E|lambda(f-f')(t_i,\nTheta'_i, law) + gamma_i - gamma'_i|^2 + same for b with phi, sigma with psi) tau_N}.\n\nMatches:\n- Hypotheses on both generators, adaptedness by convention; second generator only (H.1)(3)\n  plus measurability; xi_0, xi_0' arbitrary; lambda_0 in [0,1]; all sources.\n- Both sides of the inequality term by term, the second generator and the laws at Thetabar.\n- Order: C depends only on (n, m, T, G, alpha, beta_1, beta_2, L): independent of d, the space,\n  the filtration, W, the generator beyond its constants, N, lambda_0 and the tuples. This is\n  the dependence the proofs use (\"depending only on the constants in (H.1)\", Proposition 2.4's\n  T, L, G, alpha, beta_1, beta_2) and Remark 3.1's independence of d.\n- Values in [0, infinity]: errorSq and meanSq are lintegrals and a supremum in ENNReal, so no\n  totalisation issue; the bound is the paper's (an infinite right side is +infinity in both).\n\nDifferences:\n1. Space and driver: the Lean quantifies over the grid space InSN (grid adaptedness, M a grid\n   martingale strongly orthogonal to W at grid times) and every grid driving martingale W,\n   uniformly; the printed statement is over the literal S_N with W fixed in the setting. The\n   grid space contains the grid values of literal members, and a driver on [0,T] gives a grid\n   driving martingale, so the Lean is stronger (broader).\n2. N_0 may depend on the generator and the space (chosen after them); the paper's proof makes it\n   depend only on the constants (K_2), Remark 3.1 speaks only of C. The Lean states Remark 3.1's\n   scope, not the proof's stronger uniformity of N_0. Not a defect against the printed text.\n3. Remark 3.1's finer dependence (through the spectral norms of G and of its one-sided\n   inverses only, not explicitly on m, n) is not stated: the Lean lets C depend on G entirely\n   and on n, m. That is weaker than Remark 3.1 read strictly, and equal to the \"constants of\n   (H.1)\" dependence the proofs use.\n4. Representation choices: the unclosed parenthesis of the drift term is read as\n   lambda_0(b - bbar) + phi - phibar, as in Lemma A.2 and in the f and sigma terms; xibar_0 in\n   L^2(F_0;R^m) is read as R^n (a typo: X_0 = xibar_0).\n\nVerdict: broader (grid space, all drivers, uniformity of C over spaces and dimension d),\ncoverage full for Proposition 2.1; Remark 3.1's dependence through norms and the proof's\nuniform N_0 are not stated (the comparison says so).\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:51Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "broader",
+        "detail": "Instantiation recovering the printed claim: fix d, the space, the filtration, the driving\nmartingale W on [0,T] and the generator; take the N_0 that UniformStabilityAdapted gives; apply\nStabilityFromAdapted to the grid values of W (a grid driving martingale) and to the grid tuples\nof literal S_N members (which lie in InSN). This gives Proposition 2.1 as printed, with the\ndrift term read as lambda_0(b - bbar) + phi - phibar and xibar_0 in L^2(F_0;R^n), with C depending\nonly on (n, m, T, G, alpha, beta_1, beta_2, L).\n"
+      },
+      "correspondence": {
+        "coverage": "full",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:00:58Z",
+        "disagreements": "Disagreements with the author's account (clause 8 of RSZ:thm:stab_exp): the label \"the constant\ndepending only on the constants of (H.1) and T\" matches the Lean. Two points the account\nshould state: (a) the statement is over the grid space and every grid driver (broader than the\nprinted literal statement, which the project refutes); (b) Remark 3.1's finer dependence (only\nthrough the spectral norms of G and of its one-sided inverses, not explicitly on m, n) is not\nstated, and N_0 may depend on the generator and space although the proof makes it depend only\non the constants. Otherwise none."
+      },
+      "submitted_at": "2026-11-18T17:02:13Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.stab_exp_dependence_adapted: broader (Proposition 2.1)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.stab_exp_dependence_adapted`, verdict **broader**.\n\nInstantiation recovering the printed claim: fix d, the space, the filtration, the driving\nmartingale W on [0,T] and the generator; take the N_0 that UniformStabilityAdapted gives; apply\nStabilityFromAdapted to the grid values of W (a grid driving martingale) and to the grid tuples\nof literal S_N members (which lie in InSN). This gives Proposition 2.1 as printed, with the\ndrift term read as lambda_0(b - bbar) + phi - phibar and xibar_0 in L^2(F_0;R^n), with C depending\nonly on (n, m, T, G, alpha, beta_1, beta_2, L)."
+      },
+      "shown_definitions": {
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsAdapted": "pl-fp-v1:d73522a93316b36bbe05fa7458a2ec830deac2692dc332edaeb4ae7167e37ddd",
+        "MVFBSDE.Generator.IsAdapted.mk": "pl-fp-v1:3ea3451d9564e15d9ffb6a09ed6106b62199de74ad5a01e1d367cdf52352956f",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.GridAdaptedL2": "pl-fp-v1:74a8320f4f1acd4499da73a88f965ee34405e22d2a6eeca9911637b37c0c0c9a",
+        "MVFBSDE.InSN": "pl-fp-v1:3309c9be3adf69678d410086f1bfcb1515fdf586baadcc7b0c2ff04e1824e5be",
+        "MVFBSDE.InSN.mk": "pl-fp-v1:dcfa51200b3c2b30635c36df90c84664f9de33cc14f099d0d3a1195f71bb2b50",
+        "MVFBSDE.IsDrivingMartingale": "pl-fp-v1:4b6229008268c1bd3e32a0a155a60be117ec2d7aad7a24ba4326f873bda5ed27",
+        "MVFBSDE.IsDrivingMartingale.mk": "pl-fp-v1:4f8014bb89669b931c8091d05cce54c3501475cef36c58abb25c8ae364f21a3f",
+        "MVFBSDE.IsGridMartingale": "pl-fp-v1:521f1d46f15d0cecca24a9062611a4fbcc6c754051d2198369e21dbf7cd39add",
+        "MVFBSDE.IsGridMartingale.mk": "pl-fp-v1:321269dee459cba3c707bb91f73c0464a45ec5c3c5b42802928735ef2ae28474",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.mulVec": "pl-fp-v1:2a2b3cf1964046a9698c1afca59534cfc2faf50bcda1003bce423a9799f184af",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.outer": "pl-fp-v1:25c9e919425da6defb66be5b67f4019e20c9b222dd6e95f08c5e26a7813420f1",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.PaperSpec.StabilityFromAdapted": "pl-fp-v1:0b73c8fe075371226796b97420c4892afb77bd31932808631e2fe871e8d929ff",
+        "MVFBSDE.PaperSpec.UniformStabilityAdapted": "pl-fp-v1:1fd56c263e8df610af538534e289ead78cc206e06e3938c24f5dbc9ff66f3736",
+        "MVFBSDE.SolvesLambda": "pl-fp-v1:7fc2ad7f64f975582e305d893a392f92b9cd609883015a0b763889f6f8bfcd7f",
+        "MVFBSDE.SolvesLambda.mk": "pl-fp-v1:1244abcaf9132f88c2ddabd5ae1b4b6166686cfcf530c1e4b1ae42c689d2795b",
+        "MVFBSDE.Sources": "pl-fp-v1:d205cd28b87c103994b472644f5eb01fa3c7d394488e097b322c5bb198f9da50",
+        "MVFBSDE.Sources.Admissible": "pl-fp-v1:a43dc799b09ec9fa8bae6c350ff774938ea4983f72c9f04556817ff62de19f7f",
+        "MVFBSDE.Sources.Admissible.mk": "pl-fp-v1:16b1f2acf409a8765ef2d59b5f1e49b452c93352fda6dee686e2abb2fd7376dd",
+        "MVFBSDE.Sources.mk": "pl-fp-v1:3972b1634a75ce7f535847f5dd60baa673353149cd8bfdc6a542783842a97999",
+        "MVFBSDE.Sources.γ": "pl-fp-v1:503325d5a8ca32891a1566483582d392b04ee82f3e85ba14c51d4e712bdf36e1",
+        "MVFBSDE.Sources.η": "pl-fp-v1:df16f873b5dc67a75bfb27084c2b1845fbd4a001fd0511097d4b4ab245926dfe",
+        "MVFBSDE.Sources.φ": "pl-fp-v1:df18af8c1eec95f2d4b3dda4e17271157a388fb9f43317fcb493151e4c911d8b",
+        "MVFBSDE.Sources.ψ": "pl-fp-v1:7461413faf24547bd13392925152e1e6d549e1213546d0f87bbcfafd2f0f4c15",
+        "MVFBSDE.StronglyOrthogonal": "pl-fp-v1:5fa8a9de02e7c57294e1e260137b218412d5dab27b0f0c16e09f00923e745bef",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Tuple": "pl-fp-v1:a877cb330d9284f4cb56fe7d0f2f003cdce302aba04815eb65ee4a968f6f99bd",
+        "MVFBSDE.Tuple.M": "pl-fp-v1:8edab5198ad03a57307e841e851a28f7a50cd8dffebb8e7091db100c0e89f0f3",
+        "MVFBSDE.Tuple.X": "pl-fp-v1:ceee4be95583b40413d1178d442a940d932922f21b3a16d124f6e1236e23d5e3",
+        "MVFBSDE.Tuple.Y": "pl-fp-v1:410cd60688e0e908c500cf5500f1c63a4e120343b62236d786f3ffc7360de92d",
+        "MVFBSDE.Tuple.Z": "pl-fp-v1:24bccb547119e64e2ae419606d5045143d10eabfd70b050a33ffd40819d969e2",
+        "MVFBSDE.Tuple.mk": "pl-fp-v1:43229bd670b65f656fb97e73885068191f8ef1091956cdf4f8c17087d4df3dc1",
+        "MVFBSDE.Tuple.Θ": "pl-fp-v1:a86a08b490d118a92328d5667ef2bd8ddecf85a686e9d98dd58e706c5cca0c52",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.errorSq": "pl-fp-v1:1852dd0391e20b9774adfe1eabd2989f85bb490efecf56c155e63d7e5ef4694e",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.increment": "pl-fp-v1:072033cbf26f0c102d46bf75f72b2d1bec37bb84531380ae8b690881c2ffff28",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.rmk22_LQ_some",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.rmk22_LQ_some",
+        "lean": [
+          "MVFBSDE.PaperSpec.rmk22_LQ_some"
+        ],
+        "claims": [
+          "RSZ:sec2:rmk22-LQ"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba19761e780ce843c26",
+        "fingerprint": "pl-fp-v1:e7fcd214783a2b45d37bffc9183bb31f480e61d7d2baabbbf3397e4744062575",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:sec2:rmk22-LQ": "6896954d67e354304f30b98ec80565f7e677ff87061c396bddd46744dc22ea75"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Remark 2.2 (arXiv v3, from line 1047), the sentence on linear-quadratic problems\n# (my interpretation)\n\nPassage: (H.1) \"can be naturally satisfied\" by linear MV-FBSDEs arising from the stochastic\nmaximum principle for linear-quadratic (LQ) stochastic control problems and mean field games,\n\"where the monotonicity of the generator is inherited from the concavity of the Hamiltonian\"\n(citing Peng-Wu 1999 and Bensoussan et al. 2015). Second sentence: G matches dimensions and\nhelps handle indefinite Hamiltonian systems from zero-sum games (Example 3.4 of Peng-Wu).\n\nWhat it asserts:\n- Not a universal claim (\"can be\", \"naturally\", \"see e.g.\"): it does NOT say every LQ problem\n  yields an FBSDE satisfying (H.1). The weakest fair reading is existential/typical: there\n  are LQ control problems and LQ mean field games whose SMP Hamiltonian systems are linear\n  MV-FBSDEs satisfying (H.1); the mechanism named is concavity (convexity of the cost) of the\n  Hamiltonian. A stronger reading (every LQ problem with a suitably concave Hamiltonian\n  gives (H.1)) is not printed with its conditions and would need strict convexity\n  hypotheses the remark does not state; I would count a Lean statement of that form as\n  going beyond the remark unless it makes its conditions explicit and calls them a\n  correction/interpretation.\n- The second sentence (zero-sum games, G) is motivational and makes no checkable claim\n  about this paper; a statement omitting it loses nothing material, though a reviewer\n  should note it is not covered.\n\nThe paper's own examples, which a statement \"of the paper's examples\" would rest on:\n- Section 5.1 (line ~3268): dX = -(1/c_alpha) Y dt + sigma dW, X_0 = x_0;\n  dY = -(c_x X + (hbar/c_alpha) E[Y]) dt + Z dW, Y_T = c_g X_T; x_0, T, c_alpha, sigma, c_x,\n  hbar > 0 (c_g's sign NOT stated; numerics use c_g = 0.3). An LQ mean field game. Printed:\n  if -c_x + hbar^2/(4 c_alpha) < 0, then (H.1) holds with G = 1, alpha = c_g, beta_1 = 0,\n  beta_2 = c_x - hbar^2/(4 c_alpha); (H.2) holds since coefficients are time-independent.\n  My check: monotonicity: E[db dY] + E[dsigma dZ] - E[df dX]\n  = -(1/c_alpha)E|dY|^2 - c_x E|dX|^2 - (hbar/c_alpha) E[dY] E[dX]\n  <= -(c_x - hbar^2/(4c_alpha)) E|dX|^2 by Young and (E dY)^2 <= E dY^2. Correct. g:\n  E[c_g dX dX] = c_g E|dX|^2 >= alpha E|dX|^2 with alpha = c_g. But (H.1)(1) needs\n  alpha >= 0 and alpha + beta_1 > 0, so with beta_1 = 0 it needs c_g > 0, which the text\n  does not state. beta_1 = 0 is forced (sigma constant, so no dZ term on the left; and G must\n  be positive). So the printed claim needs c_g > 0; with c_g <= 0 it is false for every\n  choice of G and constants (G must be > 0 from dX = 0 case; then alpha > 0 needs c_g > 0).\n  A corrected statement: add c_g > 0 (or c_g = 0.3). Lipschitz, integrability fine (f depends\n  on the law through E[Y], 1-Lipschitz in W_2 up to the factor hbar/c_alpha).\n- Section 5.2 (line ~3840): Cucker-Smale control problem; with beta = 0 the kernel is\n  kappa = v' - v and the system is linear. Printed: with beta = 0 the system \"satisfies\n  (H.1) and (H.2)\". My check: state (X,V) in R^{2n}, adjoint (Y^1,Y^2), sigma constant,\n  so beta_1 = 0 is forced, hence alpha > 0 and beta_2 > 0 are needed (m = n case:\n  beta_1 + beta_2 > 0, alpha + beta_1 > 0). Taking dY = 0, dV = 0, dX != 0: the left side\n  of (2.2) is -E<df, G dX> with df = 0 (f does not depend on X when beta = 0: f^1 = 0,\n  f^2 = Y^1 - Y^2 + E[Y^2] + 2(V - E V)), so the left side is 0 while the right side is\n  -beta_2 E|G dX|^2 < 0. Likewise g = (0, 2(V - E V)) gives 0 >= alpha E|G dX|^2 > 0 false.\n  So the printed claim that the beta = 0 system satisfies (H.1) is false for every G\n  (my computation); a corrected statement must change something (e.g. a weaker monotonicity,\n  or a different claim). The remark's general sentence does not depend on this example.\n\nFor this unit (name suggests \"some LQ problem\"): I expect a faithful statement to assert\nexistence of at least one LQ control problem / mean field game (or both, since the remark\nnames both) whose SMP system is a linear MV-FBSDE satisfying (H.1). A Lean statement that\nexhibits only an arbitrary linear MV-FBSDE satisfying (H.1), with no tie to an LQ problem or\nthe SMP, would be weaker than the remark (the remark's content is the provenance). Naming\nboth classes matters: \"control problems and mean field games\".\n",
+        "locked_at": "2026-11-18T16:54:05Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: rmk22_LQ_some vs Remark 2.2 (LQ sentence)\n\nLean: there are x0, T, c_alpha, s, c_x, hbar > 0 and c_g such that for every probability space\nwith a one-dimensional Brownian setting, the generator of (5.1) (b = -(1/c_alpha) y, sigma = s,\nf = c_x x + (hbar/c_alpha) E[Y], g = c_g x) with X_0 = x0 satisfies AssumptionH1 for some\nG, alpha, beta_1, beta_2, L.\n\nAgainst the remark (my reading: hedged, existential/typical, not universal):\n- Matches the existential reading for mean field games: an LQ mean field game (Section 5.1's,\n  identified as such by the paper) whose SMP system is a linear MV-FBSDE satisfying (H.1). The\n  generator matches (5.1) exactly (checked term by term, including dY = -f dt and the law\n  entering through E[Y]).\n- Not stated: the control-problem half of \"stochastic control problems and mean field games\";\n  the mechanism (concavity of the Hamiltonian); the second sentence on G and zero-sum games\n  (motivational). The LQ/SMP provenance is not formalised: it is carried by the choice of the\n  generator, which the paper itself identifies as an LQ MFG's Pontryagin system.\n- Not a universal claim, and the Lean does not make one: correct.\n- Restriction to Brownian settings: the remark is in Section 2's general setting; (H.1) for\n  this generator holds on any filtered probability space (constant xi_0, deterministic\n  coefficients). Restricting to Brownian settings makes the existential weaker and is vacuous\n  if no BrownianSetting P 1 exists for any Omega : Type; that rests on the library definition\n  of a multidimensional Brownian motion, which I did not check. I take the example's own\n  setting as a harmless representation, with this caveat.\n- c_g is existentially chosen with no sign condition: fine for an existential.\n\nVerdict: faithful with representation choices; coverage partial (the MFG half only).\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:51Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "Representation choices: (1) \"a linear MV-FBSDE arising from an LQ mean field game\" is\nrepresented by the paper's own example (5.1), which the paper identifies as the Pontryagin system\nof an LQ mean field game; the derivation is not formalised, which is harmless for an existential\nstatement of the remark because the paper asserts that provenance. (2) The statement is for every\none-dimensional Brownian setting rather than for an arbitrary filtered space; harmless provided a\nBrownian setting exists (the library's Brownian motion is not checked here), and the (H.1)\nconclusion does not use the Brownian structure. Partial: control problems and the G sentence\nare not covered.\n"
+      },
+      "correspondence": {
+        "coverage": "partial",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:00:59Z",
+        "disagreements": "Disagreements with the author's account (clause 1, \"as printed\"): I agree with the hedged\nexistential reading. Calling it \"as printed\" is slightly generous: the remark names \"stochastic\ncontrol problems and mean field games\", and the Lean exhibits only a mean field game (the paper's\nown control example fails, clause 3), so the clause covers half the sentence; the LQ/SMP\nprovenance is carried by the choice of (5.1), not formalised. The statement is over Brownian\nsettings only; its force relies on such a setting existing (READINGS row 44 says the library\ndefinition is standard; I did not check a witness of existence)."
+      },
+      "submitted_at": "2026-11-18T17:02:14Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.rmk22_LQ_some: faithful with representation choices (RSZ:sec2:rmk22-LQ)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.rmk22_LQ_some`, verdict **faithful with representation choices**.\n\nRepresentation choices: (1) \"a linear MV-FBSDE arising from an LQ mean field game\" is\nrepresented by the paper's own example (5.1), which the paper identifies as the Pontryagin system\nof an LQ mean field game; the derivation is not formalised, which is harmless for an existential\nstatement of the remark because the paper asserts that provenance. (2) The statement is for every\none-dimensional Brownian setting rather than for an arbitrary filtered space; harmless provided a\nBrownian setting exists (the library's Brownian motion is not checked here), and the (H.1)\nconclusion does not use the Brownian structure. Partial: control problems and the G sentence\nare not covered."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.BrownianSetting.filtration": "pl-fp-v1:fff07c576010dde17d4865cbea48288ceabdf87858471b8d232a342e96d277cc",
+        "MVFBSDE.BrownianSetting.initial": "pl-fp-v1:14ca212a4e835371dabc19cbf4d5bbe12ea214f6d7c024f013647213af9b6b13",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+        "MVFBSDE.BrownianSetting.rawFiltration": "pl-fp-v1:de2d8c4e0ea3410f06d845e28ee4b4d71e4886335cf5eefad24fa52084a6b473",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Triple.x": "pl-fp-v1:f4668278384400b7cb0f6033a40c4baae05afb9fabf79a84831fcd85f3f337ae",
+        "MVFBSDE.Triple.y": "pl-fp-v1:fa6b4567f9fd23bcc528cfd78e4b78d978fe204c198c124c474be0453deff017",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.lqGenerator": "pl-fp-v1:fcfe7415dfd90f067f6233a114d6f31a7912d7271bd92031afbc93283b681544",
+        "MVFBSDE.lqInit": "pl-fp-v1:f151692382fc65d3d990dbea03255348b3438fb95ed097ab86c827c002f288e8",
+        "MVFBSDE.oneMat": "pl-fp-v1:fbe7214b7e6f7100de6e3216f0d0732b650a8cf8351d35b1a08db91d42a34ebd",
+        "MVFBSDE.oneVec": "pl-fp-v1:642cbb4ebf66644a94ea2026d3ebd4d9b321b35e5bde22d555faa2ece517fd22",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.rmk22_LQ_mfg_corrected",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.rmk22_LQ_mfg_corrected",
+        "lean": [
+          "MVFBSDE.PaperSpec.rmk22_LQ_mfg_corrected"
+        ],
+        "claims": [
+          "RSZ:sec2:rmk22-LQ"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1eb35cdc6c2fc1cf5",
+        "fingerprint": "pl-fp-v1:13e29c8be9a77b1c3e027ebfbeab73b7175918c521366a357a55f44bc7620e04",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:sec2:rmk22-LQ": "6896954d67e354304f30b98ec80565f7e677ff87061c396bddd46744dc22ea75"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Remark 2.2 (arXiv v3, from line 1047), the sentence on linear-quadratic problems\n# (my interpretation)\n\nPassage: (H.1) \"can be naturally satisfied\" by linear MV-FBSDEs arising from the stochastic\nmaximum principle for linear-quadratic (LQ) stochastic control problems and mean field games,\n\"where the monotonicity of the generator is inherited from the concavity of the Hamiltonian\"\n(citing Peng-Wu 1999 and Bensoussan et al. 2015). Second sentence: G matches dimensions and\nhelps handle indefinite Hamiltonian systems from zero-sum games (Example 3.4 of Peng-Wu).\n\nWhat it asserts:\n- Not a universal claim (\"can be\", \"naturally\", \"see e.g.\"): it does NOT say every LQ problem\n  yields an FBSDE satisfying (H.1). The weakest fair reading is existential/typical: there\n  are LQ control problems and LQ mean field games whose SMP Hamiltonian systems are linear\n  MV-FBSDEs satisfying (H.1); the mechanism named is concavity (convexity of the cost) of the\n  Hamiltonian. A stronger reading (every LQ problem with a suitably concave Hamiltonian\n  gives (H.1)) is not printed with its conditions and would need strict convexity\n  hypotheses the remark does not state; I would count a Lean statement of that form as\n  going beyond the remark unless it makes its conditions explicit and calls them a\n  correction/interpretation.\n- The second sentence (zero-sum games, G) is motivational and makes no checkable claim\n  about this paper; a statement omitting it loses nothing material, though a reviewer\n  should note it is not covered.\n\nThe paper's own examples, which a statement \"of the paper's examples\" would rest on:\n- Section 5.1 (line ~3268): dX = -(1/c_alpha) Y dt + sigma dW, X_0 = x_0;\n  dY = -(c_x X + (hbar/c_alpha) E[Y]) dt + Z dW, Y_T = c_g X_T; x_0, T, c_alpha, sigma, c_x,\n  hbar > 0 (c_g's sign NOT stated; numerics use c_g = 0.3). An LQ mean field game. Printed:\n  if -c_x + hbar^2/(4 c_alpha) < 0, then (H.1) holds with G = 1, alpha = c_g, beta_1 = 0,\n  beta_2 = c_x - hbar^2/(4 c_alpha); (H.2) holds since coefficients are time-independent.\n  My check: monotonicity: E[db dY] + E[dsigma dZ] - E[df dX]\n  = -(1/c_alpha)E|dY|^2 - c_x E|dX|^2 - (hbar/c_alpha) E[dY] E[dX]\n  <= -(c_x - hbar^2/(4c_alpha)) E|dX|^2 by Young and (E dY)^2 <= E dY^2. Correct. g:\n  E[c_g dX dX] = c_g E|dX|^2 >= alpha E|dX|^2 with alpha = c_g. But (H.1)(1) needs\n  alpha >= 0 and alpha + beta_1 > 0, so with beta_1 = 0 it needs c_g > 0, which the text\n  does not state. beta_1 = 0 is forced (sigma constant, so no dZ term on the left; and G must\n  be positive). So the printed claim needs c_g > 0; with c_g <= 0 it is false for every\n  choice of G and constants (G must be > 0 from dX = 0 case; then alpha > 0 needs c_g > 0).\n  A corrected statement: add c_g > 0 (or c_g = 0.3). Lipschitz, integrability fine (f depends\n  on the law through E[Y], 1-Lipschitz in W_2 up to the factor hbar/c_alpha).\n- Section 5.2 (line ~3840): Cucker-Smale control problem; with beta = 0 the kernel is\n  kappa = v' - v and the system is linear. Printed: with beta = 0 the system \"satisfies\n  (H.1) and (H.2)\". My check: state (X,V) in R^{2n}, adjoint (Y^1,Y^2), sigma constant,\n  so beta_1 = 0 is forced, hence alpha > 0 and beta_2 > 0 are needed (m = n case:\n  beta_1 + beta_2 > 0, alpha + beta_1 > 0). Taking dY = 0, dV = 0, dX != 0: the left side\n  of (2.2) is -E<df, G dX> with df = 0 (f does not depend on X when beta = 0: f^1 = 0,\n  f^2 = Y^1 - Y^2 + E[Y^2] + 2(V - E V)), so the left side is 0 while the right side is\n  -beta_2 E|G dX|^2 < 0. Likewise g = (0, 2(V - E V)) gives 0 >= alpha E|G dX|^2 > 0 false.\n  So the printed claim that the beta = 0 system satisfies (H.1) is false for every G\n  (my computation); a corrected statement must change something (e.g. a weaker monotonicity,\n  or a different claim). The remark's general sentence does not depend on this example.\n\nFor this unit (name suggests the Section 5.1 MFG example, corrected): I expect the\ncoefficients of Section 5.1 exactly, the hypothesis c_x > hbar^2/(4 c_alpha) with\nx_0, T, c_alpha, sigma, c_x, hbar > 0, plus the correction c_g > 0, and the conclusion that\n(H.1) holds with G = 1, alpha = c_g, beta_1 = 0, beta_2 = c_x - hbar^2/(4 c_alpha) (the\nconstants are part of the printed claim), possibly also (H.2). It is a statement of the\npaper's example, not of the remark's general sentence; as coverage of Remark 2.2 it is\nrelated/partial at best.\n",
+        "locked_at": "2026-11-18T16:54:05Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: rmk22_LQ_mfg_corrected vs Remark 2.2 (and Section 5.1's claim)\n\nLean: for x0, T, c_alpha, s, c_x, hbar > 0, c_g real, with -c_x + hbar^2/(4c_alpha) < 0, and\nevery one-dimensional Brownian setting: (exists G, alpha, beta_1, beta_2, L with H1) iff c_g > 0;\nand if c_g > 0, H1 holds with G = 1, alpha = c_g, beta_1 = 0, beta_2 = c_x - hbar^2/(4c_alpha),\nsome L.\n\nAgainst Section 5.1 (lines around 3290): the generator matches (5.1); the printed parameter\nconditions (x0, T, c_alpha, sigma, c_x, hbar > 0 and the inequality) are the Lean's; the printed\nconstants G = 1, alpha = c_g, beta_1 = 0, beta_2 = c_x - hbar^2/(4c_alpha) are the Lean's; L is\nexistential (the paper names none). The correction c_g > 0 is needed: (H.1)(1) requires\nalpha + beta_1 > 0, beta_1 = 0 is forced because sigma is constant (dZ-term), G must be positive\n(case dX = 0), so alpha > 0 needs c_g > 0. My computation agrees with the iff, including the\nmonotonicity bound by Young's inequality. (H.2), also claimed in 5.1, is not stated.\n\nAgainst Remark 2.2: this is a fact about the paper's own MFG example, not the remark's general\nsentence. It implies the remark's MFG half in the existential reading (instantiate the paper's\nnumerical values c_alpha = 10/3, sigma = 0.7, c_x = 2, hbar = 2, x0 = 1, c_g = 0.3, T > 0:\n-2 + 0.3 < 0, c_g > 0), and states more (the necessity of c_g > 0, the constants). Control\nproblems and the G sentence are not covered. Same Brownian-setting caveat as for rmk22_LQ_some.\n\nVerdict: broader (as a statement of Remark 2.2's MFG half); coverage partial. As a statement of\nSection 5.1's sentence it is a faithful correction (c_g > 0 added, shown necessary).\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:51Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "broader",
+        "detail": "Instantiation recovering the remark's MFG half: take the paper's values c_alpha = 10/3,\nsigma = 0.7, c_x = 2, hbar = 2, x0 = 1, c_g = 0.3 and any T > 0; the inequality holds and c_g > 0,\nso the second conjunct gives (H.1) for the LQ mean field game (5.1). The Lean states more: the\nequivalence of (H.1) with c_g > 0 under the printed conditions, and the printed constants.\n"
+      },
+      "correspondence": {
+        "coverage": "partial",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:00:59Z",
+        "disagreements": "Disagreements with the author's account (clause 2, \"for the equation (5.1): exactly when\nc_g > 0\"): none on the mathematics; my computation agrees (beta_1 = 0 forced, G > 0, so\nalpha > 0 needs c_g > 0). I recorded \"broader\" against the remark's passage because the clause is\na fact about Section 5.1 that implies the remark's MFG half and states more; against Section\n5.1's sentence it is a faithful correction. (H.2), also claimed in Section 5.1, is not in this\nclause."
+      },
+      "submitted_at": "2026-11-18T17:02:14Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.rmk22_LQ_mfg_corrected: broader (RSZ:sec2:rmk22-LQ)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.rmk22_LQ_mfg_corrected`, verdict **broader**.\n\nInstantiation recovering the remark's MFG half: take the paper's values c_alpha = 10/3,\nsigma = 0.7, c_x = 2, hbar = 2, x0 = 1, c_g = 0.3 and any T > 0; the inequality holds and c_g > 0,\nso the second conjunct gives (H.1) for the LQ mean field game (5.1). The Lean states more: the\nequivalence of (H.1) with c_g > 0 under the printed conditions, and the printed constants."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.BrownianSetting.filtration": "pl-fp-v1:fff07c576010dde17d4865cbea48288ceabdf87858471b8d232a342e96d277cc",
+        "MVFBSDE.BrownianSetting.initial": "pl-fp-v1:14ca212a4e835371dabc19cbf4d5bbe12ea214f6d7c024f013647213af9b6b13",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+        "MVFBSDE.BrownianSetting.rawFiltration": "pl-fp-v1:de2d8c4e0ea3410f06d845e28ee4b4d71e4886335cf5eefad24fa52084a6b473",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.identity": "pl-fp-v1:90f7c4e51f2e3bde4c10e18a5ddf0541277da324ef437b568be499099b001581",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Triple.x": "pl-fp-v1:f4668278384400b7cb0f6033a40c4baae05afb9fabf79a84831fcd85f3f337ae",
+        "MVFBSDE.Triple.y": "pl-fp-v1:fa6b4567f9fd23bcc528cfd78e4b78d978fe204c198c124c474be0453deff017",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.lqGenerator": "pl-fp-v1:fcfe7415dfd90f067f6233a114d6f31a7912d7271bd92031afbc93283b681544",
+        "MVFBSDE.lqInit": "pl-fp-v1:f151692382fc65d3d990dbea03255348b3438fb95ed097ab86c827c002f288e8",
+        "MVFBSDE.oneMat": "pl-fp-v1:fbe7214b7e6f7100de6e3216f0d0732b650a8cf8351d35b1a08db91d42a34ebd",
+        "MVFBSDE.oneVec": "pl-fp-v1:642cbb4ebf66644a94ea2026d3ebd4d9b321b35e5bde22d555faa2ece517fd22",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.rmk22_LQ_control_corrected",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.rmk22_LQ_control_corrected",
+        "lean": [
+          "MVFBSDE.PaperSpec.rmk22_LQ_control_corrected"
+        ],
+        "claims": [
+          "RSZ:sec2:rmk22-LQ"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba13858dc503c98d3ce",
+        "fingerprint": "pl-fp-v1:352059b3f240209dc6f7e6e010e74472ebb15d2ca53d13d6fc2bebc28747dc50",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:sec2:rmk22-LQ": "6896954d67e354304f30b98ec80565f7e677ff87061c396bddd46744dc22ea75"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Remark 2.2 (arXiv v3, from line 1047), the sentence on linear-quadratic problems\n# (my interpretation)\n\nPassage: (H.1) \"can be naturally satisfied\" by linear MV-FBSDEs arising from the stochastic\nmaximum principle for linear-quadratic (LQ) stochastic control problems and mean field games,\n\"where the monotonicity of the generator is inherited from the concavity of the Hamiltonian\"\n(citing Peng-Wu 1999 and Bensoussan et al. 2015). Second sentence: G matches dimensions and\nhelps handle indefinite Hamiltonian systems from zero-sum games (Example 3.4 of Peng-Wu).\n\nWhat it asserts:\n- Not a universal claim (\"can be\", \"naturally\", \"see e.g.\"): it does NOT say every LQ problem\n  yields an FBSDE satisfying (H.1). The weakest fair reading is existential/typical: there\n  are LQ control problems and LQ mean field games whose SMP Hamiltonian systems are linear\n  MV-FBSDEs satisfying (H.1); the mechanism named is concavity (convexity of the cost) of the\n  Hamiltonian. A stronger reading (every LQ problem with a suitably concave Hamiltonian\n  gives (H.1)) is not printed with its conditions and would need strict convexity\n  hypotheses the remark does not state; I would count a Lean statement of that form as\n  going beyond the remark unless it makes its conditions explicit and calls them a\n  correction/interpretation.\n- The second sentence (zero-sum games, G) is motivational and makes no checkable claim\n  about this paper; a statement omitting it loses nothing material, though a reviewer\n  should note it is not covered.\n\nThe paper's own examples, which a statement \"of the paper's examples\" would rest on:\n- Section 5.1 (line ~3268): dX = -(1/c_alpha) Y dt + sigma dW, X_0 = x_0;\n  dY = -(c_x X + (hbar/c_alpha) E[Y]) dt + Z dW, Y_T = c_g X_T; x_0, T, c_alpha, sigma, c_x,\n  hbar > 0 (c_g's sign NOT stated; numerics use c_g = 0.3). An LQ mean field game. Printed:\n  if -c_x + hbar^2/(4 c_alpha) < 0, then (H.1) holds with G = 1, alpha = c_g, beta_1 = 0,\n  beta_2 = c_x - hbar^2/(4 c_alpha); (H.2) holds since coefficients are time-independent.\n  My check: monotonicity: E[db dY] + E[dsigma dZ] - E[df dX]\n  = -(1/c_alpha)E|dY|^2 - c_x E|dX|^2 - (hbar/c_alpha) E[dY] E[dX]\n  <= -(c_x - hbar^2/(4c_alpha)) E|dX|^2 by Young and (E dY)^2 <= E dY^2. Correct. g:\n  E[c_g dX dX] = c_g E|dX|^2 >= alpha E|dX|^2 with alpha = c_g. But (H.1)(1) needs\n  alpha >= 0 and alpha + beta_1 > 0, so with beta_1 = 0 it needs c_g > 0, which the text\n  does not state. beta_1 = 0 is forced (sigma constant, so no dZ term on the left; and G must\n  be positive). So the printed claim needs c_g > 0; with c_g <= 0 it is false for every\n  choice of G and constants (G must be > 0 from dX = 0 case; then alpha > 0 needs c_g > 0).\n  A corrected statement: add c_g > 0 (or c_g = 0.3). Lipschitz, integrability fine (f depends\n  on the law through E[Y], 1-Lipschitz in W_2 up to the factor hbar/c_alpha).\n- Section 5.2 (line ~3840): Cucker-Smale control problem; with beta = 0 the kernel is\n  kappa = v' - v and the system is linear. Printed: with beta = 0 the system \"satisfies\n  (H.1) and (H.2)\". My check: state (X,V) in R^{2n}, adjoint (Y^1,Y^2), sigma constant,\n  so beta_1 = 0 is forced, hence alpha > 0 and beta_2 > 0 are needed (m = n case:\n  beta_1 + beta_2 > 0, alpha + beta_1 > 0). Taking dY = 0, dV = 0, dX != 0: the left side\n  of (2.2) is -E<df, G dX> with df = 0 (f does not depend on X when beta = 0: f^1 = 0,\n  f^2 = Y^1 - Y^2 + E[Y^2] + 2(V - E V)), so the left side is 0 while the right side is\n  -beta_2 E|G dX|^2 < 0. Likewise g = (0, 2(V - E V)) gives 0 >= alpha E|G dX|^2 > 0 false.\n  So the printed claim that the beta = 0 system satisfies (H.1) is false for every G\n  (my computation); a corrected statement must change something (e.g. a weaker monotonicity,\n  or a different claim). The remark's general sentence does not depend on this example.\n\nFor this unit (name suggests the Section 5.2 control example, corrected): since my computation\nshows the printed beta = 0 claim is false for any G, I expect the unit to state some\ncorrection, and I will judge whether the correction is a fair repair (e.g. adding a strictly\nconvex running cost in the state, or a modified (H.1)) and whether it is presented as the\npaper's claim. If it instead asserts the printed claim, it should be unprovable. As coverage\nof Remark 2.2 it is related at best.\n",
+        "locked_at": "2026-11-18T16:54:05Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: rmk22_LQ_control_corrected vs Remark 2.2 (and Section 5.2's claim)\n\nLean: for all n > 0, T > 0, gamma > 0, sigma in R^{n x n}, every n-dimensional Brownian setting,\nx0, v0 in L^2(F_0), and all G, alpha, beta_1, beta_2, L: the generator of (5.8) with beta = 0\ndoes NOT satisfy AssumptionH1.\n\nGenerator check (beta = 0): kappa = v' - v; b = (v, E[V] - v - y^2/(2gamma)); sigma = (0, sigma);\nf = (0, y^1 - y^2 + E[Y^2] + 2(v - E V)); g = (0, 2(v - E V)); matches (5.8) (the gradient form\nof the f-terms equals the paper's matrix-times-vector form; at beta = 0 all are 0 or +-I).\n\nTruth and strength: my computation (reading) shows H.1 fails for every G: sigma constant forces\nbeta_1 = 0, and dV = dY = 0 with dX != 0 gives 0 <= -beta_2 E|G dX|^2, so beta_2 = 0,\ncontradicting beta_1 + beta_2 > 0. So the printed Section 5.2 sentence \"with beta = 0 ... satisfies\n(H.1) and (H.2)\" is false, and the Lean refutes it in its weakest reading (no choice of G or\nconstants, for the paper's parameters T = 1, sigma = 0.1 I, uniform x0, v0, and any gamma > 0,\nwhich are instances of the Lean's universal quantifiers). The universal form is stronger than a\nsingle counterexample and true.\n\nAgainst Remark 2.2: the remark is hedged (\"can be naturally satisfied\", \"see e.g.\"). That one\nLQ control problem's Pontryagin system fails (H.1) is consistent with it and does not refute it;\nit shows only that the universal reading is false. So the unit is not a statement of the remark:\nit is a valid refutation of the Section 5.2 sentence. If the clause is recorded as a refutation\nof Remark 2.2 itself, that refutation is not valid against the remark's printed (hedged) claim.\n\nCaveat: the statement quantifies over Brownian settings; as a refutation it has force only if a\nBrownianSetting P n exists for some Omega : Type (library definition, not checked here). A\nrefutation over arbitrary filtered spaces would not need it.\n\nVerdict: mismatched, coverage related.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:52Z"
+      },
+      "verdict": {
+        "group": "problem",
+        "value": "mismatched",
+        "detail": "What the Lean establishes: the Pontryagin system (5.8) of the Cucker-Smale control problem with\nbeta = 0 satisfies (H.1) for no choice of G, alpha, beta_1, beta_2, L, in every dimension, for\nevery T, gamma > 0, sigma, square-integrable initial values and Brownian setting. That is a valid\nrefutation of the Section 5.2 sentence that this system satisfies (H.1). It neither states nor\nrefutes Remark 2.2, whose claim is hedged (\"can be naturally satisfied\"); against the remark it\nis a related result.\n"
+      },
+      "correspondence": {
+        "coverage": "related",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:00:59Z",
+        "disagreements": "Disagreements with the author's account (clause 3, \"for the equation (5.8) with beta = 0:\nnever\"): none on the mathematics (my computation agrees: no G works since f and b do not depend\non the position and sigma is constant). The clause refutes the Section 5.2 sentence, validly, but\nnot Remark 2.2, which is hedged; it should not be reported as a refutation of the remark. Its\nforce as a refutation relies on a Brownian setting existing (the account lists a witness for the\nhypotheses, which I did not inspect)."
+      },
+      "submitted_at": "2026-11-18T17:02:14Z",
+      "issue_draft": {
+        "kind": "defect",
+        "title": "MVFBSDE.PaperSpec.rmk22_LQ_control_corrected: mismatched (RSZ:sec2:rmk22-LQ)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.rmk22_LQ_control_corrected`, verdict **mismatched**.\n\nWhat the Lean establishes: the Pontryagin system (5.8) of the Cucker-Smale control problem with\nbeta = 0 satisfies (H.1) for no choice of G, alpha, beta_1, beta_2, L, in every dimension, for\nevery T, gamma > 0, sigma, square-integrable initial values and Brownian setting. That is a valid\nrefutation of the Section 5.2 sentence that this system satisfies (H.1). It neither states nor\nrefutes Remark 2.2, whose claim is hedged (\"can be naturally satisfied\"); against the remark it\nis a related result."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.BrownianSetting.filtration": "pl-fp-v1:fff07c576010dde17d4865cbea48288ceabdf87858471b8d232a342e96d277cc",
+        "MVFBSDE.BrownianSetting.initial": "pl-fp-v1:14ca212a4e835371dabc19cbf4d5bbe12ea214f6d7c024f013647213af9b6b13",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+        "MVFBSDE.BrownianSetting.rawFiltration": "pl-fp-v1:de2d8c4e0ea3410f06d845e28ee4b4d71e4886335cf5eefad24fa52084a6b473",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Triple.x": "pl-fp-v1:f4668278384400b7cb0f6033a40c4baae05afb9fabf79a84831fcd85f3f337ae",
+        "MVFBSDE.Triple.y": "pl-fp-v1:fa6b4567f9fd23bcc528cfd78e4b78d978fe204c198c124c474be0453deff017",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.csDiffusion": "pl-fp-v1:2a12bd8715d4c9c3fb55b81b2fd0d92b3f2a4b0a71dc170831d0c55f5358c5d6",
+        "MVFBSDE.csGenerator": "pl-fp-v1:0f79586b8d35630dacf0042ceff104f98deef21eb574381f1d65ce8de991048e",
+        "MVFBSDE.csInit": "pl-fp-v1:81d86f43303a6f6ffdef93123b91024e752d6f48fb18375cc3a37a34ea8e0de9",
+        "MVFBSDE.csKernel": "pl-fp-v1:c3ca36f68975aeb491594e7209ffcc3bfb54765c11bcca226b6a1c9089228882",
+        "MVFBSDE.fstHalf": "pl-fp-v1:7d8ebe0bb4e127d2ed5c9b91d41aa8309701180eef62789064e7d202e72632da",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.pairVec": "pl-fp-v1:6060008f160dcac6181ac050a92a4af52bf6d0cac9667c5698c00d15e98f8981",
+        "MVFBSDE.sndHalf": "pl-fp-v1:3aab88a69f7555299ac8dcd957dca63a322291cbbd6d873d826529b7d7e8c8c8",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.rmk42_rhs_vanishing",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.rmk42_rhs_vanishing",
+        "lean": [
+          "MVFBSDE.PaperSpec.rmk42_rhs_vanishing"
+        ],
+        "claims": [
+          "RSZ:eq:err_vanishing_R"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1e8e68122795502b9",
+        "fingerprint": "pl-fp-v1:62445011d994c2adeb653f06898c55b51df005a2448efe1da5395c1f9456438e",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:eq:err_vanishing_R": "f640529e5bae209479e3bae84d19622e31c92342c3aaa4ce1ad908510874f661"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Remark 4.2 (arXiv v3 line 3000) (my interpretation)\n\nSetting of Section 4: W a d-dim Brownian motion, F its augmented filtration with an\nindependent F_0; (H.1) and (H.2) hold; (X,Y,Z) the unique solution in M^2 of the\ncontinuous MV-FBSDE (1.1). omegabar: the modulus of (H.2) (increasing [0,inf] -> [0,inf],\nvanishing at 0, continuous at 0). R_pi(X,Y,Z) as in (4.3): max over i and t in\n[t_i,t_{i+1}] of E|X_t - X_i|^2 + E|Y_t - Y_i|^2, plus sum_i E int |Z_t - Zbar_i|^2 dt with\nZbar_i = (1/tau_N) E_i int Z.\n\nAssertions of the remark:\n(a) omegabar(tau_N) -> 0 as tau_N -> 0 (i.e. N -> infinity, tau_N = T/N). This follows\n    immediately from (H.2)'s \"vanishing at 0 and continuous at 0\".\n(b) R_pi(X,Y,Z) -> 0 as tau_N -> 0, for the solution of (1.1) under (H.1)-(H.2) in the\n    Brownian setting. (\"As already mentioned above\": Remark 4.1 argues it from M^2 membership\n    and dominated convergence.)\n(c) Both admit a first-order convergence rate \"under suitable structural conditions\":\n    hedged, conditions unspecified. Remark 4.1 gives R_pi = O(tau_N) under specific\n    conditions (b, sigma independent of Z; or decoupling fields with 1/2-Holder time,\n    Lipschitz space/measure regularity). For omegabar, \"first-order\" is ambiguous (omegabar\n    = O(tau) or omegabar^2 = O(tau)).\n(d) Hence (4.4)-(4.5) \"suggest\" the estimator measures accuracy for small step sizes:\n    heuristic, not a mathematical claim.\nA natural formal content: (a) and (b), possibly combined as: the right-hand side terms\nomegabar(tau_N)^2 + R_pi(X,Y,Z) of (4.4)/(4.5) tend to 0 as N -> infinity. The rate claim\n(c) is too vague to state as printed; (d) is not a mathematical claim.\nPoints to check in Lean: the limit is along N -> infinity with tau_N = T/N (uniform grid);\nR_pi is of the true solution (X,Y,Z) of (1.1), in the Brownian setting with (H.1)-(H.2) (or\nwhatever makes (b) true; (b) needs only that X, Y are L^2-continuous and Z in L^2(dt x dP)\n— note: the paper's argument \"M^2 and dominated convergence\" is incomplete as stated: L^2\ncontinuity of X, Y in t is needed, which holds for Ito processes); omegabar from (H.2) with\nits properties; a Lean sup over t in [t_i,t_{i+1}] on R must not be trivialised by\nunboundedness (sSup of unbounded set = 0).\n\nFor this unit (name suggests the right-hand side, (a)+(b) or (b)): expect R_pi(X,Y,Z) -> 0\n(possibly plus omegabar(tau_N)^2) as N -> infinity for the solution of (1.1). If it states\nR_pi -> 0 for an arbitrary process with given regularity hypotheses (e.g. L^2 continuity),\nthat is a fair formal content of (b) only if the hypotheses are ones the solution satisfies\nunder (H.1)-(H.2); hypotheses that the Lean adds and that the solution need not satisfy\nwould make it narrower. Rate (c) not expected.\n",
+        "locked_at": "2026-11-18T16:54:06Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: rmk42_rhs_vanishing vs Remark 4.2\n\nLean: in every d-dimensional Brownian setting (filtration: augmented right-continuous filtration\nof F_0 and W, F_0 independent of W), for every xi_0 and generator with AssumptionH1, every\nmodulus rho with TimeRegularity (monotone, rho(0) = 0, continuous at 0, the a.s. time bound for\nb, sigma, f at all states and laws in P_2), every solution (X, Y, Z) of (1.1) (SolvesMVFBSDE:\nX, Y in M^2, Z an Ito integrand, the integral equations a.s. at every t), and every real C:\nC (rho(T/N)^2 + R_pi(X,Y,Z)) -> 0 as N -> infinity, in [0, infinity].\n\nMatches: the setting of Section 4; (H.1) and (H.2); R_pi exactly as (4.3) (sup over\nt in [t_i, t_{i+1}] in ENNReal, so no trivialisation; Zbar_i the conditional time average);\ntau_N = T/N, limit N -> infinity; the vanishing of both omegabar(tau_N) and R_pi, combined as the\nright-hand side of (4.4)-(4.5). Any solution rather than the unique one: stronger, harmless.\n\nRepresentation choices: the two vanishing claims are stated as the vanishing of the right-hand\nside C(omegabar(tau_N)^2 + R_pi) for every C, which is equivalent to the vanishing of both terms\n(nonnegative) and makes the constant of Theorem 4.2 arbitrary; values in [0, infinity].\n\nNot stated (Remark 4.2): the first-order rate \"under suitable structural conditions\"\n(unspecified, so not statable as printed), and the conclusion \"hence the estimator effectively\nmeasures the accuracy ... for all sufficiently small stepsizes\" (heuristic, \"suggest\").\nCaveat: universal over Brownian settings and solutions; if none exist the statement is empty,\nbut the paper asserts existence (Section 4), so this is the paper's form.\n\nVerdict: faithful with representation choices; coverage partial.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:52Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful with representation choices",
+        "detail": "Representation choices: (1) \"both omegabar(tau_N) and R_pi vanish as tau_N -> 0\" is stated as\nC(omegabar(T/N)^2 + R_pi) -> 0 as N -> infinity for every real C; for nonnegative terms this is\nequivalent to the vanishing of each, and the arbitrary C covers the constant of Theorem 4.2.\n(2) Quantities in [0, infinity] (lintegrals, suprema in ENNReal), so no value is totalised.\n(3) Every solution rather than the unique one: only stronger.\n"
+      },
+      "correspondence": {
+        "coverage": "partial",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:01:00Z",
+        "disagreements": "Disagreements with the author's account (clause 1, \"as printed\"): the clause states the\nvanishing of both terms (as the vanishing of C(omegabar(tau_N)^2 + R_pi)), not the remark's\nfirst-order rate under unspecified structural conditions nor its heuristic conclusion about the\nestimator; \"as printed\" should say partial. Otherwise none."
+      },
+      "submitted_at": "2026-11-18T17:02:14Z",
+      "issue_draft": {
+        "kind": "explanatory note",
+        "title": "MVFBSDE.PaperSpec.rmk42_rhs_vanishing: faithful with representation choices (Remark 4.2)",
+        "body": "Review unit `spec:MVFBSDE.PaperSpec.rmk42_rhs_vanishing`, verdict **faithful with representation choices**.\n\nRepresentation choices: (1) \"both omegabar(tau_N) and R_pi vanish as tau_N -> 0\" is stated as\nC(omegabar(T/N)^2 + R_pi) -> 0 as N -> infinity for every real C; for nonnegative terms this is\nequivalent to the vanishing of each, and the arbitrary C covers the constant of Theorem 4.2.\n(2) Quantities in [0, infinity] (lintegrals, suprema in ENNReal), so no value is totalised.\n(3) Every solution rather than the unique one: only stronger."
+      },
+      "shown_definitions": {
+        "MVFBSDE.AssumptionH1": "pl-fp-v1:212432769432d5070f28178536f3f8346b27e19f93f116c1870cb3bd6495ff25",
+        "MVFBSDE.AssumptionH1.mk": "pl-fp-v1:30af6d40f178254448877132daff8c738beddcd5efb833b7e8c6055cf4a80472",
+        "MVFBSDE.BrownianSetting": "pl-fp-v1:c4c6fcce86a77bf533b9dbff6aa1a2810fe5d2728072db25611102eeccb8f4d2",
+        "MVFBSDE.BrownianSetting.filtration": "pl-fp-v1:fff07c576010dde17d4865cbea48288ceabdf87858471b8d232a342e96d277cc",
+        "MVFBSDE.BrownianSetting.initial": "pl-fp-v1:14ca212a4e835371dabc19cbf4d5bbe12ea214f6d7c024f013647213af9b6b13",
+        "MVFBSDE.BrownianSetting.itoIntegral": "pl-fp-v1:4da8331624908c0724b3442454604f30abea8a3fd223e6225d1f3caf4f75dcfb",
+        "MVFBSDE.BrownianSetting.mk": "pl-fp-v1:52255ece9bb694e2115ac4af1abdd5bec4de58e2d9e43448db7a7902ef840326",
+        "MVFBSDE.BrownianSetting.motion": "pl-fp-v1:712e079aeadafb23019ed220a05b2b4c5aea1530d430df4aede4c1281c853335",
+        "MVFBSDE.BrownianSetting.rawFiltration": "pl-fp-v1:de2d8c4e0ea3410f06d845e28ee4b4d71e4886335cf5eefad24fa52084a6b473",
+        "MVFBSDE.CoeffIntegrability": "pl-fp-v1:996201d3109136bc380728a096e9608f20f1d51ecae6bfd2eddcb275c3798345",
+        "MVFBSDE.CoeffIntegrability.mk": "pl-fp-v1:7d20f6593c52d3d6b8f369df9f33af2bf1dacacb03d2a1698ed7851e25be5fc5",
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.IsMeasurable": "pl-fp-v1:4807c67b66ab0e341823be6759bb4a17295b7fdb3721b274fb077fa7e3a5accd",
+        "MVFBSDE.Generator.IsMeasurable.mk": "pl-fp-v1:b5cfdca10d1515444b584bc09e35e325d09ef228b0becc7a31955704a367c76c",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.g": "pl-fp-v1:8d44502e7c657855f5a8979cb6a529761cb9f49bab7ca022868a61249266f253",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.InM2": "pl-fp-v1:3200ac10339a526e45e5aa7b3bf0a7a9d591d052218488829f052b9146ba8cfb",
+        "MVFBSDE.InM2.mk": "pl-fp-v1:ff5630fe33a10e86ede2bcd98123472bf7d177a58f4e85500445e170ce3a91a5",
+        "MVFBSDE.IntegrabilityH1": "pl-fp-v1:3add0016fcde9b8dc67a5dac49ff302e45393f2c84697e5485d11c6d55e8dced",
+        "MVFBSDE.IntegrabilityH1.mk": "pl-fp-v1:32b5949616479eb2bc2aa231008391bb900d392dfcd9424c22b72c47b960c96f",
+        "MVFBSDE.IsItoIntegrand": "pl-fp-v1:3200ac10339a526e45e5aa7b3bf0a7a9d591d052218488829f052b9146ba8cfb",
+        "MVFBSDE.IsItoIntegrand.mk": "pl-fp-v1:1103325641edef1f1b3c03b817b43f1b1b619593b3d97039a4ead3db3f29932f",
+        "MVFBSDE.IsLipschitzW2": "pl-fp-v1:081137c0c1c3f91c53d77c3d9f95ae6a7825d53873e00b2004bceea3eb6452f1",
+        "MVFBSDE.LipschitzH1": "pl-fp-v1:fdd3bf607eb9a2901fed1563c482dc0c4976f5fa692370d2d0d2f0a96dbbae9f",
+        "MVFBSDE.LipschitzH1.mk": "pl-fp-v1:9c02545308a374c9a82701b8d65b96bc4386fce6b5bdba67b72ca0a904a099c2",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.Mat.leftMul": "pl-fp-v1:67716795422938beb26f550cff8f8e70f44ed180c112811e53c2f082fa6c22b5",
+        "MVFBSDE.Mat.ofMatrix": "pl-fp-v1:53a4f6107dbcad682d604306e0f8cbc0a126f6e470c57f682af7223b97d01f79",
+        "MVFBSDE.Mat.toMatrix": "pl-fp-v1:3b46fa33fd48e84f4c35e7a6594ac67675a99ac33547637242205dc2927a185e",
+        "MVFBSDE.MemL2At": "pl-fp-v1:59f2937ef1131f1a50e1345bd0939e3e6c99eb2d3997461912a50efc9feb96ec",
+        "MVFBSDE.MonotonicityConstants": "pl-fp-v1:88af7bfae8f1e8b984158e09cccfd40bb2900bf29941c4787b154b493c40871f",
+        "MVFBSDE.MonotonicityConstants.mk": "pl-fp-v1:8d3196bc1afdced2ceceb1ed4c93543f7084feccc1595f5253c9b5f8db6bd98c",
+        "MVFBSDE.MonotonicityH1": "pl-fp-v1:41c8c19ea2283e842e8fad453037285c9cbb09d574e20735799404af81cec6c8",
+        "MVFBSDE.MonotonicityH1.mk": "pl-fp-v1:9fab75f49aa96681e66d3ef37050a32f4c9c833c2873bd9a67c781e96237fdec",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.SolvesMVFBSDE": "pl-fp-v1:4638d9fddae7cb208954a9322e6640eaf3e4c972fdd00787f0a4951a2ac9c135",
+        "MVFBSDE.SolvesMVFBSDE.mk": "pl-fp-v1:3a5a22a4fa2ff6b601ea8a3fa4e01944d23568b19f7510ea1e49e79fd3c4fb2f",
+        "MVFBSDE.TimeRegularity": "pl-fp-v1:01a63cf419427446facc078647fae026531e364bd423b309ab5fddc06d79c727",
+        "MVFBSDE.TimeRegularity.mk": "pl-fp-v1:ad0cef0ec0282a3527abb7e5c4c46094310e8af1ba4e73f5a552745335cccc66",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Triple.mk": "pl-fp-v1:a43e93e351b5f29948acf797cd7cc66c50458d8cec69d4a3a9d6b4f9ce574561",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.couplings": "pl-fp-v1:730bbbd390dd71d17b2a919778a2dae30d8a3577c60d8f70a355057bb02490b5",
+        "MVFBSDE.extendByZero": "pl-fp-v1:b7fca09a6623cb14c387f2555732ba53f1d4f5cdbb619e3b431efb703f461451",
+        "MVFBSDE.gridTime": "pl-fp-v1:a48d8b5974383149262eb993828c69b02d7006f379608179b9199331533c484c",
+        "MVFBSDE.law": "pl-fp-v1:688344a19d2dc88c67aea8b9df094afa1fc05d99a6737938794d703473ed60bd",
+        "MVFBSDE.meanSq": "pl-fp-v1:6c03f35ce03f1775846ad17ebe6e97995b1af7bc8d5690b5a6bb7c6b46b1f1f6",
+        "MVFBSDE.pathRegularity": "pl-fp-v1:3550e6d5277e5c8e4c38b66afa33fbd1427b6c95906ef8ebd808c21c336e4971",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a",
+        "MVFBSDE.tripleProcess": "pl-fp-v1:32dae9c392dbd7b36acab3a9072c5a552a973d2c4a9815b10e1516d8246eedd7",
+        "MVFBSDE.wasserstein2": "pl-fp-v1:518bca92b16870b90ab86234c6fc75c5afd7758c298a980ea3b68ac52e7f50be",
+        "MVFBSDE.zBar": "pl-fp-v1:9837c87bf9066f77b86fcd6fee4d92ea9c1eb31bfa1009f29be530c0e0e4567f"
+      }
+    },
+    {
+      "schema": "prooflens/review-report@1",
+      "mode": "independent",
+      "unit": {
+        "id": "spec:MVFBSDE.PaperSpec.rmk42_modulus_vanishing",
+        "kind": "spec",
+        "name": "MVFBSDE.PaperSpec.rmk42_modulus_vanishing",
+        "lean": [
+          "MVFBSDE.PaperSpec.rmk42_modulus_vanishing"
+        ],
+        "claims": [
+          "RSZ:eq:err_vanishing_R"
+        ],
+        "papers": [
+          "RSZ"
+        ]
+      },
+      "pins": {
+        "release": "r-95bb4733dff7",
+        "project_commit": "0c7f66b13f2f0cef0928a976569efaef22733ec8",
+        "manuscripts": {
+          "RSZ": "2007.07731v3"
+        },
+        "legacy_hash": "ed839d34f480cba1032d81948c747c5b",
+        "fingerprint": "pl-fp-v1:58daa87a27df87667e13d87460b0f825412d6bae66085d4113c198b2475dd5b7",
+        "fingerprints": null,
+        "source_sha256": {
+          "RSZ:eq:err_vanishing_R": "f640529e5bae209479e3bae84d19622e31c92342c3aaa4ce1ad908510874f661"
+        }
+      },
+      "reviewer": {
+        "id": "llm:claude-auditor-bq",
+        "kind": "model",
+        "name": null,
+        "model": "claude-auditor-bq",
+        "same_family_as_author": "unknown",
+        "identity": "self-declared"
+      },
+      "reading": {
+        "text": "# Reading: Remark 4.2 (arXiv v3 line 3000) (my interpretation)\n\nSetting of Section 4: W a d-dim Brownian motion, F its augmented filtration with an\nindependent F_0; (H.1) and (H.2) hold; (X,Y,Z) the unique solution in M^2 of the\ncontinuous MV-FBSDE (1.1). omegabar: the modulus of (H.2) (increasing [0,inf] -> [0,inf],\nvanishing at 0, continuous at 0). R_pi(X,Y,Z) as in (4.3): max over i and t in\n[t_i,t_{i+1}] of E|X_t - X_i|^2 + E|Y_t - Y_i|^2, plus sum_i E int |Z_t - Zbar_i|^2 dt with\nZbar_i = (1/tau_N) E_i int Z.\n\nAssertions of the remark:\n(a) omegabar(tau_N) -> 0 as tau_N -> 0 (i.e. N -> infinity, tau_N = T/N). This follows\n    immediately from (H.2)'s \"vanishing at 0 and continuous at 0\".\n(b) R_pi(X,Y,Z) -> 0 as tau_N -> 0, for the solution of (1.1) under (H.1)-(H.2) in the\n    Brownian setting. (\"As already mentioned above\": Remark 4.1 argues it from M^2 membership\n    and dominated convergence.)\n(c) Both admit a first-order convergence rate \"under suitable structural conditions\":\n    hedged, conditions unspecified. Remark 4.1 gives R_pi = O(tau_N) under specific\n    conditions (b, sigma independent of Z; or decoupling fields with 1/2-Holder time,\n    Lipschitz space/measure regularity). For omegabar, \"first-order\" is ambiguous (omegabar\n    = O(tau) or omegabar^2 = O(tau)).\n(d) Hence (4.4)-(4.5) \"suggest\" the estimator measures accuracy for small step sizes:\n    heuristic, not a mathematical claim.\nA natural formal content: (a) and (b), possibly combined as: the right-hand side terms\nomegabar(tau_N)^2 + R_pi(X,Y,Z) of (4.4)/(4.5) tend to 0 as N -> infinity. The rate claim\n(c) is too vague to state as printed; (d) is not a mathematical claim.\nPoints to check in Lean: the limit is along N -> infinity with tau_N = T/N (uniform grid);\nR_pi is of the true solution (X,Y,Z) of (1.1), in the Brownian setting with (H.1)-(H.2) (or\nwhatever makes (b) true; (b) needs only that X, Y are L^2-continuous and Z in L^2(dt x dP)\n— note: the paper's argument \"M^2 and dominated convergence\" is incomplete as stated: L^2\ncontinuity of X, Y in t is needed, which holds for Ito processes); omegabar from (H.2) with\nits properties; a Lean sup over t in [t_i,t_{i+1}] on R must not be trivialised by\nunboundedness (sSup of unbounded set = 0).\n\nFor this unit (name suggests (a)): expect: for omegabar increasing, vanishing and continuous\nat 0, omegabar(T/N) -> 0 as N -> infinity (perhaps omegabar(T/N)^2). Partial coverage of\nthe remark: (b), (c), (d) not stated.\n",
+        "locked_at": "2026-11-18T16:54:06Z",
+        "revealed_by": []
+      },
+      "comparison": {
+        "text": "# Comparison: rmk42_modulus_vanishing vs Remark 4.2\n\nLean: for every generator and every rho with TimeRegularity (monotone, rho(0) = 0, continuous at\n0, plus the time bound), rho(T/N) -> 0 as N -> infinity.\n\nMatches assertion (a) of my reading: omegabar(tau_N) vanishes as tau_N -> 0, with omegabar the\nmodulus of (H.2) and tau_N = T/N. No hypothesis is added (T > 0 is not even needed: for T <= 0\nthe argument is 0 and rho(0) = 0). Values in [0, infinity], as in (H.2).\n\nNot stated: R_pi -> 0 (in rmk42_rhs_vanishing), the first-order rate under unspecified\nstructural conditions, and the heuristic conclusion about the estimator.\n\nVerdict: faithful; coverage partial.\n",
+        "witness": "",
+        "checklist": {},
+        "decided_at": "2026-11-18T17:00:52Z"
+      },
+      "verdict": {
+        "group": "matches",
+        "value": "faithful",
+        "detail": ""
+      },
+      "correspondence": {
+        "coverage": "partial",
+        "basis": "direct"
+      },
+      "author_review": {
+        "shown_at": "2026-11-18T17:01:00Z",
+        "disagreements": "Disagreements with the author's account (clause 2, \"the modulus alone\"): none."
+      },
+      "submitted_at": "2026-11-18T17:02:15Z",
+      "issue_draft": null,
+      "shown_definitions": {
+        "MVFBSDE.Generator": "pl-fp-v1:112b725c7c3e7598805548e21ab8bfd705963d929da70600c1ff0dd832a90a35",
+        "MVFBSDE.Generator.b": "pl-fp-v1:3928a20aca88a07553184e1148bd04337e318da6fa6a2f1dd154c724f666d2de",
+        "MVFBSDE.Generator.f": "pl-fp-v1:ff7adb5db9d2cc09aac810721eb0613be35695ec55edcd482b02809031b86118",
+        "MVFBSDE.Generator.mk": "pl-fp-v1:2d1389e8e415fd8467801193a6500de76c99ceb1ae2a0c11f2cd9551380f3b30",
+        "MVFBSDE.Generator.σ": "pl-fp-v1:ca97a1a636f4340e966c0cf685bf80375cc52df6183affb51497e8ffa89fba22",
+        "MVFBSDE.Mat": "pl-fp-v1:fd69eea89a64a313ef56660d5588e5b77a9b50c4b36f6b17fb5fb7d4923f5534",
+        "MVFBSDE.P2": "pl-fp-v1:225e61f0f873955c9aa04fddd39bad19a30d24c25ea0811073dc3d02b5e6c725",
+        "MVFBSDE.TimeRegularity": "pl-fp-v1:01a63cf419427446facc078647fae026531e364bd423b309ab5fddc06d79c727",
+        "MVFBSDE.TimeRegularity.mk": "pl-fp-v1:ad0cef0ec0282a3527abb7e5c4c46094310e8af1ba4e73f5a552745335cccc66",
+        "MVFBSDE.Triple": "pl-fp-v1:58322f080e6a255f6c14b0f222e3cb5c3645656422f20087349ac4bdccb54c7e",
+        "MVFBSDE.Vec": "pl-fp-v1:ed0b56dcf86d0f0fa2ee2b06d7f66fa9067d4ba226c705a35eb24970bfe89ff8",
+        "MVFBSDE.stepSize": "pl-fp-v1:81b0206880925481e27e25be10fc992b664e0aae1c8079b737442a08bf51573a"
+      }
+    }
+  ]
+}

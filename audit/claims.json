@@ -2091,7 +2091,7 @@
      "spec": "MVFBSDE.PaperSpec.rmk22_LQ_control_corrected",
      "accept": "MVFBSDE.Acceptance.rmk22_LQ_control_corrected",
      "witness": "MVFBSDE.Acceptance.rmk22_LQ_control_corrected_hypotheses",
-     "reason": "What holds for the second of the paper's two instances (rmk22_LQ_control)."
+     "reason": "A fact about the second of the paper's two instances (Section 5.2 claims (H.1) for it). It is not a refutation of the remark, which is hedged."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -3000,7 +3000,7 @@
      "name": "as printed",
      "spec": "MVFBSDE.PaperSpec.moc_bwd_imp_original_adapted",
      "accept": "MVFBSDE.Acceptance.moc_bwd_imp_original_adapted",
-     "reason": "The proposition in the solution space of Definition 2.1 on [0, T], for one grid and its driver, with adapted coefficients (the standing assumption), N_0 any threshold from which Proposition 2.1 holds with its constant C, and c_0 depending only on the constants. It is an implication and is proved whether or not its hypothesis can hold: no setting is known in which (2.3) is uniquely solvable in that space for all sources, and the hypothesis fails at lambda_0 = 0 on every Brownian setting (not_literalUniquelySolvable_zero_brownian) and at every lambda for adapted generators with an affine terminal function (not_literalUniquelySolvable_affine). The clauses with the martingale conditions at the grid times state the proposition where its hypothesis can hold (witnesses there). The statement with a family of drivers for every grid and a fresh threshold (moc_bwd_imp_literal_adapted) is not a clause: it is not the printed quantification."
+     "reason": "The proposition in the solution space of Definition 2.1 on [0, T], for one grid and its driver, with adapted coefficients (the standing assumption), N_0 any threshold from which Proposition 2.1 holds with its constant C, and c_0 depending only on the constants. It is an implication and is proved whether or not its hypothesis can hold: no setting is known in which (2.3) is uniquely solvable in that space for all sources, and the hypothesis fails at lambda_0 = 0 on every Brownian setting (not_literalUniquelySolvable_zero_brownian) and at every lambda for adapted generators with an affine terminal function (not_literalUniquelySolvable_affine). The clauses with the martingale conditions at the grid times state the proposition where its hypothesis can hold (witnesses there). The statement with a family of drivers for every grid and a fresh threshold (moc_bwd_imp_literal_adapted) is not a clause: it is not the printed quantification. Two departures from the printed sentence, both stated: the number N_0 of Proposition 2.1 is read as any threshold from which the stability estimate of Proposition 2.1 with adapted coefficients holds in the grid space with the constant C (Proposition 2.1 with the space on [0, T] follows from it, the grid space being the larger); and the statement also asserts that this estimate holds for every instance from some threshold with that C, so that the premise on N_0 can be met. A blind review judged the statement mismatched on these two points, and broader if the grid form of Proposition 2.1 is accepted as what N_0 refers to."
     },
     {
      "name": "with the martingale conditions at the grid times and a fresh threshold, without adaptedness",
