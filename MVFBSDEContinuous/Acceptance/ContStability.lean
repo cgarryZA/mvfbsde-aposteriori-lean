@@ -1528,7 +1528,8 @@ theorem stability_estimates (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ} {α β
     rw [hx, hy, hz, hK₂, hK₃, eσ]
     simp only
     constructor
-    · linarith
+    · trace_state
+      linarith
     · linarith
   -- the backward bound
   have hB : y 0 + ((∫ s in Set.Icc 0 T, y s) + (∫ s in Set.Icc 0 T, z s) / 2)
@@ -1552,8 +1553,8 @@ theorem stability_estimates (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ} {α β
   have hB2 : ∀ t ∈ Set.Icc 0 T, y t ≤ y 0 + K₃ * ((∫ s in Set.Icc 0 T, x s)
       + (∫ s in Set.Icc 0 T, y s) + ∫ s in Set.Icc 0 T, z s) + 3 * ∫ s in Set.Icc 0 T, σ s := by
     intro t ht
-    have hw := (((ix.const_mul K₃).add (iy.const_mul K₃)).add (iz.const_mul K₃)).add
-      (iσ.const_mul 3)
+    have hw : IntegrableOn (fun s => K₃ * x s + K₃ * y s + K₃ * z s + 3 * σ s) (Set.Icc 0 T) :=
+      (((ix.const_mul K₃).add (iy.const_mul K₃)).add (iz.const_mul K₃)).add (iσ.const_mul 3)
     have hb := energy_le_of_rate_le hYp hNN hw (Eventually.of_forall fun s =>
       add_nonneg (add_nonneg (add_nonneg (mul_nonneg hK₃0 (hx0 s)) (mul_nonneg hK₃0 (hy0 s)))
         (mul_nonneg hK₃0 (hz0 s))) (mul_nonneg (by norm_num) (hσ0 s)))
@@ -1594,7 +1595,6 @@ theorem stability_estimates (hT : 0 < T) {G : Matrix (Fin m) (Fin n) ℝ} {α β
         := integral_nonneg fun _ => sq_nonneg _
       simp only
       nlinarith
-    simp only [Pi.add_apply] at h1
     rw [e1, hcT, heη]
     have hxT0 := hx0 T
     nlinarith [sq_nonneg cG, sq_nonneg L]
