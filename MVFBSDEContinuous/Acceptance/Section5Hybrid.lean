@@ -13,21 +13,23 @@ import Mathlib.Analysis.PSeries
 A refutation of `PaperSpec.lq_true_error_hybrid`, the rate `O(N^{-2})` of (5.5) of Section 5.1
 (arXiv v3, lines 3478–3492) for the outputs of the hybrid scheme with its parameters free. The
 model parameters are those of `rate_fails_near`: `x_0 = T = c_α = 1`, `σ = 1/100`, `c_x = 4`,
-`h̄ = 3`, `c_g = 2`, so that `η ≡ 2`. The scheme has `K = 3` indicator functions on
-`[-N⁴ - 2, N⁴ + 2]`, `Λ_N = N⁵ + 1` samples, one Picard iteration, and the initial guess
-`hGuess`, constant in the cell, which moves the sample paths of the forward pass (5.4) along
-`hPath + σ (W^λ_{t_j} - W^λ_0)`: from `x_0 = 1` to `15/8`, where they stay, and to `hEnd` at `t_N`.
+`h̄ = 3`, `c_g = 2`, so that `η ≡ 2` (they satisfy (H.1): `c_g > 0`, `c_x > h̄²/(4c_α)`). The
+scheme has `K = 3` indicator functions on `[-N⁴ - 2, N⁴ + 2]`, `Λ_N = N⁵ + 1` samples, one Picard
+iteration, and the initial guess `hGuess`, the same in every cell, which moves the sample paths
+of the forward pass (5.4) along `hPath + σ (W^λ_{t_j} - W^λ_0)`: from `x_0 = 1` to `15/8`, where
+they stay, and to `hEnd` at `t_N`.
 
 * `hybrid_update`: when every sample point at `t_0, …, t_{N-1}` lies in the middle cell, the
   constant fields `hAlpha`, `hBeta` (the means of the regression targets) are least-squares
   minimisers, so they are an output of the scheme.
-* `abs_hAlpha_add_le`: when the sample means `hMean` of the increments' partial sums are below
-  `τ` on the whole grid, the field of `hAlpha` is within `5τ` of `-5/2`, so `rate_fails_near`
-  applies to it.
-* `meas_bad_le`: the samples violate one of these conditions with probability at most `4/N²`
-  (Chebyshev's inequality for the Gaussian linear forms `linForm`).
+* `abs_hCoef_add_le`: when the sample means of the forward pass are within `τ/100` of `hPath`,
+  the weights of `hAlpha` are within `5τ` of `-5/2`, so `rate_fails_near` applies to them.
+* `meas_bad_le`: the samples on `π_N` violate one of these conditions (`badSet`) with probability
+  at most `4/N²` (Chebyshev's inequality for the Gaussian linear forms `linForm`).
+* `hybrid_output_fails`: outside `badSet`, the output `(hAlpha, hBeta)` violates the bound `C/N²`
+  once `max(C, 0) ≤ N/2`.
 * `lq_true_error_hybrid_false`: the refutation, by the first Borel–Cantelli lemma: almost surely
-  the conditions hold on every grid from some `N` on, and there the output violates the bound.
+  the samples avoid `badSet` on every grid from some `N` on.
 -/
 
 noncomputable section
@@ -72,10 +74,10 @@ def hCoef (N : ℕ) (Xb : ℕ → ℝ) : ℕ → ℝ
 def hAlpha {N Λ : ℕ} (v : Fin N → Fin Λ → ℝ) : Fin N → Fin 3 → ℝ :=
   fun i _ => hCoef N (hXb v) (N - 1 - i)
 
-/-- The computational interval `[-N⁴ - 2, N⁴ + 2]`. -/
+/-- The left end of the computational interval `[-N⁴ - 2, N⁴ + 2]`. -/
 def hMin (N : ℕ) : ℝ := -(N : ℝ) ^ 4 - 2
 
-/-- The computational interval `[-N⁴ - 2, N⁴ + 2]`. -/
+/-- The right end of the computational interval `[-N⁴ - 2, N⁴ + 2]`. -/
 def hMax (N : ℕ) : ℝ := (N : ℝ) ^ 4 + 2
 
 lemma hMin_lt_hMax (N : ℕ) : hMin N < hMax N := by
@@ -489,8 +491,8 @@ lemma hSum_eq {N Λ : ℕ} (v : Fin N → Fin Λ → ℝ) (j : ℕ) (l : Fin Λ)
   refine Finset.sum_congr rfl fun k _ => ?_
   split_ifs <;> ring
 
-/-- The samples on `π_N` for which the argument fails: a sample mean of the partial sums at or
-above `τ`, or a partial sum at or above `N⁴`. -/
+/-- The samples on `π_N` with a sample mean of the partial sums at or above `τ` at some `t_j`,
+`j ≤ N`, or a partial sum at or above `N⁴` at some `t_j`, `j < N`. -/
 def badSet (N Λ : ℕ) : Set (Fin N → Fin Λ → ℝ) :=
   (⋃ j : Fin (N + 1), {w | stepSize 1 N ≤ |linForm (cMean N Λ j) w|})
     ∪ ⋃ j : Fin N, ⋃ l : Fin Λ, {w | (N : ℝ) ^ 4 ≤ |linForm (cSum N Λ j l) w|}
@@ -504,7 +506,7 @@ lemma measurableSet_badSet (N Λ : ℕ) : MeasurableSet (badSet N Λ) := by
 lemma toNNReal_stepSize (N : ℕ) : ((Real.toNNReal (stepSize 1 N) : NNReal) : ℝ) = stepSize 1 N :=
   Real.coe_toNNReal _ (by unfold stepSize; positivity)
 
-/-- The samples violate the conditions with probability at most `4/N²` when `Λ = N⁵ + 1`. -/
+/-- With `Λ = N⁵ + 1` samples, `badSet` has probability at most `4/N²`. -/
 lemma meas_bad_le {N : ℕ} (hN : 1 ≤ N) :
     incLaw N (N ^ 5 + 1) (badSet N (N ^ 5 + 1)) ≤ ENNReal.ofReal (4 / (N : ℝ) ^ 2) := by
   set Λ := N ^ 5 + 1 with hΛ
@@ -602,7 +604,7 @@ instance isProbabilityMeasure_samplesSeq (T : ℝ) (Λ Pc : ℕ → ℕ) :
 /-- The sample sizes `Λ_N = N⁵ + 1`. -/
 def hΛ (N : ℕ) : ℕ := N ^ 5 + 1
 
-/-- The samples of all grids for which the argument fails on `π_N`, `N ≥ 1000`. -/
+/-- The samples of all grids whose increments on `π_N`, `N ≥ 1000`, lie in `badSet`. -/
 def sBad (N : ℕ) : Set (∀ N : ℕ, Fin 1 → Fin N → Fin (hΛ N) → ℝ) :=
   if 1000 ≤ N then (fun ω => ω N 0) ⁻¹' badSet N (hΛ N) else ∅
 
