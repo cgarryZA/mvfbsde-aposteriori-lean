@@ -66,6 +66,15 @@ import MVFBSDEContinuous.Bridges.WassersteinBorelProduct
 import MVFBSDEContinuous.Bridges.ProgressiveCorollaries
 import MVFBSDEContinuous.Bridges.HorizonM2
 import MVFBSDEContinuous.Bridges.HorizonM2Corollaries
+import MVFBSDEContinuous.Horizon.SolutionM2
+import MVFBSDEContinuous.PaperSpec.Section4Paper
+import MVFBSDEContinuous.Bridges.HorizonM2Decoupling
+import MVFBSDEContinuous.Acceptance.Section4Paper
+import MVFBSDEContinuous.PaperSpec.AppendixA3Horizon
+import MVFBSDEContinuous.Acceptance.AppendixA3Horizon
+import MVFBSDEContinuous.Bridges.HorizonM2AppendixA3
+import MVFBSDEContinuous.PaperSpec.AppendixA3Paper
+import MVFBSDEContinuous.Acceptance.AppendixA3Paper
 import MVFBSDEContinuous.Examples.ProgressiveTerminal
 import MVFBSDEContinuous.Horizon.Setting
 import MVFBSDEContinuous.Horizon.Pullback

@@ -19,12 +19,17 @@ right-continuous modification of `X`: `t ↦ ℙ_{X_t}` is continuous in `𝒲�
 * `SolvesMVFBSDEOn.meanSq_X_sub_le`: `𝔼|X_b - X_a|²` is bounded by the integrals of `|σ|²` and
   `|b|²` over `[a, b]`, read in the extension of the space by independent noise.
 * `SolvesMVFBSDEOn.tendsto_meanSq_X_sub`, `SolvesMVFBSDEOn.tendsto_wasserstein2_law_X`: under
-  (H.1) and (H.2), `X` is continuous in `L²` on `[0, T]` and its law is continuous in `𝒲₂`.
+  (H.1) and (H.2), `X` is continuous in `L²` on `[0, T]` and its law is continuous in `𝒲₂`;
+  `SolvesMVFBSDE.tendsto_meanSq_X_sub` and `SolvesMVFBSDE.tendsto_wasserstein2_law_X` are the
+  same in a `BrownianSetting`.
 * `continuous_field_clampT`: a field `1/2`-Hölder in time and Lipschitz in the state and the law
   is jointly continuous along a `𝒲₂`-continuous family of laws.
 * `PaperSpec.rmkR_rate_decoupling_on.of_solvesMVFBSDEOnM2`: the statement
   `rmkR_rate_decoupling_on` with `SolvesMVFBSDEOn` replaced by `SolvesMVFBSDEOnM2`, and
   `Generator.IsAdapted` and `Generator.IsJointlyMeasurableLawσW2` added.
+* `PaperSpec.rmkR_rate_decoupling.of_solvesMVFBSDEM2_isJointlyMeasurableLawσW2`: the same for
+  `rmkR_rate_decoupling` in a `BrownianSetting`, with `SolvesMVFBSDEM2` in place of
+  `SolvesMVFBSDE`.
 -/
 
 noncomputable section
@@ -495,6 +500,189 @@ theorem rmkR_rate_decoupling_on.of_solvesMVFBSDEOnM2 (H : rmkR_rate_decoupling_o
         isMatItoIntegralAt_congr ht hZ₂Z hJt, ?_⟩
       filter_upwards [hY₁ae t ht, hYJ, hf, hXT] with ω h0 h1 h4 h5
       rw [h0, h1, hlawT, h5, integral_congr_ae (ae_restrict_of_ae_restrict_of_subset
+        (Set.Icc_subset_Icc ht.1 le_rfl) h4)]
+  -- the decoupling fields along `(X₁, Y₁, Z₂)`
+  have hUY₁ : ∀ t ∈ Set.Icc 0 T, Y₁ t =ᵐ[P] fun ω => U t (X₁ t ω) (law P (X₁ t)) := by
+    intro t ht
+    rw [hlawX₁ t ht]
+    filter_upwards [hY₁ae t ht, hUY t ht, hX₁ae t ht] with ω h1 h2 h3
+    rw [h1, h2, h3]
+  have hVZ₂ : ∀ t ∈ Set.Icc 0 T, Z₂ t =ᵐ[P] fun ω => V t (X₁ t ω) (law P (X₁ t)) := by
+    intro t ht
+    rw [hlawX₁ t ht]
+  obtain ⟨C, hC, N₀, hN⟩ := H n m d hn hm hd T hT Ω P S ξ₀ gen G α β₁ β₂ L hH ρ hρ X₁ Y₁ Z₂ hsol₁
+    U V hUY₁ hVZ₂ ⟨K₁, hK₁'⟩ ⟨K₂, hK₂'⟩
+  refine ⟨C, hC, N₀, fun N h1 h2 => ?_⟩
+  have := hN N h1 h2
+  rwa [pathRegularity_congr_modification _ hT0 hX₁ae hY₁ae, pathRegularity_congr _ hT0 hZ₂Z]
+    at this
+
+/-- Remark 4.1, the rate under decoupling fields, as `rmkR_rate_decoupling` states it, with adapted
+coefficients (`Generator.IsAdapted`), holds for every solution of (1.1) in the paper's class, for
+generators whose diffusion has the paper's printed measurability
+(`Generator.IsJointlyMeasurableLawσW2`). -/
+theorem rmkR_rate_decoupling.of_solvesMVFBSDEM2_isJointlyMeasurableLawσW2
+    (H : rmkR_rate_decoupling) :
+  ∀ (n m d : ℕ), 0 < n → 0 < m → 0 < d → ∀ T : ℝ, 0 < T →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      (S : BrownianSetting P d) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d)
+      (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+      AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L → gen.IsAdapted S.filtration T →
+      gen.IsJointlyMeasurableLawσW2 T →
+    ∀ ρ : ℝ≥0∞ → ℝ≥0∞, TimeRegularity P T gen ρ →
+    ∀ (X : ℝ → Ω → Vec n) (Y : ℝ → Ω → Vec m) (Z : ℝ → Ω → Mat m d),
+      SolvesMVFBSDEM2 S T ξ₀ gen X Y Z →
+    ∀ (U : ℝ → Vec n → Measure (Vec n) → Vec m) (V : ℝ → Vec n → Measure (Vec n) → Mat m d),
+      (∀ t ∈ Set.Icc 0 T, Y t =ᵐ[P] fun ω => U t (X t ω) (law P (X t))) →
+      (∀ t ∈ Set.Icc 0 T, Z t =ᵐ[P] fun ω => V t (X t ω) (law P (X t))) →
+      (∃ K : ℝ, ∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Icc 0 T, ∀ x : Vec n, ∀ μ ∈ P2 (Vec n),
+        ‖U t x μ - U s x μ‖ ≤ K * |t - s| ^ (1 / 2 : ℝ) ∧
+          ‖V t x μ - V s x μ‖ ≤ K * |t - s| ^ (1 / 2 : ℝ)) →
+      (∃ K : ℝ, ∀ t ∈ Set.Icc 0 T, ∀ x x' : Vec n, ∀ μ ∈ P2 (Vec n), ∀ μ' ∈ P2 (Vec n),
+        ‖U t x μ - U t x' μ'‖ ≤ K * (‖x - x'‖ + (wasserstein2 μ μ').toReal) ∧
+          ‖V t x μ - V t x' μ'‖ ≤ K * (‖x - x'‖ + (wasserstein2 μ μ').toReal)) →
+      ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+        pathRegularity P S.filtration T N X Y Z ≤ ENNReal.ofReal (C * stepSize T N)
+    := by
+  intro n m d hn hm hd T hT Ω _ P _ S ξ₀ gen G α β₁ β₂ L hH hAd hjoint ρ hρ X Y Z hsol U V hUY
+    hVZ hK₁ hK₂
+  obtain ⟨K₁, hK₁'⟩ := hK₁
+  obtain ⟨K₂, hK₂'⟩ := hK₂
+  have hT0 := hT.le
+  have hgen : gen.IsMeasurableLawσ S.filtration T := Generator.isMeasurableLawσ_of_isAdapted_w2
+    (fun _ hs h0 => S.measurableSet_filtration_zero_of_null hs h0) hjoint hAd hH.lipschitz
+  obtain ⟨X', Y', Z', hX'ae, -, -, hs'⟩ :=
+    hsol.exists_modification_solvesMVFBSDE_of_isAdapted_w2 hT hH hρ hAd hjoint
+  obtain ⟨hX2, hY2⟩ := hsol.memLp_X_Y hT hH hρ
+  obtain ⟨X₁, hX₁ad, hX₁rc, hX₁ae⟩ := hsol.exists_rightCont_X hT0
+  obtain ⟨Y₁, hY₁ad, hY₁rc, hY₁ae⟩ := hsol.exists_rightCont_Y hT0
+  have hX₁p : ProgressiveOn S.filtration T X₁ :=
+    progressiveOn_of_rightContinuous hX₁ad fun ω t ht => hX₁rc ω t ht.1
+  have hY₁p : ProgressiveOn S.filtration T Y₁ :=
+    progressiveOn_of_rightContinuous hY₁ad fun ω t ht => hY₁rc ω t ht.1
+  -- the laws of `X` and their continuity in `𝒲₂`
+  set μ : ℝ → Measure (Vec n) := fun s => law P (X s) with hμdef
+  have hlawX' : ∀ s ∈ Set.Icc 0 T, law P (X' s) = μ s := fun s hs => Measure.map_congr (hX'ae s hs)
+  have hlawX₁ : ∀ s ∈ Set.Icc 0 T, law P (X₁ s) = μ s :=
+    fun s hs => Measure.map_congr (hX₁ae s hs)
+  have hμ : ∀ s ∈ Set.Icc 0 T, μ s ∈ P2 (Vec n) := fun s hs => law_mem_P2 (hX2 s hs)
+  have hcont : ∀ t ∈ Set.Icc 0 T,
+      Tendsto (fun s => (wasserstein2 (μ s) (μ t)).toReal) (𝓝[Set.Icc 0 T] t) (𝓝 0) := by
+    intro t ht
+    refine (hs'.tendsto_wasserstein2_law_X hT hH hρ ht).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    rw [hlawX' s hs, hlawX' t ht]
+  -- the version `Z₂_s = 𝒱(s, X₁_s, ℙ_{X_s})` of `Z`
+  set c := Bridges.clampT hT0 with hcdef
+  set FV : ℝ × Vec n → Mat m d := fun q => V (c q.1) q.2 (μ (c q.1)) with hFVdef
+  have hFV : Continuous FV := continuous_field_clampT hT0
+    (fun t ht s hs x ν hν => (hK₁' t ht s hs x ν hν).2)
+    (fun t ht x x' ν hν ν' hν' => (hK₂' t ht x x' ν hν ν' hν').2) hμ hcont
+  set Z₂ : ℝ → Ω → Mat m d := fun s ω => V s (X₁ s ω) (μ s) with hZ₂def
+  have hZ₂F : ∀ s ∈ Set.Icc 0 T, ∀ ω, Z₂ s ω = FV (s, X₁ s ω) := by
+    intro s hs ω
+    simp only [hZ₂def, hFVdef, hcdef, Bridges.clampT_of_mem hT0 hs]
+  have hZ₂m : Measurable fun p : Ω × ℝ => extendByZero T Z₂ p.2 p.1 := by
+    have heq : (fun p : Ω × ℝ => extendByZero T Z₂ p.2 p.1) =
+        {p : Ω × ℝ | p.2 ∈ Set.Icc 0 T}.indicator
+          fun p => FV (p.2, extendByZero T X₁ p.2 p.1) := by
+      funext p
+      by_cases hp : p.2 ∈ Set.Icc 0 T
+      · simp only [extendByZero, Set.indicator_apply, Set.mem_setOf_eq, if_pos hp]
+        exact hZ₂F _ hp _
+      · simp only [extendByZero, Set.indicator_apply, Set.mem_setOf_eq, if_neg hp]
+    rw [heq]
+    exact (hFV.measurable.comp (measurable_snd.prodMk (hX₁p.measurable_extendByZero hT0))).indicator
+      (measurableSet_Icc.preimage measurable_snd)
+  have hZ₂p : ProgressiveOn S.filtration T Z₂ := by
+    intro t ht
+    have heq : (fun p : Ω × ℝ => (Set.Icc 0 t).indicator (fun s => Z₂ s p.1) p.2) =
+        {p : Ω × ℝ | p.2 ∈ Set.Icc 0 t}.indicator
+          fun p => FV (p.2, (Set.Icc 0 t).indicator (fun s => X₁ s p.1) p.2) := by
+      funext p
+      by_cases hp : p.2 ∈ Set.Icc 0 t
+      · simp only [Set.indicator_apply, Set.mem_setOf_eq, if_pos hp]
+        exact hZ₂F _ ⟨hp.1, hp.2.trans ht.2⟩ _
+      · simp only [Set.indicator_apply, Set.mem_setOf_eq, if_neg hp]
+    rw [heq]
+    letI : MeasurableSpace Ω := S.filtration t
+    exact ((hFV.measurable.comp (measurable_snd.prodMk (hX₁p t ht).measurable)).indicator
+      (measurableSet_Icc.preimage measurable_snd)).stronglyMeasurable
+  have hZ₂ae : ∀ t ∈ Set.Icc 0 T, Z₂ t =ᵐ[P] Z t := by
+    intro t ht
+    filter_upwards [hX₁ae t ht, hVZ t ht] with ω h1 h2
+    simp only [hZ₂def, h1, h2, hμdef]
+  have hZ₂Z : AeEqOn P T Z₂ Z := aeEqOn_of_forall_ae_eq hZ₂m hsol.Z_mem.measurable hZ₂ae
+  have hZ₂sq : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Z₂ s ω‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    calc ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Z₂ s ω‖ₑ ^ 2 ∂volume ∂P
+        = ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Z s ω‖ₑ ^ 2 ∂volume ∂P :=
+          lintegral_congr_ae (hZ₂Z.mono fun ω hω => lintegral_congr_ae (hω.mono fun s hs => by
+            simp only [hs]))
+      _ < ∞ := hsol.Z_mem.sq_integrable
+  have hZ₂I : IsItoIntegrand P S.filtration T Z₂ := ⟨hZ₂m, hZ₂p, hZ₂sq⟩
+  have hZ₂2 : ∀ s ∈ Set.Icc 0 T, MemLp (Z₂ s) 2 P := by
+    intro s hs
+    have hX1s : MemLp (X₁ s) 2 P := (hX2 s hs).ae_eq (hX₁ae s hs).symm
+    have hm : AEStronglyMeasurable (Z₂ s) P := by
+      have : Z₂ s = fun ω => FV (s, X₁ s ω) := funext (hZ₂F s hs)
+      rw [this]
+      exact (hFV.comp (continuous_const.prodMk continuous_id)).comp_aestronglyMeasurable hX1s.1
+    have hg : MemLp ((fun _ => ‖V s 0 (μ s)‖) + fun ω => |K₂| * ‖X₁ s ω‖) 2 P :=
+      (memLp_const ‖V s 0 (μ s)‖).add (hX1s.norm.const_mul |K₂|)
+    refine MemLp.of_le hg hm (Eventually.of_forall fun ω => ?_)
+    simp only [Pi.add_apply]
+    haveI := (hμ s hs).1
+    have hl := (hK₂' s hs (X₁ s ω) 0 (μ s) (hμ s hs) (μ s) (hμ s hs)).2
+    rw [wasserstein2_self, ENNReal.toReal_zero, add_zero, sub_zero] at hl
+    rw [Real.norm_of_nonneg (by positivity)]
+    calc ‖Z₂ s ω‖ ≤ ‖V s 0 (μ s)‖ + ‖V s (X₁ s ω) (μ s) - V s 0 (μ s)‖ := norm_le_insert' _ _
+      _ ≤ ‖V s 0 (μ s)‖ + |K₂| * ‖X₁ s ω‖ := by
+          gcongr
+          exact hl.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (norm_nonneg _))
+  -- `(X₁, Y₁, Z₂)` solves (1.1)
+  have hXm := hX₁p.measurable_extendByZero hT0
+  have hYm := hY₁p.measurable_extendByZero hT0
+  have hXe : AeEqOn P T X₁ X := aeEqOn_of_forall_ae_eq hXm hsol.X_mem.measurable hX₁ae
+  have hYe : AeEqOn P T Y₁ Y := aeEqOn_of_forall_ae_eq hYm hsol.Y_mem.measurable hY₁ae
+  have hP2 : ∀ s ∈ Set.Icc 0 T, law P (tripleProcess X₁ Y₁ Z₂ s) ∈ P2 (Triple n m d) :=
+    fun s hs => law_mem_P2 (memLp_tripleMk ((hX2 s hs).ae_eq (hX₁ae s hs).symm)
+      ((hY2 s hs).ae_eq (hY₁ae s hs).symm) (hZ₂2 s hs))
+  have hlaw := law_tripleProcess_ae_eq hX₁ae hY₁ae hsol.Z_mem.measurable hZ₂m hZ₂Z
+  have hb := AeEqOn.coeff₃ gen.b hXe hYe hZ₂Z hlaw
+  have hσ := AeEqOn.coeff₃ gen.σ hXe hYe hZ₂Z hlaw
+  have hf := AeEqOn.coeff₃ gen.f hXe hYe hZ₂Z hlaw
+  have hcongr : ∀ {F : Type} [NormedAddCommGroup F] {U₁ U₂ : ℝ → Ω → F}, AeEqOn P T U₁ U₂ →
+      ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖U₁ s ω‖ₑ ^ 2 ∂volume ∂P
+        = ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖U₂ s ω‖ₑ ^ 2 ∂volume ∂P := fun hU =>
+    lintegral_congr_ae (hU.mono fun ω hω => lintegral_congr_ae (hω.mono fun s hs => by
+      simp only [hs]))
+  have hsqX : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖X₁ s ω‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    rw [hcongr hXe]; exact hsol.X_mem.sq_integrable
+  have hsqY : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖Y₁ s ω‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    rw [hcongr hYe]; exact hsol.Y_mem.sq_integrable
+  have hsqσ : ∫⁻ ω, ∫⁻ s in Set.Icc 0 T, ‖gen.σ ω s (tripleProcess X₁ Y₁ Z₂ s ω)
+      (law P (tripleProcess X₁ Y₁ Z₂ s))‖ₑ ^ 2 ∂volume ∂P < ∞ := by
+    rw [hcongr hσ]; exact hsol.σ_mem.sq_integrable
+  have hσ' := isItoIntegrand_σ_of_isMeasurableLawσ
+    (fun s hs h0 => S.measurableSet_filtration_zero_of_null hs h0) hgen hρ hX₁p hY₁p hZ₂p hP2
+    hsqσ
+  have hXT : X₁ T =ᵐ[P] X T := hX₁ae T ⟨hT0, le_rfl⟩
+  have hlawT : law P (X₁ T) = law P (X T) := Measure.map_congr hXT
+  have hTI : T ∈ Set.Icc 0 T := ⟨hT0, le_rfl⟩
+  have hsol₁ : SolvesMVFBSDE S T ξ₀ gen X₁ Y₁ Z₂ := by
+    refine ⟨⟨hX₁ad, hXm, hsqX⟩, ⟨hY₁ad, hYm, hsqY⟩, hZ₂I, hσ', ?_, ?_, fun t ht => ?_,
+      fun t ht => ?_⟩
+    · filter_upwards [hsol.b_integrable, hb] with ω h1 h2
+      exact h1.congr (h2.mono fun s hs => hs.symm)
+    · filter_upwards [hsol.f_integrable, hf] with ω h1 h2
+      exact h1.congr (h2.mono fun s hs => hs.symm)
+    · filter_upwards [hX₁ae t ht, hsol.forward t ht, S.itoIntegralM2_ae_eq hsol.σ_mem hσ' hσ ht,
+        hb] with ω h0 h1 h2 h3
+      rw [h0, h1, h2, integral_congr_ae (ae_restrict_of_ae_restrict_of_subset
+        (Set.Icc_subset_Icc le_rfl ht.2) h3)]
+    · filter_upwards [hY₁ae t ht, hsol.backward t ht, S.itoIntegralM2_ae_eq hsol.Z_mem hZ₂I hZ₂Z ht,
+        S.itoIntegralM2_ae_eq hsol.Z_mem hZ₂I hZ₂Z hTI, hf, hXT] with ω h0 h1 h2 h3 h4 h5
+      rw [h0, h1, h2, h3, hlawT, h5, integral_congr_ae (ae_restrict_of_ae_restrict_of_subset
         (Set.Icc_subset_Icc ht.1 le_rfl) h4)]
   -- the decoupling fields along `(X₁, Y₁, Z₂)`
   have hUY₁ : ∀ t ∈ Set.Icc 0 T, Y₁ t =ᵐ[P] fun ω => U t (X₁ t ω) (law P (X₁ t)) := by
