@@ -29,16 +29,17 @@ the paper. The refutations with non-adapted coefficients (37 links in 18 claims)
 scoped `outside-standing-assumptions`; the clauses with adapted coefficients are the paper's
 claims. 
 
-`machinechecked check` on `main` on 18 November: 18 claims "formal: accepted", 16 "formal: open
+`machinechecked check` on `main` on 18 November: 17 claims "formal: accepted", 15 "formal: open
 as printed; corrected statement proved, review pending", 3 "formal: open; some clauses proved",
-4 "refuted as printed; corrected statement proved", 1 "a printed variant refuted; corrected
-statement proved", 1 "a printed variant refuted; corrected statement proved; other clauses
-open", 3 "formal: proved, review pending"; 39 definitions "definition: reviewed", 1 "review
-pending", 16 "not yet stated"; 200 out of scope (122 of them proof steps, each read in
-`audit/reviews/proof-steps/`). 594 obligations: 519 definitions and 73 propositions without a
-current review, and 2 clauses without a witness. Open in the inventory: the rate comparison
-(5.5) with the parameter rule (5.7) (`lq_true_error_output_57`). The README has the table and
-the readings.
+5 "refuted as printed; corrected statement proved", 1 "refuted as printed; corrected statement
+proved; other clauses open", 1 "a printed variant refuted; corrected statement proved", 1 "a
+printed variant refuted; corrected statement proved; other clauses open", 3 "formal: proved,
+review pending"; 39 definitions "definition: reviewed", 1 "review pending", 16 "not yet stated";
+200 out of scope. Every unit of the review queue has a blind review by an AI model of the
+author's family, none promoted (`audit/reviews/pending/SUMMARY-2026-11-18.md`). Open in the
+inventory: the rate comparison (5.5), whose reading is disputed; Proposition 2.4 with the space
+on `[0, T]` for adapted generators outside a class. A clean clone of `57d67e1` builds and
+gives the same axiom report (same machine, dependency packages reused).
 
 Finish plan (issue #7): (1) conventions settled, and the positive proofs reviewed under them;
 (2) the remaining mathematics: (5.5) with (5.7), the composition of the finite-horizon and

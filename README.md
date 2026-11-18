@@ -20,10 +20,11 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
-| formal: accepted | 18 |
-| formal: open as printed; corrected statement proved, review pending | 16 |
+| formal: accepted | 17 |
+| formal: open as printed; corrected statement proved, review pending | 15 |
 | formal: open; some clauses proved | 3 |
-| refuted as printed; corrected statement proved | 4 |
+| refuted as printed; corrected statement proved | 5 |
+| refuted as printed; corrected statement proved; other clauses open | 1 |
 | a printed variant refuted; corrected statement proved | 1 |
 | a printed variant refuted; corrected statement proved; other clauses open | 1 |
 | formal: proved, review pending | 3 |
@@ -75,6 +76,15 @@ check` prints it):
   error has a floor from the two unbounded outer cells), while simulations of the comparison
   itself suggest it holds by a cancellation of cross terms (`audit/verify/rate55/`). Nothing
   here says anything about the reported experiments.
+
+The existence claims are refuted as printed inside the paper's assumptions: Definition 2.1
+asks the martingale conditions on all of `[0, T]`, and with that space Lemma 2.3 and Theorem 2.5
+(with adapted coefficients) have no solution in a setting that meets every standing assumption
+(`Acceptance/Section2Original.lean`). Their corrections ask the conditions at the grid times and
+are proved. Every refutation's counterexample is shown to sit on a complete space with a
+complete right-continuous filtration (`Acceptance/RefutationSettings.lean`,
+`audit/verify/refutation-settings.json`), and the order of quantifiers of every refuted
+proposition is compared with the printed one in `audit/verify/quantifier-survey.json`.
 
 Two more claims are open as printed for a reason other than adaptedness (independent blind
 reviews of 18 November, issues #16 and #19). Proposition 2.4: its refutation uses a fresh
