@@ -1,0 +1,632 @@
+##### MVFBSDE.AssumptionH1 inductive MVFBSDE.Generator
+doc: Assumption (H.1) with the constants `G, α, β₁, β₂` of (H.1)(1) and `L` of (H.1)(2): the
+measurability of its preamble and its items (1), (2), (3). 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ → (Ω → MVFBSDE.Vec n) → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+src: {"end_line": 156, "file": "MVFBSDE/Generator.lean", "line": 149, "sha256": "1f95aa47897ca2882341c4edd5c73577d5c8c5676c10b88c719cd8c7ac4eabb2", "text": "/-- Assumption (H.1) with the constants `G, \u03b1, \u03b2\u2081, \u03b2\u2082` of (H.1)(1) and `L` of (H.1)(2): the\nmeasurability of its preamble and its items (1), (2), (3). -/\nstructure AssumptionH1 (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (\u03be\u2080 : \u03a9 \u2192 Vec n)\n    (gen : Generator \u03a9 n m d) (G : Matrix (Fin m) (Fin n) \u211d) (\u03b1 \u03b2\u2081 \u03b2\u2082 L : \u211d) : Prop where\n  measurable : gen.IsMeasurable (m0 := m0) T\n  monotone : MonotonicityH1 P T gen G \u03b1 \u03b2\u2081 \u03b2\u2082\n  lipschitz : LipschitzH1 P T gen L\n  integrable : IntegrabilityH1 P \ud835\udcd5 T \u03be\u2080 gen"}
+##### MVFBSDE.AssumptionH1.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ L : ℝ},
+  MVFBSDE.Generator.IsMeasurable T gen →
+    MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂ →
+      MVFBSDE.LipschitzH1 P T gen L →
+        MVFBSDE.IntegrabilityH1 P 𝓕 T ξ₀ gen → MVFBSDE.AssumptionH1 P 𝓕 T ξ₀ gen G α β₁ β₂ L
+src: {"end_line": 151, "file": "MVFBSDE/Generator.lean", "line": 151, "sha256": "87c1999d667c9b03e8339983bd8cf0bf3a066e9d16126875c3a36a22ff15bf11", "text": "structure AssumptionH1 (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (\u03be\u2080 : \u03a9 \u2192 Vec n)"}
+##### MVFBSDE.CoeffIntegrability inductive MVFBSDE.Generator
+doc: The part of (H.1)(3) on the coefficients: for every `t ∈ [0, T]`, `b(·, t, 0, δ₀)`,
+`σ(·, t, 0, δ₀)`, `f(·, t, 0, δ₀)` lie in `L²(𝓕_t)`, and `g(·, 0, δ₀) ∈ L²(𝓕_T; ℝ^m)`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Prop
+src: {"end_line": 140, "file": "MVFBSDE/Generator.lean", "line": 133, "sha256": "a5c0186ace82e1fd60a144c147d64130afc38c3a01d7ab78c9c51f2e7a5e1cab", "text": "/-- The part of (H.1)(3) on the coefficients: for every `t \u2208 [0, T]`, `b(\u00b7, t, 0, \u03b4\u2080)`,\n`\u03c3(\u00b7, t, 0, \u03b4\u2080)`, `f(\u00b7, t, 0, \u03b4\u2080)` lie in `L\u00b2(\ud835\udcd5_t)`, and `g(\u00b7, 0, \u03b4\u2080) \u2208 L\u00b2(\ud835\udcd5_T; \u211d^m)`. -/\nstructure CoeffIntegrability (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d)\n    (gen : Generator \u03a9 n m d) : Prop where\n  b : \u2200 t \u2208 Set.Icc 0 T, MemL2At P (\ud835\udcd5 t) fun \u03c9 => gen.b \u03c9 t 0 (Measure.dirac 0)\n  \u03c3 : \u2200 t \u2208 Set.Icc 0 T, MemL2At P (\ud835\udcd5 t) fun \u03c9 => gen.\u03c3 \u03c9 t 0 (Measure.dirac 0)\n  f : \u2200 t \u2208 Set.Icc 0 T, MemL2At P (\ud835\udcd5 t) fun \u03c9 => gen.f \u03c9 t 0 (Measure.dirac 0)\n  g : MemL2At P (\ud835\udcd5 T) fun \u03c9 => gen.g \u03c9 0 (Measure.dirac 0)"}
+##### MVFBSDE.CoeffIntegrability.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.b ω t 0 (MeasureTheory.Measure.dirac 0)) →
+    (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.σ ω t 0 (MeasureTheory.Measure.dirac 0)) →
+      (∀ t ∈ Set.Icc 0 T, MVFBSDE.MemL2At P (↑𝓕 t) fun (ω : Ω) => gen.f ω t 0 (MeasureTheory.Measure.dirac 0)) →
+        (MVFBSDE.MemL2At P (↑𝓕 T) fun (ω : Ω) => gen.g ω 0 (MeasureTheory.Measure.dirac 0)) →
+          MVFBSDE.CoeffIntegrability P 𝓕 T gen
+src: {"end_line": 135, "file": "MVFBSDE/Generator.lean", "line": 135, "sha256": "7d2cd0b1cf1b7e7124b53646ca887b2372291dbb3a2f90e461a62f95da24a5f6", "text": "structure CoeffIntegrability (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d)"}
+##### MVFBSDE.Generator inductive MVFBSDE.Generator
+doc: The generator `(b, σ, f, g)` of the discrete MV-FBSDE (2.1): random coefficients, the first
+three functions of `(ω, t, θ, μ)` with `θ = (x, y, z)` and `μ` a law on the triples, the last a
+function of `(ω, x, ν)` with `ν` a law on `ℝ^n`. 
+sig: Type u_1 → ℕ → ℕ → ℕ → Type u_1
+src: {"end_line": 47, "file": "MVFBSDE/Generator.lean", "line": 36, "sha256": "b588fbf951d37348423fc3fc1a0aa910c0cc45634ddf0505c946fdc9edf52fe7", "text": "/-- The generator `(b, \u03c3, f, g)` of the discrete MV-FBSDE (2.1): random coefficients, the first\nthree functions of `(\u03c9, t, \u03b8, \u03bc)` with `\u03b8 = (x, y, z)` and `\u03bc` a law on the triples, the last a\nfunction of `(\u03c9, x, \u03bd)` with `\u03bd` a law on `\u211d^n`. -/\nstructure Generator (\u03a9 : Type*) (n m d : \u2115) where\n  /-- The drift `b`. -/\n  b : \u03a9 \u2192 \u211d \u2192 Triple n m d \u2192 Measure (Triple n m d) \u2192 Vec n\n  /-- The diffusion coefficient `\u03c3`. -/\n  \u03c3 : \u03a9 \u2192 \u211d \u2192 Triple n m d \u2192 Measure (Triple n m d) \u2192 Mat n d\n  /-- The driver `f`. -/\n  f : \u03a9 \u2192 \u211d \u2192 Triple n m d \u2192 Measure (Triple n m d) \u2192 Vec m\n  /-- The terminal function `g`. -/\n  g : \u03a9 \u2192 Vec n \u2192 Measure (Vec n) \u2192 Vec m"}
+##### MVFBSDE.Generator.IsAdapted inductive MVFBSDE.Generator
+doc: The adaptedness of the generator, which (H.1) does not state: for every `t ∈ [0, T]` and
+`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ, μ)`, `f(ω, t, θ, μ)` are measurable for
+`𝓕_t ⊗ 𝓑`, and for `ν ∈ 𝒫₂` the map `(ω, x) ↦ g(ω, x, ν)` is measurable for `𝓕_T ⊗ 𝓑`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {n m d : ℕ} → MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Prop
+src: {"end_line": 77, "file": "MVFBSDE/Generator.lean", "line": 65, "sha256": "7c3f76b29c382623ba9d01655c9b3b522a58e77f79d957daea5d6efb00428f48", "text": "/-- The adaptedness of the generator, which (H.1) does not state: for every `t \u2208 [0, T]` and\n`\u03bc \u2208 \ud835\udcab\u2082`, the maps `(\u03c9, \u03b8) \u21a6 b(\u03c9, t, \u03b8, \u03bc)`, `\u03c3(\u03c9, t, \u03b8, \u03bc)`, `f(\u03c9, t, \u03b8, \u03bc)` are measurable for\n`\ud835\udcd5_t \u2297 \ud835\udcd1`, and for `\u03bd \u2208 \ud835\udcab\u2082` the map `(\u03c9, x) \u21a6 g(\u03c9, x, \u03bd)` is measurable for `\ud835\udcd5_T \u2297 \ud835\udcd1`. -/\nstructure IsAdapted (\ud835\udcd5 : MeasureTheory.Filtration \u211d m0) (T : \u211d) (gen : Generator \u03a9 n m d) :\n    Prop where\n  b : \u2200 t \u2208 Set.Icc 0 T, \u2200 \u03bc \u2208 P2 (Triple n m d),\n    Measurable[(\ud835\udcd5 t).prod inferInstance] fun p : \u03a9 \u00d7 Triple n m d => gen.b p.1 t p.2 \u03bc\n  \u03c3 : \u2200 t \u2208 Set.Icc 0 T, \u2200 \u03bc \u2208 P2 (Triple n m d),\n    Measurable[(\ud835\udcd5 t).prod inferInstance] fun p : \u03a9 \u00d7 Triple n m d => gen.\u03c3 p.1 t p.2 \u03bc\n  f : \u2200 t \u2208 Set.Icc 0 T, \u2200 \u03bc \u2208 P2 (Triple n m d),\n    Measurable[(\ud835\udcd5 t).prod inferInstance] fun p : \u03a9 \u00d7 Triple n m d => gen.f p.1 t p.2 \u03bc\n  g : \u2200 \u03bd \u2208 P2 (Vec n),\n    Measurable[(\ud835\udcd5 T).prod inferInstance] fun p : \u03a9 \u00d7 Vec n => gen.g p.1 p.2 \u03bd"}
+##### MVFBSDE.Generator.IsAdapted.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T,
+      ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+        @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ) →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+          @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ) →
+      (∀ t ∈ Set.Icc 0 T,
+          ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d),
+            @Measurable _ _ ((↑𝓕 t).prod inferInstance) _ fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ) →
+        (∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+            @Measurable _ _ ((↑𝓕 T).prod inferInstance) _ fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν) →
+          MVFBSDE.Generator.IsAdapted 𝓕 T gen
+src: {"end_line": 68, "file": "MVFBSDE/Generator.lean", "line": 68, "sha256": "edb4857b1b4bc09659dd26afbb510cee68022fa80d8abfb48ec848cea51db078", "text": "structure IsAdapted (\ud835\udcd5 : MeasureTheory.Filtration \u211d m0) (T : \u211d) (gen : Generator \u03a9 n m d) :"}
+##### MVFBSDE.Generator.IsMeasurable inductive MVFBSDE.Generator
+doc: The measurability of the generator in (H.1)'s preamble: for every `t ∈ [0, T]` and every law
+`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ, μ)`, `f(ω, t, θ, μ)` are measurable,
+and for every `ν ∈ 𝒫₂` the map `(ω, x) ↦ g(ω, x, ν)` is measurable. 
+sig: {Ω : Type u_1} → {m0 : MeasurableSpace Ω} → {n m d : ℕ} → ℝ → MVFBSDE.Generator Ω n m d → Prop
+src: {"end_line": 63, "file": "MVFBSDE/Generator.lean", "line": 53, "sha256": "89f04cee9cb9725e63f6db896c74f8b363b9f08b72aea6a49381b557706aaac8", "text": "/-- The measurability of the generator in (H.1)'s preamble: for every `t \u2208 [0, T]` and every law\n`\u03bc \u2208 \ud835\udcab\u2082`, the maps `(\u03c9, \u03b8) \u21a6 b(\u03c9, t, \u03b8, \u03bc)`, `\u03c3(\u03c9, t, \u03b8, \u03bc)`, `f(\u03c9, t, \u03b8, \u03bc)` are measurable,\nand for every `\u03bd \u2208 \ud835\udcab\u2082` the map `(\u03c9, x) \u21a6 g(\u03c9, x, \u03bd)` is measurable. -/\nstructure IsMeasurable (T : \u211d) (gen : Generator \u03a9 n m d) : Prop where\n  b : \u2200 t \u2208 Set.Icc 0 T, \u2200 \u03bc \u2208 P2 (Triple n m d),\n    Measurable fun p : \u03a9 \u00d7 Triple n m d => gen.b p.1 t p.2 \u03bc\n  \u03c3 : \u2200 t \u2208 Set.Icc 0 T, \u2200 \u03bc \u2208 P2 (Triple n m d),\n    Measurable fun p : \u03a9 \u00d7 Triple n m d => gen.\u03c3 p.1 t p.2 \u03bc\n  f : \u2200 t \u2208 Set.Icc 0 T, \u2200 \u03bc \u2208 P2 (Triple n m d),\n    Measurable fun p : \u03a9 \u00d7 Triple n m d => gen.f p.1 t p.2 \u03bc\n  g : \u2200 \u03bd \u2208 P2 (Vec n), Measurable fun p : \u03a9 \u00d7 Vec n => gen.g p.1 p.2 \u03bd"}
+##### MVFBSDE.Generator.IsMeasurable.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {T : ℝ} {gen : MVFBSDE.Generator Ω n m d},
+  (∀ t ∈ Set.Icc 0 T,
+      ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.b p.1 t p.2 μ) →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.σ p.1 t p.2 μ) →
+      (∀ t ∈ Set.Icc 0 T,
+          ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Triple n m d), Measurable fun (p : Ω × MVFBSDE.Triple n m d) => gen.f p.1 t p.2 μ) →
+        (∀ ν ∈ MVFBSDE.P2 (MVFBSDE.Vec n), Measurable fun (p : Ω × MVFBSDE.Vec n) => gen.g p.1 p.2 ν) →
+          MVFBSDE.Generator.IsMeasurable T gen
+src: {"end_line": 56, "file": "MVFBSDE/Generator.lean", "line": 56, "sha256": "8d9c9ac8f23b4ca11bd48c03a8b12bf090cda7fb56461d316ae6cf4487a4b4ef", "text": "structure IsMeasurable (T : \u211d) (gen : Generator \u03a9 n m d) : Prop where"}
+##### MVFBSDE.Generator.b def MVFBSDE.Generator
+doc: The drift `b`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n
+src: {"end_line": 41, "file": "MVFBSDE/Generator.lean", "line": 41, "sha256": "032070fd9172a42f1911630d1c66ba00a55dbef7f4d40a2790b189c586c87403", "text": "  b : \u03a9 \u2192 \u211d \u2192 Triple n m d \u2192 Measure (Triple n m d) \u2192 Vec n"}
+##### MVFBSDE.Generator.f def MVFBSDE.Generator
+doc: The driver `f`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m
+src: {"end_line": 45, "file": "MVFBSDE/Generator.lean", "line": 45, "sha256": "c8fe2396fecbc0f8308c0ee22c3a30a4c91fab4067e34983b46ad7c81a19585d", "text": "  f : \u03a9 \u2192 \u211d \u2192 Triple n m d \u2192 Measure (Triple n m d) \u2192 Vec m"}
+##### MVFBSDE.Generator.g def MVFBSDE.Generator
+doc: The terminal function `g`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} → MVFBSDE.Generator Ω n m d → Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m
+src: {"end_line": 47, "file": "MVFBSDE/Generator.lean", "line": 47, "sha256": "5a352aad7d2cc70b755a32bb3e765ce136df074d28a40666841525c91dfa0d98", "text": "  g : \u03a9 \u2192 Vec n \u2192 Measure (Vec n) \u2192 Vec m"}
+##### MVFBSDE.Generator.mk ctor MVFBSDE.Generator
+doc: None
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec n) →
+      (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d) →
+        (Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Vec m) →
+          (Ω → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m) → MVFBSDE.Generator Ω n m d
+src: {"end_line": 39, "file": "MVFBSDE/Generator.lean", "line": 39, "sha256": "03bf315a36207b943ed2777916ce00bf3f431fbaa4cbfc50626e748bb653809a", "text": "structure Generator (\u03a9 : Type*) (n m d : \u2115) where"}
+##### MVFBSDE.Generator.σ def MVFBSDE.Generator
+doc: The diffusion coefficient `σ`. 
+sig: {Ω : Type u_1} →
+  {n m d : ℕ} →
+    MVFBSDE.Generator Ω n m d →
+      Ω → ℝ → MVFBSDE.Triple n m d → MeasureTheory.Measure (MVFBSDE.Triple n m d) → MVFBSDE.Mat n d
+src: {"end_line": 43, "file": "MVFBSDE/Generator.lean", "line": 43, "sha256": "ff87fc50d9459be1f1495101b05b30987df3d2e0dde8dd0edb95e4d9e40871bc", "text": "  \u03c3 : \u03a9 \u2192 \u211d \u2192 Triple n m d \u2192 Measure (Triple n m d) \u2192 Mat n d"}
+##### MVFBSDE.GridAdaptedL2 def MVFBSDE.Setting
+doc: A process on the grid lies in `L²(𝓕_{t_i})` at every grid index `i`: it is adapted to the grid
+σ-algebras and square integrable. The index type `Fin k` is `Fin (N + 1)` or `Fin N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [NormedAddCommGroup E] →
+        MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → ℕ → {k : ℕ} → (Fin k → Ω → E) → Prop
+src: {"end_line": 68, "file": "MVFBSDE/Setting.lean", "line": 64, "sha256": "05dbfefa040409d7109fae93b36c2d22cd038d43c62e1c7d1de1bb78411d48b6", "text": "/-- A process on the grid lies in `L\u00b2(\ud835\udcd5_{t_i})` at every grid index `i`: it is adapted to the grid\n\u03c3-algebras and square integrable. The index type `Fin k` is `Fin (N + 1)` or `Fin N`. -/\ndef GridAdaptedL2 (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115) {k : \u2115}\n    (U : Fin k \u2192 \u03a9 \u2192 E) : Prop :=\n  \u2200 i : Fin k, MemL2At P (\ud835\udcd5 (gridTime T N i)) (U i)"}
+##### MVFBSDE.InSN inductive MVFBSDE.SolutionSpace
+doc: Membership in `𝒮_N` (Definition 2.1): the four components are adapted to the grid
+σ-algebras and square integrable, `M_0 = 0` almost surely, and `M` is a martingale strongly
+orthogonal to `W`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+src: {"end_line": 83, "file": "MVFBSDE/SolutionSpace.lean", "line": 72, "sha256": "e1fe6634f8ac0e912791f40c985c576742c465462e758e5a3322c94e02eacb8b", "text": "/-- Membership in `\ud835\udcae_N` (Definition 2.1): the four components are adapted to the grid\n\u03c3-algebras and square integrable, `M_0 = 0` almost surely, and `M` is a martingale strongly\northogonal to `W`. -/\nstructure InSN (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115)\n    (W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d) (u : Tuple \u03a9 n m d N) : Prop where\n  X : GridAdaptedL2 P \ud835\udcd5 T N u.X\n  Y : GridAdaptedL2 P \ud835\udcd5 T N u.Y\n  Z : GridAdaptedL2 P \ud835\udcd5 T N u.Z\n  M : GridAdaptedL2 P \ud835\udcd5 T N u.M\n  M_zero : u.M 0 =\u1d50[P] 0\n  martingale : IsGridMartingale P \ud835\udcd5 T N u.M\n  orthogonal : StronglyOrthogonal P \ud835\udcd5 T N u.M W"}
+##### MVFBSDE.InSN.mk ctor MVFBSDE.SolutionSpace
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d} {u : MVFBSDE.Tuple Ω n m d N},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N u.X →
+    MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Y →
+      MVFBSDE.GridAdaptedL2 P 𝓕 T N u.Z →
+        MVFBSDE.GridAdaptedL2 P 𝓕 T N u.M →
+          u.M 0 =ᵐ[P] 0 →
+            MVFBSDE.IsGridMartingale P 𝓕 T N u.M → MVFBSDE.StronglyOrthogonal P 𝓕 T N u.M W → MVFBSDE.InSN P 𝓕 T N W u
+src: {"end_line": 75, "file": "MVFBSDE/SolutionSpace.lean", "line": 75, "sha256": "f6c3d4b5041cd8d9959fe65eaa93400fc2db089cc4d8f74c34279cf1355e0b8c", "text": "structure InSN (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115)"}
+##### MVFBSDE.IntegrabilityH1 inductive MVFBSDE.Generator
+doc: (H.1)(3), integrability: `ξ₀ ∈ L²(𝓕_0; ℝ^n)`, and the coefficients at `(0, δ₀)` are as in
+`CoeffIntegrability`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → (Ω → MVFBSDE.Vec n) → MVFBSDE.Generator Ω n m d → Prop
+src: {"end_line": 147, "file": "MVFBSDE/Generator.lean", "line": 142, "sha256": "2ff42316abfb6d014b8a011c79b07f35fd8d644699e03858d8c09e5b01ca10b7", "text": "/-- (H.1)(3), integrability: `\u03be\u2080 \u2208 L\u00b2(\ud835\udcd5_0; \u211d^n)`, and the coefficients at `(0, \u03b4\u2080)` are as in\n`CoeffIntegrability`. -/\nstructure IntegrabilityH1 (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (\u03be\u2080 : \u03a9 \u2192 Vec n)\n    (gen : Generator \u03a9 n m d) : Prop where\n  init : MemL2At P (\ud835\udcd5 0) \u03be\u2080\n  coeff : CoeffIntegrability P \ud835\udcd5 T gen"}
+##### MVFBSDE.IntegrabilityH1.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d},
+  MVFBSDE.MemL2At P (↑𝓕 0) ξ₀ → MVFBSDE.CoeffIntegrability P 𝓕 T gen → MVFBSDE.IntegrabilityH1 P 𝓕 T ξ₀ gen
+src: {"end_line": 144, "file": "MVFBSDE/Generator.lean", "line": 144, "sha256": "0947d3df8a1618cbe412bfc5a3a0b85063656b83a0a33f0f7f7483091f076280", "text": "structure IntegrabilityH1 (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (\u03be\u2080 : \u03a9 \u2192 Vec n)"}
+##### MVFBSDE.IsDrivingMartingale inductive MVFBSDE.Setting
+doc: The driving martingale on the grid `π_N`: an `ℝ^d`-valued process `W_0, …, W_N`, square
+integrable and adapted to the grid σ-algebras, a martingale for them, with the conditional
+covariance `𝔼_i[ΔW_i ΔW_i^*] = τ_N I_d` almost surely for every `i < N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    MeasureTheory.Measure Ω →
+      MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → {d : ℕ} → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → Prop
+src: {"end_line": 87, "file": "MVFBSDE/Setting.lean", "line": 78, "sha256": "383356f0cc4558f6d7b4863e9108e206a18a4688f87f953634c7a8080eb28b56", "text": "/-- The driving martingale on the grid `\u03c0_N`: an `\u211d^d`-valued process `W_0, \u2026, W_N`, square\nintegrable and adapted to the grid \u03c3-algebras, a martingale for them, with the conditional\ncovariance `\ud835\udd3c_i[\u0394W_i \u0394W_i^*] = \u03c4_N I_d` almost surely for every `i < N`. -/\nstructure IsDrivingMartingale (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115) {d : \u2115}\n    (W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d) : Prop where\n  adaptedL2 : GridAdaptedL2 P \ud835\udcd5 T N W\n  martingale : IsGridMartingale P \ud835\udcd5 T N W\n  condCov : \u2200 i : Fin N,\n    P[fun \u03c9 => Mat.outer (increment W i \u03c9) (increment W i \u03c9) | \ud835\udcd5 (gridTime T N i)]\n      =\u1d50[P] fun _ => stepSize T N \u2022 Mat.identity d"}
+##### MVFBSDE.IsDrivingMartingale.mk ctor MVFBSDE.Setting
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ}
+  {N d : ℕ} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N W →
+    MVFBSDE.IsGridMartingale P 𝓕 T N W →
+      (∀ (i : Fin N),
+          P[fun (ω : Ω) => MVFBSDE.Mat.outer (MVFBSDE.increment W i ω) (MVFBSDE.increment W i ω) |
+              ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P]
+            fun (x : Ω) => MVFBSDE.stepSize T N • MVFBSDE.Mat.identity d) →
+        MVFBSDE.IsDrivingMartingale P 𝓕 T N W
+src: {"end_line": 81, "file": "MVFBSDE/Setting.lean", "line": 81, "sha256": "a5492f089d2a077920a8ca0195ccd82a5f340f7ccc9755144d8d765b5647022e", "text": "structure IsDrivingMartingale (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115) {d : \u2115}"}
+##### MVFBSDE.IsGridMartingale inductive MVFBSDE.Setting
+doc: A martingale for the grid σ-algebras `(𝓕_{t_i})_{i ≤ N}`: adapted, integrable, and
+`𝔼_i[U_{i+1}] = U_i` almost surely for every `i < N`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} →
+      [inst : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] →
+          [CompleteSpace E] →
+            MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → (Fin (N + 1) → Ω → E) → Prop
+src: {"end_line": 76, "file": "MVFBSDE/Setting.lean", "line": 70, "sha256": "c381110c4542ca18bd703ae6d9a0067cb50fa9f834b9170be23c49804a6d21d0", "text": "/-- A martingale for the grid \u03c3-algebras `(\ud835\udcd5_{t_i})_{i \u2264 N}`: adapted, integrable, and\n`\ud835\udd3c_i[U_{i+1}] = U_i` almost surely for every `i < N`. -/\nstructure IsGridMartingale [NormedSpace \u211d E] [CompleteSpace E] (P : Measure \u03a9)\n    (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115) (U : Fin (N + 1) \u2192 \u03a9 \u2192 E) : Prop where\n  adapted : \u2200 i : Fin (N + 1), StronglyMeasurable[\ud835\udcd5 (gridTime T N i)] (U i)\n  integrable : \u2200 i : Fin (N + 1), Integrable (U i) P\n  condExp_succ : \u2200 i : Fin N, P[U i.succ | \ud835\udcd5 (gridTime T N i)] =\u1d50[P] U i.castSucc"}
+##### MVFBSDE.IsGridMartingale.mk ctor MVFBSDE.Setting
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : CompleteSpace E] {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0} {T : ℝ} {N : ℕ}
+  {U : Fin (N + 1) → Ω → E},
+  (∀ (i : Fin (N + 1)), @MeasureTheory.StronglyMeasurable _ _ _ (↑𝓕 (MVFBSDE.gridTime T N ↑i)) (U i)) →
+    (∀ (i : Fin (N + 1)), MeasureTheory.Integrable (U i) P) →
+      (∀ (i : Fin N), P[U i.succ | ↑𝓕 (MVFBSDE.gridTime T N ↑i)] =ᵐ[P] U i.castSucc) →
+        MVFBSDE.IsGridMartingale P 𝓕 T N U
+src: {"end_line": 72, "file": "MVFBSDE/Setting.lean", "line": 72, "sha256": "9392b7e66e388011fae968636fd98ddc8243999ea8311bacf41ff86291b27fba", "text": "structure IsGridMartingale [NormedSpace \u211d E] [CompleteSpace E] (P : Measure \u03a9)"}
+##### MVFBSDE.IsLipschitzW2 def MVFBSDE.Generator
+doc: Lipschitz continuity in the state and the law with constant `L`:
+`|φ(θ₁, μ₁) - φ(θ₂, μ₂)| ≤ L (|θ₁ - θ₂| + 𝒲₂(μ₁, μ₂))` for all states and all `μ₁, μ₂ ∈ 𝒫₂`. 
+sig: {E : Type u_2} →
+  {F : Type u_3} →
+    [NormedAddCommGroup E] →
+      [inst : MeasurableSpace E] → [NormedAddCommGroup F] → ℝ → (E → MeasureTheory.Measure E → F) → Prop
+src: {"end_line": 86, "file": "MVFBSDE/Generator.lean", "line": 81, "sha256": "1e77923de461b4c5633c65558dca7dd8bdab47b63682a747ff61ae9b7c99d2b7", "text": "/-- Lipschitz continuity in the state and the law with constant `L`:\n`|\u03c6(\u03b8\u2081, \u03bc\u2081) - \u03c6(\u03b8\u2082, \u03bc\u2082)| \u2264 L (|\u03b8\u2081 - \u03b8\u2082| + \ud835\udcb2\u2082(\u03bc\u2081, \u03bc\u2082))` for all states and all `\u03bc\u2081, \u03bc\u2082 \u2208 \ud835\udcab\u2082`. -/\ndef IsLipschitzW2 {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E]\n    [NormedAddCommGroup F] (L : \u211d) (\u03c6 : E \u2192 Measure E \u2192 F) : Prop :=\n  \u2200 \u03b8\u2081 \u03b8\u2082 : E, \u2200 \u03bc\u2081 \u2208 P2 E, \u2200 \u03bc\u2082 \u2208 P2 E,\n    \u2016\u03c6 \u03b8\u2081 \u03bc\u2081 - \u03c6 \u03b8\u2082 \u03bc\u2082\u2016 \u2264 L * (\u2016\u03b8\u2081 - \u03b8\u2082\u2016 + (wasserstein2 \u03bc\u2081 \u03bc\u2082).toReal)"}
+##### MVFBSDE.LipschitzH1 inductive MVFBSDE.Generator
+doc: (H.1)(2), Lipschitz continuity with constant `L ≥ 0`: outside one `P`-null set of `ω`, for all
+`t ∈ [0, T]`, the coefficients `b, σ, f` at `(ω, t)` and `g` at `ω` satisfy `IsLipschitzW2 L`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → ℝ → Prop
+src: {"end_line": 131, "file": "MVFBSDE/Generator.lean", "line": 126, "sha256": "466809f4eb854b42ae04a8f66304baa63314104b6b5ff59a86400f8e43a7936b", "text": "/-- (H.1)(2), Lipschitz continuity with constant `L \u2265 0`: outside one `P`-null set of `\u03c9`, for all\n`t \u2208 [0, T]`, the coefficients `b, \u03c3, f` at `(\u03c9, t)` and `g` at `\u03c9` satisfy `IsLipschitzW2 L`. -/\nstructure LipschitzH1 (P : Measure \u03a9) (T : \u211d) (gen : Generator \u03a9 n m d) (L : \u211d) : Prop where\n  nonneg : 0 \u2264 L\n  ae : \u2200\u1d50 \u03c9 \u2202P, (\u2200 t \u2208 Set.Icc 0 T, IsLipschitzW2 L (gen.b \u03c9 t) \u2227\n      IsLipschitzW2 L (gen.\u03c3 \u03c9 t) \u2227 IsLipschitzW2 L (gen.f \u03c9 t)) \u2227 IsLipschitzW2 L (gen.g \u03c9)"}
+##### MVFBSDE.LipschitzH1.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {L : ℝ},
+  0 ≤ L →
+    (∀ᵐ (ω : Ω) ∂P,
+        (∀ t ∈ Set.Icc 0 T,
+            MVFBSDE.IsLipschitzW2 L (gen.b ω t) ∧
+              MVFBSDE.IsLipschitzW2 L (gen.σ ω t) ∧ MVFBSDE.IsLipschitzW2 L (gen.f ω t)) ∧
+          MVFBSDE.IsLipschitzW2 L (gen.g ω)) →
+      MVFBSDE.LipschitzH1 P T gen L
+src: {"end_line": 128, "file": "MVFBSDE/Generator.lean", "line": 128, "sha256": "1f28d4c8e4d4e243a728cff3ba2867deae55f89c7782d55d1e6237e1342739f5", "text": "structure LipschitzH1 (P : Measure \u03a9) (T : \u211d) (gen : Generator \u03a9 n m d) (L : \u211d) : Prop where"}
+##### MVFBSDE.Mat def MVFBSDE.Basic
+doc: The space `ℝ^{k×l}` of real `k × l` matrices with the trace inner product
+`⟨z₁, z₂⟩ = tr(z₁^* z₂)` and the Frobenius norm, as a Euclidean space over the index pairs. 
+sig: ℕ → ℕ → Type
+src: {"end_line": 42, "file": "MVFBSDE/Basic.lean", "line": 40, "sha256": "7dd7d6f48729d6121194c2d7bd14a8857c6f576e492c9d8442e59cce6dbf0e90", "text": "/-- The space `\u211d^{k\u00d7l}` of real `k \u00d7 l` matrices with the trace inner product\n`\u27e8z\u2081, z\u2082\u27e9 = tr(z\u2081^* z\u2082)` and the Frobenius norm, as a Euclidean space over the index pairs. -/\nabbrev Mat (k l : \u2115) : Type := EuclideanSpace \u211d (Fin k \u00d7 Fin l)"}
+##### MVFBSDE.Mat.identity def MVFBSDE.Basic
+doc: The identity matrix `I_k`. 
+sig: (k : ℕ) → MVFBSDE.Mat k k
+src: {"end_line": 85, "file": "MVFBSDE/Basic.lean", "line": 84, "sha256": "1d352208224040e87129bc74cf5c532efce50f31ca418bcd28060b2c0dc5c5c8", "text": "/-- The identity matrix `I_k`. -/\ndef identity (k : \u2115) : Mat k k := ofMatrix 1"}
+##### MVFBSDE.Mat.leftMul def MVFBSDE.Basic
+doc: The product `A z ∈ ℝ^{p×l}` of a real `p × k` matrix `A` with `z ∈ ℝ^{k×l}`. 
+sig: {k l p : ℕ} → Matrix (Fin p) (Fin k) ℝ → MVFBSDE.Mat k l → MVFBSDE.Mat p l
+src: {"end_line": 76, "file": "MVFBSDE/Basic.lean", "line": 75, "sha256": "e437b3f93175cd7833fe6d18dd384f380d93564e5e176c0aecc2c47987ac06ed", "text": "/-- The product `A z \u2208 \u211d^{p\u00d7l}` of a real `p \u00d7 k` matrix `A` with `z \u2208 \u211d^{k\u00d7l}`. -/\ndef leftMul (A : Matrix (Fin p) (Fin k) \u211d) (z : Mat k l) : Mat p l := ofMatrix (A * toMatrix z)"}
+##### MVFBSDE.Mat.mulVec def MVFBSDE.Basic
+doc: The product `z w ∈ ℝ^k` of a matrix `z ∈ ℝ^{k×l}` with a vector `w ∈ ℝ^l`. 
+sig: {k l : ℕ} → MVFBSDE.Mat k l → MVFBSDE.Vec l → MVFBSDE.Vec k
+src: {"end_line": 70, "file": "MVFBSDE/Basic.lean", "line": 69, "sha256": "4520f09ccabc0a1b5ad5f95a0d1a25e3b3b47df6dca981320a4d46e192ef1d72", "text": "/-- The product `z w \u2208 \u211d^k` of a matrix `z \u2208 \u211d^{k\u00d7l}` with a vector `w \u2208 \u211d^l`. -/\ndef mulVec (z : Mat k l) (w : Vec l) : Vec k := WithLp.toLp 2 ((toMatrix z).mulVec w)"}
+##### MVFBSDE.Mat.ofMatrix def MVFBSDE.Basic
+doc: The element of `Mat k l` with the entries of a real `k × l` matrix. 
+sig: {k l : ℕ} → Matrix (Fin k) (Fin l) ℝ → MVFBSDE.Mat k l
+src: {"end_line": 54, "file": "MVFBSDE/Basic.lean", "line": 53, "sha256": "9666252bfe834c84c1628472c9db61f38d030dd7db21e85b0fc76bc569224a3a", "text": "/-- The element of `Mat k l` with the entries of a real `k \u00d7 l` matrix. -/\ndef ofMatrix (A : Matrix (Fin k) (Fin l) \u211d) : Mat k l := WithLp.toLp 2 fun q => A q.1 q.2"}
+##### MVFBSDE.Mat.outer def MVFBSDE.Basic
+doc: The outer product `u w^* ∈ ℝ^{k×l}` of `u ∈ ℝ^k` and `w ∈ ℝ^l`. 
+sig: {k l : ℕ} → MVFBSDE.Vec k → MVFBSDE.Vec l → MVFBSDE.Mat k l
+src: {"end_line": 79, "file": "MVFBSDE/Basic.lean", "line": 78, "sha256": "517a06006f3f31c0fe3b4d903249236b5335ef90fdcbbd5f8730a38d96d81a85", "text": "/-- The outer product `u w^* \u2208 \u211d^{k\u00d7l}` of `u \u2208 \u211d^k` and `w \u2208 \u211d^l`. -/\ndef outer (u : Vec k) (w : Vec l) : Mat k l := ofMatrix (Matrix.vecMulVec u w)"}
+##### MVFBSDE.Mat.toMatrix def MVFBSDE.Basic
+doc: The real `k × l` matrix with the entries of an element of `Mat k l`. 
+sig: {k l : ℕ} → MVFBSDE.Mat k l → Matrix (Fin k) (Fin l) ℝ
+src: {"end_line": 57, "file": "MVFBSDE/Basic.lean", "line": 56, "sha256": "0e21ca9f6d25a8efafb5597356e466058158bbe9bf2feb37e977c38ba0ed81f7", "text": "/-- The real `k \u00d7 l` matrix with the entries of an element of `Mat k l`. -/\ndef toMatrix (z : Mat k l) : Matrix (Fin k) (Fin l) \u211d := fun i j => z (i, j)"}
+##### MVFBSDE.MemL2At def MVFBSDE.Setting
+doc: `X ∈ L²(m; E)`: `X` is strongly measurable for the σ-algebra `m` and square integrable. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → MeasurableSpace Ω → (Ω → E) → Prop
+src: {"end_line": 62, "file": "MVFBSDE/Setting.lean", "line": 60, "sha256": "e49265773f711d522e4c6bfe843526b278d238805f78bb6ec945c38030a0414e", "text": "/-- `X \u2208 L\u00b2(m; E)`: `X` is strongly measurable for the \u03c3-algebra `m` and square integrable. -/\ndef MemL2At (P : Measure \u03a9) (m : MeasurableSpace \u03a9) (X : \u03a9 \u2192 E) : Prop :=\n  StronglyMeasurable[m] X \u2227 MemLp X 2 P"}
+##### MVFBSDE.MonotonicityConstants inductive MVFBSDE.Generator
+doc: The conditions of (H.1)(1) on the constants: `G ∈ ℝ^{m×n}` has full rank, `α, β₁, β₂ ≥ 0`,
+`α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` when `m < n`, and `α > 0`, `β₂ > 0` when `m > n`. 
+sig: {n m : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → Prop
+src: {"end_line": 99, "file": "MVFBSDE/Generator.lean", "line": 88, "sha256": "bf5854f0f0ca08d699eda1a9a399c5225c24768ae9b0f2d31a19fdfb4f3bd1b7", "text": "/-- The conditions of (H.1)(1) on the constants: `G \u2208 \u211d^{m\u00d7n}` has full rank, `\u03b1, \u03b2\u2081, \u03b2\u2082 \u2265 0`,\n`\u03b1 + \u03b2\u2081 > 0`, `\u03b2\u2081 + \u03b2\u2082 > 0`, `\u03b2\u2081 > 0` when `m < n`, and `\u03b1 > 0`, `\u03b2\u2082 > 0` when `m > n`. -/\nstructure MonotonicityConstants (G : Matrix (Fin m) (Fin n) \u211d) (\u03b1 \u03b2\u2081 \u03b2\u2082 : \u211d) : Prop where\n  rank : G.rank = min m n\n  alpha_nonneg : 0 \u2264 \u03b1\n  beta\u2081_nonneg : 0 \u2264 \u03b2\u2081\n  beta\u2082_nonneg : 0 \u2264 \u03b2\u2082\n  alpha_add_beta\u2081_pos : 0 < \u03b1 + \u03b2\u2081\n  beta\u2081_add_beta\u2082_pos : 0 < \u03b2\u2081 + \u03b2\u2082\n  beta\u2081_pos_of_lt : m < n \u2192 0 < \u03b2\u2081\n  alpha_pos_of_gt : n < m \u2192 0 < \u03b1\n  beta\u2082_pos_of_gt : n < m \u2192 0 < \u03b2\u2082"}
+##### MVFBSDE.MonotonicityConstants.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {n m : ℕ} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ},
+  G.rank = min m n →
+    0 ≤ α →
+      0 ≤ β₁ →
+        0 ≤ β₂ →
+          0 < α + β₁ →
+            0 < β₁ + β₂ →
+              (m < n → 0 < β₁) → (n < m → 0 < α) → (n < m → 0 < β₂) → MVFBSDE.MonotonicityConstants G α β₁ β₂
+src: {"end_line": 90, "file": "MVFBSDE/Generator.lean", "line": 90, "sha256": "4d4ceb093b09cf01a0abbd2ee7d9d33aecd62ffc0faef6c596454ba4be8dcd71", "text": "structure MonotonicityConstants (G : Matrix (Fin m) (Fin n) \u211d) (\u03b1 \u03b2\u2081 \u03b2\u2082 : \u211d) : Prop where"}
+##### MVFBSDE.MonotonicityH1 inductive MVFBSDE.Generator
+doc: (H.1)(1), monotonicity, with the constants `G, α, β₁, β₂`: the conditions on the constants,
+and for every `t ∈ [0, T]` and all square-integrable random triples `Θᵢ = (Xᵢ, Yᵢ, Zᵢ)` the
+inequality (2.2) between expectations and the inequality for `g`; here `δX = X₁ - X₂` etc. and
+the laws are the laws of `Θᵢ` and of `Xᵢ`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → Prop
+src: {"end_line": 124, "file": "MVFBSDE/Generator.lean", "line": 101, "sha256": "1a3a046c19a5f281fd285ffb00ff9fff37b5e63ba436d3382d011507d84ad284", "text": "/-- (H.1)(1), monotonicity, with the constants `G, \u03b1, \u03b2\u2081, \u03b2\u2082`: the conditions on the constants,\nand for every `t \u2208 [0, T]` and all square-integrable random triples `\u0398\u1d62 = (X\u1d62, Y\u1d62, Z\u1d62)` the\ninequality (2.2) between expectations and the inequality for `g`; here `\u03b4X = X\u2081 - X\u2082` etc. and\nthe laws are the laws of `\u0398\u1d62` and of `X\u1d62`. -/\nstructure MonotonicityH1 (P : Measure \u03a9) (T : \u211d) (gen : Generator \u03a9 n m d)\n    (G : Matrix (Fin m) (Fin n) \u211d) (\u03b1 \u03b2\u2081 \u03b2\u2082 : \u211d) : Prop where\n  constants : MonotonicityConstants G \u03b1 \u03b2\u2081 \u03b2\u2082\n  coeff : \u2200 t \u2208 Set.Icc 0 T, \u2200 (X\u2081 X\u2082 : \u03a9 \u2192 Vec n) (Y\u2081 Y\u2082 : \u03a9 \u2192 Vec m) (Z\u2081 Z\u2082 : \u03a9 \u2192 Mat m d),\n    MemLp X\u2081 2 P \u2192 MemLp X\u2082 2 P \u2192 MemLp Y\u2081 2 P \u2192 MemLp Y\u2082 2 P \u2192 MemLp Z\u2081 2 P \u2192 MemLp Z\u2082 2 P \u2192\n    let \u0398\u2081 := fun \u03c9 => Triple.mk (X\u2081 \u03c9) (Y\u2081 \u03c9) (Z\u2081 \u03c9)\n    let \u0398\u2082 := fun \u03c9 => Triple.mk (X\u2082 \u03c9) (Y\u2082 \u03c9) (Z\u2082 \u03c9)\n    (\u222b \u03c9, \u27eagen.b \u03c9 t (\u0398\u2081 \u03c9) (law P \u0398\u2081) - gen.b \u03c9 t (\u0398\u2082 \u03c9) (law P \u0398\u2082),\n        Matrix.toEuclideanLin G.transpose (Y\u2081 \u03c9 - Y\u2082 \u03c9)\u27eb_\u211d \u2202P)\n      + (\u222b \u03c9, \u27eagen.\u03c3 \u03c9 t (\u0398\u2081 \u03c9) (law P \u0398\u2081) - gen.\u03c3 \u03c9 t (\u0398\u2082 \u03c9) (law P \u0398\u2082),\n        Mat.leftMul G.transpose (Z\u2081 \u03c9 - Z\u2082 \u03c9)\u27eb_\u211d \u2202P)\n      + (\u222b \u03c9, \u27ea-gen.f \u03c9 t (\u0398\u2081 \u03c9) (law P \u0398\u2081) + gen.f \u03c9 t (\u0398\u2082 \u03c9) (law P \u0398\u2082),\n        Matrix.toEuclideanLin G (X\u2081 \u03c9 - X\u2082 \u03c9)\u27eb_\u211d \u2202P)\n      \u2264 -\u03b2\u2081 * ((\u222b \u03c9, \u2016Matrix.toEuclideanLin G.transpose (Y\u2081 \u03c9 - Y\u2082 \u03c9)\u2016 ^ 2 \u2202P)\n          + \u222b \u03c9, \u2016Mat.leftMul G.transpose (Z\u2081 \u03c9 - Z\u2082 \u03c9)\u2016 ^ 2 \u2202P)\n        - \u03b2\u2082 * \u222b \u03c9, \u2016Matrix.toEuclideanLin G (X\u2081 \u03c9 - X\u2082 \u03c9)\u2016 ^ 2 \u2202P\n  terminal : \u2200 X\u2081 X\u2082 : \u03a9 \u2192 Vec n, MemLp X\u2081 2 P \u2192 MemLp X\u2082 2 P \u2192\n    \u03b1 * \u222b \u03c9, \u2016Matrix.toEuclideanLin G (X\u2081 \u03c9 - X\u2082 \u03c9)\u2016 ^ 2 \u2202P\n      \u2264 \u222b \u03c9, \u27eagen.g \u03c9 (X\u2081 \u03c9) (law P X\u2081) - gen.g \u03c9 (X\u2082 \u03c9) (law P X\u2082),\n        Matrix.toEuclideanLin G (X\u2081 \u03c9 - X\u2082 \u03c9)\u27eb_\u211d \u2202P"}
+##### MVFBSDE.MonotonicityH1.mk ctor MVFBSDE.Generator
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ}
+  {gen : MVFBSDE.Generator Ω n m d} {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ : ℝ},
+  MVFBSDE.MonotonicityConstants G α β₁ β₂ →
+    (∀ t ∈ Set.Icc 0 T,
+        ∀ (X₁ X₂ : Ω → MVFBSDE.Vec n) (Y₁ Y₂ : Ω → MVFBSDE.Vec m) (Z₁ Z₂ : Ω → MVFBSDE.Mat m d),
+          MeasureTheory.MemLp X₁ 2 P →
+            MeasureTheory.MemLp X₂ 2 P →
+              MeasureTheory.MemLp Y₁ 2 P →
+                MeasureTheory.MemLp Y₂ 2 P →
+                  MeasureTheory.MemLp Z₁ 2 P →
+                    MeasureTheory.MemLp Z₂ 2 P →
+                      let Θ₁ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₁ ω) (Y₁ ω) (Z₁ ω);
+                      let Θ₂ := fun (ω : Ω) => MVFBSDE.Triple.mk (X₂ ω) (Y₂ ω) (Z₂ ω);
+                      ∫ (ω : Ω),
+                              inner ℝ (gen.b ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.b ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                                ((Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)) ∂P +
+                            ∫ (ω : Ω),
+                              inner ℝ (gen.σ ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) - gen.σ ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                                (MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)) ∂P +
+                          ∫ (ω : Ω),
+                            inner ℝ (-gen.f ω t (Θ₁ ω) (MVFBSDE.law P Θ₁) + gen.f ω t (Θ₂ ω) (MVFBSDE.law P Θ₂))
+                              ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P ≤
+                        -β₁ *
+                            (∫ (ω : Ω), ‖(Matrix.toEuclideanLin G.transpose) (Y₁ ω - Y₂ ω)‖ ^ 2 ∂P +
+                              ∫ (ω : Ω), ‖MVFBSDE.Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)‖ ^ 2 ∂P) -
+                          β₂ * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P) →
+      (∀ (X₁ X₂ : Ω → MVFBSDE.Vec n),
+          MeasureTheory.MemLp X₁ 2 P →
+            MeasureTheory.MemLp X₂ 2 P →
+              α * ∫ (ω : Ω), ‖(Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)‖ ^ 2 ∂P ≤
+                ∫ (ω : Ω),
+                  inner ℝ (gen.g ω (X₁ ω) (MVFBSDE.law P X₁) - gen.g ω (X₂ ω) (MVFBSDE.law P X₂))
+                    ((Matrix.toEuclideanLin G) (X₁ ω - X₂ ω)) ∂P) →
+        MVFBSDE.MonotonicityH1 P T gen G α β₁ β₂
+src: {"end_line": 105, "file": "MVFBSDE/Generator.lean", "line": 105, "sha256": "595718136a3dd0e28ebe7f7eaa721066a6d84399605fce7f90b291ec5310d582", "text": "structure MonotonicityH1 (P : Measure \u03a9) (T : \u211d) (gen : Generator \u03a9 n m d)"}
+##### MVFBSDE.P2 def MVFBSDE.Wasserstein
+doc: `𝒫₂(E)`: the probability measures on `E` with finite second moment `∫ |x|² dμ(x) < ∞`. 
+sig: (E : Type u_2) → [NormedAddCommGroup E] → [inst : MeasurableSpace E] → Set (MeasureTheory.Measure E)
+src: {"end_line": 38, "file": "MVFBSDE/Wasserstein.lean", "line": 36, "sha256": "c895fcd7bc5d4badda1e8e9392d7f55b3111032e45e2e081157eb73b46a21870", "text": "/-- `\ud835\udcab\u2082(E)`: the probability measures on `E` with finite second moment `\u222b |x|\u00b2 d\u03bc(x) < \u221e`. -/\ndef P2 (E : Type*) [NormedAddCommGroup E] [MeasurableSpace E] : Set (Measure E) :=\n  {\u03bc | IsProbabilityMeasure \u03bc \u2227 \u222b\u207b x, \u2016x\u2016\u2091 ^ 2 \u2202\u03bc < \u221e}"}
+##### MVFBSDE.SolvesLambda inductive MVFBSDE.Scheme
+doc: The system (2.3) with parameter `lam` (the paper's `λ`), the matrix `G` and constants
+`β₁, β₂` of (H.1)(1), initial value `ξ₀`, generator `gen`, sources `s` and driving martingale
+`W`: almost surely, for every `i < N`,
+`ΔX_i = [(1-λ)β₁(-G^*Y_i) + λ b(t_i, Θ_i, ℙ_{Θ_i}) + φ_i] τ_N
+  + [(1-λ)β₁(-G^*Z_i) + λ σ(t_i, Θ_i, ℙ_{Θ_i}) + ψ_i] ΔW_i`,
+`ΔY_i = -[(1-λ)β₂ G X_i + λ f(t_i, Θ_i, ℙ_{Θ_i}) + γ_i] τ_N + Z_i ΔW_i + ΔM_i`,
+with `X_0 = ξ₀` and `Y_N = (1-λ) G X_N + λ g(X_N, ℙ_{X_N}) + η`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            Matrix (Fin m) (Fin n) ℝ →
+              ℝ →
+                ℝ →
+                  ℝ →
+                    (Ω → MVFBSDE.Vec n) →
+                      MVFBSDE.Generator Ω n m d →
+                        MVFBSDE.Sources Ω n m d N → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+src: {"end_line": 108, "file": "MVFBSDE/Scheme.lean", "line": 85, "sha256": "7ba2fcd82b3dfdbfbb4a05f150568a1c9b5e6a49de803684ae4b02d22bb7c2df", "text": "/-- The system (2.3) with parameter `lam` (the paper's `\u03bb`), the matrix `G` and constants\n`\u03b2\u2081, \u03b2\u2082` of (H.1)(1), initial value `\u03be\u2080`, generator `gen`, sources `s` and driving martingale\n`W`: almost surely, for every `i < N`,\n`\u0394X_i = [(1-\u03bb)\u03b2\u2081(-G^*Y_i) + \u03bb b(t_i, \u0398_i, \u2119_{\u0398_i}) + \u03c6_i] \u03c4_N\n  + [(1-\u03bb)\u03b2\u2081(-G^*Z_i) + \u03bb \u03c3(t_i, \u0398_i, \u2119_{\u0398_i}) + \u03c8_i] \u0394W_i`,\n`\u0394Y_i = -[(1-\u03bb)\u03b2\u2082 G X_i + \u03bb f(t_i, \u0398_i, \u2119_{\u0398_i}) + \u03b3_i] \u03c4_N + Z_i \u0394W_i + \u0394M_i`,\nwith `X_0 = \u03be\u2080` and `Y_N = (1-\u03bb) G X_N + \u03bb g(X_N, \u2119_{X_N}) + \u03b7`. -/\nstructure SolvesLambda (P : Measure \u03a9) (T : \u211d) (N : \u2115) (G : Matrix (Fin m) (Fin n) \u211d)\n    (\u03b2\u2081 \u03b2\u2082 lam : \u211d) (\u03be\u2080 : \u03a9 \u2192 Vec n) (gen : Generator \u03a9 n m d) (s : Sources \u03a9 n m d N)\n    (W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d) (u : Tuple \u03a9 n m d N) : Prop where\n  forward : \u2200 i : Fin N, \u2200\u1d50 \u03c9 \u2202P, increment u.X i \u03c9 =\n    stepSize T N \u2022 ((1 - lam) \u2022 \u03b2\u2081 \u2022 -Matrix.toEuclideanLin G.transpose (u.Y i.castSucc \u03c9)\n        + lam \u2022 gen.b \u03c9 (gridTime T N i) (u.\u0398 i \u03c9) (law P (u.\u0398 i)) + s.\u03c6 i \u03c9)\n      + Mat.mulVec ((1 - lam) \u2022 \u03b2\u2081 \u2022 -Mat.leftMul G.transpose (u.Z i \u03c9)\n        + lam \u2022 gen.\u03c3 \u03c9 (gridTime T N i) (u.\u0398 i \u03c9) (law P (u.\u0398 i)) + s.\u03c8 i \u03c9)\n        (increment W i \u03c9)\n  backward : \u2200 i : Fin N, \u2200\u1d50 \u03c9 \u2202P, increment u.Y i \u03c9 =\n    -(stepSize T N \u2022 ((1 - lam) \u2022 \u03b2\u2082 \u2022 Matrix.toEuclideanLin G (u.X i.castSucc \u03c9)\n        + lam \u2022 gen.f \u03c9 (gridTime T N i) (u.\u0398 i \u03c9) (law P (u.\u0398 i)) + s.\u03b3 i \u03c9))\n      + Mat.mulVec (u.Z i \u03c9) (increment W i \u03c9) + increment u.M i \u03c9\n  initial : u.X 0 =\u1d50[P] \u03be\u2080\n  terminal : \u2200\u1d50 \u03c9 \u2202P, u.Y (Fin.last N) \u03c9 =\n    (1 - lam) \u2022 Matrix.toEuclideanLin G (u.X (Fin.last N) \u03c9)\n      + lam \u2022 gen.g \u03c9 (u.X (Fin.last N) \u03c9) (law P (u.X (Fin.last N))) + s.\u03b7 \u03c9"}
+##### MVFBSDE.SolvesLambda.mk ctor MVFBSDE.Scheme
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ} {N : ℕ}
+  {G : Matrix (Fin m) (Fin n) ℝ} {β₁ β₂ lam : ℝ} {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d}
+  {s : MVFBSDE.Sources Ω n m d N} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d} {u : MVFBSDE.Tuple Ω n m d N},
+  (∀ (i : Fin N),
+      ∀ᵐ (ω : Ω) ∂P,
+        MVFBSDE.increment u.X i ω =
+          MVFBSDE.stepSize T N •
+              ((1 - lam) • β₁ • -(Matrix.toEuclideanLin G.transpose) (u.Y i.castSucc ω) +
+                  lam • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                s.φ i ω) +
+            ((1 - lam) • β₁ • -MVFBSDE.Mat.leftMul G.transpose (u.Z i ω) +
+                    lam • gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                  s.ψ i ω).mulVec
+              (MVFBSDE.increment W i ω)) →
+    (∀ (i : Fin N),
+        ∀ᵐ (ω : Ω) ∂P,
+          MVFBSDE.increment u.Y i ω =
+            -(MVFBSDE.stepSize T N •
+                    ((1 - lam) • β₂ • (Matrix.toEuclideanLin G) (u.X i.castSucc ω) +
+                        lam • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+                      s.γ i ω)) +
+                (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+              MVFBSDE.increment u.M i ω) →
+      u.X 0 =ᵐ[P] ξ₀ →
+        (∀ᵐ (ω : Ω) ∂P,
+            u.Y (Fin.last N) ω =
+              (1 - lam) • (Matrix.toEuclideanLin G) (u.X (Fin.last N) ω) +
+                  lam • gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N))) +
+                s.η ω) →
+          MVFBSDE.SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u
+src: {"end_line": 92, "file": "MVFBSDE/Scheme.lean", "line": 92, "sha256": "2a39b9ad8bb07ccdba1e29339e3ac868e910e29fd7a97aabad0ee97a5bf0a28b", "text": "structure SolvesLambda (P : Measure \u03a9) (T : \u211d) (N : \u2115) (G : Matrix (Fin m) (Fin n) \u211d)"}
+##### MVFBSDE.Sources inductive MVFBSDE.Scheme
+doc: The sources of the λ-family (2.3): grid processes `φ_i ∈ ℝ^n`, `ψ_i ∈ ℝ^{n×d}`,
+`γ_i ∈ ℝ^m` for `i < N`, and a terminal source `η ∈ ℝ^m`. 
+sig: Type u_2 → ℕ → ℕ → ℕ → ℕ → Type u_2
+src: {"end_line": 71, "file": "MVFBSDE/Scheme.lean", "line": 61, "sha256": "174859d758ac5e7a258d63f2fb3f6c6d1834167bb92dd9b87d99cf71e19ac9ad", "text": "/-- The sources of the \u03bb-family (2.3): grid processes `\u03c6_i \u2208 \u211d^n`, `\u03c8_i \u2208 \u211d^{n\u00d7d}`,\n`\u03b3_i \u2208 \u211d^m` for `i < N`, and a terminal source `\u03b7 \u2208 \u211d^m`. -/\nstructure Sources (\u03a9 : Type*) (n m d N : \u2115) where\n  /-- The drift source `\u03c6`. -/\n  \u03c6 : Fin N \u2192 \u03a9 \u2192 Vec n\n  /-- The diffusion source `\u03c8`. -/\n  \u03c8 : Fin N \u2192 \u03a9 \u2192 Mat n d\n  /-- The driver source `\u03b3`. -/\n  \u03b3 : Fin N \u2192 \u03a9 \u2192 Vec m\n  /-- The terminal source `\u03b7`. -/\n  \u03b7 : \u03a9 \u2192 Vec m"}
+##### MVFBSDE.Sources.Admissible inductive MVFBSDE.Scheme
+doc: The conditions of (2.3) on the sources: `φ_i, ψ_i, γ_i ∈ L²(𝓕_{t_i})` for `i < N` and
+`η ∈ L²(𝓕_T; ℝ^m)`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω → MeasureTheory.Filtration ℝ m0 → ℝ → (N : ℕ) → MVFBSDE.Sources Ω n m d N → Prop
+src: {"end_line": 83, "file": "MVFBSDE/Scheme.lean", "line": 76, "sha256": "07751379a08b8b6f6443b8c9ea6ea19b1915405266f07ace4de734030c1948e9", "text": "/-- The conditions of (2.3) on the sources: `\u03c6_i, \u03c8_i, \u03b3_i \u2208 L\u00b2(\ud835\udcd5_{t_i})` for `i < N` and\n`\u03b7 \u2208 L\u00b2(\ud835\udcd5_T; \u211d^m)`. -/\nstructure Sources.Admissible (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115)\n    (s : Sources \u03a9 n m d N) : Prop where\n  \u03c6 : GridAdaptedL2 P \ud835\udcd5 T N s.\u03c6\n  \u03c8 : GridAdaptedL2 P \ud835\udcd5 T N s.\u03c8\n  \u03b3 : GridAdaptedL2 P \ud835\udcd5 T N s.\u03b3\n  \u03b7 : MemL2At P (\ud835\udcd5 T) s.\u03b7"}
+##### MVFBSDE.Sources.Admissible.mk ctor MVFBSDE.Scheme
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {𝓕 : MeasureTheory.Filtration ℝ m0}
+  {T : ℝ} {N : ℕ} {s : MVFBSDE.Sources Ω n m d N},
+  MVFBSDE.GridAdaptedL2 P 𝓕 T N s.φ →
+    MVFBSDE.GridAdaptedL2 P 𝓕 T N s.ψ →
+      MVFBSDE.GridAdaptedL2 P 𝓕 T N s.γ → MVFBSDE.MemL2At P (↑𝓕 T) s.η → MVFBSDE.Sources.Admissible P 𝓕 T N s
+src: {"end_line": 78, "file": "MVFBSDE/Scheme.lean", "line": 78, "sha256": "043d93752d4e0d725b0737210dc6bb8a4b0535bb9c5e420baef69d2459aa196f", "text": "structure Sources.Admissible (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115)"}
+##### MVFBSDE.Sources.mk ctor MVFBSDE.Scheme
+doc: None
+sig: {Ω : Type u_2} →
+  {n m d N : ℕ} →
+    (Fin N → Ω → MVFBSDE.Vec n) →
+      (Fin N → Ω → MVFBSDE.Mat n d) → (Fin N → Ω → MVFBSDE.Vec m) → (Ω → MVFBSDE.Vec m) → MVFBSDE.Sources Ω n m d N
+src: {"end_line": 63, "file": "MVFBSDE/Scheme.lean", "line": 63, "sha256": "7882c779a65ced9dc620a2f44d246bbb9c8203661175305246e11e655b6a2d0a", "text": "structure Sources (\u03a9 : Type*) (n m d N : \u2115) where"}
+##### MVFBSDE.Sources.γ def MVFBSDE.Scheme
+doc: The driver source `γ`. 
+sig: {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Vec m
+src: {"end_line": 69, "file": "MVFBSDE/Scheme.lean", "line": 69, "sha256": "faeac9945eb90e2be0dd28fcb3131ca2ce9d7a63a05f0b4f217f3dfbd51da52b", "text": "  \u03b3 : Fin N \u2192 \u03a9 \u2192 Vec m"}
+##### MVFBSDE.Sources.η def MVFBSDE.Scheme
+doc: The terminal source `η`. 
+sig: {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Ω → MVFBSDE.Vec m
+src: {"end_line": 71, "file": "MVFBSDE/Scheme.lean", "line": 71, "sha256": "59b2bf5241f9c9d4f5e0e5e5654d4d7a98281ff0ded7796e258b2ca7121307aa", "text": "  \u03b7 : \u03a9 \u2192 Vec m"}
+##### MVFBSDE.Sources.φ def MVFBSDE.Scheme
+doc: The drift source `φ`. 
+sig: {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Vec n
+src: {"end_line": 65, "file": "MVFBSDE/Scheme.lean", "line": 65, "sha256": "eb66206c4dc518fbe494c30c5c8e32a0bd3c9653e8eaecf2aebe0d7003c2c02f", "text": "  \u03c6 : Fin N \u2192 \u03a9 \u2192 Vec n"}
+##### MVFBSDE.Sources.ψ def MVFBSDE.Scheme
+doc: The diffusion source `ψ`. 
+sig: {Ω : Type u_2} → {n m d N : ℕ} → MVFBSDE.Sources Ω n m d N → Fin N → Ω → MVFBSDE.Mat n d
+src: {"end_line": 67, "file": "MVFBSDE/Scheme.lean", "line": 67, "sha256": "bf5306b99fa0997a932c2cc820ebb0b45884dad40f48e2a10b63d144bd221851", "text": "  \u03c8 : Fin N \u2192 \u03a9 \u2192 Mat n d"}
+##### MVFBSDE.StabAprioriEstimate def MVFBSDE.AprioriEstimate
+doc: The inequality of Lemma A.2 for two 4-tuples `u = (X, Y, Z, M)` and `v = (X̄, Ȳ, Z̄, M̄)`,
+generators `gen = (b, σ, f, g)` and `gen' = (b̄, σ̄, f̄, ḡ)`, sources `s = (φ, ψ, γ, η)` and
+`s' = (φ̄, ψ̄, γ̄, η̄)`, initial values `ξ₀, ξ̄₀`, parameter `lam` (the paper's `λ₀`), constants
+`G, α, β₁, β₂`, `ε₁, ε₂, ε₃` and `C`: with `δX = X - X̄` etc.,
+`min{1, α} 𝔼|GδX_N|² + ∑_{i<N} 𝔼[β₂|GδX_i|² + β₁(|G^*δY_i|² + |G^*δZ_i|²)] τ_N` is at most
+`ε₁ 𝔼|G^*δY_0|² + (4ε₁)⁻¹ 𝔼|δξ₀|² + ε₂ 𝔼|GδX_N|² + (4ε₂)⁻¹ 𝔼|λ₀(g - ḡ)(X̄_N, ℙ_{X̄_N}) + δη|²`
+plus `∑_{i<N} 𝔼[ε₂|GδX_i|² + ε₃(|G^*δY_i|² + |G^*δZ_i|²) + ((4ε₂)⁻¹ + τ_N)|λ₀(f̂ - f̄)_i + δγ_i|²
++ ((4ε₃)⁻¹ + τ_N‖G‖²)|λ₀(b̂ - b̄)_i + δφ_i|² + (4ε₃)⁻¹|λ₀(σ̂ - σ̄)_i + δψ_i|²] τ_N` plus
+`C ∑_{i<N} 𝔼[|δX_i|² + |δY_i|² + |δZ_i|²] τ_N²`, where `ĥ_i` and `h̄_i` are the coefficients of
+`gen` and of `gen'` at `(t_i, Θ̄_i, ℙ_{Θ̄_i})`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            Matrix (Fin m) (Fin n) ℝ →
+              ℝ →
+                ℝ →
+                  ℝ →
+                    ℝ →
+                      MVFBSDE.Generator Ω n m d →
+                        MVFBSDE.Generator Ω n m d →
+                          MVFBSDE.Sources Ω n m d N →
+                            MVFBSDE.Sources Ω n m d N →
+                              (Ω → MVFBSDE.Vec n) →
+                                (Ω → MVFBSDE.Vec n) →
+                                  MVFBSDE.Tuple Ω n m d N → MVFBSDE.Tuple Ω n m d N → ℝ → ℝ → ℝ → ℝ → Prop
+src: {"end_line": 83, "file": "MVFBSDE/AprioriEstimate.lean", "line": 32, "sha256": "910b27d8c78e7c1500190f90d7cfce32a700916e0a70cc0c4838ff660f2cd674", "text": "/-- The inequality of Lemma A.2 for two 4-tuples `u = (X, Y, Z, M)` and `v = (X\u0304, \u0232, Z\u0304, M\u0304)`,\ngenerators `gen = (b, \u03c3, f, g)` and `gen' = (b\u0304, \u03c3\u0304, f\u0304, \u1e21)`, sources `s = (\u03c6, \u03c8, \u03b3, \u03b7)` and\n`s' = (\u03c6\u0304, \u03c8\u0304, \u03b3\u0304, \u03b7\u0304)`, initial values `\u03be\u2080, \u03be\u0304\u2080`, parameter `lam` (the paper's `\u03bb\u2080`), constants\n`G, \u03b1, \u03b2\u2081, \u03b2\u2082`, `\u03b5\u2081, \u03b5\u2082, \u03b5\u2083` and `C`: with `\u03b4X = X - X\u0304` etc.,\n`min{1, \u03b1} \ud835\udd3c|G\u03b4X_N|\u00b2 + \u2211_{i<N} \ud835\udd3c[\u03b2\u2082|G\u03b4X_i|\u00b2 + \u03b2\u2081(|G^*\u03b4Y_i|\u00b2 + |G^*\u03b4Z_i|\u00b2)] \u03c4_N` is at most\n`\u03b5\u2081 \ud835\udd3c|G^*\u03b4Y_0|\u00b2 + (4\u03b5\u2081)\u207b\u00b9 \ud835\udd3c|\u03b4\u03be\u2080|\u00b2 + \u03b5\u2082 \ud835\udd3c|G\u03b4X_N|\u00b2 + (4\u03b5\u2082)\u207b\u00b9 \ud835\udd3c|\u03bb\u2080(g - \u1e21)(X\u0304_N, \u2119_{X\u0304_N}) + \u03b4\u03b7|\u00b2`\nplus `\u2211_{i<N} \ud835\udd3c[\u03b5\u2082|G\u03b4X_i|\u00b2 + \u03b5\u2083(|G^*\u03b4Y_i|\u00b2 + |G^*\u03b4Z_i|\u00b2) + ((4\u03b5\u2082)\u207b\u00b9 + \u03c4_N)|\u03bb\u2080(f\u0302 - f\u0304)_i + \u03b4\u03b3_i|\u00b2\n+ ((4\u03b5\u2083)\u207b\u00b9 + \u03c4_N\u2016G\u2016\u00b2)|\u03bb\u2080(b\u0302 - b\u0304)_i + \u03b4\u03c6_i|\u00b2 + (4\u03b5\u2083)\u207b\u00b9|\u03bb\u2080(\u03c3\u0302 - \u03c3\u0304)_i + \u03b4\u03c8_i|\u00b2] \u03c4_N` plus\n`C \u2211_{i<N} \ud835\udd3c[|\u03b4X_i|\u00b2 + |\u03b4Y_i|\u00b2 + |\u03b4Z_i|\u00b2] \u03c4_N\u00b2`, where `\u0125_i` and `h\u0304_i` are the coefficients of\n`gen` and of `gen'` at `(t_i, \u0398\u0304_i, \u2119_{\u0398\u0304_i})`. -/\ndef StabAprioriEstimate (P : Measure \u03a9) (T : \u211d) (N : \u2115) (G : Matrix (Fin m) (Fin n) \u211d)\n    (\u03b1 \u03b2\u2081 \u03b2\u2082 lam : \u211d) (gen gen' : Generator \u03a9 n m d) (s s' : Sources \u03a9 n m d N)\n    (\u03be\u2080 \u03be\u2080' : \u03a9 \u2192 Vec n) (u v : Tuple \u03a9 n m d N) (\u03b5\u2081 \u03b5\u2082 \u03b5\u2083 C : \u211d) : Prop :=\n  let \u03c4 := stepSize T N\n  -- `x \u21a6 G x`, `y \u21a6 G^* y`, `z \u21a6 G^* z`, and the spectral norm `\u2016G\u2016`\n  let Gx : Vec n \u2192 Vec m := Matrix.toEuclideanLin G\n  let Gty : Vec m \u2192 Vec n := Matrix.toEuclideanLin G.transpose\n  let Gtz : Mat m d \u2192 Mat n d := Mat.leftMul G.transpose\n  let normG : \u211d := \u2016LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin G)\u2016\n  let \u03b4X : Fin (N + 1) \u2192 \u03a9 \u2192 Vec n := fun i \u03c9 => u.X i \u03c9 - v.X i \u03c9\n  let \u03b4Y : Fin (N + 1) \u2192 \u03a9 \u2192 Vec m := fun i \u03c9 => u.Y i \u03c9 - v.Y i \u03c9\n  let \u03b4Z : Fin N \u2192 \u03a9 \u2192 Mat m d := fun i \u03c9 => u.Z i \u03c9 - v.Z i \u03c9\n  -- `\u03bb\u2080(\u0125(t_i) - h\u0304(t_i)) + \u03b4(source)_i` for `h = b, \u03c3, f`, the coefficients at `\u0398\u0304_i`\n  let db : Fin N \u2192 \u03a9 \u2192 Vec n := fun i \u03c9 =>\n    lam \u2022 (gen.b \u03c9 (gridTime T N i) (v.\u0398 i \u03c9) (law P (v.\u0398 i))\n      - gen'.b \u03c9 (gridTime T N i) (v.\u0398 i \u03c9) (law P (v.\u0398 i))) + (s.\u03c6 i \u03c9 - s'.\u03c6 i \u03c9)\n  let d\u03c3 : Fin N \u2192 \u03a9 \u2192 Mat n d := fun i \u03c9 =>\n    lam \u2022 (gen.\u03c3 \u03c9 (gridTime T N i) (v.\u0398 i \u03c9) (law P (v.\u0398 i))\n      - gen'.\u03c3 \u03c9 (gridTime T N i) (v.\u0398 i \u03c9) (law P (v.\u0398 i))) + (s.\u03c8 i \u03c9 - s'.\u03c8 i \u03c9)\n  let df : Fin N \u2192 \u03a9 \u2192 Vec m := fun i \u03c9 =>\n    lam \u2022 (gen.f \u03c9 (gridTime T N i) (v.\u0398 i \u03c9) (law P (v.\u0398 i))\n      - gen'.f \u03c9 (gridTime T N i) (v.\u0398 i \u03c9) (law P (v.\u0398 i))) + (s.\u03b3 i \u03c9 - s'.\u03b3 i \u03c9)\n  -- `\u03bb\u2080(g(X\u0304_N, \u2119_
+##### MVFBSDE.StronglyOrthogonal def MVFBSDE.SolutionSpace
+doc: Strong orthogonality of `M` to `W` (footnote of Definition 2.1): the `ℝ^{m×d}`-valued
+process `(M_i W_i^*)_i` is a martingale for the grid σ-algebras. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ → (N : ℕ) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → Prop
+src: {"end_line": 70, "file": "MVFBSDE/SolutionSpace.lean", "line": 66, "sha256": "558cfde932b8b5b7f0b23366a4a3abd7cd4f6c9d0ef6e42615c141349cb613e1", "text": "/-- Strong orthogonality of `M` to `W` (footnote of Definition 2.1): the `\u211d^{m\u00d7d}`-valued\nprocess `(M_i W_i^*)_i` is a martingale for the grid \u03c3-algebras. -/\ndef StronglyOrthogonal (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115)\n    (M : Fin (N + 1) \u2192 \u03a9 \u2192 Vec m) (W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d) : Prop :=\n  IsGridMartingale P \ud835\udcd5 T N fun i \u03c9 => Mat.outer (M i \u03c9) (W i \u03c9)"}
+##### MVFBSDE.Triple def MVFBSDE.Basic
+doc: The space of triples `(x, y, z) ∈ ℝ^n × ℝ^m × ℝ^{m×d}` with the inner product
+`⟨θ₁, θ₂⟩ = ⟨x₁, x₂⟩ + ⟨y₁, y₂⟩ + ⟨z₁, z₂⟩`, as a Euclidean space over
+`Fin n ⊕ Fin m ⊕ (Fin m × Fin d)`. 
+sig: ℕ → ℕ → ℕ → Type
+src: {"end_line": 47, "file": "MVFBSDE/Basic.lean", "line": 44, "sha256": "3389a9d558106705d57536a2744ac760f3011f39a2d684359a055ceae085b9d0", "text": "/-- The space of triples `(x, y, z) \u2208 \u211d^n \u00d7 \u211d^m \u00d7 \u211d^{m\u00d7d}` with the inner product\n`\u27e8\u03b8\u2081, \u03b8\u2082\u27e9 = \u27e8x\u2081, x\u2082\u27e9 + \u27e8y\u2081, y\u2082\u27e9 + \u27e8z\u2081, z\u2082\u27e9`, as a Euclidean space over\n`Fin n \u2295 Fin m \u2295 (Fin m \u00d7 Fin d)`. -/\nabbrev Triple (n m d : \u2115) : Type := EuclideanSpace \u211d (Fin n \u2295 Fin m \u2295 (Fin m \u00d7 Fin d))"}
+##### MVFBSDE.Triple.mk def MVFBSDE.Basic
+doc: The triple `(x, y, z)`. 
+sig: {n m d : ℕ} → MVFBSDE.Vec n → MVFBSDE.Vec m → MVFBSDE.Mat m d → MVFBSDE.Triple n m d
+src: {"end_line": 135, "file": "MVFBSDE/Basic.lean", "line": 133, "sha256": "c63da32b82d399204dfedccd3ef51141e40407fadd48cb3520ba94c3b1b370c5", "text": "/-- The triple `(x, y, z)`. -/\ndef mk (x : Vec n) (y : Vec m) (z : Mat m d) : Triple n m d :=\n  WithLp.toLp 2 (Sum.elim (fun i => x i) (Sum.elim (fun i => y i) fun q => z q))"}
+##### MVFBSDE.Tuple inductive MVFBSDE.SolutionSpace
+doc: A 4-tuple `(X, Y, Z, M)` of processes on the grid `π_N`, with values in `ℝ^n`, `ℝ^m`,
+`ℝ^{m×d}`, `ℝ^m`: `X, Y, M` indexed by `{0, …, N}` and `Z` by `{0, …, N - 1}`. 
+sig: Type u_1 → ℕ → ℕ → ℕ → ℕ → Type u_1
+src: {"end_line": 41, "file": "MVFBSDE/SolutionSpace.lean", "line": 31, "sha256": "dc52012ac0e419dc3c5b7cc0b76f564a0d472e985b2c1b7f11cfdc57dee84ac1", "text": "/-- A 4-tuple `(X, Y, Z, M)` of processes on the grid `\u03c0_N`, with values in `\u211d^n`, `\u211d^m`,\n`\u211d^{m\u00d7d}`, `\u211d^m`: `X, Y, M` indexed by `{0, \u2026, N}` and `Z` by `{0, \u2026, N - 1}`. -/\nstructure Tuple (\u03a9 : Type*) (n m d N : \u2115) where\n  /-- The forward component `X`. -/\n  X : Fin (N + 1) \u2192 \u03a9 \u2192 Vec n\n  /-- The backward component `Y`. -/\n  Y : Fin (N + 1) \u2192 \u03a9 \u2192 Vec m\n  /-- The control component `Z`. -/\n  Z : Fin N \u2192 \u03a9 \u2192 Mat m d\n  /-- The orthogonal martingale component `M`. -/\n  M : Fin (N + 1) \u2192 \u03a9 \u2192 Vec m"}
+##### MVFBSDE.Tuple.M def MVFBSDE.SolutionSpace
+doc: The orthogonal martingale component `M`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+src: {"end_line": 41, "file": "MVFBSDE/SolutionSpace.lean", "line": 41, "sha256": "c2c7ae7c00342b450c89a2257cb57a8c8c7fb737306e55fa718f44df953e6d67", "text": "  M : Fin (N + 1) \u2192 \u03a9 \u2192 Vec m"}
+##### MVFBSDE.Tuple.X def MVFBSDE.SolutionSpace
+doc: The forward component `X`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec n
+src: {"end_line": 35, "file": "MVFBSDE/SolutionSpace.lean", "line": 35, "sha256": "5695f38a29d2b730083bdb6f96a9a358d2b68324c80dec7f77ceae94393bcd28", "text": "  X : Fin (N + 1) \u2192 \u03a9 \u2192 Vec n"}
+##### MVFBSDE.Tuple.Y def MVFBSDE.SolutionSpace
+doc: The backward component `Y`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin (N + 1) → Ω → MVFBSDE.Vec m
+src: {"end_line": 37, "file": "MVFBSDE/SolutionSpace.lean", "line": 37, "sha256": "4730fb98b35e0b29639670942e1d1416db11aedf19b63f50c13abb28ac2a4bbd", "text": "  Y : Fin (N + 1) \u2192 \u03a9 \u2192 Vec m"}
+##### MVFBSDE.Tuple.Z def MVFBSDE.SolutionSpace
+doc: The control component `Z`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Mat m d
+src: {"end_line": 39, "file": "MVFBSDE/SolutionSpace.lean", "line": 39, "sha256": "09ba8def4873090f1e9e9252d24ee1300a97edd18a42fdcc7f1d3919068d9d75", "text": "  Z : Fin N \u2192 \u03a9 \u2192 Mat m d"}
+##### MVFBSDE.Tuple.mk ctor MVFBSDE.SolutionSpace
+doc: None
+sig: {Ω : Type u_1} →
+  {n m d N : ℕ} →
+    (Fin (N + 1) → Ω → MVFBSDE.Vec n) →
+      (Fin (N + 1) → Ω → MVFBSDE.Vec m) →
+        (Fin N → Ω → MVFBSDE.Mat m d) → (Fin (N + 1) → Ω → MVFBSDE.Vec m) → MVFBSDE.Tuple Ω n m d N
+src: {"end_line": 33, "file": "MVFBSDE/SolutionSpace.lean", "line": 33, "sha256": "1a82be1589e9aa62f07bd77af6dee5706dd380c4694154f98dea6fe3d5b993ad", "text": "structure Tuple (\u03a9 : Type*) (n m d N : \u2115) where"}
+##### MVFBSDE.Tuple.Θ def MVFBSDE.SolutionSpace
+doc: The triple `Θ_i = (X_i, Y_i, Z_i)` at a grid index `i < N`. 
+sig: {Ω : Type u_1} → {n m d N : ℕ} → MVFBSDE.Tuple Ω n m d N → Fin N → Ω → MVFBSDE.Triple n m d
+src: {"end_line": 49, "file": "MVFBSDE/SolutionSpace.lean", "line": 47, "sha256": "7fe93a3bc13718b98f2db6c1fb88b62bb6d0b1e40a3fb4e279085a06bb6244ab", "text": "/-- The triple `\u0398_i = (X_i, Y_i, Z_i)` at a grid index `i < N`. -/\ndef \u0398 (u : Tuple \u03a9 n m d N) (i : Fin N) : \u03a9 \u2192 Triple n m d :=\n  fun \u03c9 => Triple.mk (u.X i.castSucc \u03c9) (u.Y i.castSucc \u03c9) (u.Z i \u03c9)"}
+##### MVFBSDE.Vec def MVFBSDE.Basic
+doc: The space `ℝ^k` with its Euclidean inner product and norm. 
+sig: ℕ → Type
+src: {"end_line": 38, "file": "MVFBSDE/Basic.lean", "line": 37, "sha256": "9447a411b4fb4299d536251135f61aec61381f19da312a025b42a379b9d3e9c2", "text": "/-- The space `\u211d^k` with its Euclidean inner product and norm. -/\nabbrev Vec (k : \u2115) : Type := EuclideanSpace \u211d (Fin k)"}
+##### MVFBSDE.couplings def MVFBSDE.Wasserstein
+doc: The couplings `Π(μ, ν)` of two measures: the probability measures on `E × E` whose first
+marginal is `μ` and whose second marginal is `ν`. 
+sig: {E : Type u_1} →
+  [inst : MeasurableSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → Set (MeasureTheory.Measure (E × E))
+src: {"end_line": 43, "file": "MVFBSDE/Wasserstein.lean", "line": 40, "sha256": "08d150a52eee695f97a9b5b6b3bf22b5ac5fd17fa6898442fecfdc7b40fb9595", "text": "/-- The couplings `\u03a0(\u03bc, \u03bd)` of two measures: the probability measures on `E \u00d7 E` whose first\nmarginal is `\u03bc` and whose second marginal is `\u03bd`. -/\ndef couplings (\u03bc \u03bd : Measure E) : Set (Measure (E \u00d7 E)) :=\n  {\u03c0 | IsProbabilityMeasure \u03c0 \u2227 \u03c0.map Prod.fst = \u03bc \u2227 \u03c0.map Prod.snd = \u03bd}"}
+##### MVFBSDE.gridTime def MVFBSDE.Setting
+doc: The grid time `t_k = k τ_N` of the uniform grid `π_N` of `[0, T]`. 
+sig: ℝ → ℕ → ℕ → ℝ
+src: {"end_line": 47, "file": "MVFBSDE/Setting.lean", "line": 46, "sha256": "07d15d12d54e4661d2eb62d00edccddcda68322b66698e1f11ff2ca8499a22a3", "text": "/-- The grid time `t_k = k \u03c4_N` of the uniform grid `\u03c0_N` of `[0, T]`. -/\ndef gridTime (T : \u211d) (N : \u2115) (k : \u2115) : \u211d := k * stepSize T N"}
+##### MVFBSDE.increment def MVFBSDE.Setting
+doc: The difference `ΔU_i = U_{i+1} - U_i` of a process `U` on the grid `t_0, …, t_N`,
+for `i ∈ {0, …, N - 1}`. 
+sig: {Ω : Type u_1} → {E : Type u_2} → [NormedAddCommGroup E] → {N : ℕ} → (Fin (N + 1) → Ω → E) → Fin N → Ω → E
+src: {"end_line": 52, "file": "MVFBSDE/Setting.lean", "line": 49, "sha256": "a95ef7f8a2240c2cbf0c18868007df603d713e37c040cab319478a89582499f7", "text": "/-- The difference `\u0394U_i = U_{i+1} - U_i` of a process `U` on the grid `t_0, \u2026, t_N`,\nfor `i \u2208 {0, \u2026, N - 1}`. -/\ndef increment {N : \u2115} (U : Fin (N + 1) \u2192 \u03a9 \u2192 E) (i : Fin N) : \u03a9 \u2192 E :=\n  fun \u03c9 => U i.succ \u03c9 - U i.castSucc \u03c9"}
+##### MVFBSDE.law def MVFBSDE.Wasserstein
+doc: The law `ℙ_X` of a random variable `X : Ω → E` under `P`. 
+sig: {E : Type u_1} →
+  [inst : MeasurableSpace E] →
+    {Ω : Type u_2} → [inst_1 : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → E) → MeasureTheory.Measure E
+src: {"end_line": 51, "file": "MVFBSDE/Wasserstein.lean", "line": 50, "sha256": "ca5bac5b514e7b3004820888a8a286afa8c1213792b1bc43adf904d437c5c18e", "text": "/-- The law `\u2119_X` of a random variable `X : \u03a9 \u2192 E` under `P`. -/\ndef law {\u03a9 : Type*} [MeasurableSpace \u03a9] (P : Measure \u03a9) (X : \u03a9 \u2192 E) : Measure E := P.map X"}
+##### MVFBSDE.meanSq def MVFBSDE.Setting
+doc: The second moment `𝔼|U|²` of a random variable, as an element of `[0, ∞]`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} → {E : Type u_2} → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → (Ω → E) → ENNReal
+src: {"end_line": 58, "file": "MVFBSDE/Setting.lean", "line": 57, "sha256": "e2f7918652f085fde9ab1c85544d6839d63a63d55ee6241efec8cdf177d46788", "text": "/-- The second moment `\ud835\udd3c|U|\u00b2` of a random variable, as an element of `[0, \u221e]`. -/\ndef meanSq (P : Measure \u03a9) (U : \u03a9 \u2192 E) : \u211d\u22650\u221e := \u222b\u207b \u03c9, \u2016U \u03c9\u2016\u2091 ^ 2 \u2202P"}
+##### MVFBSDE.stepSize def MVFBSDE.Setting
+doc: The step size `τ_N = T / N` of the uniform grid `π_N` of `[0, T]`. 
+sig: ℝ → ℕ → ℝ
+src: {"end_line": 44, "file": "MVFBSDE/Setting.lean", "line": 43, "sha256": "78a8ab28343aae7bf046583f9d7f6af147432b8219109cfa137a91d43ba69353", "text": "/-- The step size `\u03c4_N = T / N` of the uniform grid `\u03c0_N` of `[0, T]`. -/\ndef stepSize (T : \u211d) (N : \u2115) : \u211d := T / N"}
+##### MVFBSDE.wasserstein2 def MVFBSDE.Wasserstein
+doc: The 2-Wasserstein distance `𝒲₂(μ, ν) = inf_{π ∈ Π(μ, ν)} (∫ |x - y|² dπ(x, y))^{1/2}`,
+with values in `[0, ∞]`. 
+sig: {E : Type u_1} →
+  [NormedAddCommGroup E] → [inst : MeasurableSpace E] → MeasureTheory.Measure E → MeasureTheory.Measure E → ENNReal
+src: {"end_line": 48, "file": "MVFBSDE/Wasserstein.lean", "line": 45, "sha256": "948647e91f7d7da63d8898db2631db6fd8bf77d56f176d544761aabdb2d7c9b3", "text": "/-- The 2-Wasserstein distance `\ud835\udcb2\u2082(\u03bc, \u03bd) = inf_{\u03c0 \u2208 \u03a0(\u03bc, \u03bd)} (\u222b |x - y|\u00b2 d\u03c0(x, y))^{1/2}`,\nwith values in `[0, \u221e]`. -/\ndef wasserstein2 (\u03bc \u03bd : Measure E) : \u211d\u22650\u221e :=\n  \u2a05 \u03c0 \u2208 couplings \u03bc \u03bd, (\u222b\u207b p, \u2016p.1 - p.2\u2016\u2091 ^ 2 \u2202\u03c0) ^ (1 / 2 : \u211d)"}
+##### MVFBSDE.Tuple.AEEq def MVFBSDE.SolutionSpace
+doc: Equality of tuples: the components agree `P`-almost surely at every grid index. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d N : ℕ} → MeasureTheory.Measure Ω → MVFBSDE.Tuple Ω n m d N → MVFBSDE.Tuple Ω n m d N → Prop
+src: {"end_line": 62, "file": "MVFBSDE/SolutionSpace.lean", "line": 59, "sha256": "0e80e1fcd8ae2e5b01afc148bb29c0620271d00d2853e491bb0ec440f0288a69", "text": "/-- Equality of tuples: the components agree `P`-almost surely at every grid index. -/\ndef AEEq (P : Measure \u03a9) (u v : Tuple \u03a9 n m d N) : Prop :=\n  (\u2200 i, u.X i =\u1d50[P] v.X i) \u2227 (\u2200 i, u.Y i =\u1d50[P] v.Y i) \u2227 (\u2200 i, u.Z i =\u1d50[P] v.Z i) \u2227\n    \u2200 i, u.M i =\u1d50[P] v.M i"}
+##### MVFBSDE.PaperSpec.StabilityFromAdapted def MVFBSDE.PaperSpec.Section2Inherited
+doc: The estimate of Proposition 2.1 with adapted coefficients (`stab_exp_adapted`) from the
+threshold `N₀` with the constant `C`: `StabilityFrom` with the second generator also adapted. 
+sig: {n m d : ℕ} →
+  {Ω : Type} →
+    {m0 : MeasurableSpace Ω} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 → ℝ → MVFBSDE.Generator Ω n m d → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℕ → ℝ → Prop
+src: {"end_line": 93, "file": "MVFBSDE/PaperSpec/Section2Inherited.lean", "line": 63, "sha256": "c7d80057be90580d6a9a430a61ffe7ebe32121a063ee69ab4cb0140733d1f890", "text": "/-- The estimate of Proposition 2.1 with adapted coefficients (`stab_exp_adapted`) from the\nthreshold `N\u2080` with the constant `C`: `StabilityFrom` with the second generator also adapted. -/\ndef StabilityFromAdapted {n m d : \u2115} {\u03a9 : Type} {m0 : MeasurableSpace \u03a9} (P : Measure \u03a9)\n    (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (gen : Generator \u03a9 n m d) (G : Matrix (Fin m) (Fin n) \u211d)\n    (\u03b2\u2081 \u03b2\u2082 : \u211d) (N\u2080 : \u2115) (C : \u211d) : Prop :=\n  \u2200 N : \u2115, 1 \u2264 N \u2192 N\u2080 \u2264 N \u2192\n  \u2200 W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d, IsDrivingMartingale P \ud835\udcd5 T N W \u2192\n  \u2200 lam \u2208 Set.Icc (0 : \u211d) 1,\n  \u2200 (u : Tuple \u03a9 n m d N) (s : Sources \u03a9 n m d N) (\u03be\u2080 : \u03a9 \u2192 Vec n),\n    InSN P \ud835\udcd5 T N W u \u2192 s.Admissible P \ud835\udcd5 T N \u2192 MemL2At P (\ud835\udcd5 0) \u03be\u2080 \u2192\n    SolvesLambda P T N G \u03b2\u2081 \u03b2\u2082 lam \u03be\u2080 gen s W u \u2192\n  \u2200 (u' : Tuple \u03a9 n m d N) (gen' : Generator \u03a9 n m d) (s' : Sources \u03a9 n m d N)\n    (\u03be\u2080' : \u03a9 \u2192 Vec n),\n    InSN P \ud835\udcd5 T N W u' \u2192 gen'.IsMeasurable (m0 := m0) T \u2192\n    CoeffIntegrability P \ud835\udcd5 T gen' \u2192 gen'.IsAdapted \ud835\udcd5 T \u2192\n    s'.Admissible P \ud835\udcd5 T N \u2192 MemL2At P (\ud835\udcd5 0) \u03be\u2080' \u2192\n    SolvesLambda P T N G \u03b2\u2081 \u03b2\u2082 lam \u03be\u2080' gen' s' W u' \u2192\n  errorSq P T N u u' \u2264 ENNReal.ofReal C *\n    (meanSq P (fun \u03c9 => \u03be\u2080 \u03c9 - \u03be\u2080' \u03c9)\n      + meanSq P (fun \u03c9 => lam \u2022 (gen.g \u03c9 (u'.X (Fin.last N) \u03c9) (law P (u'.X (Fin.last N)))\n          - gen'.g \u03c9 (u'.X (Fin.last N) \u03c9) (law P (u'.X (Fin.last N)))) + s.\u03b7 \u03c9 - s'.\u03b7 \u03c9)\n      + \u2211 i : Fin N,\n          (meanSq P (fun \u03c9 => lam \u2022 (gen.f \u03c9 (gridTime T N i) (u'.\u0398 i \u03c9) (law P (u'.\u0398 i))\n              - gen'.f \u03c9 (gridTime T N i) (u'.\u0398 i \u03c9) (law P (u'.\u0398 i))) + s.\u03b3 i \u03c9 - s'.\u03b3 i \u03c9)\n              * ENNReal.ofReal (stepSize T N)\n            + meanSq P (fun \u03c9 => lam \u2022 (gen.b \u03c9 (gridTime T N i) (u'.\u0398 i \u03c9) (law P (u'.\u0398 i))\n              - gen'.b \u03c9 (gridTime T N i) (u'.\u0398 i \u03c9) (law P (u'.\u0398 i))) + s.\u03c6 i \u03c9 - s'.\u03c6 i \u03c9)\n              * ENNReal.ofReal (stepSize T N)\n            + meanSq P (fun \u03c9 => lam \u2022 (gen.\u03c3 \u03c9 (gridTime T N i) (u'.\u0398 i \u03c9) (law P (u'.\u0398 i))\n              - gen'.\u03c3 \u03c9 (gridTime T N i) (u'.\u0398 i \u03c9) (law P (u'.\u0398 i))) + s.\u03c8 i \u03c9 - s'.\u03c8 i \u03c9)\n              * ENNReal.ofReal (stepSize T N)))"}
+##### MVFBSDE.PaperSpec.UniformStabilityAdapted def MVFBSDE.PaperSpec.Section2Justified
+doc: The estimate of Proposition 2.1 of arXiv v3 (Proposition 2.4 of the journal version) with
+adapted coefficients holds with the constant `C` for the constants `T, G, α, β₁, β₂, L`: for every
+dimension `d`, probability space and adapted generator satisfying its hypotheses with these
+constants, there is a threshold `N₀ ≥ 1` from which `StabilityFromAdapted` holds with `C`. 
+sig: (n m : ℕ) → ℝ → Matrix (Fin m) (Fin n) ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+src: {"end_line": 46, "file": "MVFBSDE/PaperSpec/Section2Justified.lean", "line": 35, "sha256": "2765475b742018f30dae1d62dcdc0b71eded756fcc6ef750310f6c99853c6870", "text": "/-- The estimate of Proposition 2.1 of arXiv v3 (Proposition 2.4 of the journal version) with\nadapted coefficients holds with the constant `C` for the constants `T, G, \u03b1, \u03b2\u2081, \u03b2\u2082, L`: for every\ndimension `d`, probability space and adapted generator satisfying its hypotheses with these\nconstants, there is a threshold `N\u2080 \u2265 1` from which `StabilityFromAdapted` holds with `C`. -/\ndef UniformStabilityAdapted (n m : \u2115) (T : \u211d) (G : Matrix (Fin m) (Fin n) \u211d)\n    (\u03b1 \u03b2\u2081 \u03b2\u2082 L C : \u211d) : Prop :=\n  \u2200 d : \u2115, 0 < d \u2192\n  \u2200 (\u03a9 : Type) (m0 : MeasurableSpace \u03a9) (P : Measure \u03a9), IsProbabilityMeasure P \u2192\n  \u2200 (\ud835\udcd5 : Filtration \u211d m0) (gen : Generator \u03a9 n m d),\n    gen.IsMeasurable (m0 := m0) T \u2192 MonotonicityH1 P T gen G \u03b1 \u03b2\u2081 \u03b2\u2082 \u2192\n    LipschitzH1 P T gen L \u2192 CoeffIntegrability P \ud835\udcd5 T gen \u2192 gen.IsAdapted \ud835\udcd5 T \u2192\n  \u2203 N\u2080 : \u2115, 1 \u2264 N\u2080 \u2227 StabilityFromAdapted P \ud835\udcd5 T gen G \u03b2\u2081 \u03b2\u2082 N\u2080 C"}
+##### MVFBSDE.errorSq def MVFBSDE.Estimator
+doc: The squared error between two 4-tuples `u = (X, Y, Z, M)` and `v = (X', Y', Z', M')` on
+`π_N`: `max_{i ≤ N} (𝔼|X_i - X'_i|² + 𝔼|Y_i - Y'_i|²) + ∑_{i<N} 𝔼|Z_i - Z'_i|² τ_N
++ 𝔼|M_N - M'_N|²`, the left side of Proposition 2.1 and of Theorems 3.1 and 3.2. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} → MeasureTheory.Measure Ω → ℝ → (N : ℕ) → MVFBSDE.Tuple Ω n m d N → MVFBSDE.Tuple Ω n m d N → ENNReal
+src: {"end_line": 63, "file": "MVFBSDE/Estimator.lean", "line": 56, "sha256": "7c6b7876c9b6efc1fc1c03d397a81cbb791e4c00f4f961c7d18ceef4b43c02f2", "text": "/-- The squared error between two 4-tuples `u = (X, Y, Z, M)` and `v = (X', Y', Z', M')` on\n`\u03c0_N`: `max_{i \u2264 N} (\ud835\udd3c|X_i - X'_i|\u00b2 + \ud835\udd3c|Y_i - Y'_i|\u00b2) + \u2211_{i<N} \ud835\udd3c|Z_i - Z'_i|\u00b2 \u03c4_N\n+ \ud835\udd3c|M_N - M'_N|\u00b2`, the left side of Proposition 2.1 and of Theorems 3.1 and 3.2. -/\ndef errorSq (P : Measure \u03a9) (T : \u211d) (N : \u2115) (u v : Tuple \u03a9 n m d N) : \u211d\u22650\u221e :=\n  (\u2a06 i : Fin (N + 1), meanSq P (fun \u03c9 => u.X i \u03c9 - v.X i \u03c9)\n      + meanSq P (fun \u03c9 => u.Y i \u03c9 - v.Y i \u03c9))\n    + \u2211 i : Fin N, meanSq P (fun \u03c9 => u.Z i \u03c9 - v.Z i \u03c9) * ENNReal.ofReal (stepSize T N)\n    + meanSq P (fun \u03c9 => u.M (Fin.last N) \u03c9 - v.M (Fin.last N) \u03c9)"}
+##### MVFBSDE.IsSolution def MVFBSDE.Scheme
+doc: A solution of (2.1) on `π_N` (Definition 2.1): a 4-tuple in `𝒮_N` that satisfies (2.1). 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        MeasureTheory.Filtration ℝ m0 →
+          ℝ →
+            (N : ℕ) →
+              (Ω → MVFBSDE.Vec n) →
+                MVFBSDE.Generator Ω n m d → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+src: {"end_line": 52, "file": "MVFBSDE/Scheme.lean", "line": 49, "sha256": "6dc28c0d532308c4a3433ce4180a258b1e4e21f830650decf0db4abe31528245", "text": "/-- A solution of (2.1) on `\u03c0_N` (Definition 2.1): a 4-tuple in `\ud835\udcae_N` that satisfies (2.1). -/\ndef IsSolution (P : Measure \u03a9) (\ud835\udcd5 : Filtration \u211d m0) (T : \u211d) (N : \u2115) (\u03be\u2080 : \u03a9 \u2192 Vec n)\n    (gen : Generator \u03a9 n m d) (W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d) (u : Tuple \u03a9 n m d N) : Prop :=\n  InSN P \ud835\udcd5 T N W u \u2227 SolvesScheme P T N \u03be\u2080 gen W u"}
+##### MVFBSDE.SolvesScheme inductive MVFBSDE.Scheme
+doc: The discrete MV-FBSDE (2.1) on `π_N` with initial value `ξ₀`, generator `gen` and driving
+martingale `W`: almost surely, for every `i < N`,
+`ΔX_i = b(t_i, Θ_i, ℙ_{Θ_i}) τ_N + σ(t_i, Θ_i, ℙ_{Θ_i}) ΔW_i` and
+`ΔY_i = -f(t_i, Θ_i, ℙ_{Θ_i}) τ_N + Z_i ΔW_i + ΔM_i`, with `X_0 = ξ₀` and
+`Y_N = g(X_N, ℙ_{X_N})`. 
+sig: {Ω : Type u_1} →
+  {m0 : MeasurableSpace Ω} →
+    {n m d : ℕ} →
+      MeasureTheory.Measure Ω →
+        ℝ →
+          (N : ℕ) →
+            (Ω → MVFBSDE.Vec n) →
+              MVFBSDE.Generator Ω n m d → (Fin (N + 1) → Ω → MVFBSDE.Vec d) → MVFBSDE.Tuple Ω n m d N → Prop
+src: {"end_line": 47, "file": "MVFBSDE/Scheme.lean", "line": 32, "sha256": "a3f6368d62d9a1cbdb4254bd95a12a59ada458cd991b0fe9445066fe23e47e7c", "text": "/-- The discrete MV-FBSDE (2.1) on `\u03c0_N` with initial value `\u03be\u2080`, generator `gen` and driving\nmartingale `W`: almost surely, for every `i < N`,\n`\u0394X_i = b(t_i, \u0398_i, \u2119_{\u0398_i}) \u03c4_N + \u03c3(t_i, \u0398_i, \u2119_{\u0398_i}) \u0394W_i` and\n`\u0394Y_i = -f(t_i, \u0398_i, \u2119_{\u0398_i}) \u03c4_N + Z_i \u0394W_i + \u0394M_i`, with `X_0 = \u03be\u2080` and\n`Y_N = g(X_N, \u2119_{X_N})`. -/\nstructure SolvesScheme (P : Measure \u03a9) (T : \u211d) (N : \u2115) (\u03be\u2080 : \u03a9 \u2192 Vec n)\n    (gen : Generator \u03a9 n m d) (W : Fin (N + 1) \u2192 \u03a9 \u2192 Vec d) (u : Tuple \u03a9 n m d N) : Prop where\n  forward : \u2200 i : Fin N, \u2200\u1d50 \u03c9 \u2202P, increment u.X i \u03c9 =\n    stepSize T N \u2022 gen.b \u03c9 (gridTime T N i) (u.\u0398 i \u03c9) (law P (u.\u0398 i))\n      + Mat.mulVec (gen.\u03c3 \u03c9 (gridTime T N i) (u.\u0398 i \u03c9) (law P (u.\u0398 i))) (increment W i \u03c9)\n  backward : \u2200 i : Fin N, \u2200\u1d50 \u03c9 \u2202P, increment u.Y i \u03c9 =\n    -(stepSize T N \u2022 gen.f \u03c9 (gridTime T N i) (u.\u0398 i \u03c9) (law P (u.\u0398 i)))\n      + Mat.mulVec (u.Z i \u03c9) (increment W i \u03c9) + increment u.M i \u03c9\n  initial : u.X 0 =\u1d50[P] \u03be\u2080\n  terminal : \u2200\u1d50 \u03c9 \u2202P,\n    u.Y (Fin.last N) \u03c9 = gen.g \u03c9 (u.X (Fin.last N) \u03c9) (law P (u.X (Fin.last N)))"}
+##### MVFBSDE.SolvesScheme.mk ctor MVFBSDE.Scheme
+doc: None
+sig: ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {n m d : ℕ} {P : MeasureTheory.Measure Ω} {T : ℝ} {N : ℕ}
+  {ξ₀ : Ω → MVFBSDE.Vec n} {gen : MVFBSDE.Generator Ω n m d} {W : Fin (N + 1) → Ω → MVFBSDE.Vec d}
+  {u : MVFBSDE.Tuple Ω n m d N},
+  (∀ (i : Fin N),
+      ∀ᵐ (ω : Ω) ∂P,
+        MVFBSDE.increment u.X i ω =
+          MVFBSDE.stepSize T N • gen.b ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i)) +
+            (gen.σ ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i))).mulVec (MVFBSDE.increment W i ω)) →
+    (∀ (i : Fin N),
+        ∀ᵐ (ω : Ω) ∂P,
+          MVFBSDE.increment u.Y i ω =
+            -(MVFBSDE.stepSize T N • gen.f ω (MVFBSDE.gridTime T N ↑i) (u.Θ i ω) (MVFBSDE.law P (u.Θ i))) +
+                (u.Z i ω).mulVec (MVFBSDE.increment W i ω) +
+              MVFBSDE.increment u.M i ω) →
+      u.X 0 =ᵐ[P] ξ₀ →
+        (∀ᵐ (ω : Ω) ∂P, u.Y (Fin.last N) ω = gen.g ω (u.X (Fin.last N) ω) (MVFBSDE.law P (u.X (Fin.last N)))) →
+          MVFBSDE.SolvesScheme P T N ξ₀ gen W u
+src: {"end_line": 37, "file": "MVFBSDE/Scheme.lean", "line": 37, "sha256": "8a08eee0069c8810eee103e4370b427ecc88454b8eb1131a7bd40a0707564a0d", "text": "structure SolvesScheme (P : Measure \u03a9) (T : \u211d) (N : \u2115) (\u03be\u2080 : \u03a9 \u2192 Vec n)"}

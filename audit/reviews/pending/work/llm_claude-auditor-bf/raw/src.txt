@@ -1,0 +1,427 @@
+##### MVFBSDE.AssumptionH1
+/-- Assumption (H.1) with the constants `G, α, β₁, β₂` of (H.1)(1) and `L` of (H.1)(2): the
+measurability of its preamble and its items (1), (2), (3). -/
+structure AssumptionH1 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (ξ₀ : Ω → Vec n)
+    (gen : Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ) : Prop where
+  measurable : gen.IsMeasurable (m0 := m0) T
+  monotone : MonotonicityH1 P T gen G α β₁ β₂
+  lipschitz : LipschitzH1 P T gen L
+  integrable : IntegrabilityH1 P 𝓕 T ξ₀ gen
+##### MVFBSDE.CoeffIntegrability
+/-- The part of (H.1)(3) on the coefficients: for every `t ∈ [0, T]`, `b(·, t, 0, δ₀)`,
+`σ(·, t, 0, δ₀)`, `f(·, t, 0, δ₀)` lie in `L²(𝓕_t)`, and `g(·, 0, δ₀) ∈ L²(𝓕_T; ℝ^m)`. -/
+structure CoeffIntegrability (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ)
+    (gen : Generator Ω n m d) : Prop where
+  b : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) fun ω => gen.b ω t 0 (Measure.dirac 0)
+  σ : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) fun ω => gen.σ ω t 0 (Measure.dirac 0)
+  f : ∀ t ∈ Set.Icc 0 T, MemL2At P (𝓕 t) fun ω => gen.f ω t 0 (Measure.dirac 0)
+  g : MemL2At P (𝓕 T) fun ω => gen.g ω 0 (Measure.dirac 0)
+##### MVFBSDE.Generator
+/-- The generator `(b, σ, f, g)` of the discrete MV-FBSDE (2.1): random coefficients, the first
+three functions of `(ω, t, θ, μ)` with `θ = (x, y, z)` and `μ` a law on the triples, the last a
+function of `(ω, x, ν)` with `ν` a law on `ℝ^n`. -/
+structure Generator (Ω : Type*) (n m d : ℕ) where
+  /-- The drift `b`. -/
+  b : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec n
+  /-- The diffusion coefficient `σ`. -/
+  σ : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Mat n d
+  /-- The driver `f`. -/
+  f : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec m
+  /-- The terminal function `g`. -/
+  g : Ω → Vec n → Measure (Vec n) → Vec m
+##### MVFBSDE.Generator.IsAdapted
+/-- The adaptedness of the generator, which (H.1) does not state: for every `t ∈ [0, T]` and
+`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ, μ)`, `f(ω, t, θ, μ)` are measurable for
+`𝓕_t ⊗ 𝓑`, and for `ν ∈ 𝒫₂` the map `(ω, x) ↦ g(ω, x, ν)` is measurable for `𝓕_T ⊗ 𝓑`. -/
+structure IsAdapted (𝓕 : MeasureTheory.Filtration ℝ m0) (T : ℝ) (gen : Generator Ω n m d) :
+    Prop where
+  b : ∀ t ∈ Set.Icc 0 T, ∀ μ ∈ P2 (Triple n m d),
+    Measurable[(𝓕 t).prod inferInstance] fun p : Ω × Triple n m d => gen.b p.1 t p.2 μ
+  σ : ∀ t ∈ Set.Icc 0 T, ∀ μ ∈ P2 (Triple n m d),
+    Measurable[(𝓕 t).prod inferInstance] fun p : Ω × Triple n m d => gen.σ p.1 t p.2 μ
+  f : ∀ t ∈ Set.Icc 0 T, ∀ μ ∈ P2 (Triple n m d),
+    Measurable[(𝓕 t).prod inferInstance] fun p : Ω × Triple n m d => gen.f p.1 t p.2 μ
+  g : ∀ ν ∈ P2 (Vec n),
+    Measurable[(𝓕 T).prod inferInstance] fun p : Ω × Vec n => gen.g p.1 p.2 ν
+##### MVFBSDE.Generator.IsMeasurable
+/-- The measurability of the generator in (H.1)'s preamble: for every `t ∈ [0, T]` and every law
+`μ ∈ 𝒫₂`, the maps `(ω, θ) ↦ b(ω, t, θ, μ)`, `σ(ω, t, θ, μ)`, `f(ω, t, θ, μ)` are measurable,
+and for every `ν ∈ 𝒫₂` the map `(ω, x) ↦ g(ω, x, ν)` is measurable. -/
+structure IsMeasurable (T : ℝ) (gen : Generator Ω n m d) : Prop where
+  b : ∀ t ∈ Set.Icc 0 T, ∀ μ ∈ P2 (Triple n m d),
+    Measurable fun p : Ω × Triple n m d => gen.b p.1 t p.2 μ
+  σ : ∀ t ∈ Set.Icc 0 T, ∀ μ ∈ P2 (Triple n m d),
+    Measurable fun p : Ω × Triple n m d => gen.σ p.1 t p.2 μ
+  f : ∀ t ∈ Set.Icc 0 T, ∀ μ ∈ P2 (Triple n m d),
+    Measurable fun p : Ω × Triple n m d => gen.f p.1 t p.2 μ
+  g : ∀ ν ∈ P2 (Vec n), Measurable fun p : Ω × Vec n => gen.g p.1 p.2 ν
+##### MVFBSDE.Generator.b
+  b : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec n
+##### MVFBSDE.Generator.f
+  f : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Vec m
+##### MVFBSDE.Generator.g
+  g : Ω → Vec n → Measure (Vec n) → Vec m
+##### MVFBSDE.Generator.σ
+  σ : Ω → ℝ → Triple n m d → Measure (Triple n m d) → Mat n d
+##### MVFBSDE.GridAdaptedL2
+/-- A process on the grid lies in `L²(𝓕_{t_i})` at every grid index `i`: it is adapted to the grid
+σ-algebras and square integrable. The index type `Fin k` is `Fin (N + 1)` or `Fin N`. -/
+def GridAdaptedL2 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ) {k : ℕ}
+    (U : Fin k → Ω → E) : Prop :=
+  ∀ i : Fin k, MemL2At P (𝓕 (gridTime T N i)) (U i)
+##### MVFBSDE.InSN
+/-- Membership in `𝒮_N` (Definition 2.1): the four components are adapted to the grid
+σ-algebras and square integrable, `M_0 = 0` almost surely, and `M` is a martingale strongly
+orthogonal to `W`. -/
+structure InSN (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ)
+    (W : Fin (N + 1) → Ω → Vec d) (u : Tuple Ω n m d N) : Prop where
+  X : GridAdaptedL2 P 𝓕 T N u.X
+  Y : GridAdaptedL2 P 𝓕 T N u.Y
+  Z : GridAdaptedL2 P 𝓕 T N u.Z
+  M : GridAdaptedL2 P 𝓕 T N u.M
+  M_zero : u.M 0 =ᵐ[P] 0
+  martingale : IsGridMartingale P 𝓕 T N u.M
+  orthogonal : StronglyOrthogonal P 𝓕 T N u.M W
+##### MVFBSDE.IntegrabilityH1
+/-- (H.1)(3), integrability: `ξ₀ ∈ L²(𝓕_0; ℝ^n)`, and the coefficients at `(0, δ₀)` are as in
+`CoeffIntegrability`. -/
+structure IntegrabilityH1 (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (ξ₀ : Ω → Vec n)
+    (gen : Generator Ω n m d) : Prop where
+  init : MemL2At P (𝓕 0) ξ₀
+  coeff : CoeffIntegrability P 𝓕 T gen
+##### MVFBSDE.IsDrivingMartingale
+/-- The driving martingale on the grid `π_N`: an `ℝ^d`-valued process `W_0, …, W_N`, square
+integrable and adapted to the grid σ-algebras, a martingale for them, with the conditional
+covariance `𝔼_i[ΔW_i ΔW_i^*] = τ_N I_d` almost surely for every `i < N`. -/
+structure IsDrivingMartingale (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ) {d : ℕ}
+    (W : Fin (N + 1) → Ω → Vec d) : Prop where
+  adaptedL2 : GridAdaptedL2 P 𝓕 T N W
+  martingale : IsGridMartingale P 𝓕 T N W
+  condCov : ∀ i : Fin N,
+    P[fun ω => Mat.outer (increment W i ω) (increment W i ω) | 𝓕 (gridTime T N i)]
+      =ᵐ[P] fun _ => stepSize T N • Mat.identity d
+##### MVFBSDE.IsGridMartingale
+/-- A martingale for the grid σ-algebras `(𝓕_{t_i})_{i ≤ N}`: adapted, integrable, and
+`𝔼_i[U_{i+1}] = U_i` almost surely for every `i < N`. -/
+structure IsGridMartingale [NormedSpace ℝ E] [CompleteSpace E] (P : Measure Ω)
+    (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ) (U : Fin (N + 1) → Ω → E) : Prop where
+  adapted : ∀ i : Fin (N + 1), StronglyMeasurable[𝓕 (gridTime T N i)] (U i)
+  integrable : ∀ i : Fin (N + 1), Integrable (U i) P
+  condExp_succ : ∀ i : Fin N, P[U i.succ | 𝓕 (gridTime T N i)] =ᵐ[P] U i.castSucc
+##### MVFBSDE.IsLipschitzW2
+/-- Lipschitz continuity in the state and the law with constant `L`:
+`|φ(θ₁, μ₁) - φ(θ₂, μ₂)| ≤ L (|θ₁ - θ₂| + 𝒲₂(μ₁, μ₂))` for all states and all `μ₁, μ₂ ∈ 𝒫₂`. -/
+def IsLipschitzW2 {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
+    [NormedAddCommGroup F] (L : ℝ) (φ : E → Measure E → F) : Prop :=
+  ∀ θ₁ θ₂ : E, ∀ μ₁ ∈ P2 E, ∀ μ₂ ∈ P2 E,
+    ‖φ θ₁ μ₁ - φ θ₂ μ₂‖ ≤ L * (‖θ₁ - θ₂‖ + (wasserstein2 μ₁ μ₂).toReal)
+##### MVFBSDE.LipschitzH1
+/-- (H.1)(2), Lipschitz continuity with constant `L ≥ 0`: outside one `P`-null set of `ω`, for all
+`t ∈ [0, T]`, the coefficients `b, σ, f` at `(ω, t)` and `g` at `ω` satisfy `IsLipschitzW2 L`. -/
+structure LipschitzH1 (P : Measure Ω) (T : ℝ) (gen : Generator Ω n m d) (L : ℝ) : Prop where
+  nonneg : 0 ≤ L
+  ae : ∀ᵐ ω ∂P, (∀ t ∈ Set.Icc 0 T, IsLipschitzW2 L (gen.b ω t) ∧
+      IsLipschitzW2 L (gen.σ ω t) ∧ IsLipschitzW2 L (gen.f ω t)) ∧ IsLipschitzW2 L (gen.g ω)
+##### MVFBSDE.MemL2At
+/-- `X ∈ L²(m; E)`: `X` is strongly measurable for the σ-algebra `m` and square integrable. -/
+def MemL2At (P : Measure Ω) (m : MeasurableSpace Ω) (X : Ω → E) : Prop :=
+  StronglyMeasurable[m] X ∧ MemLp X 2 P
+##### MVFBSDE.MonotonicityConstants
+/-- The conditions of (H.1)(1) on the constants: `G ∈ ℝ^{m×n}` has full rank, `α, β₁, β₂ ≥ 0`,
+`α + β₁ > 0`, `β₁ + β₂ > 0`, `β₁ > 0` when `m < n`, and `α > 0`, `β₂ > 0` when `m > n`. -/
+structure MonotonicityConstants (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ : ℝ) : Prop where
+  rank : G.rank = min m n
+  alpha_nonneg : 0 ≤ α
+  beta₁_nonneg : 0 ≤ β₁
+  beta₂_nonneg : 0 ≤ β₂
+  alpha_add_beta₁_pos : 0 < α + β₁
+  beta₁_add_beta₂_pos : 0 < β₁ + β₂
+  beta₁_pos_of_lt : m < n → 0 < β₁
+  alpha_pos_of_gt : n < m → 0 < α
+  beta₂_pos_of_gt : n < m → 0 < β₂
+##### MVFBSDE.MonotonicityH1
+/-- (H.1)(1), monotonicity, with the constants `G, α, β₁, β₂`: the conditions on the constants,
+and for every `t ∈ [0, T]` and all square-integrable random triples `Θᵢ = (Xᵢ, Yᵢ, Zᵢ)` the
+inequality (2.2) between expectations and the inequality for `g`; here `δX = X₁ - X₂` etc. and
+the laws are the laws of `Θᵢ` and of `Xᵢ`. -/
+structure MonotonicityH1 (P : Measure Ω) (T : ℝ) (gen : Generator Ω n m d)
+    (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ : ℝ) : Prop where
+  constants : MonotonicityConstants G α β₁ β₂
+  coeff : ∀ t ∈ Set.Icc 0 T, ∀ (X₁ X₂ : Ω → Vec n) (Y₁ Y₂ : Ω → Vec m) (Z₁ Z₂ : Ω → Mat m d),
+    MemLp X₁ 2 P → MemLp X₂ 2 P → MemLp Y₁ 2 P → MemLp Y₂ 2 P → MemLp Z₁ 2 P → MemLp Z₂ 2 P →
+    let Θ₁ := fun ω => Triple.mk (X₁ ω) (Y₁ ω) (Z₁ ω)
+    let Θ₂ := fun ω => Triple.mk (X₂ ω) (Y₂ ω) (Z₂ ω)
+    (∫ ω, ⟪gen.b ω t (Θ₁ ω) (law P Θ₁) - gen.b ω t (Θ₂ ω) (law P Θ₂),
+        Matrix.toEuclideanLin G.transpose (Y₁ ω - Y₂ ω)⟫_ℝ ∂P)
+      + (∫ ω, ⟪gen.σ ω t (Θ₁ ω) (law P Θ₁) - gen.σ ω t (Θ₂ ω) (law P Θ₂),
+        Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)⟫_ℝ ∂P)
+      + (∫ ω, ⟪-gen.f ω t (Θ₁ ω) (law P Θ₁) + gen.f ω t (Θ₂ ω) (law P Θ₂),
+        Matrix.toEuclideanLin G (X₁ ω - X₂ ω)⟫_ℝ ∂P)
+      ≤ -β₁ * ((∫ ω, ‖Matrix.toEuclideanLin G.transpose (Y₁ ω - Y₂ ω)‖ ^ 2 ∂P)
+          + ∫ ω, ‖Mat.leftMul G.transpose (Z₁ ω - Z₂ ω)‖ ^ 2 ∂P)
+        - β₂ * ∫ ω, ‖Matrix.toEuclideanLin G (X₁ ω - X₂ ω)‖ ^ 2 ∂P
+  terminal : ∀ X₁ X₂ : Ω → Vec n, MemLp X₁ 2 P → MemLp X₂ 2 P →
+    α * ∫ ω, ‖Matrix.toEuclideanLin G (X₁ ω - X₂ ω)‖ ^ 2 ∂P
+      ≤ ∫ ω, ⟪gen.g ω (X₁ ω) (law P X₁) - gen.g ω (X₂ ω) (law P X₂),
+        Matrix.toEuclideanLin G (X₁ ω - X₂ ω)⟫_ℝ ∂P
+##### MVFBSDE.P2
+/-- `𝒫₂(E)`: the probability measures on `E` with finite second moment `∫ |x|² dμ(x) < ∞`. -/
+def P2 (E : Type*) [NormedAddCommGroup E] [MeasurableSpace E] : Set (Measure E) :=
+  {μ | IsProbabilityMeasure μ ∧ ∫⁻ x, ‖x‖ₑ ^ 2 ∂μ < ∞}
+##### MVFBSDE.SolvesLambda
+/-- The system (2.3) with parameter `lam` (the paper's `λ`), the matrix `G` and constants
+`β₁, β₂` of (H.1)(1), initial value `ξ₀`, generator `gen`, sources `s` and driving martingale
+`W`: almost surely, for every `i < N`,
+`ΔX_i = [(1-λ)β₁(-G^*Y_i) + λ b(t_i, Θ_i, ℙ_{Θ_i}) + φ_i] τ_N
+  + [(1-λ)β₁(-G^*Z_i) + λ σ(t_i, Θ_i, ℙ_{Θ_i}) + ψ_i] ΔW_i`,
+`ΔY_i = -[(1-λ)β₂ G X_i + λ f(t_i, Θ_i, ℙ_{Θ_i}) + γ_i] τ_N + Z_i ΔW_i + ΔM_i`,
+with `X_0 = ξ₀` and `Y_N = (1-λ) G X_N + λ g(X_N, ℙ_{X_N}) + η`. -/
+structure SolvesLambda (P : Measure Ω) (T : ℝ) (N : ℕ) (G : Matrix (Fin m) (Fin n) ℝ)
+    (β₁ β₂ lam : ℝ) (ξ₀ : Ω → Vec n) (gen : Generator Ω n m d) (s : Sources Ω n m d N)
+    (W : Fin (N + 1) → Ω → Vec d) (u : Tuple Ω n m d N) : Prop where
+  forward : ∀ i : Fin N, ∀ᵐ ω ∂P, increment u.X i ω =
+    stepSize T N • ((1 - lam) • β₁ • -Matrix.toEuclideanLin G.transpose (u.Y i.castSucc ω)
+        + lam • gen.b ω (gridTime T N i) (u.Θ i ω) (law P (u.Θ i)) + s.φ i ω)
+      + Mat.mulVec ((1 - lam) • β₁ • -Mat.leftMul G.transpose (u.Z i ω)
+        + lam • gen.σ ω (gridTime T N i) (u.Θ i ω) (law P (u.Θ i)) + s.ψ i ω)
+        (increment W i ω)
+  backward : ∀ i : Fin N, ∀ᵐ ω ∂P, increment u.Y i ω =
+    -(stepSize T N • ((1 - lam) • β₂ • Matrix.toEuclideanLin G (u.X i.castSucc ω)
+        + lam • gen.f ω (gridTime T N i) (u.Θ i ω) (law P (u.Θ i)) + s.γ i ω))
+      + Mat.mulVec (u.Z i ω) (increment W i ω) + increment u.M i ω
+  initial : u.X 0 =ᵐ[P] ξ₀
+  terminal : ∀ᵐ ω ∂P, u.Y (Fin.last N) ω =
+    (1 - lam) • Matrix.toEuclideanLin G (u.X (Fin.last N) ω)
+      + lam • gen.g ω (u.X (Fin.last N) ω) (law P (u.X (Fin.last N))) + s.η ω
+##### MVFBSDE.Sources
+/-- The sources of the λ-family (2.3): grid processes `φ_i ∈ ℝ^n`, `ψ_i ∈ ℝ^{n×d}`,
+`γ_i ∈ ℝ^m` for `i < N`, and a terminal source `η ∈ ℝ^m`. -/
+structure Sources (Ω : Type*) (n m d N : ℕ) where
+  /-- The drift source `φ`. -/
+  φ : Fin N → Ω → Vec n
+  /-- The diffusion source `ψ`. -/
+  ψ : Fin N → Ω → Mat n d
+  /-- The driver source `γ`. -/
+  γ : Fin N → Ω → Vec m
+  /-- The terminal source `η`. -/
+  η : Ω → Vec m
+##### MVFBSDE.Sources.Admissible
+/-- The conditions of (2.3) on the sources: `φ_i, ψ_i, γ_i ∈ L²(𝓕_{t_i})` for `i < N` and
+`η ∈ L²(𝓕_T; ℝ^m)`. -/
+structure Sources.Admissible (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ)
+    (s : Sources Ω n m d N) : Prop where
+  φ : GridAdaptedL2 P 𝓕 T N s.φ
+  ψ : GridAdaptedL2 P 𝓕 T N s.ψ
+  γ : GridAdaptedL2 P 𝓕 T N s.γ
+  η : MemL2At P (𝓕 T) s.η
+##### MVFBSDE.Sources.γ
+  γ : Fin N → Ω → Vec m
+##### MVFBSDE.Sources.η
+  η : Ω → Vec m
+##### MVFBSDE.Sources.φ
+  φ : Fin N → Ω → Vec n
+##### MVFBSDE.Sources.ψ
+  ψ : Fin N → Ω → Mat n d
+##### MVFBSDE.StabAprioriEstimate
+/-- The inequality of Lemma A.2 for two 4-tuples `u = (X, Y, Z, M)` and `v = (X̄, Ȳ, Z̄, M̄)`,
+generators `gen = (b, σ, f, g)` and `gen' = (b̄, σ̄, f̄, ḡ)`, sources `s = (φ, ψ, γ, η)` and
+`s' = (φ̄, ψ̄, γ̄, η̄)`, initial values `ξ₀, ξ̄₀`, parameter `lam` (the paper's `λ₀`), constants
+`G, α, β₁, β₂`, `ε₁, ε₂, ε₃` and `C`: with `δX = X - X̄` etc.,
+`min{1, α} 𝔼|GδX_N|² + ∑_{i<N} 𝔼[β₂|GδX_i|² + β₁(|G^*δY_i|² + |G^*δZ_i|²)] τ_N` is at most
+`ε₁ 𝔼|G^*δY_0|² + (4ε₁)⁻¹ 𝔼|δξ₀|² + ε₂ 𝔼|GδX_N|² + (4ε₂)⁻¹ 𝔼|λ₀(g - ḡ)(X̄_N, ℙ_{X̄_N}) + δη|²`
+plus `∑_{i<N} 𝔼[ε₂|GδX_i|² + ε₃(|G^*δY_i|² + |G^*δZ_i|²) + ((4ε₂)⁻¹ + τ_N)|λ₀(f̂ - f̄)_i + δγ_i|²
++ ((4ε₃)⁻¹ + τ_N‖G‖²)|λ₀(b̂ - b̄)_i + δφ_i|² + (4ε₃)⁻¹|λ₀(σ̂ - σ̄)_i + δψ_i|²] τ_N` plus
+`C ∑_{i<N} 𝔼[|δX_i|² + |δY_i|² + |δZ_i|²] τ_N²`, where `ĥ_i` and `h̄_i` are the coefficients of
+`gen` and of `gen'` at `(t_i, Θ̄_i, ℙ_{Θ̄_i})`. -/
+def StabAprioriEstimate (P : Measure Ω) (T : ℝ) (N : ℕ) (G : Matrix (Fin m) (Fin n) ℝ)
+    (α β₁ β₂ lam : ℝ) (gen gen' : Generator Ω n m d) (s s' : Sources Ω n m d N)
+    (ξ₀ ξ₀' : Ω → Vec n) (u v : Tuple Ω n m d N) (ε₁ ε₂ ε₃ C : ℝ) : Prop :=
+  let τ := stepSize T N
+  -- `x ↦ G x`, `y ↦ G^* y`, `z ↦ G^* z`, and the spectral norm `‖G‖`
+  let Gx : Vec n → Vec m := Matrix.toEuclideanLin G
+  let Gty : Vec m → Vec n := Matrix.toEuclideanLin G.transpose
+  let Gtz : Mat m d → Mat n d := Mat.leftMul G.transpose
+  let normG : ℝ := ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin G)‖
+  let δX : Fin (N + 1) → Ω → Vec n := fun i ω => u.X i ω - v.X i ω
+  let δY : Fin (N + 1) → Ω → Vec m := fun i ω => u.Y i ω - v.Y i ω
+  let δZ : Fin N → Ω → Mat m d := fun i ω => u.Z i ω - v.Z i ω
+  -- `λ₀(ĥ(t_i) - h̄(t_i)) + δ(source)_i` for `h = b, σ, f`, the coefficients at `Θ̄_i`
+  let db : Fin N → Ω → Vec n := fun i ω =>
+    lam • (gen.b ω (gridTime T N i) (v.Θ i ω) (law P (v.Θ i))
+      - gen'.b ω (gridTime T N i) (v.Θ i ω) (law P (v.Θ i))) + (s.φ i ω - s'.φ i ω)
+  let dσ : Fin N → Ω → Mat n d := fun i ω =>
+    lam • (gen.σ ω (gridTime T N i) (v.Θ i ω) (law P (v.Θ i))
+      - gen'.σ ω (gridTime T N i) (v.Θ i ω) (law P (v.Θ i))) + (s.ψ i ω - s'.ψ i ω)
+  let df : Fin N → Ω → Vec m := fun i ω =>
+    lam • (gen.f ω (gridTime T N i) (v.Θ i ω) (law P (v.Θ i))
+      - gen'.f ω (gridTime T N i) (v.Θ i ω) (law P (v.Θ i))) + (s.γ i ω - s'.γ i ω)
+  -- `λ₀(g(X̄_N, ℙ_{X̄_N}) - ḡ(X̄_N, ℙ_{X̄_N})) + δη`
+  let dg : Ω → Vec m := fun ω =>
+    lam • (gen.g ω (v.X (Fin.last N) ω) (law P (v.X (Fin.last N)))
+      - gen'.g ω (v.X (Fin.last N) ω) (law P (v.X (Fin.last N)))) + (s.η ω - s'.η ω)
+  ENNReal.ofReal (min 1 α) * meanSq P (fun ω => Gx (δX (Fin.last N) ω))
+      + ∑ i : Fin N, (∫⁻ ω, ENNReal.ofReal β₂ * ‖Gx (δX i.castSucc ω)‖ₑ ^ 2
+          + ENNReal.ofReal β₁ * (‖Gty (δY i.castSucc ω)‖ₑ ^ 2 + ‖Gtz (δZ i ω)‖ₑ ^ 2) ∂P)
+        * ENNReal.ofReal τ
+    ≤ ENNReal.ofReal ε₁ * meanSq P (fun ω => Gty (δY 0 ω))
+      + ENNReal.ofReal (1 / (4 * ε₁)) * meanSq P (fun ω => ξ₀ ω - ξ₀' ω)
+      + ENNReal.ofReal ε₂ * meanSq P (fun ω => Gx (δX (Fin.last N) ω))
+      + ENNReal.ofReal (1 / (4 * ε₂)) * meanSq P dg
+      + ∑ i : Fin N, (∫⁻ ω, ENNReal.ofReal ε₂ * ‖Gx (δX i.castSucc ω)‖ₑ ^ 2
+          + ENNReal.ofReal ε₃ * (‖Gty (δY i.castSucc ω)‖ₑ ^ 2 + ‖Gtz (δZ i ω)‖ₑ ^ 2)
+          + ENNReal.ofReal (1 / (4 * ε₂) + τ) * ‖df i ω‖ₑ ^ 2
+          + ENNReal.ofReal (1 / (4 * ε₃) + τ * normG ^ 2) * ‖db i ω‖ₑ ^ 2
+          + ENNReal.ofReal (1 / (4 * ε₃)) * ‖dσ i ω‖ₑ ^ 2 ∂P) * ENNReal.ofReal τ
+      + ENNReal.ofReal C * ∑ i : Fin N,
+          (∫⁻ ω, ‖δX i.castSucc ω‖ₑ ^ 2 + ‖δY i.castSucc ω‖ₑ ^ 2 + ‖δZ i ω‖ₑ ^ 2 ∂P)
+            * ENNReal.ofReal (τ ^ 2)
+##### MVFBSDE.StronglyOrthogonal
+/-- Strong orthogonality of `M` to `W` (footnote of Definition 2.1): the `ℝ^{m×d}`-valued
+process `(M_i W_i^*)_i` is a martingale for the grid σ-algebras. -/
+def StronglyOrthogonal (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ)
+    (M : Fin (N + 1) → Ω → Vec m) (W : Fin (N + 1) → Ω → Vec d) : Prop :=
+  IsGridMartingale P 𝓕 T N fun i ω => Mat.outer (M i ω) (W i ω)
+##### MVFBSDE.Triple
+/-- The space of triples `(x, y, z) ∈ ℝ^n × ℝ^m × ℝ^{m×d}` with the inner product
+`⟨θ₁, θ₂⟩ = ⟨x₁, x₂⟩ + ⟨y₁, y₂⟩ + ⟨z₁, z₂⟩`, as a Euclidean space over
+`Fin n ⊕ Fin m ⊕ (Fin m × Fin d)`. -/
+abbrev Triple (n m d : ℕ) : Type := EuclideanSpace ℝ (Fin n ⊕ Fin m ⊕ (Fin m × Fin d))
+##### MVFBSDE.Triple.mk
+/-- The triple `(x, y, z)`. -/
+def mk (x : Vec n) (y : Vec m) (z : Mat m d) : Triple n m d :=
+  WithLp.toLp 2 (Sum.elim (fun i => x i) (Sum.elim (fun i => y i) fun q => z q))
+##### MVFBSDE.Tuple
+/-- A 4-tuple `(X, Y, Z, M)` of processes on the grid `π_N`, with values in `ℝ^n`, `ℝ^m`,
+`ℝ^{m×d}`, `ℝ^m`: `X, Y, M` indexed by `{0, …, N}` and `Z` by `{0, …, N - 1}`. -/
+structure Tuple (Ω : Type*) (n m d N : ℕ) where
+  /-- The forward component `X`. -/
+  X : Fin (N + 1) → Ω → Vec n
+  /-- The backward component `Y`. -/
+  Y : Fin (N + 1) → Ω → Vec m
+  /-- The control component `Z`. -/
+  Z : Fin N → Ω → Mat m d
+  /-- The orthogonal martingale component `M`. -/
+  M : Fin (N + 1) → Ω → Vec m
+##### MVFBSDE.Tuple.M
+  M : Fin (N + 1) → Ω → Vec m
+##### MVFBSDE.Tuple.X
+  X : Fin (N + 1) → Ω → Vec n
+##### MVFBSDE.Tuple.Y
+  Y : Fin (N + 1) → Ω → Vec m
+##### MVFBSDE.Tuple.Z
+  Z : Fin N → Ω → Mat m d
+##### MVFBSDE.Tuple.Θ
+/-- The triple `Θ_i = (X_i, Y_i, Z_i)` at a grid index `i < N`. -/
+def Θ (u : Tuple Ω n m d N) (i : Fin N) : Ω → Triple n m d :=
+  fun ω => Triple.mk (u.X i.castSucc ω) (u.Y i.castSucc ω) (u.Z i ω)
+##### MVFBSDE.Vec
+/-- The space `ℝ^k` with its Euclidean inner product and norm. -/
+abbrev Vec (k : ℕ) : Type := EuclideanSpace ℝ (Fin k)
+##### MVFBSDE.couplings
+/-- The couplings `Π(μ, ν)` of two measures: the probability measures on `E × E` whose first
+marginal is `μ` and whose second marginal is `ν`. -/
+def couplings (μ ν : Measure E) : Set (Measure (E × E)) :=
+  {π | IsProbabilityMeasure π ∧ π.map Prod.fst = μ ∧ π.map Prod.snd = ν}
+##### MVFBSDE.gridTime
+/-- The grid time `t_k = k τ_N` of the uniform grid `π_N` of `[0, T]`. -/
+def gridTime (T : ℝ) (N : ℕ) (k : ℕ) : ℝ := k * stepSize T N
+##### MVFBSDE.increment
+/-- The difference `ΔU_i = U_{i+1} - U_i` of a process `U` on the grid `t_0, …, t_N`,
+for `i ∈ {0, …, N - 1}`. -/
+def increment {N : ℕ} (U : Fin (N + 1) → Ω → E) (i : Fin N) : Ω → E :=
+  fun ω => U i.succ ω - U i.castSucc ω
+##### MVFBSDE.law
+/-- The law `ℙ_X` of a random variable `X : Ω → E` under `P`. -/
+def law {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X : Ω → E) : Measure E := P.map X
+##### MVFBSDE.meanSq
+/-- The second moment `𝔼|U|²` of a random variable, as an element of `[0, ∞]`. -/
+def meanSq (P : Measure Ω) (U : Ω → E) : ℝ≥0∞ := ∫⁻ ω, ‖U ω‖ₑ ^ 2 ∂P
+##### MVFBSDE.stepSize
+/-- The step size `τ_N = T / N` of the uniform grid `π_N` of `[0, T]`. -/
+def stepSize (T : ℝ) (N : ℕ) : ℝ := T / N
+##### MVFBSDE.wasserstein2
+/-- The 2-Wasserstein distance `𝒲₂(μ, ν) = inf_{π ∈ Π(μ, ν)} (∫ |x - y|² dπ(x, y))^{1/2}`,
+with values in `[0, ∞]`. -/
+def wasserstein2 (μ ν : Measure E) : ℝ≥0∞ :=
+  ⨅ π ∈ couplings μ ν, (∫⁻ p, ‖p.1 - p.2‖ₑ ^ 2 ∂π) ^ (1 / 2 : ℝ)
+##### MVFBSDE.Tuple.AEEq
+/-- Equality of tuples: the components agree `P`-almost surely at every grid index. -/
+def AEEq (P : Measure Ω) (u v : Tuple Ω n m d N) : Prop :=
+  (∀ i, u.X i =ᵐ[P] v.X i) ∧ (∀ i, u.Y i =ᵐ[P] v.Y i) ∧ (∀ i, u.Z i =ᵐ[P] v.Z i) ∧
+    ∀ i, u.M i =ᵐ[P] v.M i
+##### MVFBSDE.PaperSpec.StabilityFromAdapted
+/-- The estimate of Proposition 2.1 with adapted coefficients (`stab_exp_adapted`) from the
+threshold `N₀` with the constant `C`: `StabilityFrom` with the second generator also adapted. -/
+def StabilityFromAdapted {n m d : ℕ} {Ω : Type} {m0 : MeasurableSpace Ω} (P : Measure Ω)
+    (𝓕 : Filtration ℝ m0) (T : ℝ) (gen : Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ)
+    (β₁ β₂ : ℝ) (N₀ : ℕ) (C : ℝ) : Prop :=
+  ∀ N : ℕ, 1 ≤ N → N₀ ≤ N →
+  ∀ W : Fin (N + 1) → Ω → Vec d, IsDrivingMartingale P 𝓕 T N W →
+  ∀ lam ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (u : Tuple Ω n m d N) (s : Sources Ω n m d N) (ξ₀ : Ω → Vec n),
+    InSN P 𝓕 T N W u → s.Admissible P 𝓕 T N → MemL2At P (𝓕 0) ξ₀ →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀ gen s W u →
+  ∀ (u' : Tuple Ω n m d N) (gen' : Generator Ω n m d) (s' : Sources Ω n m d N)
+    (ξ₀' : Ω → Vec n),
+    InSN P 𝓕 T N W u' → gen'.IsMeasurable (m0 := m0) T →
+    CoeffIntegrability P 𝓕 T gen' → gen'.IsAdapted 𝓕 T →
+    s'.Admissible P 𝓕 T N → MemL2At P (𝓕 0) ξ₀' →
+    SolvesLambda P T N G β₁ β₂ lam ξ₀' gen' s' W u' →
+  errorSq P T N u u' ≤ ENNReal.ofReal C *
+    (meanSq P (fun ω => ξ₀ ω - ξ₀' ω)
+      + meanSq P (fun ω => lam • (gen.g ω (u'.X (Fin.last N) ω) (law P (u'.X (Fin.last N)))
+          - gen'.g ω (u'.X (Fin.last N) ω) (law P (u'.X (Fin.last N)))) + s.η ω - s'.η ω)
+      + ∑ i : Fin N,
+          (meanSq P (fun ω => lam • (gen.f ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.f ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.γ i ω - s'.γ i ω)
+              * ENNReal.ofReal (stepSize T N)
+            + meanSq P (fun ω => lam • (gen.b ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.b ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.φ i ω - s'.φ i ω)
+              * ENNReal.ofReal (stepSize T N)
+            + meanSq P (fun ω => lam • (gen.σ ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))
+              - gen'.σ ω (gridTime T N i) (u'.Θ i ω) (law P (u'.Θ i))) + s.ψ i ω - s'.ψ i ω)
+              * ENNReal.ofReal (stepSize T N)))
+##### MVFBSDE.PaperSpec.UniformStabilityAdapted
+/-- The estimate of Proposition 2.1 of arXiv v3 (Proposition 2.4 of the journal version) with
+adapted coefficients holds with the constant `C` for the constants `T, G, α, β₁, β₂, L`: for every
+dimension `d`, probability space and adapted generator satisfying its hypotheses with these
+constants, there is a threshold `N₀ ≥ 1` from which `StabilityFromAdapted` holds with `C`. -/
+def UniformStabilityAdapted (n m : ℕ) (T : ℝ) (G : Matrix (Fin m) (Fin n) ℝ)
+    (α β₁ β₂ L C : ℝ) : Prop :=
+  ∀ d : ℕ, 0 < d →
+  ∀ (Ω : Type) (m0 : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P →
+  ∀ (𝓕 : Filtration ℝ m0) (gen : Generator Ω n m d),
+    gen.IsMeasurable (m0 := m0) T → MonotonicityH1 P T gen G α β₁ β₂ →
+    LipschitzH1 P T gen L → CoeffIntegrability P 𝓕 T gen → gen.IsAdapted 𝓕 T →
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧ StabilityFromAdapted P 𝓕 T gen G β₁ β₂ N₀ C
+##### MVFBSDE.errorSq
+/-- The squared error between two 4-tuples `u = (X, Y, Z, M)` and `v = (X', Y', Z', M')` on
+`π_N`: `max_{i ≤ N} (𝔼|X_i - X'_i|² + 𝔼|Y_i - Y'_i|²) + ∑_{i<N} 𝔼|Z_i - Z'_i|² τ_N
++ 𝔼|M_N - M'_N|²`, the left side of Proposition 2.1 and of Theorems 3.1 and 3.2. -/
+def errorSq (P : Measure Ω) (T : ℝ) (N : ℕ) (u v : Tuple Ω n m d N) : ℝ≥0∞ :=
+  (⨆ i : Fin (N + 1), meanSq P (fun ω => u.X i ω - v.X i ω)
+      + meanSq P (fun ω => u.Y i ω - v.Y i ω))
+    + ∑ i : Fin N, meanSq P (fun ω => u.Z i ω - v.Z i ω) * ENNReal.ofReal (stepSize T N)
+    + meanSq P (fun ω => u.M (Fin.last N) ω - v.M (Fin.last N) ω)
+##### MVFBSDE.IsSolution
+/-- A solution of (2.1) on `π_N` (Definition 2.1): a 4-tuple in `𝒮_N` that satisfies (2.1). -/
+def IsSolution (P : Measure Ω) (𝓕 : Filtration ℝ m0) (T : ℝ) (N : ℕ) (ξ₀ : Ω → Vec n)
+    (gen : Generator Ω n m d) (W : Fin (N + 1) → Ω → Vec d) (u : Tuple Ω n m d N) : Prop :=
+  InSN P 𝓕 T N W u ∧ SolvesScheme P T N ξ₀ gen W u
+##### MVFBSDE.SolvesScheme
+/-- The discrete MV-FBSDE (2.1) on `π_N` with initial value `ξ₀`, generator `gen` and driving
+martingale `W`: almost surely, for every `i < N`,
+`ΔX_i = b(t_i, Θ_i, ℙ_{Θ_i}) τ_N + σ(t_i, Θ_i, ℙ_{Θ_i}) ΔW_i` and
+`ΔY_i = -f(t_i, Θ_i, ℙ_{Θ_i}) τ_N + Z_i ΔW_i + ΔM_i`, with `X_0 = ξ₀` and
+`Y_N = g(X_N, ℙ_{X_N})`. -/
+structure SolvesScheme (P : Measure Ω) (T : ℝ) (N : ℕ) (ξ₀ : Ω → Vec n)
+    (gen : Generator Ω n m d) (W : Fin (N + 1) → Ω → Vec d) (u : Tuple Ω n m d N) : Prop where
+  forward : ∀ i : Fin N, ∀ᵐ ω ∂P, increment u.X i ω =
+    stepSize T N • gen.b ω (gridTime T N i) (u.Θ i ω) (law P (u.Θ i))
+      + Mat.mulVec (gen.σ ω (gridTime T N i) (u.Θ i ω) (law P (u.Θ i))) (increment W i ω)
+  backward : ∀ i : Fin N, ∀ᵐ ω ∂P, increment u.Y i ω =
+    -(stepSize T N • gen.f ω (gridTime T N i) (u.Θ i ω) (law P (u.Θ i)))
+      + Mat.mulVec (u.Z i ω) (increment W i ω) + increment u.M i ω
+  initial : u.X 0 =ᵐ[P] ξ₀
+  terminal : ∀ᵐ ω ∂P,
+    u.Y (Fin.last N) ω = gen.g ω (u.X (Fin.last N) ω) (law P (u.X (Fin.last N)))

@@ -27,6 +27,12 @@ what may be done with the paper, and **`PLAN.md` is the plan of record: read it 
   sufficient: its clause carries `refute_scope: "outside-standing-assumptions"` in
   `audit/claims.json` and is never reported as a refutation of the paper. The same field marks
   any other refutation whose counterexample lies outside what the paper assumes at that place.
+- **For claims of existence the solution space is the grid one, as a correction.** Definition
+  2.1 asks the martingale conditions on all of `[0, T]`; with that space the existence claims
+  are false (refuted in Lean), so the corrected clauses of Lemma 2.3, Proposition 2.4 and
+  Theorem 2.5 ask them at the grid times and say so in their `reason`. For claims about all
+  solutions (stability, uniqueness, the estimates) the grid space contains the printed one and
+  the statement is the stronger.
 - **Kernel-checked is not reviewed.** `#print axioms` over `propext`, `Classical.choice` and
   `Quot.sound` certifies the logical trust base, not that a statement says what the paper says.
   Never call a statement verified on the strength of its proof alone. A link in MachineChecked
