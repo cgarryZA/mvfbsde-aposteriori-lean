@@ -1,0 +1,111 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.efficient_T_adapted_paper",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-33ee58207426",
+  "evidence": "33ee58207426201ac3bf3974e2649b5028c5e83a68faca03a5a748365bf6ca2f",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "2bf0fa4f6504fc42b759dfe0b2ac94de4db10e89",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.efficient_T_adapted_paper",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:eq:efficient_T",
+   "paper": "RSZ",
+   "number": "Theorem 4.2 (4.efficient_T)",
+   "kind": "prose-claim"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:eq:efficient_T",
+    "number": "Theorem 4.2 (4.efficient_T)",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2735,
+     "page": 15,
+     "page_end": 15,
+     "position": "approximate",
+     "sha256": "d657f4ce5e02088f428538308598bd35403e561e47ca3bf7514b34d7fc1caba2"
+    },
+    "available": true,
+    "text": "\\begin{align}\n\\err(\\hat{X},\\hat{Y},\\hat{Z})\n&\\le \nC\\big(\\ol{\\om}(\\tau_N)^2\n+\n\\cR_\\pi(X,Y,Z)\n+\\cE_\\pi(\\hat{X},\\hat{Y},\\hat{Z})\n\\big),\n\\l{eq:efficient_T}",
+    "quality": "LaTeX source",
+    "complete": true
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Bridges.BrownianMotionOn",
+   "def:MVFBSDE.Bridges.BrownianSettingOn",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.Wv",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.filtration",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.gridW",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.pathSigma",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.rawFiltration",
+   "def:MVFBSDE.Generator.IsAdapted",
+   "def:MVFBSDE.Generator.SigmaMeasurableW2",
+   "def:MVFBSDE.IsItoIntegralAt",
+   "def:MVFBSDE.IsMatItoIntegralAt",
+   "def:MVFBSDE.PaperSolution",
+   "def:MVFBSDE.elemIntegral",
+   "def:MVFBSDE.p2BallTopology",
+   "def:MVFBSDE.p2W2Borel"
+  ]
+ }
+}
