@@ -101,6 +101,7 @@ import MVFBSDEContinuous.Acceptance.Section2Justified
 import MVFBSDEContinuous.Acceptance.Section2Original
 import MVFBSDEContinuous.Acceptance.Section3Setting
 import MVFBSDEContinuous.Acceptance.Section2Contraction
+import MVFBSDEContinuous.Acceptance.Section2ContractionWitness
 import MVFBSDEContinuous.PaperSpec.Section5Standing
 import MVFBSDEContinuous.Acceptance.Section5Standing
 import MVFBSDEContinuous.PaperSpec.Remarks

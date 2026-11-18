@@ -102,9 +102,9 @@ refutation is at `c_g = −4`, and (H.1) for the example forces `c_g > 0`
 Proposition 2.4 is proved as printed, with adapted coefficients: in the solution space of
 Definition 2.1 on `[0, T]`, for one grid and its driver, with the threshold and the constant of
 Proposition 2.1 and a continuation length depending only on the constants
-(`moc_bwd_imp_original_adapted`). It is an implication, and no setting is known in which its
-hypothesis holds in that space; with the martingale conditions at the grid times it is proved
-with witnesses. Its refutations without adaptedness are outside the paper's assumptions.
+(`moc_bwd_imp_original_adapted`). Its hypotheses hold together on a filtration that is constant on the cells
+of the grid (`moc_bwd_imp_original_adapted_hypotheses`); on a Brownian filtration its hypothesis
+fails at `λ₀ = 0`. With the martingale conditions at the grid times it is proved with witnesses. Its refutations without adaptedness are outside the paper's assumptions.
 
 The two claims "refuted as printed" inside the paper's assumptions for a reason other than a
 formula are Lemma 2.3 and Theorem 2.5 (the solution space, above). Proposition 2.1's journal
