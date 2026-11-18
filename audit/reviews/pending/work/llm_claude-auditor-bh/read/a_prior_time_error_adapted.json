@@ -1,0 +1,98 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.a_prior_time_error_adapted",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-11dc76d68d91",
+  "evidence": "11dc76d68d915c97846982620e0d7ed21e1c0a9d40d7875c2104c3e4debd8ee7",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.a_prior_time_error_adapted",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:lemma:a_prior_time_error",
+   "paper": "RSZ",
+   "number": "Lemma A.3",
+   "kind": "lemma"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:lemma:a_prior_time_error",
+    "number": "Lemma A.3",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 5429,
+     "label": "lemma:a_prior_time_error",
+     "page": 35,
+     "page_end": 36,
+     "position": "exact",
+     "sha256": "ed447a8c0fb29c13a2b92ae8ff94e0b95b49983c16ab158761c68be76345d4e8"
+    },
+    "available": true,
+    "text": "\\l{lemma:a_prior_time_error} Suppose (H.\\ref{assum:fbsde_discrete_exp})-(H.\\ref{assum:time_reg}) hold. Let $\\a,\\b_1,\\b_2$ and $G$ be the constants in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), $L$ be the constant in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:lipschitz_exp}), $N\\in \\sN$, $(X,Y, Z)\\in \\cM^2(0,T;\\sR^n\\t \\sR^m\\t \\sR^{m\\t d })$ be the solution to \\eqref{eq:fbsde_conts_intro}, $(\\bar{Z}_i)_{i\\in \\cN_{<N}}$ be the random variables satisfying for all $i\\in \\cN_{<N}$ that $\\bar{Z}_i=\\frac{1}{\\tau_N}\\sE_i\\big[\\int_{t_i}^{t_{i+1}} Z_s\\, ds\\big]$, $\\bar{Z}$ be a c\\`{a}dl\\`{a}g extension of $(\\bar{Z}_i)_{i\\in \\cN_{<N}}$ on $\\pi_N$, $(X^\\pi,Y^\\pi, Z^\\pi,M^\\pi)\\in \\cS_N$ be a solution to \\eqref{eq:MV-fbsde_exp} defined on $\\pi_N$ and $(\\delta X,\\delta Y, \\delta Z)= ( X-{X}^\\pi, Y-{Y}^\\pi, \\bar{Z}-{Z}^\\pi)$. Then for all $\\eps_1,\\eps_2>0$, \\begin{align*} & \\a \\sE[|G \\delta X_N|^2]+ \\sum_{i=0}^{N-1} \\sE[ \\beta_2|G\\delta X_{i}|^2 + \\beta_1( |G^*\\delta Y_{i}|^2+|G^*\\delta {Z}_i|^2) ]\\tau_N \\\\ & \\le \\sum_{i=0}^{N-1} \\sE[ \\eps_1(|\\delta Y_{i}|^2+|\\delta Z_{i}|^2) +\\eps_2|\\delta X_{i}|^2 ]\\tau_N + C\\big(\\ol{\\om}(\\tau_N)^2 + \\cR_\\pi(X,Y,Z) \\big) \\\\ &\\quad + C\\tau_N^{1/2} \\bigg( \\sum_{i=0}^{N-1} \\sE[ |\\delta X_{i}|^2+|\\delta Y_{i}|^2+|\\delta Z_{i}|^2 ]\\tau_N +\\sE[| M^\\pi_N|^2] \\bigg), \\end{align*} where $C$ is a constant depending only on $\\eps_1,\\eps_2$ and the constants in (H.\\ref{assum:fbsde_discrete_exp}), $\\ol{\\om}$ is the modulus of continuity in (H.\\ref{assum:time_reg}), and $\\cR_\\pi(X,Y,Z)$ is defined in \\eqref{eq:L2_Regularity_proj}.",
+    "quality": "LaTeX source",
+    "complete": true
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Generator.IsAdapted"
+  ]
+ }
+}

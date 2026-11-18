@@ -1,0 +1,98 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_constant_dependence_adapted",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-11dc76d68d91",
+  "evidence": "11dc76d68d915c97846982620e0d7ed21e1c0a9d40d7875c2104c3e4debd8ee7",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.time_error_constant_dependence_adapted",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:rmk:constant_dependence",
+   "paper": "RSZ",
+   "number": "Remark 3.1",
+   "kind": "remark"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:rmk:constant_dependence",
+    "number": "Remark 3.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2137,
+     "label": "rmk:constant_dependence",
+     "page": 12,
+     "page_end": 12,
+     "position": "exact",
+     "sha256": "d4bbd811636031dd7efd9f9d76212596e7402abbc1a577310ab5b1366e258da4"
+    },
+    "available": true,
+    "text": "\\label{rmk:constant_dependence} The constant $C$ in Theorem \\ref{thm:error_reliable_discrete_exp} depends on the constants $T, \\alpha, \\b_1,\\b_2, L$ in (H.\\ref{assum:fbsde_discrete_exp}), the spectral norm of $G$ in (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:monotone_exp}), the spectral norm of $(G^*G)^{-1}G^*$ if $m\\ge n$, and the spectral norm of $(GG^*)^{-1}G$ if $n\\ge m$. This can be seen by examining the proofs of Proposition \\ref{thm:stab_exp} and Theorem \\ref{thm:error_reliable_discrete_exp} carefully. In particular, the constant $C$ does not depend explicitly on the dimensions $m, n ,d $. Similar remarks also apply to the constant $C$ in the statements of Proposition \\ref{thm:time_error}, Theorem \\ref{thm:a_posterior_conts} and Corollary \\ref{cor:deep_bsde}.",
+    "quality": "LaTeX source",
+    "complete": true
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Generator.IsAdapted"
+  ]
+ }
+}

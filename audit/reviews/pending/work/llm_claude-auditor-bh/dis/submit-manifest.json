@@ -1,0 +1,102 @@
+[
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_adapted",
+  "disagreements_file": "a_posterior_conts_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_adapted_on",
+  "disagreements_file": "a_posterior_conts_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted",
+  "disagreements_file": "a_posterior_conts_constant_dependence_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_on",
+  "disagreements_file": "a_posterior_conts_constant_dependence_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted",
+  "disagreements_file": "a_posterior_conts_errGrid_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_on",
+  "disagreements_file": "a_posterior_conts_errGrid_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_prior_time_error_adapted",
+  "disagreements_file": "a_prior_time_error_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_adapted",
+  "disagreements_file": "deep_bsde_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_adapted_on",
+  "disagreements_file": "deep_bsde_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted",
+  "disagreements_file": "deep_bsde_constant_dependence_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_on",
+  "disagreements_file": "deep_bsde_constant_dependence_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.efficient_T_adapted",
+  "disagreements_file": "efficient_T_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.efficient_T_adapted_on",
+  "disagreements_file": "efficient_T_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.reliable_T_errGrid_adapted",
+  "disagreements_file": "reliable_T_errGrid_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_on",
+  "disagreements_file": "reliable_T_errGrid_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_euler_adapted",
+  "disagreements_file": "rmk43_euler_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_euler_adapted_on",
+  "disagreements_file": "rmk43_euler_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_loss_adapted",
+  "disagreements_file": "rmk43_loss_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_loss_adapted_on",
+  "disagreements_file": "rmk43_loss_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmkR_rate_decoupling_on",
+  "disagreements_file": "rmkR_rate_decoupling_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmkR_vanishing_on",
+  "disagreements_file": "rmkR_vanishing_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_adapted",
+  "disagreements_file": "time_error_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_adapted_on",
+  "disagreements_file": "time_error_adapted_on.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_constant_dependence_adapted",
+  "disagreements_file": "time_error_constant_dependence_adapted.md"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_on",
+  "disagreements_file": "time_error_constant_dependence_adapted_on.md"
+ }
+]

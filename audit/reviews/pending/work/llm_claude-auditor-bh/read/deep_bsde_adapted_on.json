@@ -1,0 +1,109 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_adapted_on",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-11dc76d68d91",
+  "evidence": "11dc76d68d915c97846982620e0d7ed21e1c0a9d40d7875c2104c3e4debd8ee7",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.deep_bsde_adapted_on",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:cor:deep_bsde",
+   "paper": "RSZ",
+   "number": "Corollary 4.3",
+   "kind": "corollary"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:cor:deep_bsde",
+    "number": "Corollary 4.3",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 3090,
+     "label": "cor:deep_bsde",
+     "page": 17,
+     "page_end": 17,
+     "position": "exact",
+     "sha256": "60142c6dcbf7ec7deda8d9625540d6bdac1f3e18584d4f3321dc69c77acaa5d9"
+    },
+    "available": true,
+    "text": "\\l{cor:deep_bsde} Suppose (H.\\ref{assum:fbsde_discrete_exp})-(H.\\ref{assum:time_reg}) hold, and the functions in $\\cC$ are of linear growth. Let $(X,Y, Z)\\in \\cM^2(0,T;\\sR^n\\t \\sR^m\\t \\sR^{m\\t d })$ be the solution to \\eqref{eq:fbsde_conts_intro}. Then there exists a constant $C>0$ such that it holds for all sufficiently large $N\\in \\sN$ and for all $(y_0,\\{z_i\\}_{i})\\in \\cC$ that \\begin{align}\\l{eq:efficient_T_deep} \\err(\\hat{X}^{y,z},\\hat{Y}^{y,z},\\hat{Z}^{y,z}) \\le C\\big(\\ol{\\om}(\\tau_N)^2 + \\cR_\\pi(X,Y,Z) +\\sE[|\\hat{Y}^{y,z}_N-g(\\hat{X}^{y,z}_N,\\sP_{\\hat{X}^{y,z}_N})|^2] \\big), \\end{align} where $\\err(\\hat{X}^{y,z},\\hat{Y}^{y,z},\\hat{Z}^{y,z})$ is defined as in \\eqref{eq:error_T}, $\\ol{\\om}$ is the modulus of continuity in (H.\\ref{assum:time_reg}) and $\\cR_\\pi(X,Y,Z)$ is defined as in \\eqref{eq:L2_Regularity_proj}.",
+    "quality": "LaTeX source",
+    "complete": true
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Bridges.BrownianMotionOn",
+   "def:MVFBSDE.Bridges.BrownianSettingOn",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.Wv",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.filtration",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.gridW",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.pathSigma",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.rawFiltration",
+   "def:MVFBSDE.Generator.IsAdapted",
+   "def:MVFBSDE.IsItoIntegralAt",
+   "def:MVFBSDE.IsMatItoIntegralAt",
+   "def:MVFBSDE.SolvesMVFBSDEOn",
+   "def:MVFBSDE.elemIntegral"
+  ]
+ }
+}

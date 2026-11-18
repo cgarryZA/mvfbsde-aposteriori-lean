@@ -1,0 +1,112 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.rmkR_rate_decoupling_on",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-11dc76d68d91",
+  "evidence": "11dc76d68d915c97846982620e0d7ed21e1c0a9d40d7875c2104c3e4debd8ee7",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.rmkR_rate_decoupling_on",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:sec4:rmkR-rate-decoupling",
+   "paper": "RSZ",
+   "number": "Remark 4.1",
+   "kind": "prose-claim"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:sec4:rmkR-rate-decoupling",
+    "number": "Remark 4.1",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 2593,
+     "label": "rmk:R",
+     "page": 14,
+     "page_end": 15,
+     "position": "exact",
+     "sha256": "9e4b33e1501e2f5ef5aa8173c55dae8f4a87d673f9f4e7fa1e79f7c238e244f2"
+    },
+    "available": true,
+    "text": "\\l{rmk:R} The term $\\cR_\\pi(X,Y,Z)$ is often referred to as the path regularity of $(X,Y,Z)$, and is essential for error estimates of numerical schemes for BSDEs (see \\cite{zhang2004,lionnet2015}). The fact that $(X,Y, Z)\\in \\cM^2(0,T;\\sR^n\\t \\sR^m\\t \\sR^{m\\t d })$ and the dominated convergence theorem show that $\\cR_\\pi(X,Y,Z)$ tends to zero as the stepsize $\\tau_N$ vanishes. A rate of convergence of $\\cR_\\pi(X,Y,Z)$ can be obtained under further structural assumptions. In the case where $b$ and $\\sigma$ are independent of $Z$ and $\\sP_Z$, \\cite{reisinger2021} proves under (H.\\ref{assum:fbsde_discrete_exp})-(H.\\ref{assum:time_reg}) that $\\cR_\\pi({X},{Y},{Z})=\\cO(\\tau_N)$ via Malliavin calculus. Alternatively, suppose that there exists $\\cU : [0,T]\\t \\sR^n\\t \\cP_2(\\sR^n)\\to \\sR^m$ and $\\cV : [0,T]\\t \\sR^n\\t \\cP_2(\\sR^n)\\to \\sR^{m\\t d}$ satisfying the following properties (see \\cite{chassagneux2019}): \\begin{itemize} \\item $Y_t=\\cU(t,X_t,\\sP_{X_t})$ and $Z_t=\\cV(t,X_t,\\sP_{X_t})$ for all $t\\in [0,T]$, \\item $\\cU$ and $\\cV$ are $1/2$-H\\\"{o}lder continuous in the time variable, and are Lipschitz continuous in the spatial and measure variables. \\end{itemize} The functions $U$ and $V$ are known as the decoupling fields for $Y$ and $Z$, respectively, and allow rewriting \\eqref{eq:fbsde_conts_fwd_intro} as a McKean--Vlasov SDE with Lipschitz coefficients. Then standard regularity estimates of MV-SDEs and the regularity of $U$ and $V$ give $\\cR_\\pi({X},{Y},{Z})=\\cO(\\tau_N)$.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "states": {
+     "file": "mft_fbsde_revision.tex",
+     "start_line": 2638,
+     "end_line": 2655,
+     "text": "Alternatively, \n suppose that \nthere exists   $\\cU : [0,T]\\t \\sR^n\\t \\cP_2(\\sR^n)\\to \\sR^m$ \nand $\\cV : [0,T]\\t \\sR^n\\t \\cP_2(\\sR^n)\\to \\sR^{m\\t d}$ \nsatisfying the following properties\n(see \\cite{chassagneux2019}): \n\\begin{itemize}\n\\item $Y_t=\\cU(t,X_t,\\sP_{X_t})$\nand $Z_t=\\cV(t,X_t,\\sP_{X_t})$ for all $t\\in [0,T]$,\n\\item \n $\\cU$ and $\\cV$ are $1/2$-H\\\"{o}lder continuous in the time variable,\nand are Lipschitz continuous in the spatial and measure variables.\n\\end{itemize}\nThe functions $U$ and $V$ are known as the decoupling fields for $Y$ and $Z$, respectively,\nand allow rewriting \\eqref{eq:fbsde_conts_fwd_intro}   as a McKean--Vlasov SDE with Lipschitz coefficients.\nThen\n  standard regularity estimates of MV-SDEs and the regularity of $U$ and $V$\ngive  $\\cR_\\pi({X},{Y},{Z})=\\cO(\\tau_N)$."
+    }
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Bridges.BrownianMotionOn",
+   "def:MVFBSDE.Bridges.BrownianSettingOn",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.filtration",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.pathSigma",
+   "def:MVFBSDE.Bridges.BrownianSettingOn.rawFiltration",
+   "def:MVFBSDE.IsItoIntegralAt",
+   "def:MVFBSDE.IsMatItoIntegralAt",
+   "def:MVFBSDE.SolvesMVFBSDEOn",
+   "def:MVFBSDE.elemIntegral"
+  ]
+ }
+}

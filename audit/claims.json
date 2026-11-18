@@ -4636,7 +4636,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "Proposition 4.1, with adapted coefficients",
+     "name": "Proposition 4.1, with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted",
      "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted",
      "corrects": "Proposition 4.1, as printed",
@@ -4668,7 +4668,7 @@
      ]
     },
     {
-     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR",
+     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted",
      "corrects": "Theorem 4.2, as printed",
@@ -4712,7 +4712,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "Corollary 4.3, with adapted coefficients",
+     "name": "Corollary 4.3, with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted",
      "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted",
      "corrects": "Corollary 4.3, as printed",
@@ -5653,7 +5653,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.time_error_adapted",
      "accept": "MVFBSDE.Acceptance.time_error_adapted",
      "corrects": "as printed",
@@ -5699,7 +5699,7 @@
      ]
     },
     {
-     "name": "with adapted coefficients, without the bound by ERR",
+     "name": "with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted",
      "corrects": "as printed",
@@ -5760,7 +5760,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.efficient_T_adapted",
      "accept": "MVFBSDE.Acceptance.efficient_T_adapted",
      "corrects": "as printed",
@@ -5820,7 +5820,7 @@
      ]
     },
     {
-     "name": "with ERR_pi and adapted coefficients",
+     "name": "with ERR_pi and adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted",
      "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted",
      "corrects": "as printed",
@@ -5894,7 +5894,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted",
      "corrects": "as printed",
@@ -6589,7 +6589,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted",
      "accept": "MVFBSDE.Acceptance.deep_bsde_adapted",
      "corrects": "as printed",
@@ -6744,7 +6744,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.rmk43_euler_adapted",
      "accept": "MVFBSDE.Acceptance.rmk43_euler_adapted",
      "corrects": "as printed",
@@ -6835,7 +6835,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted",
      "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted",
      "corrects": "as printed",
@@ -11948,7 +11948,7 @@
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
     },
     {
-     "name": "with adapted coefficients",
+     "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
      "spec": "MVFBSDE.PaperSpec.a_prior_time_error_adapted",
      "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted",
      "corrects": "as printed",

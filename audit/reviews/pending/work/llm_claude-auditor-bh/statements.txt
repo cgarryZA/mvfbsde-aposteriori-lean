@@ -1,0 +1,963 @@
+=== MVFBSDE.PaperSpec.a_posterior_conts_adapted  role=locked statement pos={'claim': 'RSZ:thm:a_posterior_conts', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:thm:a_posterior_conts', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW T N)
+                                            (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.errCont P T N X Y Z Xh Yh Zh ≤
+                                              ENNReal.ofReal C *
+                                                (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                    MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                    (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                            MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                      (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                              MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                  (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.a_posterior_conts_adapted_on  role=locked statement pos={'claim': 'RSZ:thm:a_posterior_conts', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:thm:a_posterior_conts', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW N) (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.errCont P T N X Y Z Xh Yh Zh ≤
+                                              ENNReal.ofReal C *
+                                                (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                    MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                    (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                            MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                      (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                              MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                  (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted  role=locked statement pos={'claim': 'RSZ:rmk:constant_dependence', 'clause': 12} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:rmk:constant_dependence', 'clause': 11}}
+∀ (T : ℝ),
+  0 < T →
+    ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ),
+      ∃ (C : ℝ),
+        0 < C ∧
+          ∀ (n m d : ℕ),
+            0 < n →
+              0 < m →
+                0 < d →
+                  ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                    MVFBSDE.specNorm G = κ →
+                      (n ≤ m → MVFBSDE.specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+                        (m ≤ n → MVFBSDE.specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+                          ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                            [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d)
+                            (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                            MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                              MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                                ∀ (ρ : ENNReal → ENNReal),
+                                  MVFBSDE.TimeRegularity P T gen ρ →
+                                    ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                      (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                      MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                                        ∃ (N₀ : ℕ),
+                                          ∀ (N : ℕ),
+                                            1 ≤ N →
+                                              N₀ ≤ N →
+                                                ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n)
+                                                  (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                                  (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                                  MVFBSDE.InSN0 P S.filtration T N (S.gridW T N)
+                                                      (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                                    MVFBSDE.errCont P T N X Y Z Xh Yh Zh ≤
+                                                        ENNReal.ofReal C *
+                                                          (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                              MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                            MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                              (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                                      MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh ≤
+                                                          ENNReal.ofReal C *
+                                                            (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                              MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                                (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                                        MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                            (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                                          ENNReal.ofReal C *
+                                                            (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                              MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_on  role=locked statement pos={'claim': 'RSZ:rmk:constant_dependence', 'clause': 13} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:rmk:constant_dependence', 'clause': 11}}
+∀ (T : ℝ),
+  0 < T →
+    ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ),
+      ∃ (C : ℝ),
+        0 < C ∧
+          ∀ (n m d : ℕ),
+            0 < n →
+              0 < m →
+                0 < d →
+                  ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                    MVFBSDE.specNorm G = κ →
+                      (n ≤ m → MVFBSDE.specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+                        (m ≤ n → MVFBSDE.specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+                          ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                            [MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.Bridges.BrownianSettingOn P T d)
+                            (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                            MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                              MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                                ∀ (ρ : ENNReal → ENNReal),
+                                  MVFBSDE.TimeRegularity P T gen ρ →
+                                    ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                      (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                      MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                                        ∃ (N₀ : ℕ),
+                                          ∀ (N : ℕ),
+                                            1 ≤ N →
+                                              N₀ ≤ N →
+                                                ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n)
+                                                  (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                                  (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                                  MVFBSDE.InSN0 P S.filtration T N (S.gridW N)
+                                                      (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                                    MVFBSDE.errCont P T N X Y Z Xh Yh Zh ≤
+                                                        ENNReal.ofReal C *
+                                                          (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                              MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                            MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                              (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                                      MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh ≤
+                                                          ENNReal.ofReal C *
+                                                            (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                              MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                                (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                                        MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                            (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                                          ENNReal.ofReal C *
+                                                            (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                              MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted  role=locked statement pos={'claim': 'RSZ:sec4:thm42-errpi', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:sec4:thm42-errpi', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW T N)
+                                            (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh ≤
+                                              ENNReal.ofReal C *
+                                                (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                    MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                    (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                            MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                              ENNReal.ofReal C *
+                                                (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                    MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                  MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_on  role=locked statement pos={'claim': 'RSZ:sec4:thm42-errpi', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:sec4:thm42-errpi', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW N) (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh ≤
+                                              ENNReal.ofReal C *
+                                                (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                    MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                    (MVFBSDE.Tuple.ofTriple Xh Yh Zh)) ∧
+                                            MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                              ENNReal.ofReal C *
+                                                (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                    MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                  MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.a_prior_time_error_adapted  role=locked statement pos={'claim': 'RSZ:lemma:a_prior_time_error', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:lemma:a_prior_time_error', 'clause': 1}}
+∀ (n m : ℕ),
+  0 < n →
+    0 < m →
+      ∀ (T : ℝ),
+        0 < T →
+          ∀ (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L ε₁ ε₂ : ℝ),
+            0 < ε₁ →
+              0 < ε₂ →
+                ∃ (C : ℝ),
+                  0 < C ∧
+                    ∀ (d : ℕ),
+                      0 < d →
+                        ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                          [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d)
+                          (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                          MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                            MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                              ∀ (ρ : ENNReal → ENNReal),
+                                MVFBSDE.TimeRegularity P T gen ρ →
+                                  ∀ (N : ℕ),
+                                    1 ≤ N →
+                                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                        (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                                          ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                            MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+                                              MVFBSDE.PaperSpec.AprioriTimeErrorBound P S.filtration T N G α β₁ β₂ ε₁ ε₂
+                                                C ρ X Y Z u
+
+=== MVFBSDE.PaperSpec.deep_bsde_adapted  role=locked statement pos={'claim': 'RSZ:cor:deep_bsde', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:cor:deep_bsde', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                        (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                        (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                          (∀ (N : ℕ),
+                              ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                            ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                              MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                                ∃ (C : ℝ),
+                                  0 < C ∧
+                                    ∃ (N₀ : ℕ),
+                                      ∀ (N : ℕ),
+                                        1 ≤ N →
+                                          N₀ ≤ N →
+                                            ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                              MVFBSDE.errCont P T N X Y Z (MVFBSDE.deepX P T N ξ₀ gen (S.gridW T N) c)
+                                                  (MVFBSDE.deepY P T N ξ₀ gen (S.gridW T N) c)
+                                                  (MVFBSDE.deepZ P T N ξ₀ gen (S.gridW T N) c) ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    MVFBSDE.terminalLoss P T N ξ₀ gen (S.gridW T N) c)
+
+=== MVFBSDE.PaperSpec.deep_bsde_adapted_on  role=locked statement pos={'claim': 'RSZ:cor:deep_bsde', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:cor:deep_bsde', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                        (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                        (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                          (∀ (N : ℕ),
+                              ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                            ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                              MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                                ∃ (C : ℝ),
+                                  0 < C ∧
+                                    ∃ (N₀ : ℕ),
+                                      ∀ (N : ℕ),
+                                        1 ≤ N →
+                                          N₀ ≤ N →
+                                            ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                              MVFBSDE.errCont P T N X Y Z (MVFBSDE.deepX P T N ξ₀ gen (S.gridW N) c)
+                                                  (MVFBSDE.deepY P T N ξ₀ gen (S.gridW N) c)
+                                                  (MVFBSDE.deepZ P T N ξ₀ gen (S.gridW N) c) ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    MVFBSDE.terminalLoss P T N ξ₀ gen (S.gridW N) c)
+
+=== MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted  role=locked statement pos={'claim': 'RSZ:rmk:constant_dependence', 'clause': 16} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:rmk:constant_dependence', 'clause': 15}}
+∀ (T : ℝ),
+  0 < T →
+    ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ),
+      ∃ (C : ℝ),
+        0 < C ∧
+          ∀ (n m d : ℕ),
+            0 < n →
+              0 < m →
+                0 < d →
+                  ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                    MVFBSDE.specNorm G = κ →
+                      (n ≤ m → MVFBSDE.specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+                        (m ≤ n → MVFBSDE.specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+                          ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                            [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d)
+                            (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                            MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                              MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                                ∀ (ρ : ENNReal → ENNReal),
+                                  MVFBSDE.TimeRegularity P T gen ρ →
+                                    ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                                      (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                                      (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                                        (∀ (N : ℕ),
+                                            ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                              MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                                          ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                            (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                            MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                                              ∃ (N₀ : ℕ),
+                                                ∀ (N : ℕ),
+                                                  1 ≤ N →
+                                                    N₀ ≤ N →
+                                                      ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                        MVFBSDE.errCont P T N X Y Z
+                                                            (MVFBSDE.deepX P T N ξ₀ gen (S.gridW T N) c)
+                                                            (MVFBSDE.deepY P T N ξ₀ gen (S.gridW T N) c)
+                                                            (MVFBSDE.deepZ P T N ξ₀ gen (S.gridW T N) c) ≤
+                                                          ENNReal.ofReal C *
+                                                            (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                              MVFBSDE.terminalLoss P T N ξ₀ gen (S.gridW T N) c)
+
+=== MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_on  role=locked statement pos={'claim': 'RSZ:rmk:constant_dependence', 'clause': 17} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:rmk:constant_dependence', 'clause': 15}}
+∀ (T : ℝ),
+  0 < T →
+    ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ),
+      ∃ (C : ℝ),
+        0 < C ∧
+          ∀ (n m d : ℕ),
+            0 < n →
+              0 < m →
+                0 < d →
+                  ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                    MVFBSDE.specNorm G = κ →
+                      (n ≤ m → MVFBSDE.specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+                        (m ≤ n → MVFBSDE.specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+                          ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                            [MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.Bridges.BrownianSettingOn P T d)
+                            (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                            MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                              MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                                ∀ (ρ : ENNReal → ENNReal),
+                                  MVFBSDE.TimeRegularity P T gen ρ →
+                                    ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                                      (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                                      (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                                        (∀ (N : ℕ),
+                                            ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                              MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                                          ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                            (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                            MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                                              ∃ (N₀ : ℕ),
+                                                ∀ (N : ℕ),
+                                                  1 ≤ N →
+                                                    N₀ ≤ N →
+                                                      ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                        MVFBSDE.errCont P T N X Y Z
+                                                            (MVFBSDE.deepX P T N ξ₀ gen (S.gridW N) c)
+                                                            (MVFBSDE.deepY P T N ξ₀ gen (S.gridW N) c)
+                                                            (MVFBSDE.deepZ P T N ξ₀ gen (S.gridW N) c) ≤
+                                                          ENNReal.ofReal C *
+                                                            (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                              MVFBSDE.terminalLoss P T N ξ₀ gen (S.gridW N) c)
+
+=== MVFBSDE.PaperSpec.efficient_T_adapted  role=locked statement pos={'claim': 'RSZ:eq:efficient_T', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:eq:efficient_T', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW T N)
+                                            (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.errCont P T N X Y Z Xh Yh Zh ≤
+                                            ENNReal.ofReal C *
+                                              (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                  MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                  (MVFBSDE.Tuple.ofTriple Xh Yh Zh))
+
+=== MVFBSDE.PaperSpec.efficient_T_adapted_on  role=locked statement pos={'claim': 'RSZ:eq:efficient_T', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:eq:efficient_T', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW N) (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.errCont P T N X Y Z Xh Yh Zh ≤
+                                            ENNReal.ofReal C *
+                                              (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                  MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                  (MVFBSDE.Tuple.ofTriple Xh Yh Zh))
+
+=== MVFBSDE.PaperSpec.reliable_T_errGrid_adapted  role=locked statement pos={'claim': 'RSZ:eq:reliable_T', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:eq:reliable_T', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW T N)
+                                            (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                              (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                            ENNReal.ofReal C *
+                                              (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                  MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_on  role=locked statement pos={'claim': 'RSZ:eq:reliable_T', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:eq:reliable_T', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (Xh : Fin (N + 1) → Ω → MVFBSDE.Vec n) (Yh : Fin (N + 1) → Ω → MVFBSDE.Vec m)
+                                        (Zh : Fin N → Ω → MVFBSDE.Mat m d),
+                                        MVFBSDE.InSN0 P S.filtration T N (S.gridW N) (MVFBSDE.Tuple.ofTriple Xh Yh Zh) →
+                                          MVFBSDE.estimator P T N ξ₀ gen (S.gridW N) (MVFBSDE.Tuple.ofTriple Xh Yh Zh) ≤
+                                            ENNReal.ofReal C *
+                                              (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                  MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                MVFBSDE.errGrid P S.filtration T N X Y Z Xh Yh Zh)
+
+=== MVFBSDE.PaperSpec.rmk43_euler_adapted  role=locked statement pos={'claim': 'RSZ:sec4:rmk43-euler', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:sec4:rmk43-euler', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                        (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                        (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                          (∀ (N : ℕ),
+                              ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                            ∃ (C : ℝ),
+                              0 < C ∧
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                      ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                        MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+                                          (⨆ (i : Fin (N + 1)),
+                                              (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                  MVFBSDE.deepX P T N ξ₀ gen (S.gridW T N) c i ω - u.X i ω) +
+                                                MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                  MVFBSDE.deepY P T N ξ₀ gen (S.gridW T N) c i ω - u.Y i ω) ≤
+                                            ENNReal.ofReal C *
+                                              ((MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                    MVFBSDE.deepY P T N ξ₀ gen (S.gridW T N) c 0 ω - u.Y 0 ω) +
+                                                  ∑ i : Fin N,
+                                                    (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                        MVFBSDE.deepZ P T N ξ₀ gen (S.gridW T N) c i ω - u.Z i ω) *
+                                                      ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                MVFBSDE.meanSq P (u.M (Fin.last N)))
+
+=== MVFBSDE.PaperSpec.rmk43_euler_adapted_on  role=locked statement pos={'claim': 'RSZ:sec4:rmk43-euler', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:sec4:rmk43-euler', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                        (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                        (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                          (∀ (N : ℕ),
+                              ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                            ∃ (C : ℝ),
+                              0 < C ∧
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                      ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                        MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW N) u →
+                                          (⨆ (i : Fin (N + 1)),
+                                              (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                  MVFBSDE.deepX P T N ξ₀ gen (S.gridW N) c i ω - u.X i ω) +
+                                                MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                  MVFBSDE.deepY P T N ξ₀ gen (S.gridW N) c i ω - u.Y i ω) ≤
+                                            ENNReal.ofReal C *
+                                              ((MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                    MVFBSDE.deepY P T N ξ₀ gen (S.gridW N) c 0 ω - u.Y 0 ω) +
+                                                  ∑ i : Fin N,
+                                                    (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                        MVFBSDE.deepZ P T N ξ₀ gen (S.gridW N) c i ω - u.Z i ω) *
+                                                      ENNReal.ofReal (MVFBSDE.stepSize T N) +
+                                                MVFBSDE.meanSq P (u.M (Fin.last N)))
+
+=== MVFBSDE.PaperSpec.rmk43_loss_adapted  role=locked statement pos={'claim': 'RSZ:sec4:rmk43-loss', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:sec4:rmk43-loss', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                        (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                        (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                          (∀ (N : ℕ),
+                              ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                            ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                              MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                                ∃ (C : ℝ),
+                                  0 < C ∧
+                                    ∃ (N₀ : ℕ),
+                                      ∀ (N : ℕ),
+                                        1 ≤ N →
+                                          N₀ ≤ N →
+                                            ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                  MVFBSDE.terminalLoss P T N ξ₀ gen (S.gridW T N) c =
+                                                ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                    (MVFBSDE.deepTuple P T N ξ₀ gen (S.gridW T N) c) ∧
+                                              ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW T N)
+                                                    (MVFBSDE.deepTuple P T N ξ₀ gen (S.gridW T N) c) ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                      (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                          MVFBSDE.deepY P T N ξ₀ gen (S.gridW T N) c 0 ω - Y 0 ω) +
+                                                        ∑ i : Fin N,
+                                                          (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                              MVFBSDE.deepZ P T N ξ₀ gen (S.gridW T N) c i ω -
+                                                                MVFBSDE.zBar P S.filtration T N Z i ω) *
+                                                            ENNReal.ofReal (MVFBSDE.stepSize T N))
+
+=== MVFBSDE.PaperSpec.rmk43_loss_adapted_on  role=locked statement pos={'claim': 'RSZ:sec4:rmk43-loss', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:sec4:rmk43-loss', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (𝒴 : ℕ → Set (MVFBSDE.Vec n → MVFBSDE.Vec m))
+                        (𝒵 : (N : ℕ) → Fin N → Set (MVFBSDE.Vec n → MVFBSDE.Mat m d)),
+                        (∀ (N : ℕ), ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N), c.Admissible) →
+                          (∀ (N : ℕ),
+                              ∀ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                MVFBSDE.LinearGrowth c.y₀ ∧ ∀ (i : Fin N), MVFBSDE.LinearGrowth (c.z i)) →
+                            ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                              MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                                ∃ (C : ℝ),
+                                  0 < C ∧
+                                    ∃ (N₀ : ℕ),
+                                      ∀ (N : ℕ),
+                                        1 ≤ N →
+                                          N₀ ≤ N →
+                                            ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                  MVFBSDE.terminalLoss P T N ξ₀ gen (S.gridW N) c =
+                                                ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                    (MVFBSDE.deepTuple P T N ξ₀ gen (S.gridW N) c) ∧
+                                              ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                  MVFBSDE.estimator P T N ξ₀ gen (S.gridW N)
+                                                    (MVFBSDE.deepTuple P T N ξ₀ gen (S.gridW N) c) ≤
+                                                ENNReal.ofReal C *
+                                                  (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                      MVFBSDE.pathRegularity P S.filtration T N X Y Z +
+                                                    ⨅ c ∈ MVFBSDE.trialFamily (𝒴 N) (𝒵 N),
+                                                      (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                          MVFBSDE.deepY P T N ξ₀ gen (S.gridW N) c 0 ω - Y 0 ω) +
+                                                        ∑ i : Fin N,
+                                                          (MVFBSDE.meanSq P fun (ω : Ω) =>
+                                                              MVFBSDE.deepZ P T N ξ₀ gen (S.gridW N) c i ω -
+                                                                MVFBSDE.zBar P S.filtration T N Z i ω) *
+                                                            ENNReal.ofReal (MVFBSDE.stepSize T N))
+
+=== MVFBSDE.PaperSpec.rmkR_rate_decoupling_on  role=locked statement pos={'claim': 'RSZ:sec4:rmkR-rate-decoupling', 'clause': 2} corr=None
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                ∀ (ρ : ENNReal → ENNReal),
+                  MVFBSDE.TimeRegularity P T gen ρ →
+                    ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                      MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                        ∀ (U : ℝ → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Vec m)
+                          (V : ℝ → MVFBSDE.Vec n → MeasureTheory.Measure (MVFBSDE.Vec n) → MVFBSDE.Mat m d),
+                          (∀ t ∈ Set.Icc 0 T, Y t =ᵐ[P] fun (ω : Ω) => U t (X t ω) (MVFBSDE.law P (X t))) →
+                            (∀ t ∈ Set.Icc 0 T, Z t =ᵐ[P] fun (ω : Ω) => V t (X t ω) (MVFBSDE.law P (X t))) →
+                              (∃ (K : ℝ),
+                                  ∀ t ∈ Set.Icc 0 T,
+                                    ∀ s ∈ Set.Icc 0 T,
+                                      ∀ (x : MVFBSDE.Vec n),
+                                        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+                                          ‖U t x μ - U s x μ‖ ≤ K * |t - s| ^ (1 / 2) ∧
+                                            ‖V t x μ - V s x μ‖ ≤ K * |t - s| ^ (1 / 2)) →
+                                (∃ (K : ℝ),
+                                    ∀ t ∈ Set.Icc 0 T,
+                                      ∀ (x x' : MVFBSDE.Vec n),
+                                        ∀ μ ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+                                          ∀ μ' ∈ MVFBSDE.P2 (MVFBSDE.Vec n),
+                                            ‖U t x μ - U t x' μ'‖ ≤
+                                                K * (‖x - x'‖ + (MVFBSDE.wasserstein2 μ μ').toReal) ∧
+                                              ‖V t x μ - V t x' μ'‖ ≤
+                                                K * (‖x - x'‖ + (MVFBSDE.wasserstein2 μ μ').toReal)) →
+                                  ∃ (C : ℝ),
+                                    0 < C ∧
+                                      ∃ (N₀ : ℕ),
+                                        ∀ (N : ℕ),
+                                          1 ≤ N →
+                                            N₀ ≤ N →
+                                              MVFBSDE.pathRegularity P S.filtration T N X Y Z ≤
+                                                ENNReal.ofReal (C * MVFBSDE.stepSize T N)
+
+=== MVFBSDE.PaperSpec.rmkR_vanishing_on  role=locked statement pos={'claim': 'RSZ:sec4:rmkR-vanishing', 'clause': 2} corr=None
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                ∀ (ρ : ENNReal → ENNReal),
+                  MVFBSDE.TimeRegularity P T gen ρ →
+                    ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                      MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                        Filter.Tendsto (fun (N : ℕ) => MVFBSDE.pathRegularity P S.filtration T N X Y Z) Filter.atTop
+                          (nhds 0)
+
+=== MVFBSDE.PaperSpec.time_error_adapted  role=locked statement pos={'claim': 'RSZ:thm:time_error', 'clause': 2} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:thm:time_error', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+              [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d) (ξ₀ : Ω → MVFBSDE.Vec n)
+              (gen : MVFBSDE.Generator Ω n m d) (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                        MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+                                          MVFBSDE.errGrid P S.filtration T N X Y Z u.X u.Y u.Z +
+                                              MVFBSDE.meanSq P (u.M (Fin.last N)) ≤
+                                            ENNReal.ofReal C *
+                                              (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z)
+
+=== MVFBSDE.PaperSpec.time_error_adapted_on  role=locked statement pos={'claim': 'RSZ:thm:time_error', 'clause': 3} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:thm:time_error', 'clause': 1}}
+∀ (n m d : ℕ),
+  0 < n →
+    0 < m →
+      0 < d →
+        ∀ (T : ℝ),
+          0 < T →
+            ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]
+              (S : MVFBSDE.Bridges.BrownianSettingOn P T d) (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d)
+              (G : Matrix (Fin m) (Fin n) ℝ) (α β₁ β₂ L : ℝ),
+              MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                  ∀ (ρ : ENNReal → ENNReal),
+                    MVFBSDE.TimeRegularity P T gen ρ →
+                      ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m) (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                        MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                          ∃ (C : ℝ),
+                            0 < C ∧
+                              ∃ (N₀ : ℕ),
+                                ∀ (N : ℕ),
+                                  1 ≤ N →
+                                    N₀ ≤ N →
+                                      ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                        MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW N) u →
+                                          MVFBSDE.errGrid P S.filtration T N X Y Z u.X u.Y u.Z +
+                                              MVFBSDE.meanSq P (u.M (Fin.last N)) ≤
+                                            ENNReal.ofReal C *
+                                              (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                MVFBSDE.pathRegularity P S.filtration T N X Y Z)
+
+=== MVFBSDE.PaperSpec.time_error_constant_dependence_adapted  role=locked statement pos={'claim': 'RSZ:rmk:constant_dependence', 'clause': 8} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:rmk:constant_dependence', 'clause': 7}}
+∀ (T : ℝ),
+  0 < T →
+    ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ),
+      ∃ (C : ℝ),
+        0 < C ∧
+          ∀ (n m d : ℕ),
+            0 < n →
+              0 < m →
+                0 < d →
+                  ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                    MVFBSDE.specNorm G = κ →
+                      (n ≤ m → MVFBSDE.specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+                        (m ≤ n → MVFBSDE.specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+                          ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                            [inst_1 : MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.BrownianSetting P d)
+                            (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                            MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                              MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                                ∀ (ρ : ENNReal → ENNReal),
+                                  MVFBSDE.TimeRegularity P T gen ρ →
+                                    ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                      (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                      MVFBSDE.SolvesMVFBSDE S T ξ₀ gen X Y Z →
+                                        ∃ (N₀ : ℕ),
+                                          ∀ (N : ℕ),
+                                            1 ≤ N →
+                                              N₀ ≤ N →
+                                                ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                                  MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW T N) u →
+                                                    MVFBSDE.errGrid P S.filtration T N X Y Z u.X u.Y u.Z +
+                                                        MVFBSDE.meanSq P (u.M (Fin.last N)) ≤
+                                                      ENNReal.ofReal C *
+                                                        (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                          MVFBSDE.pathRegularity P S.filtration T N X Y Z)
+
+=== MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_on  role=locked statement pos={'claim': 'RSZ:rmk:constant_dependence', 'clause': 9} corr={'relation': 'corrects', 'of_clause': {'claim': 'RSZ:rmk:constant_dependence', 'clause': 7}}
+∀ (T : ℝ),
+  0 < T →
+    ∀ (α β₁ β₂ L κ κ₁ κ₂ : ℝ),
+      ∃ (C : ℝ),
+        0 < C ∧
+          ∀ (n m d : ℕ),
+            0 < n →
+              0 < m →
+                0 < d →
+                  ∀ (G : Matrix (Fin m) (Fin n) ℝ),
+                    MVFBSDE.specNorm G = κ →
+                      (n ≤ m → MVFBSDE.specNorm ((G.transpose * G)⁻¹ * G.transpose) = κ₁) →
+                        (m ≤ n → MVFBSDE.specNorm ((G * G.transpose)⁻¹ * G) = κ₂) →
+                          ∀ (Ω : Type) [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+                            [MeasureTheory.IsProbabilityMeasure P] (S : MVFBSDE.Bridges.BrownianSettingOn P T d)
+                            (ξ₀ : Ω → MVFBSDE.Vec n) (gen : MVFBSDE.Generator Ω n m d),
+                            MVFBSDE.AssumptionH1 P S.filtration T ξ₀ gen G α β₁ β₂ L →
+                              MVFBSDE.Generator.IsAdapted S.filtration T gen →
+                                ∀ (ρ : ENNReal → ENNReal),
+                                  MVFBSDE.TimeRegularity P T gen ρ →
+                                    ∀ (X : ℝ → Ω → MVFBSDE.Vec n) (Y : ℝ → Ω → MVFBSDE.Vec m)
+                                      (Z : ℝ → Ω → MVFBSDE.Mat m d),
+                                      MVFBSDE.SolvesMVFBSDEOn S ξ₀ gen X Y Z →
+                                        ∃ (N₀ : ℕ),
+                                          ∀ (N : ℕ),
+                                            1 ≤ N →
+                                              N₀ ≤ N →
+                                                ∀ (u : MVFBSDE.Tuple Ω n m d N),
+                                                  MVFBSDE.IsSolution P S.filtration T N ξ₀ gen (S.gridW N) u →
+                                                    MVFBSDE.errGrid P S.filtration T N X Y Z u.X u.Y u.Z +
+                                                        MVFBSDE.meanSq P (u.M (Fin.last N)) ≤
+                                                      ENNReal.ofReal C *
+                                                        (ρ (ENNReal.ofReal (MVFBSDE.stepSize T N)) ^ 2 +
+                                                          MVFBSDE.pathRegularity P S.filtration T N X Y Z)
+

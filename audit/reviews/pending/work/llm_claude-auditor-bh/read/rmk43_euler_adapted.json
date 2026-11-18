@@ -1,0 +1,103 @@
+{
+ "schema": "machinechecked/compare@1",
+ "request": {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_euler_adapted",
+  "stage": "read"
+ },
+ "snapshot": {
+  "release": "r-11dc76d68d91",
+  "evidence": "11dc76d68d915c97846982620e0d7ed21e1c0a9d40d7875c2104c3e4debd8ee7",
+  "mode": "full",
+  "project": {
+   "name": "mvfbsde-aposteriori-lean",
+   "commit": "3e12139c33db3e5c41dfc1c43f516b3bc4444fa1",
+   "repository": "cgarryZA/mvfbsde-aposteriori-lean"
+  },
+  "papers": [
+   {
+    "id": "RSZ",
+    "title": "A posteriori error estimates for fully coupled McKean–Vlasov forward-backward SDEs",
+    "revision": "2007.07731v3",
+    "pdf_sha256": "30e83b15cfe1e78c9912ec815c08910fb7afde6fb2f6736ab8e39848a9a3455a"
+   }
+  ]
+ },
+ "stage": "read",
+ "contains": [
+  "paper"
+ ],
+ "unit": {
+  "id": "spec:MVFBSDE.PaperSpec.rmk43_euler_adapted",
+  "kind": "spec",
+  "papers": [
+   "RSZ"
+  ]
+ },
+ "claims": [
+  {
+   "id": "RSZ:sec4:rmk43-euler",
+   "paper": "RSZ",
+   "number": "Remark 4.3",
+   "kind": "prose-claim"
+  }
+ ],
+ "paper": {
+  "passages": [
+   {
+    "claim": "RSZ:sec4:rmk43-euler",
+    "number": "Remark 4.3",
+    "heading": null,
+    "source": {
+     "file": "mft_fbsde_revision.tex",
+     "line": 3145,
+     "page": 17,
+     "page_end": 18,
+     "position": "exact",
+     "sha256": "0905561348c658b0712ff797c698a0380fb53618d141e468990fab6e640d33f0"
+    },
+    "available": true,
+    "text": "One can further control the terminal loss by using the approximation accuracy of $(y_0,\\{z_i\\}_i)\\in \\cC$, which is important for the convergence analysis of the Deep BSDE Solver. In fact, for any given $(y_0,\\{z_i\\}_i)\\in \\cC$, by viewing \\eqref{eq:MV-fbsde_exp} and \\eqref{eq:deep_fbsde_exp} as explicit forward Euler schemes, we can deduce from (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:lipschitz_exp}), Gronwall's inequality { (see Lemma \\ref{lemma:gronwall})} and $\\hat{X}^{y,z}_{0} ={X}^\\pi_{0}=\\xi_0$ that \\begin{align*} \\begin{split} & \\max_{i\\in \\cN} \\left( \\sE[|\\hat{X}^{y,z}_{i} -{X}^\\pi_{i}|^2] + \\sE[|\\hat{Y}^{y,z}_{i} -{Y}^\\pi_{i}|^2] \\right) \\le C \\bigg\\{ \\sE[|\\hat{Y}^{y,z}_{0} -{Y}^\\pi_{0}|^2] + \\sum_{i=0}^{N-1} \\sE [ |\\hat{Z}^{y,z}_{i} -{Z}^\\pi_{i}|^2]\\tau_N +\\sE[|M^\\pi_N|^2] \\bigg\\}, \\end{split} \\end{align*} where $(X^\\pi,Y^\\pi, Z^\\pi, M^\\pi)\\in \\cS_N$ solves \\eqref{eq:MV-fbsde_exp} on $\\pi_N$. Hence, by Theorem \\ref{thm:error_efficient_discrete_exp} and Proposition \\ref{thm:time_error}, \\begin{align*} \\begin{split} & \\inf_{(y_0,\\{z_i\\}_i)\\in \\cC} \\sE[|\\hat{Y}^{y,z}_N-g(\\hat{X}^{y,z}_N,\\sP_{\\hat{X}^{y,z}_N})|^2] = \\inf_{(y_0,\\{z_i\\}_i)\\in \\cC} \\cE_\\pi(\\hat{X}^{y,z},\\hat{Y}^{y,z},\\hat{Z}^{y,z}) \\\\ &\\le C \\bigg( \\ol{\\om}(\\tau_N)^2 + \\cR_\\pi(X,Y,Z) + \\inf_{(y_0,\\{z_i\\}_i)\\in \\cC} \\bigg\\{\\sE[|\\hat{Y}^{y,z}_{0} -{Y}_{0}|^2] + \\sum_{i=0}^{N-1} \\sE [ |\\hat{Z}^{y,z}_{i} -\\bar{Z}_{i}|^2]\\tau_N \\bigg\\} \\bigg) \\end{split} \\end{align*} with $\\bar{Z}_i=\\frac{1}{\\tau_N}\\sE_i\\big[\\int_{t_i}^{t_{i+1}} Z_s\\, ds\\big]$ for all $i\\in \\cN_{<N}$. The above estimate and Corollary \\ref{cor:deep_bsde} suggest that to show the convergence of the Deep BSDE Solver, it remains to show the trial space $\\cC$ is large enough such that $\\{(y_0(\\hat{X}^{y,z}_0), \\{z_i(\\hat{X}^{y,z}_{i})\\}_i)\\mid (y_0,\\{z_i\\}_i)\\in\\cC\\}$ can approximate $({Y}_{0},\\{\\bar{Z}_{i}\\}_i)$ arbitrarily well (up to a time discretization error). A complete analysis of this issue for the coupled MV-FBSDE \\eqref{eq:fbsde_conts_intro} requires a careful analysis of the decoupling fields and the nonlinear mapping $(y_0,\\{z_i\\}_i)\\mapsto \\hat{X}^{y,z}_{i}$, and is left to future research.",
+    "quality": "LaTeX source",
+    "complete": true,
+    "states": {
+     "file": "mft_fbsde_revision.tex",
+     "start_line": 3149,
+     "end_line": 3185,
+     "text": "In fact, \nfor any given $(y_0,\\{z_i\\}_i)\\in \\cC$, by viewing  \\eqref{eq:MV-fbsde_exp} and   \\eqref{eq:deep_fbsde_exp} as  explicit forward Euler schemes, \nwe can deduce from  (H.\\ref{assum:fbsde_discrete_exp}\\ref{item:lipschitz_exp}), \n Gronwall's inequality  {%\\color{blue} \n (see  Lemma \\ref{lemma:gronwall})}\n and $\\hat{X}^{y,z}_{0}\n={X}^\\pi_{0}=\\xi_0$ \nthat\n\\begin{align*}\n\\begin{split}\n&\n\\max_{i\\in \\cN}\n\\left(\n\\sE[|\\hat{X}^{y,z}_{i}\n-{X}^\\pi_{i}|^2]\n+\n\\sE[|\\hat{Y}^{y,z}_{i}\n-{Y}^\\pi_{i}|^2]\n\\right)\n%\\sE[|\\hat{Y}^{y,z}_N-g(\\hat{X}^{y,z}_N,\\sP_{\\hat{X}^{y,z}_N})|^2]\n\\le \nC\n\\bigg\\{\n\\sE[|\\hat{Y}^{y,z}_{0}\n-{Y}^\\pi_{0}|^2]\n+\n\\sum_{i=0}^{N-1}\n\\sE\n[\n|\\hat{Z}^{y,z}_{i}\n-{Z}^\\pi_{i}|^2]\\tau_N +\\sE[|M^\\pi_N|^2]\n\\bigg\\},\n\\end{split}\n\\end{align*}\nwhere $(X^\\pi,Y^\\pi, Z^\\pi, M^\\pi)\\in \\cS_N$\nsolves   \\eqref{eq:MV-fbsde_exp}\n on $\\pi_N$. "
+    }
+   }
+  ],
+  "complete": true,
+  "missing": []
+ },
+ "retrieval": {
+  "included": [
+   "paper"
+  ],
+  "withheld": [
+   {
+    "section": "lean",
+    "reason": "the Lean is shown after the reading is locked"
+   },
+   {
+    "section": "interpretations",
+    "reason": "correspondence notes, reviews, symbol links, statuses, recorded requirements and connections between objects are shown after the verdict"
+   },
+   {
+    "section": "outcome",
+    "reason": "the theorems the author gives to prove, refute or witness each locked statement, the author's names for its clauses, the kind and reason of a correction, and the state each clause is assessed in are shown after the verdict; a clause is named by its place among its claim's clauses"
+   }
+  ],
+  "unavailable": [],
+  "on_request": [],
+  "definitions": null
+ },
+ "review": {
+  "step": "read",
+  "mode": "independent",
+  "seen_before": [],
+  "reveals": [
+   "def:MVFBSDE.Generator.IsAdapted"
+  ]
+ }
+}

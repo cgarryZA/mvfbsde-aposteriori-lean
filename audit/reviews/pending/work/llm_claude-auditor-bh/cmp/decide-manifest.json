@@ -1,0 +1,189 @@
+[
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_adapted",
+  "comparison_file": "time_error_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_adapted_on",
+  "comparison_file": "time_error_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.efficient_T_adapted",
+  "comparison_file": "efficient_T_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.efficient_T_adapted_on",
+  "comparison_file": "efficient_T_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.reliable_T_errGrid_adapted",
+  "comparison_file": "reliable_T_errGrid_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_on",
+  "comparison_file": "reliable_T_errGrid_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_adapted",
+  "comparison_file": "a_posterior_conts_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_adapted_on",
+  "comparison_file": "a_posterior_conts_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted",
+  "comparison_file": "a_posterior_conts_errGrid_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_on",
+  "comparison_file": "a_posterior_conts_errGrid_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_adapted",
+  "comparison_file": "deep_bsde_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_adapted_on",
+  "comparison_file": "deep_bsde_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_euler_adapted",
+  "comparison_file": "rmk43_euler_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_euler_adapted_on",
+  "comparison_file": "rmk43_euler_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_loss_adapted",
+  "comparison_file": "rmk43_loss_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmk43_loss_adapted_on",
+  "comparison_file": "rmk43_loss_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_constant_dependence_adapted",
+  "comparison_file": "time_error_constant_dependence_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_on",
+  "comparison_file": "time_error_constant_dependence_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted",
+  "comparison_file": "a_posterior_conts_constant_dependence_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_on",
+  "comparison_file": "a_posterior_conts_constant_dependence_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted",
+  "comparison_file": "deep_bsde_constant_dependence_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_on",
+  "comparison_file": "deep_bsde_constant_dependence_adapted_on.md",
+  "basis": "direct",
+  "verdict": "faithful to the correction",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.a_prior_time_error_adapted",
+  "comparison_file": "a_prior_time_error_adapted.md",
+  "basis": "direct",
+  "verdict": "narrower",
+  "detail_file": "detail-narrower.md",
+  "coverage": "partial"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmkR_vanishing_on",
+  "comparison_file": "rmkR_vanishing_on.md",
+  "basis": "direct",
+  "verdict": "faithful",
+  "coverage": "full"
+ },
+ {
+  "unit": "spec:MVFBSDE.PaperSpec.rmkR_rate_decoupling_on",
+  "comparison_file": "rmkR_rate_decoupling_on.md",
+  "basis": "direct",
+  "verdict": "faithful",
+  "coverage": "full"
+ }
+]
