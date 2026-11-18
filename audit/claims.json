@@ -1159,12 +1159,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -1188,12 +1203,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -1703,7 +1733,8 @@
      "witness": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_hypotheses",
      "refutation_does_not_cover": [
       "the scalar example (dimension one) and the claim that the representation property gives M = 0: the counterexample has two independent two-valued coordinates in dimension two"
-     ]
+     ],
+     "reason": "The counterexample is on a complete probability space with a filtration that contains the null sets and is right-continuous: rmk21_bernoulli_prp_setting."
     },
     {
      "name": "the Bernoulli example in dimension one",
@@ -2370,12 +2401,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2390,12 +2436,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2417,12 +2478,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2437,12 +2513,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2457,12 +2548,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2477,12 +2583,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2568,12 +2689,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2588,12 +2724,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2622,12 +2773,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2783,7 +2949,10 @@
      "standing_assumptions": [
       "the coefficients are adapted to the filtration",
       "N_0 is the number of Proposition 2.1 for the same data",
-      "the solution space of Definition 2.1 with martingales on [0, T]"
+      "the solution space of Definition 2.1 with martingales on [0, T]",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
@@ -2797,6 +2966,18 @@
       {
        "assumption": "the solution space of Definition 2.1 with martingales on [0, T]",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -2831,7 +3012,10 @@
      "standing_assumptions": [
       "the coefficients are adapted to the filtration",
       "N_0 is the number of Proposition 2.1 for the same data",
-      "the solution space of Definition 2.1 with martingales on [0, T]"
+      "the solution space of Definition 2.1 with martingales on [0, T]",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
@@ -2845,6 +3029,18 @@
       {
        "assumption": "the solution space of Definition 2.1 with martingales on [0, T]",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -3172,12 +3368,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -3192,12 +3403,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -3537,12 +3763,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -3557,12 +3798,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -3584,12 +3840,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -3661,12 +3932,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4334,12 +4620,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.auxiliary_inSN_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.auxiliary_inSN_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.auxiliary_inSN_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4448,12 +4749,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4468,12 +4784,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4495,12 +4826,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4544,12 +4890,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4564,12 +4925,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4591,12 +4967,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4625,12 +5016,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.proposition41_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.proposition41_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.proposition41_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -4665,7 +5071,8 @@
       "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
       "a defect of the dependence of the constant on the dimensions: the clause fails through the bound by ERR alone",
       "the bound for a restricted class of approximations (outputs of the Euler scheme, say), which is not formalised: the counterexample is an arbitrary admissible approximation"
-     ]
+     ],
+     "reason": "The counterexample is on a complete probability space with a filtration that contains the null sets and is right-continuous: a_posterior_conts_constant_dependence_setting."
     },
     {
      "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution",
@@ -4701,12 +5108,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -5642,12 +6064,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.proposition41_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.proposition41_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.proposition41_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -5696,7 +6133,8 @@
      "refutation_does_not_cover": [
       "the inequalities of the statement other than the bound of the estimator by ERR: the counterexample, which has deterministic adapted coefficients, defeats that bound at the endpoint only",
       "the bound for a restricted class of approximations (outputs of the Euler scheme, say), which is not formalised: the counterexample is an arbitrary admissible approximation"
-     ]
+     ],
+     "reason": "The counterexample is on a complete probability space with a filtration that contains the null sets and is right-continuous: a_posterior_conts_setting."
     },
     {
      "name": "with adapted coefficients, without the bound by ERR, for a Brownian motion on all times and a progressive solution",
@@ -5749,12 +6187,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -5817,7 +6270,8 @@
      "refutation_does_not_cover": [
       "the bound of the estimator by the grid error ERR_pi: the counterexample concerns the endpoint term of ERR",
       "the bound for a restricted class of approximations (outputs of the Euler scheme, say), which is not formalised: the counterexample is an arbitrary admissible approximation"
-     ]
+     ],
+     "reason": "The counterexample is on a complete probability space with a filtration that contains the null sets and is right-continuous: reliable_T_setting."
     },
     {
      "name": "with ERR_pi and adapted coefficients, for a Brownian motion on all times and a progressive solution",
@@ -5883,12 +6337,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -6578,12 +7047,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -6733,12 +7217,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.section4_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -6824,12 +7323,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -7051,7 +7565,8 @@
      "refute": "MVFBSDE.Acceptance.lq_H1",
      "refutation_does_not_cover": [
       "the model with c_g > 0: the counterexample is at c_g = 0, where the printed constants violate alpha + beta_1 > 0"
-     ]
+     ],
+     "reason": "The counterexample is on a complete probability space with a filtration that contains the null sets and is right-continuous: lq_H1_setting."
     },
     {
      "name": "with c_g > 0",
@@ -7172,12 +7687,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "(H.1) for the example, which Section 5.1 asserts"
+      "(H.1) for the example, which Section 5.1 asserts",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "(H.1) for the example, which Section 5.1 asserts",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting"
       }
      ]
     },
@@ -7505,12 +8035,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed"
+      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting"
       }
      ],
      "reason": "The reading of (5.5) is disputed and not settled (issue #18). One paper-first reading takes it as asserted for any approximation of the form (5.3) with fixed weights, the parameter rule (5.7) being introduced afterwards for the experiments: under it this refutation, at c_g = 2 where (H.1) holds, refutes the printed claim. Another takes it as a claim about the outputs of the algorithm as run: under it the refutation is outside the claim. The refutation is recorded as outside the second reading so that the claim is not reported as refuted while the reading is open; the paper gives no proof of (5.5)."
@@ -7527,12 +8072,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed"
+      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_output_false_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_output_false_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_output_false_setting"
       }
      ],
      "reason": "The reading of (5.5) is disputed and not settled (issue #18). One paper-first reading takes it as asserted for any approximation of the form (5.3) with fixed weights, the parameter rule (5.7) being introduced afterwards for the experiments: under it this refutation, at c_g = 2 where (H.1) holds, refutes the printed claim. Another takes it as a claim about the outputs of the algorithm as run: under it the refutation is outside the claim. The refutation is recorded as outside the second reading so that the claim is not reported as refuted while the reading is open; the paper gives no proof of (5.5)."
@@ -7549,12 +8109,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed"
+      "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the reading of (5.5) as a claim about the outputs of the algorithm with the parameters of the experiments, which is disputed",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting"
       }
      ],
      "reason": "The reading of (5.5) is disputed and not settled (issue #18). One paper-first reading takes it as asserted for any approximation of the form (5.3) with fixed weights, the parameter rule (5.7) being introduced afterwards for the experiments: under it this refutation, at c_g = 2 where (H.1) holds, refutes the printed claim. Another takes it as a claim about the outputs of the algorithm as run: under it the refutation is outside the claim. The refutation is recorded as outside the second reading so that the claim is not reported as refuted while the reading is open; the paper gives no proof of (5.5)."
@@ -8355,7 +8930,8 @@
      "refute": "MVFBSDE.Acceptance.cs_linear_H1_H2",
      "refutation_does_not_cover": [
       "the model (5.8) itself, the existence of its solution, the estimates under Lipschitz assumptions alone, or the experiments: the counterexample concerns the claimed (H.1)(1) only"
-     ]
+     ],
+     "reason": "The counterexample is on a complete probability space with a filtration that contains the null sets and is right-continuous: cs_linear_H1_H2_setting."
     },
     {
      "name": "corrected: (H.2) holds and (H.1) fails",
@@ -8885,12 +9461,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.printed_refutations_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -11937,12 +12528,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
@@ -11978,12 +12584,27 @@
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
-      "the coefficients are adapted to the filtration"
+      "the coefficients are adapted to the filtration",
+      "complete probability space",
+      "the filtration contains the null sets",
+      "right-continuous filtration"
      ],
      "class_lemmas": [
       {
        "assumption": "the coefficients are adapted to the filtration",
        "state": "not-addressed"
+      },
+      {
+       "assumption": "complete probability space",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+      },
+      {
+       "assumption": "the filtration contains the null sets",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
+      },
+      {
+       "assumption": "right-continuous filtration",
+       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
       }
      ],
      "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."

@@ -1,0 +1,331 @@
+{
+ "MVFBSDE.Acceptance.nonuniform_error_efficient_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "note": "reduces to error_efficient_discrete_exp_admissible on the uniform partition: N fair coins (FinCoinSpace N, all subsets measurable, uniform), finCoinFiltration N, non-adapted finPeekGenerator N; the setting theorem takes N >= 1 as argument; (H.1)(1) monotonicity not shown (not assumed by Theorem 3.1); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.nonuniform_error_reliable_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "reduces to error_reliable_discrete_exp_admissible on uniform partitions: completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); sign walk on prime grids; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.rmk21_bernoulli_prp": {
+  "complete probability space": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.rmk21_bernoulli_prp_setting",
+  "jointly measurable coefficients": null,
+  "note": "two fair coins (TwoCoins, every subset measurable, only null set empty), twoCoinsFiltration (trivial before 1, everything from 1), T = N = 1; no generator, so no coefficient condition applies; dimensions m = 1, d = 2"
+ },
+ "MVFBSDE.Acceptance.stab_exp_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); sign walk on prime grids as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.stab_exp_journal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); sign walk on prime grids as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.estimator_equivalent_to_error_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); sign walk on prime grids as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.error_reliable_discrete_exp_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); sign walk on prime grids as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.constant_dependence_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); sign walk on prime grids as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.stab_exp_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.stab_exp_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); driver family N -> S.signDriver N on [0, 1]; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.stab_exp_journal_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); driver family N -> S.signDriver N on [0, 1]; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.estimator_equivalent_to_error_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); driver family N -> S.signDriver N on [0, 1]; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.error_reliable_discrete_exp_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); driver family N -> S.signDriver N on [0, 1]; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.constant_dependence_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.constant_dependence_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureGrowth S (non-adapted, jointly measurable, (H.1) with initial value 1); driver family N -> S.signDriver N on [0, 1]; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.uniqueness_bwd_imp_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureCoupling S (non-adapted, jointly measurable, (H.1) with initial value 0); sign walk on prime grids; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.uniqueness_bwd_imp_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureCoupling S (non-adapted, jointly measurable, (H.1) with initial value 0); driver family N -> S.signDriver N on [0, 1]; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.uniqueness_bwd_imp_single_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator meanGateGen S (non-adapted, jointly measurable, the parts of (H.1) the corollary asks); single driver S.W; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.moc_bwd_imp_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureDrift S (non-adapted, jointly measurable, (H.1) with initial value 1); Brownian grid as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.moc_bwd_imp_dependence_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureDrift S (non-adapted, jointly measurable, (H.1) with initial value 1); Brownian grid as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.wp_bwd_imp_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureDrift S (non-adapted, jointly measurable, (H.1) with initial value 1); Brownian grid as driving martingale; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.wp_bwd_imp_literal_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureDrift S (non-adapted, jointly measurable, (H.1) with initial value 1); Brownian driver on [0, 1] built on each grid (continuousDriver of gridW); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.estimator_equivalent_to_error_single_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); single driver S.W; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.error_reliable_discrete_exp_single_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); single driver S.W; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.constant_dependence_single_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.constant_dependence_single_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); single driver S.W; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.stab_exp_single_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.stab_exp_single_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator detGen S (non-adapted, jointly measurable, (H.1) from (0,-1), (H.2)); single driver S.W; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.stab_exp_journal_single_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.stab_exp_journal_single_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator detGen S (non-adapted, jointly measurable, (H.1) from (0,-1), (H.2)); single driver S.W; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.error_efficient_discrete_exp_admissible_setting",
+  "note": "N fair coins (FinCoinSpace N, all subsets measurable, uniform probability), finCoinFiltration N (coin j revealed at t_{j+1}), walk of the coins; non-adapted finPeekGenerator N; the setting theorem takes N >= 1 as argument; (H.1)(1) not shown (not assumed by Theorem 3.1); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.auxiliary_inSN": {
+  "complete probability space": "MVFBSDE.Acceptance.auxiliary_inSN_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.auxiliary_inSN_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.auxiliary_inSN_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.auxiliary_inSN_setting",
+  "note": "two fair coins (Bool x Bool, every subset measurable, only null set empty), pairFiltration (first coin revealed at 1), T = N = 1, walk of the first coin; non-adapted signDriftGenerator secondSign (non-adaptedness: not_signDriftGenerator_secondSign_isAdapted); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.time_error_constant_dependence_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator detGen S (non-adapted, jointly measurable, (H.1) from (0,-1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.time_error_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.proposition41_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator detGen S (non-adapted, jointly measurable, (H.1) from (0,-1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.deep_bsde_constant_dependence_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section4_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section4_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section4_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.section4_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.efficient_T_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section4_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section4_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section4_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.section4_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.a_posterior_conts_errGrid_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section4_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section4_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section4_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.section4_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.deep_bsde_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section4_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section4_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section4_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.section4_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.rmk43_euler_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.section4_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.section4_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.section4_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.section4_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator levelGen S (non-adapted, jointly measurable, (H.1), (H.2)); Brownian grid; dimensions n = 2, m = 1, d = 1"
+ },
+ "MVFBSDE.Acceptance.reliable_T": {
+  "complete probability space": "MVFBSDE.Acceptance.reliable_T_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.reliable_T_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.reliable_T_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.reliable_T_setting",
+  "note": "completion of a space carrying a Brownian motion (reliable_T_counterexample_complete, completedSetting W, trivial F_0), augmented Brownian filtration; linear generator (adapted, jointly measurable, (H.1) with initial value 0); zero solution, bump approximation; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.a_posterior_conts": {
+  "complete probability space": "MVFBSDE.Acceptance.a_posterior_conts_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.a_posterior_conts_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.a_posterior_conts_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.a_posterior_conts_setting",
+  "note": "completion of a space carrying a Brownian motion (reliable_T_counterexample_complete, completedSetting W, trivial F_0), augmented Brownian filtration; linear generator (adapted, jointly measurable, (H.1) with initial value 0); zero solution, bump approximation; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence": {
+  "complete probability space": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_setting",
+  "note": "completion of a space carrying a Brownian motion (reliable_T_counterexample_complete, completedSetting W, trivial F_0), augmented Brownian filtration; linear generator (adapted, jointly measurable, (H.1) with initial value 0); zero solution, bump approximation; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.rmk43_loss_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.rmk43_loss_admissible_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator clipGen S (non-adapted, jointly measurable, (H.1), (H.2)); section4_printed_loss_setting states (a), (c), (d) but not the null sets; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.lq_H1": {
+  "complete probability space": "MVFBSDE.Acceptance.lq_H1_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lq_H1_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lq_H1_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lq_H1_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator of (5.1), deterministic, hence adapted (lqGenerator_isAdapted) and jointly measurable, at c_alpha = s = c_x = hbar = 1, c_g = 0; the refutation is algebraic in the constants (alpha + beta_1 = 0); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg": {
+  "complete probability space": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lq_mean_Y_defined_neg_cg_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator of (5.1), deterministic, hence adapted (lqGenerator_isAdapted) and jointly measurable, at c_alpha = 1, s = 0.7, c_x = 16, hbar = 6, c_g = -4; outside (H.1), which forces c_g > 0; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.lq_true_error_bounded_proper": {
+  "complete probability space": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lq_true_error_bounded_proper_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator of (5.1), deterministic, hence adapted (lqGenerator_isAdapted) and jointly measurable, at c_alpha = 1, s = 0.7, c_x = 4, hbar = 3, c_g = 2 ((H.1) holds there); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.lq_true_error_output_false": {
+  "complete probability space": "MVFBSDE.Acceptance.lq_true_error_output_false_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lq_true_error_output_false_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lq_true_error_output_false_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lq_true_error_output_false_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator of (5.1), deterministic, hence adapted (lqGenerator_isAdapted) and jointly measurable, at c_alpha = 1, s = 0.7, c_x = 4, hbar = 3, c_g = 2 ((H.1) holds there); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.lq_true_error_output_ae_false": {
+  "complete probability space": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator of (5.1), deterministic, hence adapted (lqGenerator_isAdapted) and jointly measurable, at c_alpha = 1, s = 1/100, c_x = 4, hbar = 3, c_g = 2 ((H.1) holds there); dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.cs_linear_H1_H2": {
+  "complete probability space": "MVFBSDE.Acceptance.cs_linear_H1_H2_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.cs_linear_H1_H2_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.cs_linear_H1_H2_setting",
+  "jointly measurable coefficients": null,
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator csGenerator with beta = 0, T = gamma = sigma = 1, deterministic coefficients; joint measurability in the law not formalised; the refutation is algebraic ((H.1)(1) fails for every choice of constants); dimensions n + n = 2 for X and Y, d = 1 (n = 1 in the model)"
+ },
+ "MVFBSDE.Acceptance.lemma_stab_a_priori_exp_uniform_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.printed_refutations_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator futureCoupling S (non-adapted, jointly measurable, (H.1) with initial value 0); both generators equal, sign walk on a prime grid; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.a_prior_time_error_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_printed_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator a3Gen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; dimensions n = m = d = 1"
+ },
+ "MVFBSDE.Acceptance.a_prior_time_error_literal_admissible": {
+  "complete probability space": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lemmaA3_literal_setting",
+  "note": "completed Wiener space, augmented Brownian filtration (exists_complete_setting); generator meanClipGen S K at a level K chosen after C; joint measurability, (H.1), (H.2) stated for every level K >= 1, non-adaptedness stated for level 1 only; literal S_N via step extension with M = 0; dimensions n = m = d = 1"
+ }
+}
