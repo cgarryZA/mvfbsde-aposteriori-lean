@@ -1154,7 +1154,8 @@
      "witness": "MVFBSDE.Acceptance.nonuniform_error_efficient_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "nonuniform analogues of results other than Theorem 3.1"
+      "nonuniform analogues of results other than Theorem 3.1",
+      "the reading in which the driving martingale is given with the setting, before the constants: the proposition quantifies the driver after C and the mesh bound, which is stronger than the printed claim; clauses with the driver first exist for the uniform theorems only (blind review of 18 November)"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
@@ -1182,7 +1183,8 @@
      "witness": "MVFBSDE.Acceptance.nonuniform_error_reliable_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "nonuniform analogues of results other than Theorem 3.2"
+      "nonuniform analogues of results other than Theorem 3.2",
+      "the reading in which the driving martingale is given with the setting, before the constants: the proposition quantifies the driver after C and the mesh bound, which is stronger than the printed claim; clauses with the driver first exist for the uniform theorems only (blind review of 18 November)"
      ],
      "refute_scope": "outside-standing-assumptions",
      "standing_assumptions": [
