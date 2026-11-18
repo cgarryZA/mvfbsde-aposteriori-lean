@@ -12561,42 +12561,6 @@
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
       "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally",
-      "the reading with the constant after the dimension and the space: that is the clause with the dimension, the space and the Brownian motion before the constant, refuted by the same counterexample at d = 1"
-     ],
-     "refute_scope": "outside-standing-assumptions",
-     "standing_assumptions": [
-      "the coefficients are adapted to the filtration",
-      "complete probability space",
-      "the filtration contains the null sets",
-      "right-continuous filtration"
-     ],
-     "class_lemmas": [
-      {
-       "assumption": "the coefficients are adapted to the filtration",
-       "state": "not-addressed"
-      },
-      {
-       "assumption": "complete probability space",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
-      },
-      {
-       "assumption": "the filtration contains the null sets",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
-      },
-      {
-       "assumption": "right-continuous filtration",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
-      }
-     ],
-     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
-    },
-    {
-     "name": "as printed, the dimension, the space and the Brownian motion before the constant",
-     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_setting",
-     "refute": "MVFBSDE.Acceptance.a_prior_time_error_setting_admissible",
-     "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "the reading of the scheme's solution space with a martingale on [0, T]: the counterexample's M is a nonzero grid martingale; that reading is the clause read literally",
       "the reading in which the generator and the grid are also fixed before the constant: the counterexample's generator and grid depend on the constant, which the lemma's clause on what the constant depends on allows"
      ],
      "refute_scope": "outside-standing-assumptions",
@@ -12624,7 +12588,17 @@
        "theorem": "MVFBSDE.Acceptance.lemmaA3_printed_setting"
       }
      ],
-     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails.",
+     "refutation_covers": [
+      {
+       "move": "the constant after the dimensions (it may depend on d)",
+       "theorem": "MVFBSDE.Acceptance.a_prior_time_error_dim_admissible"
+      },
+      {
+       "move": "the constant after the dimensions, the probability space and the Brownian motion",
+       "theorem": "MVFBSDE.Acceptance.a_prior_time_error_setting_admissible"
+      }
+     ]
     },
     {
      "name": "with adapted coefficients, for a Brownian motion on all times and a progressive solution",
@@ -12654,41 +12628,6 @@
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_literal_hypotheses",
      "refutation_does_not_cover": [
       "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
-      "the reading with the constant after the dimension and the space: that is the clause with the dimension, the space and the Brownian motion before the constant, refuted by the same counterexample at d = 1"
-     ],
-     "refute_scope": "outside-standing-assumptions",
-     "standing_assumptions": [
-      "the coefficients are adapted to the filtration",
-      "complete probability space",
-      "the filtration contains the null sets",
-      "right-continuous filtration"
-     ],
-     "class_lemmas": [
-      {
-       "assumption": "the coefficients are adapted to the filtration",
-       "state": "not-addressed"
-      },
-      {
-       "assumption": "complete probability space",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
-      },
-      {
-       "assumption": "the filtration contains the null sets",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
-      },
-      {
-       "assumption": "right-continuous filtration",
-       "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
-      }
-     ],
-     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
-    },
-    {
-     "name": "as printed, read literally (scheme solution on [0, T]), the dimension, the space and the Brownian motion before the constant",
-     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_literal_setting",
-     "refute": "MVFBSDE.Acceptance.a_prior_time_error_literal_setting_admissible",
-     "refutation_does_not_cover": [
-      "the reading of (H.1) with adapted coefficients, a convention the paper does not state: the counterexample's coefficients are jointly measurable and not adapted, and under that reading the claim is the clause with adapted coefficients, which is proved",
       "the reading in which the generator and the grid are also fixed before the constant: the counterexample's generator and grid depend on the constant, which the lemma's clause on what the constant depends on allows"
      ],
      "refute_scope": "outside-standing-assumptions",
@@ -12716,7 +12655,17 @@
        "theorem": "MVFBSDE.Acceptance.lemmaA3_literal_setting"
       }
      ],
-     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails."
+     "reason": "The formal proposition lists the hypotheses of (H.1) as printed, which omit adaptedness of the coefficients; adaptedness is taken as a standing assumption of the paper (owner's decision of 16 November 2026, issue #20). The counterexample's coefficients are jointly measurable and not adapted, so it shows that the printed list of hypotheses is not sufficient, not that the paper's claim fails.",
+     "refutation_covers": [
+      {
+       "move": "the constant after the dimensions (it may depend on d)",
+       "theorem": "MVFBSDE.Acceptance.a_prior_time_error_literal_dim_admissible"
+      },
+      {
+       "move": "the constant after the dimensions, the probability space and the Brownian motion",
+       "theorem": "MVFBSDE.Acceptance.a_prior_time_error_literal_setting_admissible"
+      }
+     ]
     },
     {
      "name": "with adapted coefficients, read literally (scheme solution on [0, T])",
