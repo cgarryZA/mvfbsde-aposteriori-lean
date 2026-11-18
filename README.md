@@ -58,24 +58,26 @@ check` prints it):
   in dimension two (the scalar example is proved), (H.1) for the first example at `c_g = 0`
   (proved for `c_g > 0`), the mean formula where its expression is undefined for `c_g < 0`
   (proved for `c_g ≥ 0`).
-- *The rate comparison (5.5).* Refuted in three readings, each wider than the algorithm the
-  paper runs: for approximations of the displayed form (5.3), with weights that are not an
-  output; for outputs of the Picard iteration on one realisation of the samples; and for
-  outputs on an open set of realisations of Gaussian samples, whatever minimisers the
-  regression selects, which refutes the almost-sure reading with one constant
-  (`lq_true_error_output_ae`). All three let `K`, `Λ`, `P` be chosen freely and keep `K = 3`.
-  With the paper's parameter rule (5.7), where `K` and `Λ` grow with `N`, simulations suggest
-  the comparison holds (`audit/verify/rate55/`); that reading is neither proved nor refuted,
-  so the three refutations are recorded as outside the rule (5.7) and the claim reads "formal:
-  open; some clauses proved",
-  nor are the readings in expectation or with high probability. Nothing here says anything
-  about the reported experiments.
+- *The rate comparison (5.5).* The paper asserts it without proof, for a numerical solution of
+  the algorithm, before the parameter choices (5.7) of the experiments. It is open. With
+  `K`, `Λ`, `P` free it is refuted in three readings, all with `K = 3` cells (arbitrary weights
+  of the form (5.3); outputs on one realisation of the samples; outputs on an open set of
+  realisations of Gaussian samples, whatever minimisers are selected); these are recorded as
+  outside the choices (5.7). With (5.7) it is stated (`lq_true_error_output_57`, almost every
+  realisation) and neither proved nor refuted: for `c_g ≥ 0` it follows from a rate `C/N²` for
+  the output's own error (`output_57_of_errorRate`), a rate the simulations contradict (the
+  error has a floor from the two unbounded outer cells), while simulations of the comparison
+  itself suggest it holds by a cancellation of cross terms (`audit/verify/rate55/`). Nothing
+  here says anything about the reported experiments.
 
-Two claims read "open as printed; corrected statement proved" because their refutations lie
-outside what the paper assumes at that place (independent blind reviews of 18 November, issues
-#16 and #19): Proposition 2.4, whose refutation uses a fresh threshold and the grid solution
-space, with a generator for which the estimate of Proposition 2.1 holds from no threshold; and
-the mean formula of Section 5.1, whose refutation is at `c_g = −4`, where (H.1) fails.
+Two more claims are open as printed for a reason other than adaptedness (independent blind
+reviews of 18 November, issues #16 and #19). Proposition 2.4: its refutation uses a fresh
+threshold and the grid solution space, with a generator for which the estimate of Proposition
+2.1 holds from no threshold; the paper's claim is proved with adapted coefficients, with the
+threshold and the constant of Proposition 2.1 and a continuation length depending only on the
+constants (`moc_bwd_imp_dependence_inherited_adapted`). The mean formula of Section 5.1: its
+refutation is at `c_g = −4`, and (H.1) for the example forces `c_g > 0`
+(`lqGenerator_monotone_cg_pos`); under (H.1) the formula is proved (`lq_mean_Y_defined_H1`).
 
 Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
 space in continuous time, outside a class of generators that are affine perturbations of an

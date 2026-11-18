@@ -156,6 +156,17 @@ or drivers whose increments vanish with high probability); and, for the dependen
 instance without cheap drivers. A threshold for stability against the same generator only,
 which the continuation argument uses, is not examined.
 
+With adapted coefficients, the paper's reading is `moc_bwd_imp_dependence_inherited_adapted`
+(`MVFBSDE/PaperSpec/Section2Justified.lean`): after the constants `n, m, T, G, α, β₁, β₂, L`
+there are `C > 0` and `c₀ ∈ (0, 1)`, before the dimension `d`, the space and the generator,
+such that (a) the adapted estimate of Proposition 2.1 holds for every instance from some
+threshold with the constant `C` (`UniformStabilityAdapted`; `stab_exp_dependence_adapted` is
+this for Proposition 2.1 alone), and (b) for every instance, every threshold `N₀` from which
+that estimate holds with `C`, and every `N ≥ N₀`, the continuation step of length `c₀` holds.
+The threshold is chosen for each instance, as the paper does not say that Proposition 2.1's
+`N₀` is uniform. It implies `moc_bwd_imp_dependence_adapted`
+(`moc_bwd_imp_dependence_adapted_of_inherited`). Not reviewed.
+
 **Constants.** `moc_bwd_imp` has `c₀` where printed: after `N`, `W` and `λ₀`. The dependence
 clause states the printed "depending only on" in the uniform order: `c₀` chosen from
 `n, m, T, G, α, β₁, β₂, L` before `d`, the space, `ξ₀`, the generator, `N₀`, `N`, `W` and

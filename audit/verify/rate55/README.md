@@ -22,3 +22,10 @@ What they show (a numerical check, not a proof):
 
 So the Lean refutations of (5.5) concern readings wider than the parameter rule (5.7): the
 statements quantify `K_N`, `Λ_N`, `P_N` freely, and their witnesses keep `K = 3`.
+
+`floor.py` estimates the part of the output's squared error that does not shrink with `N`
+under (5.7): the fields are constant on the two unbounded outer cells while the exact field is
+affine there (about 3·10⁻³ for the paper's parameters). `ideal.py` runs the comparison for an
+idealised output (exact cell-wise conditional means, `K = N/2`): the error levels off at that
+floor while `N²(lhs − rhs)` stays small, so the comparison appears to hold without the output
+converging at rate `N⁻²`.
