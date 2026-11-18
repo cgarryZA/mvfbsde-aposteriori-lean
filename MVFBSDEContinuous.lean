@@ -99,6 +99,7 @@ import MVFBSDEContinuous.Acceptance.PrintedRefutationsInherited
 import MVFBSDEContinuous.Acceptance.InheritedVacuity
 import MVFBSDEContinuous.Acceptance.Section2Justified
 import MVFBSDEContinuous.Acceptance.Section2Original
+import MVFBSDEContinuous.Acceptance.Section3Setting
 import MVFBSDEContinuous.PaperSpec.Section5Standing
 import MVFBSDEContinuous.Acceptance.Section5Standing
 import MVFBSDEContinuous.PaperSpec.Section5Rule57

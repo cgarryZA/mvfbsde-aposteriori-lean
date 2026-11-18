@@ -26,6 +26,12 @@ most `1`. Its forward residual at step `i ≥ j₀` is `(2 - hx_{i+1}) e₂`, wi
 component of the triple `tripX` of `Section4Printed.lean`, because both tuples see the same
 coefficient `2^{-K} |ΔB_j|` at the odd steps of the window. Since `𝔼 hx_{N-1}² ≥ (2^{K-2} 𝔼|G|)²`
 (`meanSq_tripX_ge`), the estimator is unbounded along `K` while the error stays at most `1`.
+
+The statements read literally (`_literal`, `_single`) use the step extensions of these tuples,
+members of the literal solution space (`Bridges.LiteralInSN.of_inSN_of_M_eq_zero`). The
+statements on partitions (`nonuniform_error_efficient_setting`, `_fixed`) use the Brownian motion
+sampled at the points of each partition, a driving martingale on every partition
+(`isDrivingMartingaleOn_sampledW`), and the uniform partitions.
 -/
 
 noncomputable section
@@ -317,6 +323,85 @@ theorem error_efficient_discrete_exp_setting_literal_fixed_admissible :
     ¬ PaperSpec.error_efficient_discrete_exp_setting_literal_fixed := fun h =>
   error_efficient_discrete_exp_setting_single_fixed_admissible
     (error_efficient_discrete_exp_setting_single_fixed_of_literal_fixed h)
+
+/-! ### Partitions -/
+
+/-- The Brownian motion sampled at the points of a partition `π` of `[0, T]`. -/
+def sampledW {d : ℕ} (S : BrownianSetting P d) {T : ℝ} {N : ℕ} (π : Partition T N) :
+    Fin (N + 1) → Ω → Vec d := fun i => S.W (π.t i)
+
+/-- The Brownian motion sampled at the points of any partition of `[0, T]` is a driving
+martingale on that partition. -/
+theorem isDrivingMartingaleOn_sampledW {d : ℕ} (S : BrownianSetting P d) {T : ℝ} {N : ℕ}
+    (π : Partition T N) : IsDrivingMartingaleOn P S.filtration π (sampledW S π) := by
+  have hnn : ∀ k : Fin (N + 1), 0 ≤ π.t k := fun k => by
+    rw [← π.t_zero]; exact π.strictMono.monotone (Fin.zero_le k)
+  have hlt : ∀ i : Fin N, π.t i.castSucc < π.t i.succ := fun i =>
+    π.strictMono (Fin.castSucc_lt_succ (i := i))
+  have hmart : IsGridMartingaleOn P S.filtration π (sampledW S π) := by
+    refine ⟨fun i => S.stronglyMeasurable_W _, fun i => (S.memLp_W _).integrable one_le_two,
+      fun i => ?_⟩
+    refine condExp_euclidean_ae_eq ((S.memLp_W _).integrable one_le_two) fun k => ?_
+    exact (S.isBrownianFiltration k).condExp_eq (hnn _) (hlt i).le
+  refine ⟨fun i => ⟨S.stronglyMeasurable_W _, S.memLp_W _⟩, hmart, fun i => ?_⟩
+  have hint : Integrable (fun ω => Mat.outer (increment (sampledW S π) i ω)
+      (increment (sampledW S π) i ω)) P := by
+    have hw : MemLp (increment (sampledW S π) i) 2 P := (S.memLp_W _).sub (S.memLp_W _)
+    refine Integrable.mono' hw.norm.integrable_sq
+      ((continuous_outer_self d).comp_aestronglyMeasurable hw.1) (ae_of_all _ fun ω => ?_)
+    simpa [sq] using norm_outer_le (increment (sampledW S π) i ω)
+      (increment (sampledW S π) i ω)
+  refine condExp_euclidean_ae_eq hint fun ⟨a, b⟩ => ?_
+  have hentry : (fun ω => Mat.outer (increment (sampledW S π) i ω)
+      (increment (sampledW S π) i ω) (a, b)) = fun ω =>
+      ((S.motion.W a).W (π.t i.succ) ω - (S.motion.W a).W (π.t i.castSucc) ω) *
+      ((S.motion.W b).W (π.t i.succ) ω - (S.motion.W b).W (π.t i.castSucc) ω) := rfl
+  rw [hentry]
+  by_cases hab : a = b
+  · subst hab
+    filter_upwards [S.condExp_increment_sq a (hnn _) (hlt i)] with ω hω
+    rw [hω]
+    simp [Mat.identity, Partition.step]
+  · filter_upwards [S.condExp_increment_mul_of_ne hab (hnn _) (hlt i)] with ω hω
+    rw [hω]
+    simp [Mat.identity, hab]
+
+/-- The footnote's Theorem 3.1 on partitions, with the setting fixed first, fails on the
+completed Wiener space with the family of drivers `(N, π) ↦ S.W` sampled at `π`: on the uniform
+partitions it is the instance of `error_efficient_discrete_exp_setting_admissible`. -/
+theorem nonuniform_error_efficient_setting_admissible :
+    ¬ PaperSpec.nonuniform_error_efficient_setting := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨C, hC, hall⟩ := h 2 1 1 (by norm_num) one_pos one_pos 1 one_pos Ω P S.filtration
+    (fun _ π => sampledW S π) (fun _ _ π => isDrivingMartingaleOn_sampledW S π) 3
+  obtain ⟨K, hfail⟩ := jump_not_efficient S C hC
+  have hN1 : 1 ≤ 64 ^ K := Nat.one_le_pow _ _ (by norm_num)
+  have key := hall 0 (levelGen S) (levelGen_assumptionH1 S).measurable
+    (levelGen_assumptionH1 S).lipschitz (64 ^ K) hN1 (Partition.uniform one_pos hN1) _
+    ((inSNOn_uniform one_pos hN1 _ _).2 (jumpTuple_inSN (P := P) S.filtration K _)) 0
+    ((isSolutionOn_uniform one_pos hN1 _ _ _ _).2
+      ⟨zero_inSN P S.filtration 1 _ _, levelGen_zero_solvesScheme S _⟩)
+  rw [estimatorOn_uniform, errorSqOn_uniform] at key
+  exact hfail key
+
+/-- The footnote's Theorem 3.1 on partitions, with the setting, the initial value and the
+generator fixed first, fails on the instance of `nonuniform_error_efficient_setting_admissible`. -/
+theorem nonuniform_error_efficient_setting_fixed_admissible :
+    ¬ PaperSpec.nonuniform_error_efficient_setting_fixed := by
+  intro h
+  obtain ⟨Ω, _, P, _, S, -⟩ := exists_complete_setting
+  obtain ⟨C, hC, hall⟩ := h 2 1 1 (by norm_num) one_pos one_pos 1 one_pos Ω P S.filtration
+    (fun _ π => sampledW S π) (fun _ _ π => isDrivingMartingaleOn_sampledW S π) 3 0
+    (levelGen S) (levelGen_assumptionH1 S).measurable (levelGen_assumptionH1 S).lipschitz
+  obtain ⟨K, hfail⟩ := jump_not_efficient S C hC
+  have hN1 : 1 ≤ 64 ^ K := Nat.one_le_pow _ _ (by norm_num)
+  have key := hall (64 ^ K) hN1 (Partition.uniform one_pos hN1) _
+    ((inSNOn_uniform one_pos hN1 _ _).2 (jumpTuple_inSN (P := P) S.filtration K _)) 0
+    ((isSolutionOn_uniform one_pos hN1 _ _ _ _).2
+      ⟨zero_inSN P S.filtration 1 _ _, levelGen_zero_solvesScheme S _⟩)
+  rw [estimatorOn_uniform, errorSqOn_uniform] at key
+  exact hfail key
 
 /-! ### The instance -/
 
