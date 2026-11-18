@@ -16,29 +16,32 @@ printed statement is false it is refuted beside a corrected statement. The claim
 (`audit/claims.json`) lists 302 claims of arXiv v3: its numbered statements, definitions and
 standing settings, the claims of its running text, and 122 steps of its proofs.
 
-`machinechecked check` is the record. On `main` it reports, for the 102 claims in scope:
+`machinechecked check` is the record. On `main` it reports, for the 90 claims in scope:
 
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
-| formal: accepted | 17 |
+| formal: accepted | 13 |
+| formal: proved, review pending | 9 |
 | formal: open as printed; corrected statement proved, review pending | 15 |
 | formal: open; some clauses proved | 3 |
 | refuted as printed; corrected statement proved | 5 |
 | refuted as printed; corrected statement proved; other clauses open | 1 |
 | a printed variant refuted; corrected statement proved | 1 |
 | a printed variant refuted; corrected statement proved; other clauses open | 1 |
-| formal: proved, review pending | 3 |
 | definition: reviewed | 39 |
-| definition: review pending | 1 |
-| definition: not yet stated | 16 |
+| definition: review pending | 3 |
 
 "Open as printed; corrected statement proved" is how `machinechecked check` reads a claim whose
 printed list of hypotheses omits a standing assumption of the paper: the paper's claim is the
 corrected clause. "Accepted" and "reviewed" refer to reviews by AI models of the author's
 family, not to a human review.
 
-and 200 claims out of scope (122 proof steps, 27 expository, 22 part of another claim, 15
-citations of the literature, 14 empirical).
+and 212 claims out of scope (124 proof steps, 30 expository, 29 part of another claim, 15
+citations of the literature, 14 empirical). `audit/verify/coverage-audit.json` checks the
+entries out of scope against the paper and lists the assertions no clause covers: existence
+and uniqueness of the solution of (1.1) and the rate of the path regularity, both taken from
+the literature, and the accuracy of approximations built from increments that are not
+Brownian.
 
 Every clause of the inventory has a proof or a refutation in Lean, under the reading the clause
 records. "Refuted as printed" means refuted under that reading, and the readings fall into four
