@@ -132,6 +132,11 @@ import MVFBSDEContinuous.Acceptance.LemmaA3Literal
 import MVFBSDEContinuous.PaperSpec.AppendixA3Dim
 import MVFBSDEContinuous.Acceptance.LemmaA3Dim
 import MVFBSDEContinuous.Acceptance.LemmaA3NotAdapted
+import MVFBSDEContinuous.Horizon.SolutionLambda
+import MVFBSDEContinuous.PaperSpec.ContStability
+import MVFBSDEContinuous.PaperSpec.ContExistence
+import MVFBSDEContinuous.Acceptance.ContStability
+import MVFBSDEContinuous.Acceptance.ContExistence
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
