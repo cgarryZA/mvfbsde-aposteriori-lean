@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `2f44a578165651f2165ec2fbb3b0301672b24531` (with uncommitted changes to Lean inputs)
+- Commit: `562cb04f43bc425e5c3204c5a32b1ff0ef741d5a`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 276 rows (94 accept, 49 refute, 133 witness), 268 distinct declarations; 268 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 286 rows (100 accept, 49 refute, 137 witness), 278 distinct declarations; 278 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -32,6 +32,11 @@ says.
 | `RSZ:sec2:rmk21-prp-M-zero` | the Bernoulli example, as printed | witness | `MVFBSDE.Acceptance.rmk21_bernoulli_prp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec2:rmk21-prp-M-zero` | the Bernoulli example in dimension one | accept | `MVFBSDE.Acceptance.rmk21_bernoulli_prp_dim_one` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec2:rmk21-prp-M-zero` | the Bernoulli example in dimension one | witness | `MVFBSDE.Acceptance.rmk21_bernoulli_prp_dim_one_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec2:rmk22-LQ` | as printed | accept | `MVFBSDE.Acceptance.rmk22_LQ_some` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec2:rmk22-LQ` | for the equation (5.1): exactly when c_g > 0 | accept | `MVFBSDE.Acceptance.rmk22_LQ_mfg_corrected` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec2:rmk22-LQ` | for the equation (5.1): exactly when c_g > 0 | witness | `MVFBSDE.Acceptance.rmk22_LQ_mfg_corrected_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec2:rmk22-LQ` | for the equation (5.8) with beta = 0: never | accept | `MVFBSDE.Acceptance.rmk22_LQ_control_corrected` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec2:rmk22-LQ` | for the equation (5.8) with beta = 0: never | witness | `MVFBSDE.Acceptance.rmk22_LQ_control_corrected_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec2:lambda1-implies` | as printed | accept | `MVFBSDE.Acceptance.lambda_one_implies` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec2:lambda1-implies` | as printed | witness | `MVFBSDE.Acceptance.lambda_one_implies_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:thm:stab_exp` | as printed (drift term as in the proof) | refute | `MVFBSDE.Acceptance.stab_exp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -65,12 +70,13 @@ says.
 | `RSZ:lem:linear_existence` | as printed | witness | `MVFBSDE.Acceptance.linear_existence_literal_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lem:linear_existence` | with the martingale conditions at the grid times | accept | `MVFBSDE.Acceptance.linear_existence` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lem:linear_existence` | with the martingale conditions at the grid times | witness | `MVFBSDE.Acceptance.linear_existence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:prop:moc_bwd_imp` | as printed | refute | `MVFBSDE.Acceptance.moc_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:prop:moc_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:prop:moc_bwd_imp` | with adapted coefficients | accept | `MVFBSDE.Acceptance.moc_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:prop:moc_bwd_imp` | with adapted coefficients | witness | `MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:prop:moc_bwd_imp` | with adapted coefficients, N_0 the threshold of Proposition 2.1 | accept | `MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:prop:moc_bwd_imp` | with adapted coefficients, N_0 the threshold of Proposition 2.1 | witness | `MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | as printed | accept | `MVFBSDE.Acceptance.moc_bwd_imp_original_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with the martingale conditions at the grid times and a fresh threshold, without adaptedness | refute | `MVFBSDE.Acceptance.moc_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with the martingale conditions at the grid times and a fresh threshold, without adaptedness | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with adapted coefficients (martingale conditions at the grid times) | accept | `MVFBSDE.Acceptance.moc_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with adapted coefficients (martingale conditions at the grid times) | witness | `MVFBSDE.Acceptance.moc_bwd_imp_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with adapted coefficients, N_0 the threshold of Proposition 2.1 (martingale conditions at the grid times) | accept | `MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | with adapted coefficients, N_0 the threshold of Proposition 2.1 (martingale conditions at the grid times) | witness | `MVFBSDE.Acceptance.moc_bwd_imp_inherited_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants | refute | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | dependence of the constants, with adapted coefficients | accept | `MVFBSDE.Acceptance.moc_bwd_imp_dependence_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -209,6 +215,10 @@ says.
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:thm42-errpi` | with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:err_vanishing_R` | as printed | accept | `MVFBSDE.Acceptance.rmk42_rhs_vanishing` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:err_vanishing_R` | as printed | witness | `MVFBSDE.Acceptance.rmk42_rhs_vanishing_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:err_vanishing_R` | the modulus alone | accept | `MVFBSDE.Acceptance.rmk42_modulus_vanishing` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:err_vanishing_R` | the modulus alone | witness | `MVFBSDE.Acceptance.rmk42_modulus_vanishing_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | as printed | refute | `MVFBSDE.Acceptance.deep_bsde_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | as printed | witness | `MVFBSDE.Acceptance.deep_bsde_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:cor:deep_bsde` | with adapted coefficients, for a Brownian motion on all times and a progressive solution | accept | `MVFBSDE.Acceptance.deep_bsde_adapted` | `propext`, `Classical.choice`, `Quot.sound` |

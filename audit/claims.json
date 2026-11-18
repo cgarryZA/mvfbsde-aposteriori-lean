@@ -971,7 +971,8 @@
     "7c53c815b893dc54ad095e95617cd360063e18117a1b3e92a6b8c16b822c4ba6",
     "92f4eb8ea53c6145310bc74d238bb8d7a59d6d032607b51c467584d3a0be36ef",
     "3447e7b4dc3782ac436e56d866541f381a03d78b58f6385b78537fbbec154941"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:intro:notation-filtration-content",
@@ -994,7 +995,8 @@
     "6ba49a5ac2689c9bc4205dca75d9275ce9f1e4ab0718966d7a8a8e7a6b60138b",
     "e8fac53227aa0c6e36d5534a1f60df0eb95469fc6c2343e136310bc7ea576ab1",
     "309ad2b5bfff2787e70b97132819f1369a1652cd46128d953a626db2b3f2c922"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:intro:notation-componentwise-as",
@@ -1017,7 +1019,8 @@
     "db359476eab46ef211c98a48950e0d0d1f24dcb3cc68630cbc4292fd20be7e13",
     "42af21ae1b387e4cf1d284cc4a47f20957fe772364833f3f691e886410bba1f0",
     "35064083db91ecb0b4165a70355685462caec2c7e7507650426972f0d3c681a1"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:intro:notation-index-sets",
@@ -1041,7 +1044,8 @@
     "e50b41758d8efb99595bb61c2e8260ede9b9b7c668361fc2122b5ebfe30d17a8",
     "6201111b83a0cb5b0922cb37cc442b9a40e24e3b1ce100a4bb204f4c63fd2ac0",
     "94149c210aa626c8fe88429d23f583cd6975a40a6450fa71b283282fc41d998a"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:intro:notation-grid",
@@ -3810,7 +3814,8 @@
     "4874034c92aa3682ca848bdb4a004b6dcbfc9c11f6612300f4cb772c59ec9479",
     "c93a675bac4f13f94bb2af11afc11510d2d362e9948bd63304afca48ad1302e0",
     "e2381c48f412ae767f87a9a5358e7282db09c9bae046a5b6db2e8c51987b8448"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:sec3:estimator-equivalent-to-error",
@@ -9639,7 +9644,8 @@
     "4bdf4129c8260464df8ef87f19b51b5b174df0b352155ebaa57aeb383e5f7a4d",
     "3a11aae5e51ace17388f1ffb06ea4cba632035b26cafe49f9f9a86fc9f32d081",
     "98da2f789fd89eadac4aca79c52ca2c6f3f7c564ef010f9ca8b9f85e6b76a2e8"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:eq:delta_X_lambda",
@@ -10955,7 +10961,8 @@
     "df75b401037e7b4a0c70a3dc8ef82bf66a929e984a56f8bfced724406a7eb149",
     "427a379ae3e6b749a8893bac35e20ab8dadb124ee64a5c615c3548f05ae44017",
     "28f0dfd89f25ea87d24ef04d6c1648d3a87a62b8bbdb5636387e39c2fffb7da2"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:appA:stab:forward-CS",
@@ -12055,7 +12062,8 @@
     "a184794ee83103e2588375bbe8aa68135a301047932bc4a57e88ce30699380c9",
     "0be38d993c10db43bec1d82075569445a9a4897f4deffcad3326886650560d01",
     "e30c361861b30df04c9183566d46fd70f2d0daef51b9953014baa04662e2f363"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:appA:linex:GGT-posdef",
@@ -12153,7 +12161,8 @@
     "e5d8827a78738b4bd32e2d5e2acae1a31881d0ba83bb69c20527aaaae97b94e9",
     "0dabd04d1fb014091c3cb2c31be3ce3dfd19b48dda3b293c08fd1612640d0c2f",
     "1e383f0cbfcbbc5ba2336f8479742ebd497190576b9cc55f72874ff07e966bf4"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:eq:P_i_n>m",
@@ -12287,7 +12296,8 @@
     "6dbb7e534ab6bd16461a39f983c6dc9917be8c8f72469c20b05e60c128256cdc",
     "615b20a2a3bce49021e3344d6baabeb7e0709aa894a00c4f137f93fea9777be8",
     "bb2b5e582ba4f055d63290cb25d5a17fe39d85d7b000dab18141351fa2db2eb0"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:appA:linex:well-defined-n>m",
@@ -12553,7 +12563,8 @@
     "6dbb7e534ab6bd16461a39f983c6dc9917be8c8f72469c20b05e60c128256cdc",
     "523ff5b67fd322021659211b7d2ac1dec73e61168c15d4b3a6ef1102f95f2206",
     "bb2b5e582ba4f055d63290cb25d5a17fe39d85d7b000dab18141351fa2db2eb0"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:appA:linex:backward-m>n",
@@ -12774,7 +12785,8 @@
     "8e0dd1547bf7f56ad5512a1bce9616397ae91dcd4309643be542efc1abb53212",
     "81a68c354cacb8eeca92e45826ecd9088928d26e2ace2baebe2513748a53d74a",
     "24549cf3f5a3c312bcd9e632baf9eb462d40603087baba8c388e9d5733400d9f"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:eq:difference_fwd",
@@ -12916,7 +12928,8 @@
     "f8452c42e365c892c38c826d4ccba9ae7b80e11cd342bddbeb2b7478202a0347",
     "fabdc64bcf6c8dc0f1017a8114de4f68d0f1f5d2b5b798ead37fdb9e58b72690",
     "55d298002abbd19b5847ecb345eaf12697c1290a52ebf1e8645b725d8c33b452"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:eq:DeltaGXYZ_N_conts",
@@ -13622,7 +13635,8 @@
     "d74f0ae0e1dcbfafe8090a46910966494c76b15fce70ba8c9ee05a152b3a2f3a",
     "d0bb523fe73485396bc1795ce59e0c9587c5a44b42b4698c371264b5ef876f81",
     "bcd617f478efaa5aa3c89daa0e5afd95a278a912a153daf71fd56e43c5370588"
-   ]
+   ],
+   "clauses": []
   },
   {
    "id": "RSZ:eq:time_error_X",
