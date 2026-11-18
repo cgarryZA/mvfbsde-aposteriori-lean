@@ -151,6 +151,8 @@ import MVFBSDEContinuous.Acceptance.ContStep
 import MVFBSDEContinuous.Acceptance.ContLinearM2
 import MVFBSDEContinuous.PaperSpec.ContLinearCaseOne
 import MVFBSDEContinuous.Acceptance.ContLinearDecoupled
+import MVFBSDEContinuous.Acceptance.ContLinearCaseOneGen
+import MVFBSDEContinuous.Acceptance.ContLinearCaseOne
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
