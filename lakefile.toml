@@ -20,7 +20,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "LevyStochCalc"
 git = "https://github.com/cgarryZA/LevyStochCalc.git"
-rev = "09e8624ad85bbbc15f8a989a3bbcf819fb6fd0b5"
+rev = "01930728cf9ab381ac71bf1a4c6777aeda49e2c9"
 
 [[require]]
 name = "mathlib"
