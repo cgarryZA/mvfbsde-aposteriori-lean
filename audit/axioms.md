@@ -5,12 +5,12 @@ and `witness` declaration of `audit/claims.json`, the axioms `#print axioms` rep
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `562cb04f43bc425e5c3204c5a32b1ff0ef741d5a`
+- Commit: `e61f89ea1edab597f91c4daf546b0c77d3515309`
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 286 rows (100 accept, 49 refute, 137 witness), 278 distinct declarations; 278 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 290 rows (101 accept, 50 refute, 139 witness), 282 distinct declarations; 282 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ says.
 | `RSZ:lem:linear_existence` | with the martingale conditions at the grid times | accept | `MVFBSDE.Acceptance.linear_existence` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:lem:linear_existence` | with the martingale conditions at the grid times | witness | `MVFBSDE.Acceptance.linear_existence_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | as printed | accept | `MVFBSDE.Acceptance.moc_bwd_imp_original_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:prop:moc_bwd_imp` | as printed | witness | `MVFBSDE.Acceptance.moc_bwd_imp_original_adapted_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | with the martingale conditions at the grid times and a fresh threshold, without adaptedness | refute | `MVFBSDE.Acceptance.moc_bwd_imp_admissible` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | with the martingale conditions at the grid times and a fresh threshold, without adaptedness | witness | `MVFBSDE.Acceptance.moc_bwd_imp_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:prop:moc_bwd_imp` | with adapted coefficients (martingale conditions at the grid times) | accept | `MVFBSDE.Acceptance.moc_bwd_imp_adapted` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -163,6 +164,8 @@ says.
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, on a finite horizon [0, T], progressive solution | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_on_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | uniqueness, under (H.2) | accept | `MVFBSDE.Acceptance.fbsde_unique_timeRegular` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | uniqueness, under (H.2) | witness | `MVFBSDE.Acceptance.fbsde_unique_timeRegular_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-vanishing` | as printed | accept | `MVFBSDE.Acceptance.rmkR_vanishing` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-vanishing` | as printed | witness | `MVFBSDE.Acceptance.rmkR_vanishing_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:rmkR-vanishing` | as printed, on a finite horizon [0, T], progressive solution | accept | `MVFBSDE.Acceptance.rmkR_vanishing_on` | `propext`, `Classical.choice`, `Quot.sound` |
@@ -258,7 +261,8 @@ says.
 | `RSZ:sec5.1:mean-Y` | under (H.1) for the example | witness | `MVFBSDE.Acceptance.lq_mean_Y_defined_H1_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:Z-formula` | as printed | accept | `MVFBSDE.Acceptance.lq_Z` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec5.1:Z-formula` | as printed | witness | `MVFBSDE.Acceptance.lq_Z_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:eq:TrueError` | as printed | refute | `MVFBSDE.Acceptance.lq_true_error_bounded_proper` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:TrueError` | as printed | refute | `MVFBSDE.Acceptance.lq_true_error_hybrid_false` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:TrueError` | for every approximation of the form (5.3) | refute | `MVFBSDE.Acceptance.lq_true_error_bounded_proper` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (every realisation of the samples) | refute | `MVFBSDE.Acceptance.lq_true_error_output_false` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (almost every realisation of Gaussian samples, some choice of minimisers, one constant) | refute | `MVFBSDE.Acceptance.lq_true_error_output_ae_false` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | corrected remainder, c_g >= 0 | accept | `MVFBSDE.Acceptance.lq_true_error_relative` | `propext`, `Classical.choice`, `Quot.sound` |

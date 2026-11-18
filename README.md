@@ -16,16 +16,18 @@ printed statement is false it is refuted beside a corrected statement. The claim
 (`audit/claims.json`) lists 302 claims of arXiv v3: its numbered statements, definitions and
 standing settings, the claims of its running text, and 122 steps of its proofs.
 
-`machinechecked check` is the record. On `main` it reports, for the 90 claims in scope:
+`machinechecked check` is the record. On `main` it reports, for the 91 claims in scope:
 
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
 | formal: accepted | 13 |
 | formal: proved, review pending | 9 |
 | formal: open as printed; corrected statement proved, review pending | 15 |
-| formal: open; some clauses proved | 3 |
+| formal: open as printed; special case proved, review pending | 1 |
+| formal: open; some clauses proved | 2 |
 | refuted as printed; corrected statement proved | 5 |
 | refuted as printed; corrected statement proved; other clauses open | 1 |
+| refuted as printed; other clauses open | 1 |
 | a printed variant refuted; corrected statement proved | 1 |
 | a printed variant refuted; corrected statement proved; other clauses open | 1 |
 | definition: reviewed | 39 |

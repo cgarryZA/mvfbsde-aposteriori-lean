@@ -30,18 +30,18 @@ scoped `outside-standing-assumptions`; the clauses with adapted coefficients are
 claims. 
 
 `machinechecked check` on `main` on 18 November: 13 claims "formal: accepted", 9 "formal: proved,
-review pending", 15 "formal: open as printed; corrected statement proved, review pending", 3
-"formal: open; some clauses proved", 5 "refuted as printed; corrected statement proved", 1
-"refuted as printed; corrected statement proved; other clauses open", 1 "a printed variant
-refuted; corrected statement proved", 1 "a printed variant refuted; corrected statement proved;
-other clauses open"; 39 definitions "definition: reviewed", 3 "review pending", none "not yet
-stated"; 212 out of scope. Four claims left "accepted" when the Introduction's estimator (1.2)
-was linked to its entry, since no review read the definition against that passage. Every unit
-of the queue of 18 November has a blind review by an AI model of the author's family, none
-promoted (`audit/reviews/pending/SUMMARY-2026-11-18.md`); statements added since are not
-reviewed. Open in the inventory: the rate comparison (5.5), whose reading is disputed. A clean
-clone of `57d67e1` builds and gives the same axiom report (same machine, dependency packages
-reused); to be repeated on the final commit.
+review pending", 15 "formal: open as printed; corrected statement proved, review pending", 1
+"formal: open as printed; special case proved, review pending" (existence and uniqueness of the
+solution of (1.1)), 2 "formal: open; some clauses proved", 5 "refuted as printed; corrected
+statement proved", 1 "refuted as printed; corrected statement proved; other clauses open", 1
+"refuted as printed; other clauses open" (the rate comparison (5.5), refuted for the hybrid
+scheme with its parameters free; its special case with the rule (5.7) is open), 2 "a printed
+variant refuted" forms; 39 definitions "definition: reviewed", 3 "review pending"; 211 out of
+scope. The reviews of 18 November are blind reviews by AI models of the author's family, none
+promoted (`audit/reviews/pending/`); the statements of the last round ((5.5) for the hybrid
+scheme, well-posedness, the witness of Proposition 2.4) are not reviewed. Not covered: see the
+README. A clean clone of `57d67e1` builds and gives the same axiom report (same machine,
+dependency packages reused); to be repeated on the final commit.
 
 Finish plan (issue #7): (1) conventions settled, and the positive proofs reviewed under them;
 (2) the remaining mathematics: (5.5) with (5.7), the composition of the finite-horizon and
