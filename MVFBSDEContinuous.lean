@@ -113,6 +113,8 @@ import MVFBSDEContinuous.Acceptance.PathRate
 import MVFBSDEContinuous.Acceptance.GeneralIncrements
 import MVFBSDEContinuous.PaperSpec.Section5Rule57
 import MVFBSDEContinuous.Acceptance.Section5Rule57
+import MVFBSDEContinuous.PaperSpec.Section5Hybrid
+import MVFBSDEContinuous.Acceptance.Section5Hybrid
 import MVFBSDEContinuous.Bridges.IntegrabilityReading
 import MVFBSDEContinuous.Bridges.IntegrabilityWitnesses
 import MVFBSDEContinuous.Examples.DetectorDrive
