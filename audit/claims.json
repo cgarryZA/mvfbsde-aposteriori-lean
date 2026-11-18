@@ -2848,7 +2848,7 @@
      "spec": "MVFBSDE.PaperSpec.linear_existence_literal",
      "refute": "MVFBSDE.Acceptance.linear_existence_literal_admissible",
      "witness": "MVFBSDE.Acceptance.linear_existence_literal_hypotheses",
-     "reason": "Definition 2.1 asks the martingale conditions on [0, T]. With that space the linear system has no solution for some admissible source, for every generator, on a complete Wiener space with its augmented filtration (section2_original_setting). The claim holds with the conditions at the grid times, which is the clause proved.",
+     "reason": "Definition 2.1 asks the martingale conditions on [0, T]. With that space the linear system has no solution for some admissible source, for every generator (the lemma assumes nothing of the generator), on every space with a family of drivers (moc_bwd_imp_literal_hypothesis_zero); the instance used is a complete Wiener space with its augmented right-continuous filtration (the space part of section2_original_setting) and the generator terminalGenerator. The claim holds with the conditions at the grid times, which is the clause proved.",
      "refutation_does_not_cover": [
       "the claim with the martingale conditions asked at the grid times, which is proved"
      ]
