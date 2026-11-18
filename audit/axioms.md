@@ -7,12 +7,12 @@ and `witness` declaration of `audit/claims.json`, and every theorem named in a c
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `0c62d923bd58ab5388010659b1678f65d5dd3bf1` (with uncommitted changes to Lean inputs)
+- Commit: `0d889c841d4ee9a0a1c376603eb422f2d39301c8` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 433 rows (104 accept, 52 refute, 147 witness, 130 setting theorems and covered readings), 333 distinct declarations; 333 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 432 rows (104 accept, 51 refute, 147 witness, 130 setting theorems and covered readings), 332 distinct declarations; 332 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -258,7 +258,6 @@ says.
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | as printed | accept | `MVFBSDE.Acceptance.fbsde_wellposed_M2` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | as printed | witness | `MVFBSDE.Acceptance.fbsde_exists_M2_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:existence-uniqueness` | (H.1)(3) read at each time | refute | `MVFBSDE.Acceptance.not_fbsde_wellposed` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness | accept | `MVFBSDE.Acceptance.fbsde_unique_measurable` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness | witness | `MVFBSDE.Acceptance.fbsde_unique_measurable_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness, under (H.2) | accept | `MVFBSDE.Acceptance.fbsde_unique_timeRegular` | `propext`, `Classical.choice`, `Quot.sound` |
