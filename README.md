@@ -112,14 +112,29 @@ printing of the drift term fails at `λ₀ = 0` for any coefficients; the arXiv 
 proved. The mean of `Y` in Section 5.1 is proved under (H.1) for the example; its refutation at
 `c_g = −4`, where the printed expression has a pole, is outside (H.1).
 
-**Not covered.** No clause states these assertions of the paper, and a claim that every
-mathematical assertion is checked must be qualified by them until they are settled:
-existence and uniqueness of the solution of (1.1), which the paper takes from a cited theorem
-extended to a random initial value (every Section 4 clause assumes a solution); the first-order
-rate of the path regularity, which Remark 4.1 takes from the literature; and the accuracy of
-approximations built from increments that are not Brownian. `audit/verify/coverage-audit.json`
-checks the entries out of scope against the paper. The 124 printed proof steps are read, not
-formalised line by line, and the numerical experiments are not reproduced.
+**Not covered or only partly covered.** A claim that every mathematical assertion of the paper
+is checked must be qualified by these until they are settled:
+
+- *Existence and uniqueness of the solution of (1.1)*, which the paper asserts under (H.1) from
+  a cited theorem extended to a random initial value. It is a claim of the inventory, open.
+  Proved: uniqueness when (H.2) also holds (`fbsde_unique_timeRegular`: two solutions are both
+  close to the same solution of the scheme). Not proved: uniqueness without (H.2), and
+  existence; both need a stability estimate in continuous time (an Itô product rule the
+  stochastic-calculus library does not have), and existence also the martingale representation
+  theorem for the paper's filtration and a solution theory for the linear system. Every
+  Section 4 clause assumes a solution.
+- *The first-order rate of the path regularity* in Remark 4.1 when `b` and `σ` do not depend
+  on `Z`, taken from a cited paper. Proved: the rate follows from two properties of `Z`
+  (bounded second moments, first-order `L²` time regularity; `rmkR_rate_of_zRegularity`). Not
+  in Lean: those two properties, which are the cited theorem. The cited result asks more of `σ`
+  than (H.2) gives; this has not been reviewed.
+- *The rate comparison (5.5)*, above.
+
+Approximations built from increments that are not Brownian are covered as far as the paper's
+Section 4 setting allows: the approximation class admits every grid-adapted square-integrable
+triple whatever produced it (`Acceptance/GeneralIncrements.lean`). The 124 printed proof steps
+are read, not formalised line by line, and the numerical experiments are not reproduced.
+`audit/verify/coverage-audit.json` checks the entries out of scope against the paper.
 
 **Reviews.** Every unit of the review queue of 18 November has a blind review through
 `machinechecked review` by an AI model of the author's family; none of those reports is promoted
