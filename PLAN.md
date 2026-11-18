@@ -22,11 +22,13 @@ author's family, promoted with `--accept-same-family`: "accepted" is not a human
 - **Reviews** through `machinechecked review`, promoted into `audit/reviews/` (below).
 - **Findings** about the paper, `audit/FINDINGS.md`, framed as below.
 
-## Current state (16 November 2026)
+## Current state (18 November 2026)
 
-`machinechecked check` on `main` on 16 November: 18 claims "formal: accepted", 21 "refuted as
+`machinechecked check` on `main` on 18 November: 18 claims "formal: accepted", 19 "refuted as
 printed; corrected statement proved", 1 "a printed variant refuted; corrected statement proved",
-2 "refuted as printed", 1 "formal: open; some clauses proved" (the rate comparison (5.5), whose
+2 "refuted as printed", 2 "formal: open as printed; corrected statement proved, review pending"
+(Proposition 2.4 and the mean formula of Section 5.1, whose refutations are recorded as outside the
+paper's standing assumptions, issues #16 and #19), 1 "formal: open; some clauses proved" (the rate comparison (5.5), whose
 refutations are recorded as outside the parameter rule (5.7)), 3 "formal: proved, review pending" (two of them the claims of Remark 4.1,
 accepted until their finite-horizon clauses were added without a review); every clause has a proof or a refutation under its recorded reading (the README says which
 readings; open readings outside the inventory are listed there); 39 definitions "definition: reviewed", 1 "review pending", 16

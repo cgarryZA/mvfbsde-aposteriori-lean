@@ -21,10 +21,11 @@ standing settings, the claims of its running text, and 122 steps of its proofs.
 | Status (`machinechecked check`'s words) | Claims |
 |---|---|
 | formal: accepted | 18 |
-| refuted as printed; corrected statement proved | 21 |
+| refuted as printed; corrected statement proved | 19 |
 | a printed variant refuted; corrected statement proved | 1 |
 | refuted as printed | 2 |
 | formal: proved, review pending | 3 |
+| formal: open as printed; corrected statement proved, review pending | 2 |
 | formal: open; some clauses proved | 1 |
 | definition: reviewed | 39 |
 | definition: review pending | 1 |
@@ -66,6 +67,12 @@ check` prints it):
   open; some clauses proved",
   nor are the readings in expectation or with high probability. Nothing here says anything
   about the reported experiments.
+
+Two claims read "open as printed; corrected statement proved" because their refutations lie
+outside what the paper assumes at that place (independent blind reviews of 18 November, issues
+#16 and #19): Proposition 2.4, whose refutation uses a fresh threshold and the grid solution
+space, with a generator for which the estimate of Proposition 2.1 holds from no threshold; and
+the mean formula of Section 5.1, whose refutation is at `c_g = −4`, where (H.1) fails.
 
 Readings that are not clauses of the inventory and are open: Proposition 2.4 with the solution
 space in continuous time, outside a class of generators that are affine perturbations of an
