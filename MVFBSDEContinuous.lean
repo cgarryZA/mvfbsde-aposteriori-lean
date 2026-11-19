@@ -153,6 +153,9 @@ import MVFBSDEContinuous.PaperSpec.ContLinearCaseOne
 import MVFBSDEContinuous.Acceptance.ContLinearDecoupled
 import MVFBSDEContinuous.Acceptance.ContLinearCaseOneGen
 import MVFBSDEContinuous.Acceptance.ContLinearCaseOne
+import MVFBSDEContinuous.PaperSpec.Section4Solved
+import MVFBSDEContinuous.Acceptance.Section4Solved
+import MVFBSDEContinuous.Acceptance.UniqueNoMeas
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

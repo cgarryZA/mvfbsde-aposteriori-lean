@@ -5161,6 +5161,14 @@
      "witness": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paperAE_hypotheses"
     },
     {
+     "name": "Proposition 4.1, with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.time_error_constant_dependence_adapted_paperAE_solved",
+     "corrects": "Proposition 4.1, as printed",
+     "accept": "MVFBSDE.Acceptance.time_error_constant_dependence_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
+    },
+    {
      "name": "Theorem 4.2, as printed",
      "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence",
      "refute": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence",
@@ -5195,6 +5203,14 @@
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE_hypotheses",
      "reason": "The printed bound of the estimator by ERR is omitted: ERR takes the maximum over times before T and does not read the approximation at the endpoint, while the estimator does, so the bound fails for an approximation that is exact before T and off at T (a_posterior_conts). The other printed inequalities are kept."
+    },
+    {
+     "name": "Theorem 4.2, with adapted coefficients, without the bound by ERR, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_constant_dependence_adapted_paperAE_solved",
+     "corrects": "Theorem 4.2, as printed",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_constant_dependence_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     },
     {
      "name": "Corollary 4.3, as printed",
@@ -5251,6 +5267,14 @@
      "corrects": "Corollary 4.3, as printed",
      "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "Corollary 4.3, with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_constant_dependence_adapted_paperAE_solved",
+     "corrects": "Corollary 4.3, as printed",
+     "accept": "MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ]
   },
@@ -6042,6 +6066,14 @@
      "spec": "MVFBSDE.PaperSpec.rmkR_vanishing_paperAE",
      "accept": "MVFBSDE.Acceptance.rmkR_vanishing_paperAE",
      "witness": "MVFBSDE.Acceptance.rmkR_vanishing_paperAE_hypotheses"
+    },
+    {
+     "name": "as printed, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.rmkR_vanishing_paperAE_solved",
+     "restricts": "as printed",
+     "accept": "MVFBSDE.Acceptance.rmkR_vanishing_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6134,6 +6166,14 @@
      "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling_paperAE",
      "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paperAE",
      "witness": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paperAE_hypotheses"
+    },
+    {
+     "name": "as printed, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.rmkR_rate_decoupling_paperAE_solved",
+     "restricts": "as printed",
+     "accept": "MVFBSDE.Acceptance.rmkR_rate_decoupling_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6251,6 +6291,14 @@
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.time_error_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.time_error_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.time_error_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.time_error_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ]
   },
@@ -6301,6 +6349,14 @@
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE_hypotheses",
      "reason": "The printed bound of the estimator by ERR is omitted: ERR takes the maximum over times before T and does not read the approximation at the endpoint, while the estimator does, so the bound fails for an approximation that is exact before T and off at T (a_posterior_conts). The other printed inequalities are kept."
+    },
+    {
+     "name": "with adapted coefficients, without the bound by ERR, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ]
   },
@@ -6374,6 +6430,14 @@
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.efficient_T_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.efficient_T_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.efficient_T_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.efficient_T_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6438,6 +6502,14 @@
      "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE_hypotheses",
      "reason": "ERR is replaced by the grid error ERR_pi, which includes the endpoint: with ERR the printed bound fails (reliable_T)."
+    },
+    {
+     "name": "with ERR_pi and adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.reliable_T_errGrid_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.reliable_T_errGrid_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -6524,6 +6596,14 @@
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.a_posterior_conts_errGrid_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.a_posterior_conts_errGrid_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -7247,6 +7327,14 @@
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.deep_bsde_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.deep_bsde_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.deep_bsde_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.deep_bsde_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ]
   },
@@ -7524,6 +7612,14 @@
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.rmk43_loss_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.rmk43_loss_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.rmk43_loss_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     }
    ],
    "source_hash_scheme": "tex-region-v1",
@@ -12693,6 +12789,14 @@
      "corrects": "as printed",
      "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paperAE",
      "witness": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paperAE_hypotheses"
+    },
+    {
+     "name": "with adapted coefficients, for the solution of (1.1)",
+     "spec": "MVFBSDE.PaperSpec.a_prior_time_error_adapted_paperAE_solved",
+     "corrects": "as printed",
+     "accept": "MVFBSDE.Acceptance.a_prior_time_error_adapted_paperAE_solved",
+     "witness": "MVFBSDE.Acceptance.section4_solved_hypotheses",
+     "reason": "The statement of the preceding clause for the solution of (1.1) and not for every solution: under the hypotheses (1.1) has a solution in M2, any two solutions agree (X and Y almost surely at every time, Z almost everywhere), and the estimate holds for it. Existence and uniqueness are the assertion at the start of Section 4 (fbsde_wellposed_M2). Besides the hypotheses of the preceding clause it asks b and f to be jointly measurable with the laws carrying the Borel sets of W_2, as the preamble of (H.1) prints; that b, sigma, f at the zero argument are in M2 is derived from (H.1) and (H.2)."
     },
     {
      "name": "as printed, read literally (scheme solution on [0, T])",
