@@ -3,7 +3,7 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import MVFBSDEContinuous.PaperSpec.WellPosed
+import MVFBSDEContinuous.PaperSpec.WellPosedStability
 import MVFBSDEContinuous.Acceptance.Section4Paper
 import MVFBSDEContinuous.Acceptance.Section4HorizonWitnesses
 import MVFBSDEContinuous.Acceptance.GeneralIncrements
@@ -33,6 +33,7 @@ The coefficients are adapted and jointly measurable. The setting is `ℕ × Ω'`
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Filter
+open LevyStochCalc.Brownian.Multidim
 open scoped ENNReal InnerProductSpace
 
 namespace MVFBSDE.Acceptance
@@ -245,16 +246,16 @@ lemma badLaw_not_mem (hKm : Measurable K)
   exact absurd (top_le_iff.1 h ▸ this) (lt_irrefl _)
 
 lemma law_ne_badLaw (hK : ∀ ω, 1 ≤ K ω) (hKm : Measurable K) (hsmall : 0 < P {ω | K ω < 2}) :
-    law P (fun ω => (K ω / 2 - 0) • unitVec) ≠ badLaw P K := by
+    law P (fun ω => (K ω / 2) • unitVec) ≠ badLaw P K := by
   intro h
   set A : Set (Vec 1) := {v | v 0 < 0}
   have hA : MeasurableSet A :=
     measurableSet_lt (EuclideanSpace.proj (0 : Fin 1)).continuous.measurable measurable_const
   have h0 := congrArg (fun μ : Measure (Vec 1) => μ A) h
   simp only [badLaw, law] at h0
-  rw [Measure.map_apply (measurable_smul_unitVec ((hKm.div_const 2).sub_const 0)) hA,
+  rw [Measure.map_apply (measurable_smul_unitVec (hKm.div_const 2)) hA,
     Measure.map_apply (measurable_smul_unitVec ((hKm.div_const 2).sub_const 1)) hA] at h0
-  have e1 : (fun ω => (K ω / 2 - 0) • unitVec) ⁻¹' A = ∅ := by
+  have e1 : (fun ω => (K ω / 2) • unitVec) ⁻¹' A = ∅ := by
     ext ω
     simp only [A, Set.mem_preimage, Set.mem_setOf_eq, unitVec_apply, Set.mem_empty_iff_false,
       iff_false, not_lt]
@@ -389,6 +390,67 @@ theorem gen_sigmaMeasurableW2 : (gen P K).SigmaMeasurableW2 1 := by
   exact (Triple.continuous_z.measurable.comp (measurable_fst.comp measurable_snd)).neg
 
 
+theorem gen_driftMeasurableW2 (hK : Heavy P S K) : (gen P K).DriftMeasurableW2 1 := by
+  letI : MeasurableSpace {μ : Measure (Triple 1 1 1) // μ ∈ P2 (Triple 1 1 1)} :=
+    p2W2Borel 1 1 1
+  change Measurable fun q : (Ω × ℝ) × (Triple 1 1 1 ×
+      {μ : Measure (Triple 1 1 1) // μ ∈ P2 (Triple 1 1 1)}) =>
+    (Set.Icc 0 1).indicator (fun s => kern (K q.1.1) s • unitVec - q.2.1.y) q.1.2
+  have h : (fun q : (Ω × ℝ) × (Triple 1 1 1 ×
+      {μ : Measure (Triple 1 1 1) // μ ∈ P2 (Triple 1 1 1)}) =>
+      (Set.Icc 0 1).indicator (fun s => kern (K q.1.1) s • unitVec - q.2.1.y) q.1.2) =
+      {q | q.1.2 ∈ Set.Icc 0 1}.indicator fun q => kern (K q.1.1) q.1.2 • unitVec - q.2.1.y := by
+    funext q
+    simp only [Set.indicator, Set.mem_setOf_eq]
+  rw [h]
+  refine Measurable.indicator ?_ (measurableSet_Icc.preimage (measurable_snd.comp measurable_fst))
+  exact ((measurable_kern.comp (((measurable_K hK).comp (measurable_fst.comp measurable_fst)).prodMk
+    (measurable_snd.comp measurable_fst))).smul_const unitVec).sub
+    (Triple.continuous_y.measurable.comp (measurable_fst.comp measurable_snd))
+
+theorem gen_driverMeasurableW2 : (gen P K).DriverMeasurableW2 1 := by
+  letI : MeasurableSpace {μ : Measure (Triple 1 1 1) // μ ∈ P2 (Triple 1 1 1)} :=
+    p2W2Borel 1 1 1
+  change Measurable fun q : (Ω × ℝ) × (Triple 1 1 1 ×
+      {μ : Measure (Triple 1 1 1) // μ ∈ P2 (Triple 1 1 1)}) =>
+    (Set.Icc 0 1).indicator (fun _ => (0 : Vec 1)) q.1.2
+  simp only [Set.indicator_zero]
+  exact measurable_const
+
+/-- The drift at the origin is not in `ℳ²(0, 1)`: `𝔼 ∫_0^1 κ_s² ds = 𝔼 K³/2 = ∞`. -/
+theorem not_inM2_b_origin (hK : Heavy P S K) :
+    ¬ InM2 P S.filtration 1 fun t ω => (gen P K).b ω t 0 (Measure.dirac 0) := by
+  intro h
+  have hpt : ∀ ω, ENNReal.ofReal (K ω ^ 2) * 2⁻¹ ≤
+      ∫⁻ s in Set.Icc 0 1, ‖(gen P K).b ω s 0 (Measure.dirac 0)‖ₑ ^ 2 := by
+    intro ω
+    have hx := hK.one_le ω
+    have hx0 : 0 < K ω := by linarith
+    have e : ∀ s, ‖(gen P K).b ω s 0 (Measure.dirac 0)‖ₑ ^ 2 =
+        (Set.Ico (lo (K ω)) (hi (K ω))).indicator (fun _ => ENNReal.ofReal (K ω ^ 4)) s := by
+      intro s
+      have hy0 : (0 : Triple 1 1 1).y = 0 := rfl
+      simp only [gen, hy0, sub_zero, enorm_smul_unitVec, enorm_sq_eq_ofReal, kern]
+      by_cases hs : s ∈ Set.Ico (lo (K ω)) (hi (K ω))
+      · rw [Set.indicator_of_mem hs, Set.indicator_of_mem hs, ← pow_mul]
+      · rw [Set.indicator_of_notMem hs, Set.indicator_of_notMem hs]
+        simp
+    have hsub : Set.Ico (lo (K ω)) (hi (K ω)) ⊆ Set.Icc 0 1 := fun s hs =>
+      ⟨(lo_nonneg hx).trans hs.1, hs.2.le.trans (hi_le_one _ hx)⟩
+    simp_rw [e]
+    rw [lintegral_indicator_const measurableSet_Ico, Measure.restrict_apply measurableSet_Ico,
+      Set.inter_eq_left.2 hsub, Real.volume_Ico, hi_sub_lo hx,
+      ← ENNReal.ofReal_mul (by positivity),
+      show (2⁻¹ : ℝ≥0∞) = ENNReal.ofReal 2⁻¹ by rw [ENNReal.ofReal_inv_of_pos two_pos]; simp,
+      ← ENNReal.ofReal_mul (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [mul_inv, show K ω ^ 4 * (2⁻¹ * (K ω)⁻¹) = K ω ^ 3 * 2⁻¹ by field_simp]
+    have : K ω ^ 2 ≤ K ω ^ 3 := pow_le_pow_right₀ hx (by norm_num)
+    linarith
+  have h1 := lintegral_mono (μ := P) hpt
+  rw [lintegral_mul_const _ ((measurable_K hK).pow_const 2).ennreal_ofReal, hK.lintegral_sq, ENNReal.top_mul (by norm_num)] at h1
+  exact absurd (top_le_iff.1 h1 ▸ h.sq_integrable) (lt_irrefl _)
+
 lemma measurable_solX_uncurry (c : ℝ) :
     Measurable fun p : ℝ × ℝ => ∫ s in Set.Icc 0 p.2, (kern p.1 s • unitVec - c • unitVec) :=
   measurable_setIntegral_Icc (F := fun x s => kern x s • unitVec - c • unitVec)
@@ -505,7 +567,158 @@ theorem solves (hK : Heavy P S K) (c : ℝ)
     rw [ht', hT', hg ω]
     simp [gen]
 
+
+/-- Under `Heavy P S K`, `(X⁰, 0, 0)` and `(X¹, e₁, 0)` are solutions of (1.1) for `gen P K` on
+`[0, 1]` in `PaperSolutionAE`. -/
+theorem two_solutions (hK : Heavy P S K) :
+    PaperSolutionAE (S.restrict 1) 0 (gen P K) (solX K 0) (fun _ _ => (0 : ℝ) • unitVec)
+        (fun _ _ => (0 : Mat 1 1)) ∧
+      PaperSolutionAE (S.restrict 1) 0 (gen P K) (solX K 1) (fun _ _ => (1 : ℝ) • unitVec)
+        (fun _ _ => (0 : Mat 1 1)) := by
+  have hKm := measurable_K hK
+  have hsol : ∀ c : ℝ,
+      (∀ ω, (gen P K).g ω (solX K c 1 ω) (law P (solX K c 1)) = c • unitVec) →
+      PaperSolutionAE (S.restrict 1) 0 (gen P K) (solX K c) (fun _ _ => c • unitVec)
+        (fun _ _ => (0 : Mat 1 1)) := fun c hg =>
+    (paperSolution_iff.2 (solves hK c hg).restrict.solvesMVFBSDEOnM2).paperSolutionAE
+  refine ⟨hsol 0 fun ω => ?_, hsol 1 fun ω => ?_⟩
+  · rw [solX_one 0 hK.one_le]
+    simp [gen, law_ne_badLaw hK.one_le hKm hK.small]
+  · rw [solX_one 1 hK.one_le]
+    simp [gen, badLaw]
+
+/-- Under `Heavy P S K`, `fbsde_unique` fails: the two solutions of `two_solutions` have
+different `Y`. -/
+theorem not_fbsde_unique_of (hK : Heavy P S K) : ¬ PaperSpec.fbsde_unique := by
+  obtain ⟨h0, h1⟩ := two_solutions hK
+  intro h
+  obtain ⟨-, hY, -⟩ := h 1 1 1 one_pos one_pos one_pos 1 one_pos Ω P (S.restrict 1) 0 (gen P K)
+    1 0 1 0 1 (gen_assumptionH1 hK) (gen_isAdapted hK) gen_sigmaMeasurableW2 _ _ _ _ _ _ h0 h1
+  obtain ⟨ω, hω⟩ := (hY 0 ⟨le_rfl, zero_le_one⟩).exists
+  have := congrArg (fun v : Vec 1 => v 0) hω
+  simp [unitVec] at this
+
 end Construction
+
+section Setting
+
+/-- The finite-horizon setting on `(ℕ, 2^{-(n+1)})` with horizon `0`, the zero motion and the
+discrete initial σ-algebra. -/
+def zeroOn : Bridges.BrownianSettingOn Bridges.halvingMeasure 0 1 where
+  W _ _ _ := 0
+  isBrownian _ :=
+    { measurable := fun _ _ => measurable_const
+      joint_measurable := measurable_const
+      initial_zero := ae_of_all _ fun _ => rfl
+      increment_gaussian := fun _ _ hs hst ht =>
+        absurd (hs.trans_lt (hst.trans_le ht)) (lt_irrefl 0)
+      continuous_paths := ae_of_all _ fun _ => continuousOn_const
+      indep_increment := fun _ _ hs hst ht =>
+        absurd (hs.trans_lt (hst.trans_le ht)) (lt_irrefl 0) }
+  indep_components := iIndepFun.of_subsingleton
+  initial := inferInstance
+  initial_le := le_rfl
+  indep_initial := by
+    simp only [MeasurableSpace.comap_const, iSup_bot]
+    exact indep_bot_right _
+
+lemma lintegral_prod_fst {Ω' : Type} [MeasurableSpace Ω'] (P' : Measure Ω')
+    [IsProbabilityMeasure P'] (f : ℕ → ℝ≥0∞) :
+    ∫⁻ p : ℕ × Ω', f p.1 ∂(Bridges.halvingMeasure.prod P') = ∫⁻ n, f n ∂Bridges.halvingMeasure := by
+  rw [lintegral_prod (f := fun p : ℕ × Ω' => f p.1)
+    (measurable_from_nat.comp measurable_fst).aemeasurable]
+  simp
+
+lemma sqrt_two_lt_two : Real.sqrt 2 < 2 := (Real.sqrt_lt' two_pos).2 (by norm_num)
+
+lemma lintegral_sqrt_two_pow_lt_top :
+    ∫⁻ n, ENNReal.ofReal (Real.sqrt 2 ^ n) ∂Bridges.halvingMeasure < ∞ := by
+  rw [Bridges.lintegral_halvingMeasure]
+  have h2 : (2⁻¹ : ℝ≥0∞) = ENNReal.ofReal (1 / 2) := by
+    rw [ENNReal.ofReal_div_of_pos two_pos, ENNReal.ofReal_one, ENNReal.ofReal_ofNat, one_div]
+  have hterm : ∀ n : ℕ, (2⁻¹ : ℝ≥0∞) ^ (n + 1) * ENNReal.ofReal (Real.sqrt 2 ^ n)
+      = 2⁻¹ * ENNReal.ofReal (Real.sqrt 2 / 2) ^ n := fun n => by
+    rw [h2, ← ENNReal.ofReal_pow (by norm_num), ← ENNReal.ofReal_pow (by positivity),
+      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by norm_num)]
+    congr 1
+    ring
+  simp_rw [hterm]
+  rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+  have hr : ENNReal.ofReal (Real.sqrt 2 / 2) < 1 :=
+    ENNReal.ofReal_lt_one.2 ((div_lt_one two_pos).2 sqrt_two_lt_two)
+  exact ENNReal.mul_lt_top (by simp) (ENNReal.inv_lt_top.2 (tsub_pos_of_lt hr))
+
+lemma lintegral_sqrt_two_pow_sq :
+    ∫⁻ n, ENNReal.ofReal ((Real.sqrt 2 ^ n) ^ 2) ∂Bridges.halvingMeasure = ∞ := by
+  rw [Bridges.lintegral_halvingMeasure]
+  have hterm : ∀ n : ℕ, (2⁻¹ : ℝ≥0∞) ^ (n + 1) * ENNReal.ofReal ((Real.sqrt 2 ^ n) ^ 2)
+      = 2⁻¹ := fun n => by
+    rw [show (Real.sqrt 2 ^ n) ^ 2 = 2 ^ n by
+        rw [← pow_mul, mul_comm n 2, pow_mul, Real.sq_sqrt (by norm_num)],
+      ENNReal.ofReal_pow (by norm_num),
+      ENNReal.ofReal_ofNat, pow_succ, mul_comm _ (2⁻¹ : ℝ≥0∞), mul_assoc, ← mul_pow,
+      ENNReal.inv_mul_cancel (by norm_num) (by norm_num), one_pow, mul_one]
+  simp_rw [hterm]
+  exact ENNReal.tsum_const_eq_top_of_ne_zero (by norm_num)
+
+lemma halvingMeasure_zero_pos : 0 < Bridges.halvingMeasure {0} := by
+  have h := (Measure.le_iff'.1 (Measure.le_sum (fun n : ℕ =>
+    (2⁻¹ : ℝ≥0∞) ^ (n + 1) • Measure.dirac n) 0)) {0}
+  refine lt_of_lt_of_le ?_ h
+  simp
+
+/-- A setting carrying a `K` as in `Heavy`: `ℕ × Ω'` with `K(n, ω') = √2ⁿ`, `n` of law
+`2^{-(n+1)}` and `𝓕₀`-measurable, and a Brownian motion on `Ω'`. -/
+theorem exists_heavy :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1) (K : Ω → ℝ), Heavy P S K := by
+  obtain ⟨Ω', m', P', hP', ⟨B⟩⟩ := MultidimBrownianMotion.exists.{0} 1
+  refine ⟨ℕ × Ω', inferInstance, _, inferInstance, zeroOn.extend le_rfl B,
+    fun p : ℕ × Ω' => Real.sqrt 2 ^ p.1, ⟨fun p => ?_, ?_, ?_, ?_, ?_⟩⟩
+  · exact one_le_pow₀ (Real.one_le_sqrt.2 one_le_two)
+  · change Measurable[MeasurableSpace.comap Prod.fst (inferInstance : MeasurableSpace ℕ)]
+      ((fun n : ℕ => Real.sqrt 2 ^ n) ∘ Prod.fst)
+    exact measurable_from_nat.comp (comap_measurable Prod.fst)
+  · rw [lintegral_prod_fst P' (fun n => ENNReal.ofReal (Real.sqrt 2 ^ n))]
+    exact lintegral_sqrt_two_pow_lt_top
+  · rw [lintegral_prod_fst P' (fun n => ENNReal.ofReal ((Real.sqrt 2 ^ n) ^ 2))]
+    exact lintegral_sqrt_two_pow_sq
+  · have hsub : ({0} : Set ℕ) ×ˢ (Set.univ : Set Ω') ⊆ {p | Real.sqrt 2 ^ p.1 < 2} := by
+      rintro ⟨n, ω'⟩ ⟨hn, -⟩
+      simp only [Set.mem_singleton_iff] at hn
+      simp [hn]
+    refine lt_of_lt_of_le ?_ (measure_mono hsub)
+    rw [Measure.prod_prod, measure_univ, mul_one]
+    exact halvingMeasure_zero_pos
+
+/-- **`fbsde_unique` is false.** In the setting of `exists_heavy`, the generator `gen P K`
+satisfies (H.1) with (H.1)(3) read at each time, and (1.1) has two solutions in
+`PaperSolutionAE` with different `Y`. -/
+theorem fbsde_unique_false : ¬ PaperSpec.fbsde_unique := by
+  obtain ⟨Ω, _, P, _, S, K, hK⟩ := exists_heavy
+  exact not_fbsde_unique_of hK
+
+/-- The counterexample of `fbsde_unique_false`: (H.1) with `G = 1`, `α = 0`, `β₁ = 1`, `β₂ = 0`,
+`L = 1` and (H.1)(3) read at each time; adapted coefficients; `b`, `σ`, `f` jointly measurable;
+`b(·, ·, 0, δ₀) ∉ ℳ²`; two solutions of (1.1) in `PaperSolutionAE` whose `Y` differ at every
+time. -/
+theorem fbsde_unique_false_setting :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (S : BrownianSetting P 1) (gen : Generator Ω 1 1 1) (X X' : ℝ → Ω → Vec 1),
+      AssumptionH1 P (S.restrict 1).filtration 1 0 gen 1 0 1 0 1 ∧
+      gen.IsAdapted (S.restrict 1).filtration 1 ∧ gen.SigmaMeasurableW2 1 ∧
+      gen.DriftMeasurableW2 1 ∧ gen.DriverMeasurableW2 1 ∧
+      ¬ InM2 P (S.restrict 1).filtration 1 (fun t ω => gen.b ω t 0 (Measure.dirac 0)) ∧
+      PaperSolutionAE (S.restrict 1) 0 gen X (fun _ _ => 0) (fun _ _ => 0) ∧
+      PaperSolutionAE (S.restrict 1) 0 gen X' (fun _ _ => unitVec) (fun _ _ => 0) := by
+  obtain ⟨Ω, _, P, _, S, K, hK⟩ := exists_heavy
+  obtain ⟨h0, h1⟩ := two_solutions hK
+  simp only [zero_smul, one_smul] at h0 h1
+  refine ⟨Ω, _, P, _, S, gen P K, solX K 0, solX K 1, gen_assumptionH1 hK, gen_isAdapted hK,
+    gen_sigmaMeasurableW2, gen_driftMeasurableW2 hK, gen_driverMeasurableW2, fun h => ?_, h0, h1⟩
+  exact not_inM2_b_origin hK (h.congr_filtration fun t ht => (S.restrict_filtration 1 ht).symm)
+
+end Setting
 
 end UniqueNoMeas
 
