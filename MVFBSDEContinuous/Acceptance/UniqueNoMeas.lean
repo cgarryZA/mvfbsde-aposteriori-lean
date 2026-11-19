@@ -9,6 +9,7 @@ import MVFBSDEContinuous.Acceptance.Section4HorizonWitnesses
 import MVFBSDEContinuous.Acceptance.GeneralIncrements
 import MVFBSDEContinuous.Bridges.HorizonM2Weak
 import MVFBSDEContinuous.Bridges.SquareIntegrability
+import MVFBSDEContinuous.Bridges.IntegrabilityReading
 
 /-!
 # Two solutions of (1.1) with (H.1)(3) read at each time
@@ -390,7 +391,8 @@ theorem gen_sigmaMeasurableW2 : (gen P K).SigmaMeasurableW2 1 := by
 
 lemma measurable_solX_uncurry (c : ℝ) :
     Measurable fun p : ℝ × ℝ => ∫ s in Set.Icc 0 p.2, (kern p.1 s • unitVec - c • unitVec) :=
-  measurable_setIntegral_Icc ((measurable_kern.smul_const _).sub measurable_const)
+  measurable_setIntegral_Icc (F := fun x s => kern x s • unitVec - c • unitVec)
+    ((measurable_kern.smul_const _).sub measurable_const)
 
 /-- Square of the norm of `X_s` at a time `s ∈ [0, 1]`: zero drift part before `1 - 1/K`. -/
 lemma enorm_solX_sq_le (c : ℝ) {x : ℝ} (hx : 1 ≤ x) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
@@ -421,7 +423,8 @@ lemma lintegral_solX_sq_le (c : ℝ) {x : ℝ} (hx : 1 ≤ x) :
   have hx0 : 0 < x := by linarith
   calc _ ≤ ∫⁻ s in Set.Icc (0 : ℝ) 1, ((Set.Ici (lo x)).indicator
           (fun _ => ENNReal.ofReal (2 * (x / 2) ^ 2)) s + ENNReal.ofReal (2 * c ^ 2)) :=
-        setLIntegral_mono (by fun_prop) fun s hs => enorm_solX_sq_le c hx hs
+        setLIntegral_mono ((measurable_const.indicator measurableSet_Ici).add measurable_const)
+          fun s hs => enorm_solX_sq_le c hx hs
     _ = ENNReal.ofReal (2 * (x / 2) ^ 2) * volume (Set.Ici (lo x) ∩ Set.Icc 0 1)
           + ENNReal.ofReal (2 * c ^ 2) := by
         rw [lintegral_add_right _ measurable_const, lintegral_indicator_const measurableSet_Ici,
@@ -441,8 +444,9 @@ lemma lintegral_solX_sq_le (c : ℝ) {x : ℝ} (hx : 1 ≤ x) :
 
 lemma inM2_solX (hK : Heavy P S K) (c : ℝ) : InM2 P S.filtration 1 (solX K c) where
   adapted t ht := by
-    have h := (measurable_solX_uncurry c).comp (measurable_id.prodMk measurable_const) |>.comp
-      (measurable_filtration hK ht.2)
+    have h : Measurable[S.filtration t] fun ω =>
+        (fun p : ℝ × ℝ => ∫ s in Set.Icc 0 p.2, (kern p.1 s • unitVec - c • unitVec)) (K ω, t) :=
+      (measurable_solX_uncurry c).comp ((measurable_filtration hK ht.2).prodMk measurable_const)
     exact h.stronglyMeasurable
   measurable := by
     rw [extendByZero_eq_indicator]
