@@ -26,8 +26,14 @@ outside `𝒫₂`, where (H.1) constrains the terminal function `g` in nothing; 
 `g(x, ν) = 1` for `ν` the law of `K/2 - 1` and `0` otherwise satisfies (H.1) with
 `G = 1, α = 0, β₁ = 1, β₂ = 0, L = 1`, and both `c = 0` and `c = 1` give solutions.
 
-The coefficients are adapted and jointly measurable. The setting is `ℕ × Ω'` with `K(n, ω') =
-√2ⁿ` under the law `2^{-(n+1)}` on `ℕ`, carried by `𝓕₀`, and a Brownian motion on `Ω'`.
+The coefficients are adapted and jointly measurable (`fbsde_unique_false_setting`). The setting
+is `ℕ × Ω'` with `K(n, ω') = √2ⁿ` under the law `2^{-(n+1)}` on `ℕ`, carried by `𝓕₀`, and a
+Brownian motion on `Ω'` (`exists_heavy`).
+
+The counterexample rests on two features of `fbsde_unique`: (H.1)(3) read at each time for the
+drift, and the terminal function evaluated at a law outside `𝒫₂`, where the paper does not define
+`g`. With `b(·, ·, 0, δ₀) ∈ ℳ²`, as `fbsde_unique_measurable` asks, `X_1` is square integrable for
+every solution and the mechanism is gone. The measurability of `b` and `f` plays no part.
 -/
 
 noncomputable section
@@ -448,7 +454,8 @@ theorem not_inM2_b_origin (hK : Heavy P S K) :
     have : K ω ^ 2 ≤ K ω ^ 3 := pow_le_pow_right₀ hx (by norm_num)
     linarith
   have h1 := lintegral_mono (μ := P) hpt
-  rw [lintegral_mul_const _ ((measurable_K hK).pow_const 2).ennreal_ofReal, hK.lintegral_sq, ENNReal.top_mul (by norm_num)] at h1
+  rw [lintegral_mul_const _ ((measurable_K hK).pow_const 2).ennreal_ofReal, hK.lintegral_sq,
+    ENNReal.top_mul (by norm_num)] at h1
   exact absurd (top_le_iff.1 h1 ▸ h.sq_integrable) (lt_irrefl _)
 
 lemma measurable_solX_uncurry (c : ℝ) :
