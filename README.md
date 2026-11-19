@@ -118,22 +118,29 @@ proved. The mean of `Y` in Section 5.1 is proved under (H.1) for the example; it
 is checked must be qualified by these until they are settled:
 
 - *Well-posedness of (1.1)*, which the paper asserts under (H.1) from a cited theorem extended
-  to a random initial value, is proved but not reviewed (`fbsde_wellposed_M2`): existence and
-  uniqueness under (H.1) with adapted coefficients, `b`, `σ`, `f` jointly measurable as the
-  preamble of (H.1) prints, and (H.1)(3) read in `ℳ²`. Existence is by the method of
-  continuation in continuous time; the paper gives no proof, so the route is the
-  formalisation's. The Itô integral and the martingale representation on the paper's filtration
-  come from LevyStochCalc. The Section 4 clauses still assume a solution rather than cite this.
+  to a random initial value, is proved but not reviewed (`fbsde_wellposed_printed`): existence
+  and uniqueness under (H.1) with adapted coefficients, `b`, `σ`, `f` jointly measurable as the
+  preamble of (H.1) prints, and (H.1)(3) as printed (the coefficients at the zero argument in
+  `ℳ²`). Existence is by the method of continuation in continuous time; the paper gives no
+  proof, so the route is the formalisation's. The Itô integral and the martingale
+  representation on the paper's filtration come from LevyStochCalc. The Section 4 estimates are
+  also stated for the solution, which exists and is unique (`…_solved`). The joint
+  measurability of `b` and `f` cannot be dropped: without it uniqueness fails under the
+  continuum hypothesis (`fbsde_unique_alongSol_false_of_CH`).
 - *The first-order rate of the path regularity* in Remark 4.1 when `b` and `σ` do not depend
   on `Z`, taken from a cited paper "under (H.1)–(H.2)". Refuted as printed, inside the paper's
-  assumptions, with an adapted random terminal function (`rmkR_rate_cited_false`); the cited
-  theorem assumes deterministic coefficients and a `σ` that is ½-Hölder in time, and a
-  counterexample with deterministic coefficients is verified on paper only. Proved in its
-  place: the rate follows from two properties of `Z` (bounded second moments, first-order `L²`
-  time regularity; `rmkR_rate_of_zRegularity`). Those two properties, which are the cited
-  theorem, are not derived in Lean.
-- *The rate comparison (5.5) with the parameter rule (5.7)*, a special case of the claim above:
-  stated, neither proved nor refuted.
+  assumptions, with an adapted random terminal function (`rmkR_rate_cited_false`) and with
+  deterministic coefficients whose `σ` is continuous and not ½-Hölder in time
+  (`rmkR_rate_cited_deterministic_false`); the cited theorem assumes deterministic
+  coefficients and a `σ` that is ½-Hölder in time. Proved in its place: the rate follows from
+  two properties of `Z` (bounded second moments, first-order `L²` time regularity;
+  `rmkR_rate_of_zRegularity`). Those two properties, which are the cited theorem, are not
+  derived in Lean; LevyStochCalc derives them in a Gaussian special case only.
+- *The rate comparison (5.5) with the parameter rule (5.7)*. Asked of every output of the
+  algorithm (every choice of least-squares minimisers) it is refuted
+  (`lq_true_error_every_output_57_false`): the weights of cells that contain no sample point
+  are not determined. Asked of some output it is stated, neither proved nor refuted. The paper
+  does not say which minimiser the algorithm selects.
 
 Approximations built from increments that are not Brownian are covered as far as the paper's
 Section 4 setting allows: the approximation class admits every grid-adapted square-integrable

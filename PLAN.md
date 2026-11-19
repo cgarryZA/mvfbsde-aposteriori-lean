@@ -29,7 +29,7 @@ the paper. The refutations with non-adapted coefficients (37 links in 18 claims)
 scoped `outside-standing-assumptions`; the clauses with adapted coefficients are the paper's
 claims. 
 
-`machinechecked check` on `main` on 18 November: 13 claims "formal: accepted", 10 "formal: proved,
+`machinechecked check` on `main` on 19 November: 13 claims "formal: accepted", 10 "formal: proved,
 review pending" (existence and uniqueness of the solution of (1.1) among them), 15 "formal: open
 as printed; corrected statement proved, review pending", 2 "formal: open; some clauses
 proved", 6 "refuted as printed; corrected statement proved" (Remark 4.1's cited rate among
@@ -40,8 +40,10 @@ pinned at `cf71949`, the tip of its `master`, which has the finite-horizon energ
 martingale representation with independent initial information and the conditional cell
 projection of the control process. The
 reviews of 18 November are blind reviews by AI models of the author's family, none promoted
-(`audit/reviews/pending/`); the statements added since (the last three rounds) are not
-reviewed. Not covered: see the README. A clean clone of `57d67e1` builds and gives the same
+(`audit/reviews/pending/`); nine reports of 19 November on the newest statements are not
+blind, and the statements added on 19 November (well-posedness as printed, Section 4 for the
+solution, the deterministic counterexample of Remark 4.1, (5.5) under rule (5.7) for every
+output) are not reviewed. Open: (5.5) under rule (5.7) for some output. Not covered: see the README. A clean clone of `57d67e1` builds and gives the same
 axiom report (same machine, dependency packages reused); to be repeated on the final commit.
 
 Finish plan (issue #7): (1) conventions settled, and the positive proofs reviewed under them;
