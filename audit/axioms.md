@@ -7,12 +7,12 @@ and `witness` declaration of `audit/claims.json`, and every theorem named in a c
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `ec8f7b700f555f70f6f1136adaeed96bfea31a3d` (with uncommitted changes to Lean inputs)
+- Commit: `c28ee948649597614dd1a9d5223790f766311172` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 465 rows (118 accept, 52 refute, 162 witness, 133 setting theorems and covered readings), 353 distinct declarations; 353 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 467 rows (119 accept, 52 refute, 163 witness, 133 setting theorems and covered readings), 354 distinct declarations; 354 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -416,6 +416,8 @@ says.
 | `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (every realisation of the samples) | witness | `MVFBSDE.Acceptance.lq_true_error_output_false_setting` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (almost every realisation of Gaussian samples, some choice of minimisers, one constant) | refute | `MVFBSDE.Acceptance.lq_true_error_output_ae_false` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | as printed, for outputs of the Picard iteration (almost every realisation of Gaussian samples, some choice of minimisers, one constant) | witness | `MVFBSDE.Acceptance.lq_true_error_output_ae_false_setting` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:TrueError` | with the parameter rule (5.7) of the experiments | accept | `MVFBSDE.Acceptance.lq_true_error_output_57` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:eq:TrueError` | with the parameter rule (5.7) of the experiments | witness | `MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | with the parameter rule (5.7), for every output | refute | `MVFBSDE.Acceptance.lq_true_error_every_output_57_false` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | with the parameter rule (5.7), for every output | witness | `MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:eq:TrueError` | corrected remainder, c_g >= 0 | accept | `MVFBSDE.Acceptance.lq_true_error_relative` | `propext`, `Classical.choice`, `Quot.sound` |

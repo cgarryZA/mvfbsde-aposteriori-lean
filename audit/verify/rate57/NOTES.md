@@ -1,3 +1,8 @@
+> Status after these notes were written: the clause for some output is proved
+> (`MVFBSDE.Acceptance.lq_true_error_output_57`, `MVFBSDEContinuous/Acceptance/Rule57Some*.lean`)
+> and the reading for every output is refuted (`lq_true_error_every_output_57_false`). Where the
+> text below says "open" or "argued, not proved", read it with this in mind.
+
 # The rate comparison (5.5) under the parameter rule (5.7)
 
 Claim `RSZ:eq:TrueError`, clause "with the parameter rule (5.7) of the experiments", spec

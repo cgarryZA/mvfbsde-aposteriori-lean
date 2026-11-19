@@ -32,7 +32,7 @@ open PaperSpec
 
 /-! ### The indicator basis -/
 
-lemma measurable_indicatorBasis (xmin xmax : ℝ) (K : ℕ) (j : Fin K) :
+lemma measurable_indicatorBasis_ind (xmin xmax : ℝ) (K : ℕ) (j : Fin K) :
     Measurable (indicatorBasis xmin xmax K j) := by
   unfold indicatorBasis
   split_ifs
@@ -50,7 +50,7 @@ lemma measurable_weightField_ind (xmin xmax : ℝ) {K : ℕ} (a : Fin K → ℝ)
     Measurable (weightField (indicatorBasis xmin xmax K) a) := by
   unfold weightField
   exact Finset.measurable_sum _ fun k _ =>
-    measurable_const.mul (measurable_indicatorBasis xmin xmax K k)
+    measurable_const.mul (measurable_indicatorBasis_ind xmin xmax K k)
 
 lemma abs_weightField_ind_le (xmin xmax : ℝ) {K : ℕ} (a : Fin K → ℝ) (x : ℝ) :
     |weightField (indicatorBasis xmin xmax K) a x| ≤ ∑ k, |a k| := by
@@ -280,7 +280,8 @@ lemma meanSq_V_le (U R : Fin (N + 1) → Ω → ℝ) (hw : ∀ i, Measurable (w 
 
 /-- For `k ≥ 2`, `T_k(a') ≤ 2 (1 + c_g²) (τ/c_α)² 𝔼V² + C_k` with `C_k` finite and independent
 of `a'`. -/
-lemma termK_le_of_two_le (U R : Fin (N + 1) → Ω → ℝ) (hU2 : ∀ k, MemLp (U k) 2 P) (hR2 : ∀ k, MemLp (R k) 2 P)
+lemma termK_le_of_two_le (U R : Fin (N + 1) → Ω → ℝ) (hU2 : ∀ k, MemLp (U k) 2 P)
+    (hR2 : ∀ k, MemLp (R k) 2 P)
     (hw : ∀ i, Measurable (w i)) (hw2 : ∀ i, MemLp (w i) 2 P) (a : Fin N → Fin K → ℝ)
     {i₁ : Fin N} (hi₁ : (i₁ : ℕ) = 1) (k : Fin (N + 1)) (hk : 2 ≤ (k : ℕ)) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ a' : Fin N → Fin K → ℝ, (∀ j, j ≠ i₁ → a' j = a j) →

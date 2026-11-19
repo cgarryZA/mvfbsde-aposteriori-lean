@@ -238,7 +238,7 @@ lemma integrable_ext1_Ioc (hsol : SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω 
     Integrable (ext1 T Y) (P.prod (volume.restrict (Ioc 0 r))) := by
   have hm := measurable_ext1 hsol.Y_mem
   refine ⟨hm.aestronglyMeasurable, ?_⟩
-  show ∫⁻ p, ‖ext1 T Y p‖ₑ ∂(P.prod (volume.restrict (Ioc 0 r))) < ∞
+  change ∫⁻ p, ‖ext1 T Y p‖ₑ ∂(P.prod (volume.restrict (Ioc 0 r))) < ∞
   calc ∫⁻ p, ‖ext1 T Y p‖ₑ ∂(P.prod (volume.restrict (Ioc 0 r)))
       ≤ ∫⁻ p, (1 + ‖ext1 T Y p‖ₑ ^ 2) ∂(P.prod (volume.restrict (Ioc 0 r))) :=
         lintegral_mono fun p => ennreal_le_one_add_sq _

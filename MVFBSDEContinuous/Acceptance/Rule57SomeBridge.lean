@@ -16,8 +16,8 @@ of it.
 
 ## The route to the rate comparison (5.5) under the rule (5.7) for some output
 
-This file opens a proof of `PaperSpec.lq_true_error_output_57` (Section 5.1 of arXiv v3, the
-comparison (5.5) for the linear-quadratic example under the parameter rule (5.7)). Fix the model
+The proof of `PaperSpec.lq_true_error_output_57` (Section 5.1 of arXiv v3, the comparison (5.5)
+for the linear-quadratic example under the parameter rule (5.7)) runs as follows. Fix the model
 parameters, a solution, `l` and `P ≥ 1`.
 
 1. *Empty cells* (`Rule57SomeTail`). All coordinates `ΔW` of the samples of level `j` are

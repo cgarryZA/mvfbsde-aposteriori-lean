@@ -23,7 +23,7 @@ At every level whose sample increments are small (almost surely all large levels
 of the terms of (5.5) at `t_1` is affine in the two weights with a nonzero slope vector
 (`lqTrueTerm_sub_lqRefTerm_update`, `lq_slope`, `slope_two_cells`), and far out on the line where
 it vanishes both maxima of (5.5) sit at `t_1` (`termK_le_one`): the two sides are equal
-(`level_eq`). The finitely many other levels have finite sides (`lqTrueErr_ne_top`,
+(`output57_level_eq`). The finitely many other levels have finite sides (`lqTrueErr_ne_top`,
 `lqRefErr_ne_top`) and are absorbed in the constant.
 -/
 
@@ -49,7 +49,7 @@ lemma memLp_Ycoord (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (hc
   exact (((memLp_X S hsol hr).const_mul _).add (memLp_const _)).ae_eq
     (hY.mono fun ω hω => hω.symm)
 
-lemma gridTime_mem {N : ℕ} (hT : 0 < T) (hN : 1 ≤ N) (k : Fin (N + 1)) :
+lemma gridTime_mem_grid {N : ℕ} (hT : 0 < T) (hN : 1 ≤ N) (k : Fin (N + 1)) :
     gridTime T N k ∈ Icc 0 T :=
   MVFBSDE.gridTime_mem_Icc hT.le hN (Nat.lt_succ_iff.1 k.2)
 
@@ -113,8 +113,9 @@ lemma lqTrueErr_ne_top (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s)
     lqTrueErr x0 T cα s cx h cg S X Y N K 0 2 a b ≠ ⊤ := by
   rw [lqTrueErr_eq]
   simp only [lqTrueTerm_eq_termK]
-  exact ENNReal.add_ne_top.2 ⟨sum_termK_ne_top S (fun k => memLp_X S hsol (gridTime_mem hT hN k))
-    (fun k => memLp_Ycoord S hx0 hT hcα hs hcx hh hsol (gridTime_mem hT hN k)) a,
+  exact ENNReal.add_ne_top.2 ⟨sum_termK_ne_top S
+    (fun k => memLp_X S hsol (gridTime_mem_grid hT hN k))
+    (fun k => memLp_Ycoord S hx0 hT hcα hs hcx hh hsol (gridTime_mem_grid hT hN k)) a,
     lqZSum_ne_top S N K a b⟩
 
 lemma lqRefErr_ne_top (hT : 0 < T) {N : ℕ} (K : ℕ) (a b : Fin N → Fin K → ℝ) :
@@ -296,7 +297,7 @@ theorem common_line (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (h
   set τ := stepSize T N with hτdef
   have hτpos : 0 < τ := div_pos hT hNpos
   have hgt : gridTime T N (i₁.castSucc : ℕ) = τ := gridTime_one hN
-  have hτT : τ ∈ Icc 0 T := hgt ▸ gridTime_mem hT hN1 i₁.castSucc
+  have hτT : τ ∈ Icc 0 T := hgt ▸ gridTime_mem_grid hT hN1 i₁.castSucc
   set W := S.motion.W 0
   set w : Fin (N + 1) → Ω → ℝ := fun i ω => S.gridW T N i ω 0
   set γ := indicatorBasis 0 2 K
@@ -322,7 +323,7 @@ theorem common_line (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (h
   have hW2 : MemLp (W.W τ) 2 P := LevyStochCalc.Brownian.Martingale.brownianMotion_memLp_2 W τ
   have hR2 : MemLp (fun ω => X τ ω 0 - x0 - s * W.W τ ω) 2 P :=
     ((memLp_X S hsol hτT).sub (memLp_const _)).sub (hW2.const_mul s)
-  have he2 : MemLp e 2 P := (memLp_X S hsol (gridTime_mem hT hN1 _)).sub (memLp_XMS S hT N _)
+  have he2 : MemLp e 2 P := (memLp_X S hsol (gridTime_mem_grid hT hN1 _)).sub (memLp_XMS S hT N _)
   have hindI : ∀ k, Integrable (indW S (I k) τ) P := fun k =>
     (integrable_const (1 : ℝ)).mono' (measurable_indW S (hIm k) τ).aestronglyMeasurable
       (ae_of_all _ fun ω => by rw [Real.norm_eq_abs]; exact abs_indW_le S _ τ ω)
@@ -361,22 +362,22 @@ theorem common_line (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (h
       (hpos k₁ hI₁) (hpos k₂ hI₂)
     · intro x hx
       have := Set.mem_Iio.1 (h₁ hx)
-      show x < (β₀ - c₀) / s
+      change x < (β₀ - c₀) / s
       rw [lt_div_iff₀ hs]; linarith
     · intro x hx
       have := Set.mem_Ici.1 (h₂ hx)
-      show (β₀ - c₀) / s ≤ x
+      change (β₀ - c₀) / s ≤ x
       rw [div_le_iff₀ hs]; linarith
   -- the targets of the two sides of (5.5)
   let UA : Fin (N + 1) → Ω → ℝ := fun k ω => X (gridTime T N k) ω 0
   let RA : Fin (N + 1) → Ω → ℝ := fun k ω => Y (gridTime T N k) ω 0
   let RB : Fin (N + 1) → Ω → ℝ := fun k ω => lqEta cα cx cg T (gridTime T N k) * XMS k ω
     + lqXi cα cx h cg T m (gridTime T N k)
-  have hUA2 : ∀ k, MemLp (UA k) 2 P := fun k => memLp_X S hsol (gridTime_mem hT hN1 k)
+  have hUA2 : ∀ k, MemLp (UA k) 2 P := fun k => memLp_X S hsol (gridTime_mem_grid hT hN1 k)
   have hRA2 : ∀ k, MemLp (RA k) 2 P := fun k =>
-    memLp_Ycoord S hx0 hT hcα hs hcx hh hsol (gridTime_mem hT hN1 k)
+    memLp_Ycoord S hx0 hT hcα hs hcx hh hsol (gridTime_mem_grid hT hN1 k)
   have hRAm : ∀ k, Measurable (RA k) := fun k =>
-    measurable_coord_of_inM2' hsol.Y_mem (gridTime_mem hT hN1 k)
+    measurable_coord_of_inM2' hsol.Y_mem (gridTime_mem_grid hT hN1 k)
   have hUB2 : ∀ k, MemLp (XMS k) 2 P := fun k => memLp_XMS S hT N k
   have hRB2 : ∀ k, MemLp (RB k) 2 P := fun k => ((hUB2 k).const_mul _).add (memLp_const _)
   have hRBm : ∀ k, Measurable (RB k) := fun k =>
@@ -450,7 +451,7 @@ theorem common_line (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (h
   set Δa := (lqTrueTerm x0 T cα s cg S X Y N K 0 2 a i₁.castSucc).toReal
     - (lqRefTerm x0 T cα s cx h cg S Y N K 0 2 a i₁.castSucc).toReal
   have hγm : ∀ k, Measurable fun ω => γ k (Xh ω) := fun k =>
-    (measurable_indicatorBasis 0 2 K k).comp hXhm
+    (measurable_indicatorBasis_ind 0 2 K k).comp hXhm
   have hγb : ∀ k ω, ‖γ k (Xh ω)‖ ≤ 1 := fun k ω => by
     have := indicatorBasis_mem_Icc 0 2 K k (Xh ω)
     rw [Real.norm_eq_abs, abs_of_nonneg this.1]; exact this.2
@@ -541,5 +542,79 @@ theorem common_line (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (h
     exact hmaxA (aM M₁ M₂) (hagree M₁ M₂) ((le_max_left _ _).trans ht) k
   · rw [lqRefTerm_eq_termK, lqRefTerm_eq_termK]
     exact hmaxB (aM M₁ M₂) (hagree M₁ M₂) ((le_max_right _ _).trans ht) k
+
+/-- At a level with `N ≥ 2`, `K ≥ 5`, small `τ` and all sample increments `σ |ΔW| < 1/4`, some
+output of the algorithm has equal sides of (5.5). -/
+theorem output57_level_eq (hx0 : 0 < x0) (hT : 0 < T) (hcα : 0 < cα) (hs : 0 < s) (hcx : 0 < cx)
+    (hh : 0 < h) (hsol : SolvesMVFBSDE S T (lqInit x0) (lqGenerator Ω cα s cx h cg) X Y Z)
+    {τ₀ : ℝ} (hslope : ∀ τ, 0 < τ → τ ≤ τ₀ → lqEta cα cx cg T τ ≠ 0 ∧ ∃ d κ : ℝ, κ ≠ 0 ∧
+      ∀ I : Set ℝ, MeasurableSet I →
+        ∫ ω, indW S I τ ω * (X τ ω 0 - x0 - s * (S.motion.W 0).W τ ω) ∂P
+          = d * ∫ ω, indW S I τ ω ∂P + κ * ∫ ω, indW S I τ ω * (S.motion.W 0).W τ ω ∂P)
+    {l n j : ℕ} (hN : 2 ≤ rule57N j) (hK : 5 ≤ rule57K j) (hτ : stepSize T (rule57N j) ≤ τ₀)
+    (hc : 2 * (1 + cg ^ 2) * (stepSize T (rule57N j) / cα) ^ 2 ≤ 1 / 8)
+    (dW : Fin (n + 1) → Fin (rule57N j) → Fin (rule57Λ l j) → ℝ)
+    (hsmall : ∀ p i q, s * |dW p i q| < 1 / 4) :
+    ∃ a b, IsOutput57 x0 T cα s cx h cg l (n + 1) j dW a b ∧
+      lqTrueErr x0 T cα s cx h cg S X Y (rule57N j) (rule57K j) 0 2 a b
+        = lqRefErr x0 T cα s cx h cg S Y (rule57N j) (rule57K j) 0 2 a b := by
+  obtain ⟨a, b, k₁, k₂, hk, ⟨β₀, h₁, h₂⟩, hI₁, hI₂, hout⟩ :=
+    exists_output_two_cells (x0 := x0) (T := T) (cα := cα) (cx := cx) (h := h) (cg := cg) hs hN
+      hK dW hsmall
+  obtain ⟨M₁, M₂, heq⟩ := common_line S hx0 hT hcα hs hcx hh hsol hslope hN hτ hc a b hk h₁ h₂
+    hI₁ hI₂
+  exact ⟨_, b, hout M₁ M₂, heq⟩
+
+end MVFBSDE.Acceptance
+
+namespace MVFBSDE.Acceptance
+
+open PaperSpec
+
+/-- The rate comparison (5.5) of Section 5.1 under the parameter rule (5.7), for some output of
+the algorithm at every level, almost surely with a constant depending on the realisation. -/
+theorem lq_true_error_output_57 : PaperSpec.lq_true_error_output_57 := by
+  intro x0 T cα s cx h cg hx0 hT hcα hs hcx hh Ω _ P _ S X Y Z hsol l _ Pc hPc
+  obtain ⟨n, rfl⟩ : ∃ n, Pc = n + 1 := ⟨Pc - 1, by omega⟩
+  obtain ⟨τ₀, hτ₀, hslope⟩ := lq_slope S hx0 hT hcα hs hcx hh hsol
+  have hdet : ∀ᶠ j in atTop, 2 ≤ rule57N j ∧ 5 ≤ rule57K j ∧ stepSize T (rule57N j) ≤ τ₀ ∧
+      2 * (1 + cg ^ 2) * (stepSize T (rule57N j) / cα) ^ 2 ≤ 1 / 8 := by
+    set L := max (max 2 (T / τ₀)) (16 * (1 + cg ^ 2) * T ^ 2 / cα ^ 2 + 1)
+    filter_upwards [tendsto_atTop.1 tendsto_rule57N L, tendsto_atTop.1 tendsto_rule57K 5]
+      with j hNj hKj
+    have hL2 : (2 : ℝ) ≤ rule57N j := (le_max_left _ _).trans ((le_max_left _ _).trans hNj)
+    have hLτ : T / τ₀ ≤ rule57N j := (le_max_right _ _).trans ((le_max_left _ _).trans hNj)
+    have hLc : 16 * (1 + cg ^ 2) * T ^ 2 / cα ^ 2 + 1 ≤ rule57N j := (le_max_right _ _).trans hNj
+    have hNpos : (0 : ℝ) < rule57N j := by linarith
+    refine ⟨by exact_mod_cast hL2, by exact_mod_cast hKj, ?_, ?_⟩
+    · rw [stepSize, div_le_iff₀ hNpos]
+      rw [div_le_iff₀ hτ₀] at hLτ
+      linarith
+    · have hN1 : (1 : ℝ) ≤ rule57N j := by linarith
+      have hsq : 16 * (1 + cg ^ 2) * T ^ 2 / cα ^ 2 ≤ (rule57N j : ℝ) ^ 2 := by nlinarith
+      rw [stepSize, div_div, div_pow, mul_pow]
+      rw [div_le_iff₀ (by positivity)] at hsq
+      rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by norm_num)]
+      nlinarith [sq_nonneg cg]
+  filter_upwards [ae_eventually_small hT hs (by norm_num : (0 : ℝ) < 1 / 4) l (n + 1)]
+    with dW hdW
+  obtain ⟨j₀, hj₀⟩ := eventually_atTop.1 (hdW.and hdet)
+  choose a b hab using fun j => exists_isOutput57 x0 T cα s cx h cg l (n + 1) j (dW j)
+  let C : ℝ := ∑ j ∈ Finset.range j₀, (rule57N j : ℝ) ^ 2
+    * ((lqTrueErr x0 T cα s cx h cg S X Y (rule57N j) (rule57K j) 0 2 (a j) (b j)).toReal
+      + (lqRefErr x0 T cα s cx h cg S Y (rule57N j) (rule57K j) 0 2 (a j) (b j)).toReal)
+  refine ⟨C, fun j _ => ?_⟩
+  by_cases hjj : j₀ ≤ j
+  · obtain ⟨hsm, hN, hK, hτ, hc⟩ := hj₀ j hjj
+    obtain ⟨a', b', hout, heq⟩ := output57_level_eq S hx0 hT hcα hs hcx hh hsol hslope hN hK hτ hc
+      (dW j) hsm
+    exact ⟨a', b', hout, lqRateBound_of_eq heq C⟩
+  · refine ⟨a j, b j, hab j, lqRateBound_of_ne_top S (one_le_rule57N j)
+      (lqTrueErr_ne_top S hx0 hT hcα hs hcx hh hsol (one_le_rule57N j) _ _ _)
+      (lqRefErr_ne_top S hT _ _ _) ?_⟩
+    exact Finset.single_le_sum (f := fun j => (rule57N j : ℝ) ^ 2
+      * ((lqTrueErr x0 T cα s cx h cg S X Y (rule57N j) (rule57K j) 0 2 (a j) (b j)).toReal
+        + (lqRefErr x0 T cα s cx h cg S Y (rule57N j) (rule57K j) 0 2 (a j) (b j)).toReal))
+      (fun _ _ => by positivity) (Finset.mem_range.2 (by omega))
 
 end MVFBSDE.Acceptance
