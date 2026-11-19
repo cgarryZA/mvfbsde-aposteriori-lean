@@ -299,3 +299,62 @@ Each agent's feedback file is deleted once all its items are recorded here; git 
 - session of 14 November, "Linking a reviewed definition from a second entry voids its review without warning" → created #742 (related #736, #597, #616)
 - session of 16 November, "Numerical check of a monotonicity bound beside a refutation" → skipped: duplicate of #601 and its comments
 - session of 16 November, "Show that one hypothesis is strictly weaker than another by a witness" → skipped: covered by #716 and its comment
+- coverage-audit.md, "A part-of scope has no machine-readable target, so coverage cannot be checked" → created #809
+- coverage-audit.md, "Report definitions used by in-scope statements that no definition entry links" → commented on #645 (dependency closure; release gate)
+- llm_claude-auditor-ba.md, "Review output of `show --json` needs a plain-text rendering" → skipped: already provided (`review show --definitions`, #625)
+- llm_claude-auditor-ba.md, "Definition reviews: show which statements use the definition with which arguments" → commented on #633 (definitions: parameters against the body's binders, and the prefix at each use)
+- llm_claude-auditor-ba.md, "Definition units: check a "bridge" between a literal and a working definition" → skipped: covered by #715 and #147
+- llm_claude-auditor-bb.md, "review show omits the bodies of definitions from dependency packages" → created #801
+- llm_claude-auditor-bb.md, "review read of a definition with only "uses" passages could offer the paper's setting paragraphs" → created #802 (related #630, #593)
+- llm_claude-auditor-bb.md, "Batch submit refused where one-by-one submit succeeded (environment-dependent)" → skipped: not a MachineChecked defect; AGENTS.md already gives the per-unit steps and the manifest as their batch form
+- llm_claude-auditor-bc.md, "Definition units list only the passage of the claim that uses them, not the passage that defines the object" → covered by #802
+- llm_claude-auditor-bc.md, "Show output repeats each shared definition in full for every unit" → skipped: already provided (definitions already shown are folded, #738)
+- llm_claude-auditor-bd.md, "Review show omits definitions from external dependencies" → skipped: duplicate of #801
+- llm_claude-auditor-bd.md, "Flag evaluations of a total function outside the paper's domain" → commented on #692 (project function with domain-restricted hypotheses)
+- llm_claude-auditor-be.md, "Statement text hides the type of numeric literals in exponents" → skipped: duplicate of #629
+- llm_claude-auditor-be.md, "No view of which printed inequalities a multi-part statement keeps" → commented on #651 (displays against conjuncts)
+- llm_claude-auditor-be.md, "Correction reason empty but verdict "faithful to the correction" offered" → created #804 (the reason is already shown after the verdict)
+- llm_claude-auditor-be.md, "Hand check that a hypothesis package is implied by the printed assumptions" → skipped: covered by #668 (and #715)
+- llm_claude-auditor-bf.md, "Review page: show the solution-space relation for existence-and-uniqueness statements" → commented on #710 (mixed polarity: neither direction)
+- llm_claude-auditor-bf.md, "Review: per-reviewer reading reuse across units that share passages" → created #803 (statement units; #616 covers definitions only)
+- llm_claude-auditor-bf.md, "Review page: name the clause a unit corrects and its reason before the verdict" → skipped: already provided in part (`show` names the printed clause a correction corrects, by place); clause names and reasons are withheld until the verdict by design (#758)
+- llm_claude-auditor-bf.md, "Hand check: a printed claim false under its literal definitions" → skipped: covered by #601 and its comments
+- llm_claude-auditor-bg.md, "Pretty-printed definition values hide the type of numeric literals" → covered by the #629 comment
+- llm_claude-auditor-bg.md, "Flag where a quantified "given" datum moves after an existential constant in a refutation target" → skipped: duplicate of #633 and its comments
+- llm_claude-auditor-bg.md, "A unit's reading note about "reveals" is confusing" → created #805
+- llm_claude-auditor-bh.md, "Show the type of numeric literals in exponents" → commented on #629 (definition bodies carry only a text node)
+- llm_claude-auditor-bh.md, "Group nearly identical units and show their differences" → skipped: duplicate of #631
+- llm_claude-auditor-bh.md, "Let a reading cover several statements' units without duplicating text" → covered by #803
+- llm_claude-auditor-bh.md, "Flag a setting hypothesis that the paper does not have" → skipped: covered by #631 (structural comparison of sibling clauses)
+- llm_claude-auditor-bh.md, "Ledger rows can go out of date when clauses are added" → skipped: already provided (stale ledger rows flagged, #686)
+- llm_claude-auditor-bj.md, "Show whether a refutation's witness meets the paper's standing assumptions" → skipped: covered by #730 and the class lemmas of #653
+- llm_claude-auditor-bj.md, "Flag quantifier positions where a "smaller space" reading is stronger, not weaker" → covered by the #710 comment
+- llm_claude-auditor-bj.md, "Show the journal/printed-variant difference beside the passage" → skipped: covered by #584 and its comment
+- llm_claude-auditor-bk.md, "`review lock` refuses a unit whose passages were read under a sibling unit" → covered by #803
+- llm_claude-auditor-bk.md, "Show the textual difference between variant units of one claim" → skipped: duplicate of #631
+- llm_claude-auditor-bk.md, "Export file name with a reviewer id containing ':'" → skipped: `review export` requires `--out` and chooses no file name; the name is the brief's
+- llm_claude-auditor-bl.md, "Show the denominator of a printed formula and whether a hypothesis makes it nonzero" → skipped: covered by #702 (totalised operations at `review show`) and #641
+- llm_claude-auditor-bl.md, "Read a unit once for several clauses of one claim" → covered by #803
+- llm_claude-auditor-bl.md, "Compact text output for `review show`" → skipped: already provided (#625)
+- llm_claude-auditor-bl.md, "Flag a numerical-parameter rule that is only finite in the paper" → created #806 (docs; related #708)
+- llm_claude-auditor-bm.md, "Definition-unit read should include the paper's definitions of the notation its passages use" → covered by #802
+- llm_claude-auditor-bm.md, "`review author --json` buries the unit's own account under all neighbouring claims' review records" → created #807
+- llm_claude-auditor-bn.md, "Show the exponent and literal types in a displayed statement" → skipped: duplicate of #629
+- llm_claude-auditor-bn.md, "Offer "faithful to the correction" visibly before decide, per unit" → skipped: already provided (`show` says a unit corrects a printed clause, naming it by place)
+- llm_claude-auditor-bn.md, "A shared-preamble mechanism for readings of units with one setting" → covered by #803
+- llm_claude-auditor-bn.md, "Check that a quantity reads the endpoint values it is compared with" → commented on #604 (components each side of a Lean bound reads)
+- llm_claude-auditor-bo.md, "Flag quantifier placement of constants that a passage says depend "only on" named quantities" → skipped: duplicate of #634 and the #633 comments
+- llm_claude-auditor-bo.md, "Show which hypothesis families can only be met in degenerate settings (vacuity hint)" → commented on #611 (case 2)
+- llm_claude-auditor-bo.md, "`review status` silently omits a unit assigned to the reviewer" → created #808
+- llm_claude-auditor-bp.md, "`review show` does not expand definitions from dependency libraries" → skipped: duplicate of #801
+- llm_claude-auditor-bp.md, "Check the journal printing of a display from the PDF during a review" → skipped: covered by #584 and its comment
+- llm_claude-auditor-bp.md, "Show where a definition's universally quantified objects sit relative to its parameters" → covered by the #633 comment
+- llm_claude-auditor-bq.md, "Flag statements that conjoin a claim from another statement" → commented on #669 (a conjunct restating another claim)
+- llm_claude-auditor-bq.md, "Show whether a hypothesis is known to be unsatisfiable before the verdict" → commented on #611 (case 1; related #709)
+- llm_claude-auditor-bq.md, "Let one passage's units share one reading file" → covered by #803
+- llm_claude-auditor-bq.md, "Show the passages a unit's statement mentions but its claim does not pin" → commented on #581 (docstring citations of the definitions a unit uses)
+- session of 19 November, "A schema violation in the inventory makes `check` print a traceback" → created #799 (bug)
+- session of 19 November, "Name the clause that keeps a claim open beside an outside-the-assumptions refutation" → created #800
+- session of 19 November, "`check --claim` or a per-claim table, to read one claim's status" → skipped: already provided (`check --claim`, #615, closed by #725)
+- session of 19 November, "A satisfiability check for auxiliary propositions taken as hypotheses" → commented on #737
+- session of 19 November, "Axiom report for class lemmas, covered readings and setting theorems" → skipped: already provided for class lemmas and covered readings (checked as proofs, axioms included); setting theorems are covered by #730 and its comment
