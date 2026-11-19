@@ -166,6 +166,9 @@ import MVFBSDEContinuous.Acceptance.Rule57Identity
 import MVFBSDEContinuous.Acceptance.Rule57Free
 import MVFBSDEContinuous.PaperSpec.WellPosedPrinted
 import MVFBSDEContinuous.Acceptance.WellPosedPrinted
+import MVFBSDEContinuous.PaperSpec.UniqueAlongSol
+import MVFBSDEContinuous.Acceptance.UniqueAlongSol
+import MVFBSDEContinuous.Acceptance.UniqueAlongSolCH
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

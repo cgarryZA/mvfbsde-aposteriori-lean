@@ -7,7 +7,7 @@ and `witness` declaration of `audit/claims.json`, and every theorem named in a c
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `9495526668905008e98406dd4bcf80d8ec193dcd` (with uncommitted changes to Lean inputs)
+- Commit: `3cdd6b89943129198506a809725c650806dc620f` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`

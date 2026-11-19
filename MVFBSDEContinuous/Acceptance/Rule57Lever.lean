@@ -424,4 +424,258 @@ lemma lqRefTerm_mod_three_le (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ)
     · rw [Set.indicator_of_mem hω] at h ⊢; linarith
     · rw [Set.indicator_of_notMem hω] at h ⊢; linarith
 
+lemma memLp_lvG (i : Fin 4) : MemLp (fun ω => 2 * lvMS S i ω + lvXi S i) 2 P :=
+  ((memLp_lvMS S i).const_mul 2).add (memLp_const _)
+
+omit [IsProbabilityMeasure P] in
+lemma meanSq_toReal_eq {f : Ω → ℝ} (hf : MemLp f 2 P) :
+    meanSq P f = ENNReal.ofReal (meanSq P f).toReal :=
+  (ENNReal.ofReal_toReal (meanSq_ne_top_of_memLp hf)).symm
+
+lemma lqRefTerm_ne_top (a : Fin 3 → Fin 3 → ℝ) (i : Fin 4) :
+    lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 a i ≠ ⊤ := by
+  rw [lqRefTerm_lv]
+  refine ENNReal.add_ne_top.2 ⟨meanSq_ne_top_of_memLp ((memLp_lvMS S i).sub (memLp_lvX S a i)),
+    meanSq_ne_top_of_memLp ?_⟩
+  have hY : MemLp (hybridY 1 (1 / 100) 1 2 1 3 (lvYh a) (lvW S) i) 2 P := by
+    cases i using Fin.lastCases with
+    | last => exact (memLp_lvX S a (Fin.last 3)).const_mul 2
+    | cast j =>
+      have e : hybridY 1 (1 / 100) 1 2 1 3 (lvYh a) (lvW S) j.castSucc
+          = fun ω => lvYh a j (lvX S a j.castSucc ω) := by
+        funext ω; simp [hybridY, lvX]
+      rw [e]
+      exact MemLp.of_bound ((measurable_lvYh a j).comp (measurable_lvX S a _)).aestronglyMeasurable
+        (lvF a) (ae_of_all _ fun ω => by rw [Real.norm_eq_abs]; exact abs_lvYh_le a j _)
+  exact (memLp_lvG S i).sub hY
+
+lemma ofReal_comb_three {a b c x y z d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hx : 0 ≤ x)
+    (hy : 0 ≤ y) (hz : 0 ≤ z) (hd : 0 ≤ d) :
+    ENNReal.ofReal a * ENNReal.ofReal x + ENNReal.ofReal b * ENNReal.ofReal y
+        + (ENNReal.ofReal c * ENNReal.ofReal z + ENNReal.ofReal d)
+      = ENNReal.ofReal (a * x + b * y + (c * z + d)) := by
+  rw [← ENNReal.ofReal_mul ha, ← ENNReal.ofReal_mul hb, ← ENNReal.ofReal_mul hc,
+    ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) hd,
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+
+lemma ofReal_comb_four {a b c d x y z w : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hw : 0 ≤ w) :
+    ENNReal.ofReal a * ENNReal.ofReal x + ENNReal.ofReal b * ENNReal.ofReal y
+        + (ENNReal.ofReal c * ENNReal.ofReal z + ENNReal.ofReal d * ENNReal.ofReal w)
+      = ENNReal.ofReal (a * x + b * y + (c * z + d * w)) := by
+  rw [← ENNReal.ofReal_mul ha, ← ENNReal.ofReal_mul hb, ← ENNReal.ofReal_mul hc,
+    ← ENNReal.ofReal_mul hd, ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+
+/-- For `|M|` large, the maximum of the right side of (5.5) is attained at `i = 1`, when
+`ℙ(X̂_1 ∈ c_k) > 0`. -/
+theorem lqRefTerm_le_one (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (hA : P (lvA S a k) ≠ 0) :
+    ∃ R₀ : ℝ, ∀ M : ℝ, R₀ ≤ |M| → ∀ i : Fin 4,
+      lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) i
+        ≤ lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1 := by
+  set p := (P (lvA S a k)).toReal with hpdef
+  have hp0 : 0 < p := ENNReal.toReal_pos hA (measure_ne_top _ _)
+  have hpe : P (lvA S a k) = ENNReal.ofReal p := (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
+  have m1 := memLp_lvG S 1
+  have m2 := memLp_lvG S 2
+  have mu2 : MemLp (fun ω => lvMS S 2 ω - lvX S a 2 ω) 2 P :=
+    (memLp_lvMS S 2).sub (memLp_lvX S a 2)
+  have mu3 : MemLp (fun ω => lvMS S 3 ω - lvX S a 3 ω) 2 P :=
+    (memLp_lvMS S 3).sub (memLp_lvX S a 3)
+  have mu3' : MemLp (fun ω => 2 * lvMS S 3 ω + lvXi S 3 - 2 * lvX S a 3 ω) 2 P :=
+    (memLp_lvG S 3).sub ((memLp_lvX S a 3).const_mul 2)
+  set G1 := (meanSq P (fun ω => 2 * lvMS S 1 ω + lvXi S 1)).toReal with hG1d
+  set G2 := (meanSq P (fun ω => 2 * lvMS S 2 ω + lvXi S 2)).toReal with hG2d
+  set U2 := (meanSq P (fun ω => lvMS S 2 ω - lvX S a 2 ω)).toReal with hU2d
+  set U3 := (meanSq P (fun ω => lvMS S 3 ω - lvX S a 3 ω)).toReal with hU3d
+  set U3' := (meanSq P (fun ω => 2 * lvMS S 3 ω + lvXi S 3 - 2 * lvX S a 3 ω)).toReal
+    with hU3'd
+  set b0 := (lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 a 0).toReal with hb0d
+  have hG1 : 0 ≤ G1 := ENNReal.toReal_nonneg
+  have hG2 : 0 ≤ G2 := ENNReal.toReal_nonneg
+  have hU2 : 0 ≤ U2 := ENNReal.toReal_nonneg
+  have hU3 : 0 ≤ U3 := ENNReal.toReal_nonneg
+  have hU3' : 0 ≤ U3' := ENNReal.toReal_nonneg
+  have hb0 : 0 ≤ b0 := ENNReal.toReal_nonneg
+  set F := lvF a with hFd
+  have hF : 0 ≤ F := lvF_nonneg a
+  set c := |a 1 k| + 2 * F with hc
+  have hc0 : 0 ≤ c := by positivity
+  set Kc := 10 * G1 + 11 * U2 + 2 * G2 + 2 * F ^ 2 + 11 * U3 + 11 * U3' + 5 * c ^ 2 * p + b0
+    with hKc
+  have hK0 : 0 ≤ Kc := by positivity
+  clear_value Kc c
+  refine ⟨7 * Kc / p + 1, fun M hM i => ?_⟩
+  have hKp : 0 ≤ 7 * Kc / p := by positivity
+  have hM1 : 1 ≤ |M| := by linarith
+  have hMsq : 7 * Kc / p ≤ M ^ 2 := by
+    have : |M| ≤ M ^ 2 := by rw [← sq_abs]; nlinarith
+    linarith
+  have hKM : Kc ≤ M ^ 2 * p / 7 := by
+    rw [div_le_iff₀ hp0] at hMsq
+    linarith
+  have hdel : |M - a 1 k| + 2 * F ≤ |M| + c := by
+    have := abs_sub M (a 1 k)
+    rw [hc]; linarith
+  have hsq : (|M - a 1 k| + 2 * F) ^ 2 ≤ 5 / 4 * M ^ 2 + 5 * c ^ 2 := by
+    have h0 : 0 ≤ |M - a 1 k| + 2 * F := by positivity
+    have h1 : (|M - a 1 k| + 2 * F) ^ 2 ≤ (|M| + c) ^ 2 := pow_le_pow_left₀ h0 hdel 2
+    have h2 : (|M| + c) ^ 2 ≤ 5 / 4 * M ^ 2 + 5 * c ^ 2 := by
+      nlinarith [sq_nonneg (|M| / 2 - 2 * c), sq_abs M]
+    linarith
+  have hsq2 : |M - a 1 k| ^ 2 ≤ 5 / 4 * M ^ 2 + 5 * c ^ 2 := by
+    have : |M - a 1 k| ^ 2 ≤ (|M - a 1 k| + 2 * F) ^ 2 :=
+      pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
+    linarith
+  -- the lower bound of `B_1`
+  set L := 10 / 11 * M ^ 2 * p - 10 * G1 with hL
+  have hLB : ENNReal.ofReal L
+      ≤ lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1 := by
+    have h := lqRefTerm_mod_one_ge S a k M
+    rw [hpe, meanSq_toReal_eq m1, ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by norm_num)] at h
+    have hL0 : 0 ≤ L := by rw [hL]; nlinarith
+    have e : 10 / 11 * M ^ 2 * p = L + 10 * G1 := by rw [hL]; ring
+    rw [e, ENNReal.ofReal_add hL0 (by positivity)] at h
+    exact (ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).1 h
+  have hB0 : lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 0
+      ≤ ENNReal.ofReal L := by
+    rw [lqRefTerm_mod_zero, ← ENNReal.ofReal_toReal (lqRefTerm_ne_top S a 0)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [← hb0d, hL]
+    linarith [mul_nonneg (sq_nonneg M) hp0.le, mul_nonneg (sq_nonneg c) hp0.le, sq_nonneg F]
+  have hB2 : lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 2
+      ≤ ENNReal.ofReal L := by
+    refine (lqRefTerm_mod_two_le S a k M).trans ?_
+    rw [hpe, meanSq_toReal_eq mu2, meanSq_toReal_eq m2, ← hU2d, ← hG2d, ← hFd,
+      ofReal_comb_three (by norm_num) (by positivity) (by norm_num) hU2 hp0.le hG2
+        (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 := mul_le_mul_of_nonneg_right hsq2 hp0.le
+    have e : (1 + 1 / 10) * (|M - a 1 k| / 3) ^ 2 * p = 11 / 90 * (|M - a 1 k| ^ 2 * p) := by
+      ring
+    rw [e, hL]
+    linarith [mul_nonneg (sq_nonneg M) hp0.le, mul_nonneg (sq_nonneg c) hp0.le, sq_nonneg F]
+  have hB3 : lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 3
+      ≤ ENNReal.ofReal L := by
+    refine (lqRefTerm_mod_three_le S a k M).trans ?_
+    rw [hpe, meanSq_toReal_eq mu3, meanSq_toReal_eq mu3', ← hU3d, ← hU3'd, ← hFd,
+      ofReal_comb_four (by norm_num) (by positivity) (by norm_num) (by positivity) hU3 hp0.le
+        hU3' hp0.le]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have h1 := mul_le_mul_of_nonneg_right hsq hp0.le
+    have e1 : (1 + 1 / 10) * ((|M - a 1 k| + 2 * F) / 3) ^ 2 * p
+        = 11 / 90 * ((|M - a 1 k| + 2 * F) ^ 2 * p) := by ring
+    have e2 : (1 + 1 / 10) * (2 * ((|M - a 1 k| + 2 * F) / 3)) ^ 2 * p
+        = 44 / 90 * ((|M - a 1 k| + 2 * F) ^ 2 * p) := by ring
+    rw [e1, e2, hL]
+    linarith [mul_nonneg (sq_nonneg M) hp0.le, mul_nonneg (sq_nonneg c) hp0.le, sq_nonneg F]
+  have key : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
+    clear_value p G1 G2 U2 U3 U3' b0 F L
+    revert i; decide
+  rcases key with rfl | rfl | rfl | rfl
+  exacts [hB0.trans hLB, le_rfl, hB2.trans hLB, hB3.trans hLB]
+
+/-! ### The slope of `A_1 - B_1` in the weight `M` -/
+
+lemma gridTime_one_three_one : gridTime 1 3 ((1 : Fin 4) : ℕ) = 1 / 3 := by
+  norm_num [gridTime, stepSize]
+
+/-- `e_1 = d - 2σ J_{t_1}` almost surely, with `d = p_{t_1} - P_1` deterministic. -/
+lemma lvE_ae : lvE S =ᵐ[P] fun ω =>
+    (lqP (1 / 3) - lqPE 3 1) - 2 * (1 / 100) * lqJ S (1 / 3) ω := by
+  filter_upwards [contW_ae_eq S (1 / 3), (S.motion.W 0).initial_zero] with ω h1 h0
+  have hg0 : gridTime 1 3 ((0 : Fin 4) : ℕ) = 0 := by simp [gridTime]
+  have hou : ouV S 3 (1 / 100) ((1 : Fin 4) : ℕ) ω = (1 - 2 * stepSize 1 3) * 0
+      + 1 / 100 * ((S.motion.W 0).W (gridTime 1 3 ((1 : Fin 4) : ℕ)) ω
+        - (S.motion.W 0).W (gridTime 1 3 0) ω) := rfl
+  unfold lvE
+  rw [lvMS_eq, hou, gridTime_one_three_one, show gridTime 1 3 0 = 0 by simp [gridTime], h0]
+  simp only [lqX, oneVec_apply, lqU]
+  rw [h1]
+  have : lqPE 3 ((1 : Fin 4) : ℕ) = lqPE 3 1 := rfl
+  rw [this]
+  ring
+
+/-- `X̂_1 = κ + σ W_{t_1}` almost surely. -/
+lemma lvX_one_ae (a : Fin 3 → Fin 3 → ℝ) : ∀ᵐ ω ∂P,
+    lvX S a 1 ω = (1 - lvYh a 0 1 * (1 / 3)) + 1 / 100 * (S.motion.W 0).W (1 / 3) ω := by
+  filter_upwards [(S.motion.W 0).initial_zero] with ω h0
+  change 1 - 1 / 1 * lvYh a 0 1 * stepSize 1 3 + 1 / 100 * (lvW S 1 ω - lvW S 0 ω) = _
+  simp only [lvW, gridW_zero_apply, gridTime_one_three_one, stepSize_one_three]
+  rw [show gridTime 1 3 ((0 : Fin 4) : ℕ) = 0 by simp [gridTime], h0]
+  ring
+
+lemma integral_lqJ_eq_zero {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    ∫ ω, lqJ S t ω ∂P = 0 := by
+  simp only [lqJ]
+  rw [integral_const_mul, integral_lqI S ht, mul_zero]
+
+lemma integrable_lqJ {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) : Integrable (lqJ S t) P :=
+  (integrable_lqI S ht).const_mul _
+
+/-- The coefficient `𝔼[e_1; X̂_1 ∈ c_k]` of the weight of the cell `k` at `t_1`. -/
+def lvSlope (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) : ℝ := ∫ ω in lvA S a k, lvE S ω ∂P
+
+lemma lvSlope_eq (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) :
+    lvSlope S a k = (lqP (1 / 3) - lqPE 3 1) * (P (lvA S a k)).toReal
+      - 2 * (1 / 100) * ∫ ω in lvA S a k, lqJ S (1 / 3) ω ∂P := by
+  unfold lvSlope
+  rw [setIntegral_congr_ae (measurableSet_lvA S a k) ((lvE_ae S).mono fun ω h _ => h),
+    integral_sub (integrable_const _)
+    ((integrable_lqJ S ⟨by norm_num, by norm_num⟩).const_mul _).restrict,
+    setIntegral_const, integral_const_mul]
+  simp [Measure.real, mul_comm]
+
+/-- The slope of `A_1 - B_1` in the weight of the cell `0` or of the cell `2` at `t_1` is not
+zero. -/
+theorem lvSlope_ne_zero (a : Fin 3 → Fin 3 → ℝ) : lvSlope S a 0 ≠ 0 ∨ lvSlope S a 2 ≠ 0 := by
+  have hX := lvX_one_ae S a
+  have ht : (1 / 3 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  have hBm : ∀ b : ℝ, MeasurableSet {ω | b ≤ (S.motion.W 0).W (1 / 3) ω} := fun b =>
+    measurableSet_le measurable_const ((S.motion.W 0).measurable_eval _)
+  have hA2 : lvA S a 2 =ᵐ[P]
+      {ω | 100 * (2 - (1 - lvYh a 0 1 * (1 / 3))) ≤ (S.motion.W 0).W (1 / 3) ω} := by
+    refine Filter.eventuallyEq_set.2 ?_
+    filter_upwards [hX] with ω hω
+    change bin3 (lvX S a 1 ω) = 2 ↔
+      100 * (2 - (1 - lvYh a 0 1 * (1 / 3))) ≤ (S.motion.W 0).W (1 / 3) ω
+    rw [bin3_eq_two_iff, hω]
+    constructor <;> intro h <;> linarith
+  have hI2 : 0 < ∫ ω in lvA S a 2, lqJ S (1 / 3) ω ∂P := by
+    rw [setIntegral_congr_set hA2, ← integral_indicator (hBm _)]
+    exact integral_indicator_lqJ_pos S (by norm_num) (by norm_num) _
+  have hI0 : ∫ ω in lvA S a 0, lqJ S (1 / 3) ω ∂P < 0 := by
+    set b := -100 * (1 - lvYh a 0 1 * (1 / 3)) with hb
+    have hpos := integral_indicator_lqJ_pos S (P := P) (t := 1 / 3) (by norm_num) (by norm_num) b
+    have e : ∀ᵐ ω ∂P, (lvA S a 0).indicator (lqJ S (1 / 3)) ω
+        = lqJ S (1 / 3) ω - {ω | b ≤ (S.motion.W 0).W (1 / 3) ω}.indicator (lqJ S (1 / 3)) ω := by
+      filter_upwards [hX] with ω hω
+      by_cases h : b ≤ (S.motion.W 0).W (1 / 3) ω
+      · have h' : ω ∉ lvA S a 0 := by
+          change ¬ bin3 (lvX S a 1 ω) = 0
+          rw [bin3_eq_zero_iff, hω, not_lt]; rw [hb] at h; linarith
+        rw [Set.indicator_of_notMem h', Set.indicator_of_mem (show ω ∈ {ω | b ≤ _} from h),
+          sub_self]
+      · have h' : ω ∈ lvA S a 0 := by
+          change bin3 (lvX S a 1 ω) = 0
+          rw [bin3_eq_zero_iff, hω]; rw [hb] at h; linarith
+        rw [Set.indicator_of_mem h', Set.indicator_of_notMem (show ω ∉ {ω | b ≤ _} from h),
+          sub_zero]
+    rw [← integral_indicator (measurableSet_lvA S a 0), integral_congr_ae e,
+      integral_sub (integrable_lqJ S ht) ((integrable_lqJ S ht).indicator (hBm b)),
+      integral_lqJ_eq_zero S ht]
+    linarith
+  by_contra hcon
+  rw [not_or, not_not, not_not] at hcon
+  obtain ⟨h0, h2⟩ := hcon
+  rw [lvSlope_eq] at h0 h2
+  have hp0 : 0 ≤ (P (lvA S a 0)).toReal := ENNReal.toReal_nonneg
+  have hp2 : 0 ≤ (P (lvA S a 2)).toReal := ENNReal.toReal_nonneg
+  rcases le_or_gt 0 (lqP (1 / 3) - lqPE 3 1) with hd | hd
+  · nlinarith [mul_nonneg hd hp0]
+  · nlinarith [mul_nonneg (le_of_lt (neg_pos.2 hd)) hp2]
+
 end MVFBSDE.Acceptance
