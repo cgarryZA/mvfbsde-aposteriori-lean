@@ -105,13 +105,13 @@ theorem bridge_integral (W : BrownianMotion P) {r t : ℝ} (hr : 0 ≤ r) (hrt :
     rw [← variance_id_map hB.aemeasurable, W.increment_gaussian hr hrt, variance_id_gaussianReal]
     rfl
   have hcovAB : cov[A, B; P] = 0 := hind.covariance_eq_zero hA2 hB2
-  have hWt : W.W t = fun ω => A ω + B ω := by funext ω; simp [A, B]
+  have hWt : W.W t = A + B := by funext ω; simp [A, B]
   have hcov : cov[U, W.W t; P] = 0 := by
     rw [hWt]
     simp only [U]
     rw [covariance_fun_sub_left (hA2.const_mul _) (hB2.const_mul _),
       covariance_const_mul_left, covariance_const_mul_left,
-      covariance_fun_add_right hA2 hB2, covariance_fun_add_right hA2 hB2,
+      covariance_add_right hA2 hA2 hB2, covariance_add_right hB2 hA2 hB2,
       covariance_self hA.aemeasurable, covariance_self hB.aemeasurable, hcovAB,
       covariance_comm, hcovAB, hvA, hvB]
     ring
@@ -120,10 +120,12 @@ theorem bridge_integral (W : BrownianMotion P) {r t : ℝ} (hr : 0 ≤ r) (hrt :
   have hU1 : Integrable U P := ((hA2.const_mul _).sub (hB2.const_mul _)).integrable one_le_two
   have hEU : ∫ ω, U ω ∂P = 0 := by
     have hA0 : ∫ ω, A ω ∂P = 0 := by
-      rw [← integral_map hA.aemeasurable aestronglyMeasurable_id, map_W_eq_gaussianReal W hr0]
+      rw [show ∫ ω, A ω ∂P = ∫ x, x ∂(P.map A) from
+        (integral_map hA.aemeasurable aestronglyMeasurable_id).symm, map_W_eq_gaussianReal W hr0]
       exact integral_id_gaussianReal
     have hB0 : ∫ ω, B ω ∂P = 0 := by
-      rw [← integral_map hB.aemeasurable aestronglyMeasurable_id, W.increment_gaussian hr hrt]
+      rw [show ∫ ω, B ω ∂P = ∫ x, x ∂(P.map B) from
+        (integral_map hB.aemeasurable aestronglyMeasurable_id).symm, W.increment_gaussian hr hrt]
       exact integral_id_gaussianReal
     simp only [U]
     rw [integral_sub ((hA2.integrable one_le_two).const_mul _)
