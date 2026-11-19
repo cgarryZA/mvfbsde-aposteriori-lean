@@ -7,12 +7,12 @@ and `witness` declaration of `audit/claims.json`, and every theorem named in a c
 This certifies the logical trust base only, not that a statement says what the paper
 says.
 
-- Commit: `ed8c1bfd94ceb8a9e57aaccedbe83c6704361c5d` (with uncommitted changes to Lean inputs)
+- Commit: `9495526668905008e98406dd4bcf80d8ec193dcd` (with uncommitted changes to Lean inputs)
 - Lean toolchain: `leanprover/lean4:v4.32.0`
 - Mathlib revision: `81a5d257c8e410db227a6665ed08f64fea08e997`
 - Regenerate (after `tools/orchestration/lrun lake build`): `tools/orchestration/lrun python3 tools/axiom_report.py`
 
-**Summary:** 461 rows (117 accept, 51 refute, 160 witness, 133 setting theorems and covered readings), 349 distinct declarations; 349 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
+**Summary:** 463 rows (118 accept, 51 refute, 161 witness, 133 setting theorems and covered readings), 351 distinct declarations; 351 depend on no axiom outside `propext`, `Classical.choice`, `Quot.sound`, 0 depend on another axiom, 0 not found.
 
 | Claim | Clause | Role | Declaration | Axioms |
 |---|---|---|---|---|
@@ -262,8 +262,10 @@ says.
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, in the paper's setting (a solution in M2 on [0, T]) | witness | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, for the solution of (1.1) | accept | `MVFBSDE.Acceptance.deep_bsde_constant_dependence_adapted_paperAE_solved` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:rmk:constant_dependence` | Corollary 4.3, with adapted coefficients, for the solution of (1.1) | witness | `MVFBSDE.Acceptance.section4_solved_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:existence-uniqueness` | as printed | accept | `MVFBSDE.Acceptance.fbsde_wellposed_M2` | `propext`, `Classical.choice`, `Quot.sound` |
-| `RSZ:sec4:existence-uniqueness` | as printed | witness | `MVFBSDE.Acceptance.fbsde_exists_M2_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | as printed | accept | `MVFBSDE.Acceptance.fbsde_wellposed_printed` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | as printed | witness | `MVFBSDE.Acceptance.fbsde_wellposed_printed_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | with (H.1)(3) also at each time | accept | `MVFBSDE.Acceptance.fbsde_wellposed_M2` | `propext`, `Classical.choice`, `Quot.sound` |
+| `RSZ:sec4:existence-uniqueness` | with (H.1)(3) also at each time | witness | `MVFBSDE.Acceptance.fbsde_exists_M2_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness | accept | `MVFBSDE.Acceptance.fbsde_unique_measurable` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness | witness | `MVFBSDE.Acceptance.fbsde_unique_measurable_hypotheses` | `propext`, `Classical.choice`, `Quot.sound` |
 | `RSZ:sec4:existence-uniqueness` | uniqueness, under (H.2) | accept | `MVFBSDE.Acceptance.fbsde_unique_timeRegular` | `propext`, `Classical.choice`, `Quot.sound` |

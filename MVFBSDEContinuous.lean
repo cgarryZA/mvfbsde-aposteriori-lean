@@ -164,6 +164,8 @@ import MVFBSDEContinuous.Acceptance.PathRateDet
 import MVFBSDEContinuous.Acceptance.Rule57Common
 import MVFBSDEContinuous.Acceptance.Rule57Identity
 import MVFBSDEContinuous.Acceptance.Rule57Free
+import MVFBSDEContinuous.PaperSpec.WellPosedPrinted
+import MVFBSDEContinuous.Acceptance.WellPosedPrinted
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
