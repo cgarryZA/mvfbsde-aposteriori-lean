@@ -37,6 +37,8 @@ open scoped ENNReal
 
 namespace MVFBSDE
 
+set_option linter.unusedSectionVars false
+
 variable {Ω : Type*} {m0 : MeasurableSpace Ω} {P : Measure Ω} {n m d : ℕ}
   {𝓕 : Filtration ℝ m0} {T : ℝ} {ξ₀ : Ω → Vec n} {gen : Generator Ω n m d}
   {G : Matrix (Fin m) (Fin n) ℝ} {α β₁ β₂ L : ℝ}
@@ -252,9 +254,8 @@ lemma measurable_indicator_trimCorr
   funext p
   by_cases h1 : p.2 ∈ N
   · have h2 := hNT h1
-    simp only [trimCorr, extendByZero, Set.indicator_apply, Set.mem_preimage, h1, h2, if_true]
-  · simp only [trimCorr, extendByZero, Set.indicator_apply, Set.mem_preimage, h1, if_false,
-      ite_self]
+    simp only [Set.indicator, trimCorr, extendByZero, Set.mem_preimage, h1, h2, if_true]
+  · simp only [Set.indicator, trimCorr, extendByZero, Set.mem_preimage, h1, if_false, ite_self]
 
 lemma memL2At_trim {t : ℝ} (ht : t ∈ Set.Icc 0 T)
     (hN : badTimes P T (fun t ω => φ ω t 0 (Measure.dirac 0)) ⊆ N)
@@ -281,7 +282,7 @@ lemma inM2_trim (hU : InM2 P 𝓕 T fun t ω => φ ω t 0 (Measure.dirac 0)) (hN
   · convert hU.measurable.indicator (hN.compl.preimage measurable_snd) using 1
     funext p
     by_cases h1 : p.2 ∈ N <;> by_cases h2 : p.2 ∈ Set.Icc 0 T <;>
-      simp only [extendByZero, Set.indicator_apply, Set.mem_preimage, Set.mem_compl_iff, h1, h2,
+      simp only [Set.indicator, extendByZero, Set.mem_preimage, Set.mem_compl_iff, h1, h2,
         not_true_eq_false, not_false_eq_true, if_true, if_false]
   · refine lt_of_le_of_lt (lintegral_mono fun ω => lintegral_mono fun s => ?_) hU.sq_integrable
     by_cases h : s ∈ N <;> simp [h]
@@ -444,7 +445,8 @@ theorem fbsde_unique_printed : PaperSpec.fbsde_unique_printed := by
   obtain ⟨-, hN0, -⟩ := trimSet_spec hb0 hσ0 hf0
   obtain ⟨h1, h2, h3, h4, h5, h6, -, -⟩ := trimGen_hypotheses hH hAd hσ hb hf hb0 hσ0 hf0
   exact fbsde_wellposed_M2.2 n m d hn hm hd T hT Ω P S ξ₀ _ G α β₁ β₂ L h1 h2 h3 h4 h5 h6
-    X X' Y Y' Z Z' ((paperSolutionAE_trimGen_iff hN0).2 hs) ((paperSolutionAE_trimGen_iff hN0).2 hs')
+    X X' Y Y' Z Z' ((paperSolutionAE_trimGen_iff hN0).2 hs)
+    ((paperSolutionAE_trimGen_iff hN0).2 hs')
 
 /-- **Well-posedness of (1.1) under (H.1) with (H.1)(3) read in `ℳ²`**, with adapted
 coefficients and the joint measurability of `b`, `σ`, `f`. -/
@@ -522,9 +524,11 @@ theorem spikeLinearGen_printed_not_assumptionH1 :
     funext t k
     simp [spikeLinearGen, shiftGen, shiftCoeff, linearGenerator]
   refine ⟨printed_shiftGen (linearGenerator_assumptionH1 _ _ 1 memL2At_zero).toPrinted
-      (fun t _ => measurable_from_nat) (fun t _ => measurable_from_nat) (fun t _ => measurable_from_nat),
-    isAdapted_shiftGen (linearGenerator_isAdapted _ 1) (fun t _ => measurable_from_nat) (fun t _ => measurable_from_nat)
-      (fun t _ => measurable_from_nat), ?_, ?_, ?_, fun ξ₀ G α β₁ β₂ L h => hnot ?_⟩
+      (fun t _ => measurable_from_nat) (fun t _ => measurable_from_nat)
+      (fun t _ => measurable_from_nat),
+    isAdapted_shiftGen (linearGenerator_isAdapted _ 1) (fun t _ => measurable_from_nat)
+      (fun t _ => measurable_from_nat) (fun t _ => measurable_from_nat),
+    ?_, ?_, ?_, fun ξ₀ G α β₁ β₂ L h => hnot ?_⟩
   · rw [eb]; exact hM2.b
   · rw [eσ]; exact Bridges.inM2_const _
   · rw [ef]; exact Bridges.inM2_const _
