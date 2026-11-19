@@ -144,7 +144,7 @@ lemma summable_tail (l Pc : ℕ) {c : ℝ} (hc : 0 < c) :
   have h3 := pow_mul_exp_neg_le hc hy l
   have h4 : 1 / y ≤ √2 * (1 / √2) ^ j := by
     rcases j with _ | j
-    · simp [y] <;> linarith
+    · simp [y]
     · simp only [y, Nat.add_sub_cancel, one_div, inv_pow, pow_succ]
       rw [mul_comm ((√2 ^ j)⁻¹), ← mul_assoc, mul_inv_cancel₀ (by positivity), one_mul]
   calc (Pc : ℝ) * (2 * y + 1 / 2) * (2 * y ^ l + 1 / 2) * (2 * Real.exp (-(c * y)))
