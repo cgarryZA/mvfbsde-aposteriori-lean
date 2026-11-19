@@ -237,10 +237,14 @@ lemma lvMS_eq (i : Fin 4) (ω : Ω) : lvMS S i ω = lqPE 3 i + ouV S 3 (1 / 100)
 lemma memLp_lvMS (i : Fin 4) : MemLp (lvMS S i) 2 P := by
   have : lvMS S i = fun ω => lqPE 3 i + ouV S 3 (1 / 100) i ω := funext (lvMS_eq S i)
   rw [this]
-  exact (memLp_const _).add (memLp_ouV S 3 _ i)
+  have h2 : MemLp (ouV S 3 (1 / 100) (i : ℕ)) 2 P := memLp_ouV S 3 (1 / 100) (i : ℕ)
+  exact (memLp_const (lqPE 3 i)).add h2
 
-lemma measurable_lvMS (i : Fin 4) : Measurable fun ω => lvMS S i ω := by
-  sorry
+lemma measurable_lvMS (i : Fin 4) : Measurable (lvMS S i) := by
+  have : lvMS S i = fun ω => lqPE 3 i + ouV S 3 (1 / 100) i ω := funext (lvMS_eq S i)
+  rw [this]
+  have h2 : Measurable (ouV S 3 (1 / 100) (i : ℕ)) := measurable_ouV S 3 (1 / 100) (i : ℕ)
+  exact h2.const_add _
 
 lemma measurableSet_lvA (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) : MeasurableSet (lvA S a k) :=
   (measurable_bin3.comp (measurable_lvX S a 1)) (measurableSet_singleton k)
@@ -264,5 +268,160 @@ lemma lvX_mod_one (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) :
   change 1 - 1 / 1 * lvYh (lvMod a k M) 0 1 * stepSize 1 3 + 1 / 100 * (lvW S 1 ω - lvW S 0 ω)
     = 1 - 1 / 1 * lvYh a 0 1 * stepSize 1 3 + 1 / 100 * (lvW S 1 ω - lvW S 0 ω)
   simp only [lvYh, lvMod_ne a k M (show (0 : Fin 3) ≠ 1 by decide)]
+
+lemma stepSize_one_three : stepSize 1 3 = 1 / 3 := by norm_num [stepSize]
+
+/-- The `i`-th term of the right side of (5.5) on `π_3`, with `η ≡ 2`. -/
+lemma lqRefTerm_lv (a : Fin 3 → Fin 3 → ℝ) (i : Fin 4) :
+    lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 a i
+      = meanSq P (fun ω => lvMS S i ω - lvX S a i ω)
+        + meanSq P (fun ω => 2 * lvMS S i ω + lvXi S i
+          - hybridY 1 (1 / 100) 1 2 1 3 (lvYh a) (lvW S) i ω) := by
+  unfold lqRefTerm
+  simp only [lqEta_two]
+  rfl
+
+lemma lqRefTerm_mod_zero (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) :
+    lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 0
+      = lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 a 0 := by
+  have h0 : lvYh (lvMod a k M) 0 = lvYh a 0 := by
+    simp only [lvYh, lvMod_ne a k M (show (0 : Fin 3) ≠ 1 by decide)]
+  rw [lqRefTerm_lv, lqRefTerm_lv]
+  change meanSq P (fun ω => lvMS S 0 ω - 1) + meanSq P (fun ω => 2 * lvMS S 0 ω + lvXi S 0
+      - lvYh (lvMod a k M) 0 1) = meanSq P (fun ω => lvMS S 0 ω - 1)
+      + meanSq P (fun ω => 2 * lvMS S 0 ω + lvXi S 0 - lvYh a 0 1)
+  rw [h0]
+
+/-- The weight `M` enters `X̂_2` through `τ (M - a_{1k})` on `{X̂_1 ∈ c_k}`. -/
+lemma lvX_mod_two (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) (ω : Ω) :
+    lvX S a 2 ω - lvX S (lvMod a k M) 2 ω
+      = (lvA S a k).indicator (fun _ => (M - a 1 k) / 3) ω := by
+  have h1 := congrFun (lvX_mod_one S a k M) ω
+  change lvX S a 1 ω - 1 / 1 * lvYh a 1 (lvX S a 1 ω) * stepSize 1 3
+      + 1 / 100 * (lvW S 2 ω - lvW S 1 ω) - (lvX S (lvMod a k M) 1 ω
+      - 1 / 1 * lvYh (lvMod a k M) 1 (lvX S (lvMod a k M) 1 ω) * stepSize 1 3
+      + 1 / 100 * (lvW S 2 ω - lvW S 1 ω)) = _
+  rw [h1, lvYh_mod_one, stepSize_one_three]
+  by_cases hω : ω ∈ lvA S a k
+  · have hb : bin3 (lvX S a 1 ω) = k := hω
+    rw [if_pos hb, Set.indicator_of_mem hω]
+    simp only [lvYh, weightField_three, hb]
+    ring
+  · have hb : bin3 (lvX S a 1 ω) ≠ k := hω
+    rw [if_neg hb, Set.indicator_of_notMem hω]
+    ring
+
+lemma abs_lvX_mod_two (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) (ω : Ω) :
+    |lvX S a 2 ω - lvX S (lvMod a k M) 2 ω|
+      ≤ (lvA S a k).indicator (fun _ => |M - a 1 k| / 3) ω := by
+  rw [lvX_mod_two]
+  by_cases hω : ω ∈ lvA S a k
+  · rw [Set.indicator_of_mem hω, Set.indicator_of_mem hω, abs_div]; norm_num
+  · rw [Set.indicator_of_notMem hω, Set.indicator_of_notMem hω, abs_zero]
+
+lemma abs_lvX_mod_three (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) (ω : Ω) :
+    |lvX S a 3 ω - lvX S (lvMod a k M) 3 ω|
+      ≤ (lvA S a k).indicator (fun _ => (|M - a 1 k| + 2 * lvF a) / 3) ω := by
+  have h2 : lvYh (lvMod a k M) 2 = lvYh a 2 := by
+    simp only [lvYh, lvMod_ne a k M (show (2 : Fin 3) ≠ 1 by decide)]
+  change |lvX S a 2 ω - 1 / 1 * lvYh a 2 (lvX S a 2 ω) * stepSize 1 3
+      + 1 / 100 * (lvW S 3 ω - lvW S 2 ω) - (lvX S (lvMod a k M) 2 ω
+      - 1 / 1 * lvYh (lvMod a k M) 2 (lvX S (lvMod a k M) 2 ω) * stepSize 1 3
+      + 1 / 100 * (lvW S 3 ω - lvW S 2 ω))| ≤ _
+  rw [h2, stepSize_one_three]
+  have e2 := lvX_mod_two S a k M ω
+  by_cases hω : ω ∈ lvA S a k
+  · rw [Set.indicator_of_mem hω] at e2 ⊢
+    have hb1 := abs_lvYh_le a 2 (lvX S a 2 ω)
+    have hb2 := abs_lvYh_le a 2 (lvX S (lvMod a k M) 2 ω)
+    have e : lvX S a 2 ω - 1 / 1 * lvYh a 2 (lvX S a 2 ω) * (1 / 3)
+        + 1 / 100 * (lvW S 3 ω - lvW S 2 ω) - (lvX S (lvMod a k M) 2 ω
+        - 1 / 1 * lvYh a 2 (lvX S (lvMod a k M) 2 ω) * (1 / 3)
+        + 1 / 100 * (lvW S 3 ω - lvW S 2 ω))
+        = (M - a 1 k) / 3 - (lvYh a 2 (lvX S a 2 ω) - lvYh a 2 (lvX S (lvMod a k M) 2 ω)) / 3 := by
+      rw [← e2]; ring
+    rw [e]
+    rw [abs_le] at hb1 hb2
+    rw [abs_le]
+    constructor <;>
+    · cases abs_cases (M - a 1 k) <;> linarith [hb1.1, hb1.2, hb2.1, hb2.2]
+  · rw [Set.indicator_of_notMem hω] at e2 ⊢
+    have : lvX S (lvMod a k M) 2 ω = lvX S a 2 ω := by linarith
+    rw [this]
+    simp
+
+/-- The term `B_1` of the right side of (5.5) grows like `M² ℙ(X̂_1 ∈ c_k)`. -/
+lemma lqRefTerm_mod_one_ge (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) :
+    ENNReal.ofReal (10 / 11 * M ^ 2) * P (lvA S a k)
+      ≤ lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1
+        + ENNReal.ofReal 10 * meanSq P (fun ω => 2 * lvMS S 1 ω + lvXi S 1) := by
+  rw [lqRefTerm_lv]
+  have hY : ∀ ω ∈ lvA S a k, hybridY 1 (1 / 100) 1 2 1 3 (lvYh (lvMod a k M)) (lvW S) 1 ω = M :=
+    fun ω hω => by
+      change lvYh (lvMod a k M) 1 (lvX S (lvMod a k M) 1 ω) = M
+      rw [lvX_mod_one, lvYh_mod_one, if_pos (show bin3 (lvX S a 1 ω) = k from hω)]
+  have h := meanSq_sub_ge_on (P := P) (fun ω => 2 * lvMS S 1 ω + lvXi S 1)
+    (fun ω => hybridY 1 (1 / 100) 1 2 1 3 (lvYh (lvMod a k M)) (lvW S) 1 ω)
+    ((measurable_const.mul (measurable_lvMS S 1)).add measurable_const)
+    (measurableSet_lvA S a k) hY
+  refine h.trans (add_le_add ?_ le_rfl)
+  exact le_add_self
+
+/-- The term `B_2` grows at most like `(11/90) (M - a_{1k})² ℙ(X̂_1 ∈ c_k)`. -/
+lemma lqRefTerm_mod_two_le (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) :
+    lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 2
+      ≤ ENNReal.ofReal (1 + 10) * meanSq P (fun ω => lvMS S 2 ω - lvX S a 2 ω)
+          + ENNReal.ofReal ((1 + 1 / 10) * (|M - a 1 k| / 3) ^ 2) * P (lvA S a k)
+        + (ENNReal.ofReal (1 + 1) * meanSq P (fun ω => 2 * lvMS S 2 ω + lvXi S 2)
+          + ENNReal.ofReal ((1 + 1 / 1) * lvF a ^ 2)) := by
+  rw [lqRefTerm_lv]
+  refine add_le_add ?_ ?_
+  · have e : (fun ω => lvMS S 2 ω - lvX S (lvMod a k M) 2 ω) = fun ω =>
+        (lvMS S 2 ω - lvX S a 2 ω) + (lvX S a 2 ω - lvX S (lvMod a k M) 2 ω) := by
+      funext ω; ring
+    rw [e]
+    exact meanSq_add_le_on _ _ ((measurable_lvX S a 2).sub (measurable_lvX S _ 2)).aemeasurable
+      (measurableSet_lvA S a k) (abs_lvX_mod_two S a k M) (by norm_num)
+  · have h2 : lvYh (lvMod a k M) 2 = lvYh a 2 := by
+      simp only [lvYh, lvMod_ne a k M (show (2 : Fin 3) ≠ 1 by decide)]
+    change meanSq P (fun ω => 2 * lvMS S 2 ω + lvXi S 2
+      - lvYh (lvMod a k M) 2 (lvX S (lvMod a k M) 2 ω)) ≤ _
+    rw [h2]
+    exact meanSq_sub_le _ _ one_pos fun ω => abs_lvYh_le a 2 _
+
+/-- The term `B_3` grows at most like `(11/18) (|M - a_{1k}| + 2F)² ℙ(X̂_1 ∈ c_k)`. -/
+lemma lqRefTerm_mod_three_le (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) :
+    lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 3
+      ≤ ENNReal.ofReal (1 + 10) * meanSq P (fun ω => lvMS S 3 ω - lvX S a 3 ω)
+          + ENNReal.ofReal ((1 + 1 / 10) * ((|M - a 1 k| + 2 * lvF a) / 3) ^ 2) * P (lvA S a k)
+        + (ENNReal.ofReal (1 + 10)
+            * meanSq P (fun ω => 2 * lvMS S 3 ω + lvXi S 3 - 2 * lvX S a 3 ω)
+          + ENNReal.ofReal ((1 + 1 / 10) * (2 * ((|M - a 1 k| + 2 * lvF a) / 3)) ^ 2)
+            * P (lvA S a k)) := by
+  rw [lqRefTerm_lv]
+  have hm : Measurable fun ω => lvX S a 3 ω - lvX S (lvMod a k M) 3 ω :=
+    (measurable_lvX S a 3).sub (measurable_lvX S _ 3)
+  refine add_le_add ?_ ?_
+  · have e : (fun ω => lvMS S 3 ω - lvX S (lvMod a k M) 3 ω) = fun ω =>
+        (lvMS S 3 ω - lvX S a 3 ω) + (lvX S a 3 ω - lvX S (lvMod a k M) 3 ω) := by
+      funext ω; ring
+    rw [e]
+    exact meanSq_add_le_on _ _ hm.aemeasurable (measurableSet_lvA S a k)
+      (abs_lvX_mod_three S a k M) (by norm_num)
+  · have e : (fun ω => 2 * lvMS S 3 ω + lvXi S 3
+        - hybridY 1 (1 / 100) 1 2 1 3 (lvYh (lvMod a k M)) (lvW S) 3 ω) = fun ω =>
+        (2 * lvMS S 3 ω + lvXi S 3 - 2 * lvX S a 3 ω)
+          + 2 * (lvX S a 3 ω - lvX S (lvMod a k M) 3 ω) := by
+      funext ω
+      change 2 * lvMS S 3 ω + lvXi S 3 - 2 * lvX S (lvMod a k M) 3 ω = _
+      ring
+    rw [e]
+    refine meanSq_add_le_on _ _ (hm.const_mul 2).aemeasurable (measurableSet_lvA S a k)
+      (fun ω => ?_) (by norm_num)
+    have h := abs_lvX_mod_three S a k M ω
+    rw [abs_mul, abs_two]
+    by_cases hω : ω ∈ lvA S a k
+    · rw [Set.indicator_of_mem hω] at h ⊢; linarith
+    · rw [Set.indicator_of_notMem hω] at h ⊢; linarith
 
 end MVFBSDE.Acceptance

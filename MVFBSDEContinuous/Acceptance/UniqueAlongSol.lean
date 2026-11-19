@@ -5,6 +5,7 @@ Authors: Christian Garry
 -/
 import MVFBSDEContinuous.PaperSpec.UniqueAlongSol
 import MVFBSDEContinuous.Acceptance.WellPosedStability
+import MVFBSDEContinuous.Acceptance.WellPosedPrinted
 
 /-!
 # Uniqueness for (1.1) with the drift and the driver measurable along the solutions
@@ -12,6 +13,10 @@ import MVFBSDEContinuous.Acceptance.WellPosedStability
 `fbsde_unique_aeMeasurable`: the argument of `fbsde_unique_measurable`, with the joint
 measurability of the drift and the driver along the two solutions taken as a hypothesis on the
 solutions instead of being derived from that of the coefficients.
+
+`fbsde_unique_printed_aeMeasurable`: the same with (H.1)(3) for the coefficients read in `ℳ²`,
+through the generator modified on the Lebesgue-null set of times at which one of
+`b, σ, f (·, s, 0, δ₀)` has infinite second moment (`WellPosedPrinted.trimGen`).
 -/
 
 noncomputable section
@@ -232,6 +237,52 @@ theorem fbsde_unique_aeMeasurable : PaperSpec.fbsde_unique_aeMeasurable := by
         exact ae_eq_of_integral_norm_sq_eq_zero (h2.2.2.2.2.2.1.sub h2.2.2.2.2.2.2.1)
           (A := ContinuousLinearMap.id ℝ (Mat m d)) Function.injective_id h1.2
   exact eq_of_ae_eq hT h h' hH.lipschitz key.1 key.2.1 key.2.2
+
+open WellPosedPrinted in
+/-- A coefficient modified on a Lebesgue-null set of times, evaluated along a process, agrees with
+the coefficient `P ⊗ dt`-almost everywhere. -/
+lemma ae_trimCorr_along {Ω : Type*} {m0 : MeasurableSpace Ω} {P : Measure Ω} [SFinite P]
+    {n m d : ℕ} {T : ℝ} {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
+    [SecondCountableTopology E] {N : Set ℝ} (hN : volume N = 0)
+    {φ : Ω → ℝ → Triple n m d → Measure (Triple n m d) → E} (Θ : Ω × ℝ → Triple n m d)
+    (μ : ℝ → Measure (Triple n m d)) :
+    (fun p : Ω × ℝ => φ p.1 p.2 (Θ p) (μ p.2))
+      =ᵐ[P.prod (volume.restrict (Set.Icc (0 : ℝ) T))]
+        fun p => shiftCoeff (trimCorr N φ) φ p.1 p.2 (Θ p) (μ p.2) := by
+  have hNae : ∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) T)), s ∉ N :=
+    ae_restrict_of_ae (measure_eq_zero_iff_ae_notMem.1 hN)
+  filter_upwards [Measure.quasiMeasurePreserving_snd.ae hNae] with p hp
+  exact (shiftCoeff_trimCorr_of_notMem hp _ _).symm
+
+open WellPosedPrinted in
+/-- **Uniqueness for (1.1) under (H.1) with (H.1)(3) read in `ℳ²`, with the drift and the driver
+measurable along the solutions.** Two solutions of (1.1) in `PaperSolutionAE` from the same
+initial value, along which the differences of the drifts and of the drivers are almost
+everywhere strongly measurable for `P ⊗ dt`, agree. -/
+theorem fbsde_unique_printed_aeMeasurable : PaperSpec.fbsde_unique_printed_aeMeasurable := by
+  intro n m d hn hm hd T hT Ω _ P _ S ξ₀ gen G α β₁ β₂ L hH hAd hσ hb0 hσ0 hf0
+    X X' Y Y' Z Z' hs hs' hδb hδf
+  obtain ⟨hNm, hN0, hNT⟩ := trimSet_spec hb0 hσ0 hf0
+  set N := trimSet P T gen
+  have hb := ae_trimCorr_along (P := P) (T := T) (φ := gen.b) hN0
+    (fun p => tripleProcess X Y Z p.2 p.1) (fun s => law P (tripleProcess X Y Z s))
+  have hb' := ae_trimCorr_along (P := P) (T := T) (φ := gen.b) hN0
+    (fun p => tripleProcess X' Y' Z' p.2 p.1) (fun s => law P (tripleProcess X' Y' Z' s))
+  have hf := ae_trimCorr_along (P := P) (T := T) (φ := gen.f) hN0
+    (fun p => tripleProcess X Y Z p.2 p.1) (fun s => law P (tripleProcess X Y Z s))
+  have hf' := ae_trimCorr_along (P := P) (T := T) (φ := gen.f) hN0
+    (fun p => tripleProcess X' Y' Z' p.2 p.1) (fun s => law P (tripleProcess X' Y' Z' s))
+  refine fbsde_unique_aeMeasurable n m d hn hm hd T hT Ω P S ξ₀ (trimGen N gen) G α β₁ β₂ L
+    (assumptionH1_trimGen hH hAd) (isAdapted_trimGen hAd N)
+    (measurableW2_trim (φ := gen.σ) hσ hσ0.measurable hNm hNT) (inM2_trim hb0 hNm)
+    X X' Y Y' Z Z' ((paperSolutionAE_trimGen_iff hN0).2 hs)
+    ((paperSolutionAE_trimGen_iff hN0).2 hs') ?_ ?_
+  · refine hδb.congr ?_
+    filter_upwards [hb, hb'] with p h1 h2
+    exact congrArg₂ (· - ·) h1 h2
+  · refine hδf.congr ?_
+    filter_upwards [hf, hf'] with p h1 h2
+    exact congrArg₂ (· - ·) h1 h2
 
 end Acceptance
 
