@@ -169,6 +169,11 @@ import MVFBSDEContinuous.Acceptance.WellPosedPrinted
 import MVFBSDEContinuous.PaperSpec.UniqueAlongSol
 import MVFBSDEContinuous.Acceptance.UniqueAlongSol
 import MVFBSDEContinuous.Acceptance.UniqueAlongSolCH
+import MVFBSDEContinuous.PaperSpec.Rule57Every
+import MVFBSDEContinuous.Acceptance.Rule57Output
+import MVFBSDEContinuous.Acceptance.Rule57Sign
+import MVFBSDEContinuous.Acceptance.Rule57Lever
+import MVFBSDEContinuous.Acceptance.Rule57EveryFalse
 
 /-!
 # Continuous time: Section 4 and Appendix A.2

@@ -678,4 +678,167 @@ theorem lvSlope_ne_zero (a : Fin 3 → Fin 3 → ℝ) : lvSlope S a 0 ≠ 0 ∨ 
   · nlinarith [mul_nonneg hd hp0]
   · nlinarith [mul_nonneg (le_of_lt (neg_pos.2 hd)) hp2]
 
+lemma memLp_lvE : MemLp (lvE S) 2 P := by
+  have ht : gridTime 1 3 ((1 : Fin 4) : ℕ) ∈ Set.Icc (0 : ℝ) 1 := by
+    rw [gridTime_one_three_one]; exact ⟨by norm_num, by norm_num⟩
+  have h1 : MemLp (fun ω => lqX S (1 / 100) (gridTime 1 3 ((1 : Fin 4) : ℕ)) ω 0) 2 P := by
+    simp only [lqX, oneVec_apply]
+    have h2 := memLp_lqU S (s := 1 / 100) (by norm_num) (by norm_num) ht
+    exact (memLp_const (lqP (gridTime 1 3 ((1 : Fin 4) : ℕ)))).add h2
+  exact h1.sub (memLp_lvMS S 1)
+
+lemma memLp_lvG_sub (a : Fin 3 → Fin 3 → ℝ) (η ξ : ℝ) :
+    MemLp (fun ω => η * lvMS S 1 ω + ξ - lvYh a 1 (lvX S a 1 ω)) 2 P := by
+  have h1 : MemLp (fun ω => η * lvMS S 1 ω) 2 P := (memLp_lvMS S 1).const_mul η
+  have h2 : MemLp (fun ω => η * lvMS S 1 ω + ξ) 2 P := h1.add (memLp_const ξ)
+  have h3 : MemLp (fun ω => lvYh a 1 (lvX S a 1 ω)) 2 P :=
+    MemLp.of_bound ((measurable_lvYh a 1).comp (measurable_lvX S a 1)).aestronglyMeasurable
+      (lvF a) (ae_of_all _ fun ω => by rw [Real.norm_eq_abs]; exact abs_lvYh_le a 1 _)
+  exact h2.sub h3
+
+/-- `A_1 - B_1` is affine in the weight `M` of the cell `k` at `t_1`, with slope
+`-4 𝔼[e_1; X̂_1 ∈ c_k]`. -/
+theorem lvD_eq (a : Fin 3 → Fin 3 → ℝ) (k : Fin 3) (M : ℝ) :
+    (lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+        (lvMod a k M) 1).toReal
+      - (lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1).toReal
+      = (lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2 a 1).toReal
+        - (lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 a 1).toReal
+        - 4 * (M - a 1 k) * lvSlope S a k := by
+  have hsol := lqSolution_solves S (s := 1 / 100) (by norm_num) (by norm_num)
+  have h := lqTrueTerm_sub_lqRefTerm_update (P := P) one_pos one_pos one_pos (by norm_num)
+    (by norm_num) (by norm_num) S hsol (N := 3) (by norm_num) 3 0 2 a (lvMod a k M) 1
+    (fun j hj => lvMod_ne a k M hj) (memLp_lvE S)
+    ((memLp_lvMS S 1).sub (memLp_lvX S a 1)) (memLp_lvG_sub S a _ _) ?_
+  swap
+  · have := memLp_lvG_sub S (lvMod a k M) (lqEta 1 4 2 1 (gridTime 1 3 ((1 : Fin 4) : ℕ)))
+      (lqXi 1 4 3 2 1 (fun r => ∫ ω, lqY S (1 / 100) r ω 0 ∂P) (gridTime 1 3 ((1 : Fin 4) : ℕ)))
+    rw [lvX_mod_one] at this
+    exact this
+  have e1 : ∫ ω, lvE S ω * (lvYh (lvMod a k M) 1 (lvX S a 1 ω) - lvYh a 1 (lvX S a 1 ω)) ∂P
+      = (M - a 1 k) * lvSlope S a k := by
+    unfold lvSlope
+    rw [← integral_const_mul, ← integral_indicator (measurableSet_lvA S a k)]
+    refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+    dsimp only
+    rw [lvYh_mod_one]
+    by_cases hω : ω ∈ lvA S a k
+    · have hb : bin3 (lvX S a 1 ω) = k := hω
+      rw [if_pos hb, Set.indicator_of_mem hω]
+      simp only [lvYh, weightField_three, hb]
+      ring
+    · have hb : bin3 (lvX S a 1 ω) ≠ k := hω
+      rw [if_neg hb, Set.indicator_of_notMem hω]
+      ring
+  simp only [lqEta_two] at h
+  rw [show (Fin.castSucc (1 : Fin 3)) = (1 : Fin 4) from rfl] at h
+  have e2 : (∫ ω, (lqX S (1 / 100) (gridTime 1 3 ((1 : Fin 4) : ℕ)) ω 0
+        - lqXMS 1 (1 / 100) 1 4 3 2 1 (fun r => ∫ ω, lqY S (1 / 100) r ω 0 ∂P) 3
+          (fun i ω => S.gridW 1 3 i ω 0) 1 ω)
+        * (weightField (indicatorBasis 0 2 3) (lvMod a k M 1)
+            (hybridX 1 (1 / 100) 1 1 3 (fun i => weightField (indicatorBasis 0 2 3) (a i))
+              (fun i ω => S.gridW 1 3 i ω 0) 1 ω)
+          - weightField (indicatorBasis 0 2 3) (a 1)
+            (hybridX 1 (1 / 100) 1 1 3 (fun i => weightField (indicatorBasis 0 2 3) (a i))
+              (fun i ω => S.gridW 1 3 i ω 0) 1 ω)) ∂P)
+      = (M - a 1 k) * lvSlope S a k := e1
+  rw [e2] at h
+  rw [h]
+  ring
+
+lemma lqZSum_lv_ne_top (a b : Fin 3 → Fin 3 → ℝ) :
+    lqZSum 1 1 1 (1 / 100) 4 2 S 3 3 0 2 a b ≠ ⊤ := by
+  unfold lqZSum
+  refine ENNReal.sum_ne_top.2 fun i _ => ENNReal.mul_ne_top ?_ ENNReal.ofReal_ne_top
+  refine meanSq_ne_top_of_bound (P := P) _ (K := |1 / 100 * lqEta 1 4 2 1 (gridTime 1 3 i)|
+    + ∑ k, |b i k|) fun ω => ?_
+  refine (abs_sub _ _).trans (add_le_add le_rfl ?_)
+  exact abs_weightField_three_le _ _
+
+/-- For every `C` and all weights `a`, `b` on `π_3`, some value of the weight of the cell `0`
+or of the cell `2` at `t_1` puts the left side of (5.5) above the right side plus `C/3²`. -/
+theorem lever_fails (a b : Fin 3 → Fin 3 → ℝ) (C : ℝ) :
+    ∃ k : Fin 3, k ≠ 1 ∧ ∃ M : ℝ,
+      ¬ lqTrueErr 1 1 1 (1 / 100) 4 3 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+          (lvMod a k M) b
+        ≤ lqRefErr 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) b
+          + ENNReal.ofReal (C / ((3 : ℕ) : ℝ) ^ 2) := by
+  have main : ∀ k : Fin 3, k ≠ 1 → lvSlope S a k ≠ 0 → ∃ M : ℝ,
+      ¬ lqTrueErr 1 1 1 (1 / 100) 4 3 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+          (lvMod a k M) b
+        ≤ lqRefErr 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) b
+          + ENNReal.ofReal (C / ((3 : ℕ) : ℝ) ^ 2) := by
+    intro k _ hE
+    have hA : P (lvA S a k) ≠ 0 := by
+      intro h0
+      apply hE
+      unfold lvSlope
+      rw [Measure.restrict_eq_zero.2 h0, integral_zero_measure]
+    obtain ⟨R₀, hR₀⟩ := lqRefTerm_le_one S a k hA
+    set E := lvSlope S a k
+    have hE0 : 0 < |E| := abs_pos.2 hE
+    set D0 := (lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+        a 1).toReal - (lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 a 1).toReal
+    set cC := max (C / ((3 : ℕ) : ℝ) ^ 2) 0 with hcC
+    set x := max (R₀ + |a 1 k|) ((cC - D0) / (4 * |E|) + 1)
+    set σ : ℝ := if 0 < E then 1 else -1
+    have hσ : σ * E = |E| := by
+      simp only [σ]
+      split_ifs with h
+      · rw [abs_of_pos h]; ring
+      · rw [abs_of_nonpos (not_lt.1 h)]; ring
+    have hσ1 : |σ| = 1 := by simp only [σ]; split_ifs <;> simp
+    refine ⟨a 1 k - σ * x, fun hle => ?_⟩
+    set M := a 1 k - σ * x
+    have hx1 : R₀ + |a 1 k| ≤ x := le_max_left _ _
+    have hx2 : (cC - D0) / (4 * |E|) + 1 ≤ x := le_max_right _ _
+    have hM : R₀ ≤ |M| := by
+      have : |σ * x| ≤ |M| + |a 1 k| := by
+        have h := abs_sub (a 1 k) M
+        have e : a 1 k - M = σ * x := by simp only [M]; ring
+        rw [e] at h; linarith
+      rw [abs_mul, hσ1, one_mul] at this
+      linarith [le_abs_self x]
+    have hD := lvD_eq S a k M
+    have hDM : cC < (lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+        (lvMod a k M) 1).toReal
+        - (lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1).toReal := by
+      rw [hD]
+      have e : -(4 * (M - a 1 k) * E) = 4 * x * |E| := by
+        simp only [M]; rw [← hσ]; ring
+      have h4 : cC - D0 < 4 * x * |E| := by
+        have h5 : (cC - D0) / (4 * |E|) < x := by linarith
+        rw [div_lt_iff₀ (by positivity)] at h5
+        linarith
+      linarith
+    -- the two sides through their terms
+    rw [lqTrueErr_eq, lqRefErr_eq] at hle
+    set Z := lqZSum 1 1 1 (1 / 100) 4 2 S 3 3 0 2 (lvMod a k M) b
+    have hZ : Z ≠ ⊤ := lqZSum_lv_ne_top S _ _
+    have h1 : lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+        (lvMod a k M) 1 + Z
+        ≤ lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1
+          + ENNReal.ofReal (C / ((3 : ℕ) : ℝ) ^ 2) + Z := by
+      calc _ ≤ (⨆ i, lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100)) (lqY S (1 / 100)) 3 3 0 2
+            (lvMod a k M) i) + Z :=
+            add_le_add (le_iSup (fun i => lqTrueTerm 1 1 1 (1 / 100) 2 S (lqX S (1 / 100))
+              (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) i) 1) le_rfl
+        _ ≤ (⨆ i, lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) i)
+            + Z + ENNReal.ofReal (C / ((3 : ℕ) : ℝ) ^ 2) := hle
+        _ ≤ lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1 + Z
+            + ENNReal.ofReal (C / ((3 : ℕ) : ℝ) ^ 2) :=
+            add_le_add (add_le_add (iSup_le (hR₀ M hM)) le_rfl) le_rfl
+        _ = _ := by ring
+    have h2 := (ENNReal.add_le_add_iff_right hZ).1 h1
+    have hB : lqRefTerm 1 1 1 (1 / 100) 4 3 2 S (lqY S (1 / 100)) 3 3 0 2 (lvMod a k M) 1
+        + ENNReal.ofReal (C / ((3 : ℕ) : ℝ) ^ 2) ≠ ⊤ :=
+      ENNReal.add_ne_top.2 ⟨lqRefTerm_ne_top S _ 1, ENNReal.ofReal_ne_top⟩
+    have h3 := ENNReal.toReal_mono hB h2
+    rw [ENNReal.toReal_add (lqRefTerm_ne_top S _ 1) ENNReal.ofReal_ne_top,
+      ENNReal.toReal_ofReal', ← hcC] at h3
+    linarith
+  rcases lvSlope_ne_zero S a with h | h
+  · exact ⟨0, by decide, main 0 (by decide) h⟩
+  · exact ⟨2, by decide, main 2 (by decide) h⟩
+
 end MVFBSDE.Acceptance

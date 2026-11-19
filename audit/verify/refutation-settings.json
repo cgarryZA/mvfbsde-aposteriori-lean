@@ -362,5 +362,12 @@
   "right-continuous filtration": null,
   "jointly measurable coefficients": "MVFBSDE.Acceptance.UniqueNoMeas.fbsde_unique_false_setting",
   "note": "not a clause of the inventory: refutes an earlier formal reading, outside the paper's assumptions (drift at the zero argument not in M2)"
+ },
+ "MVFBSDE.Acceptance.lq_true_error_every_output_57_false": {
+  "complete probability space": "MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting",
+  "note": "the setting of lq_true_error_output_ae_false; rule (5.7) with l = 3, P = 1, level j = 2"
  }
 }

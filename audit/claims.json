@@ -8353,8 +8353,19 @@
      "name": "with the parameter rule (5.7) of the experiments",
      "spec": "MVFBSDE.PaperSpec.lq_true_error_output_57",
      "expect": "undecided",
-     "expect_reason": "The paper asserts (5.5) without proof. The clause asks the comparison for some least-squares output. It is probably true for a reason foreign to the rate: the weight of a cell that contains no sample point is not determined by least squares (isOutput57_update), the difference of the two sides at a time step is affine in such weights (lqTrueTerm_sub_lqRefTerm_update), and they can be chosen to make the two sides equal; the clause is proved from the hypothesis that such a common maximum exists (output_57_of_common_max), and that hypothesis is not proved. For the minimum-norm output and for the output of an ideal regression, exact computation (audit/verify/rate57) shows the comparison holding up to N = 32, the range of the paper's experiments, and failing from N = 45 for P >= 3, where the error floor of the two unbounded outer cells sets in; that is numerical evidence, not a proof. The reading with every output is not yet stated for this rule.",
+     "expect_reason": "The paper asserts (5.5) without proof. The clause asks the comparison for some least-squares output of the algorithm. Its truth would not come from the rate: the weight of a cell that contains no sample point is not determined by least squares (isOutput57_update), the difference of the two sides at a time step is affine in such weights (lqTrueTerm_sub_lqRefTerm_update), and the clause is proved from the hypothesis that the weights can be tuned to a common maximum of the two sides (output_57_of_common_max); that hypothesis is not proved (it needs, almost surely at all large levels, two empty cells at the first time step, and bounds placing both maxima there). With every output in place of some output the comparison is false (the clause below). For the minimum-norm output and for the output of an ideal regression, exact computation (audit/verify/rate57) shows the comparison holding up to N = 32, the range of the paper's experiments, and failing from N = 45 for P >= 3; that is numerical evidence, not a proof.",
      "restricts": "as printed"
+    },
+    {
+     "name": "with the parameter rule (5.7), for every output",
+     "spec": "MVFBSDE.PaperSpec.lq_true_error_every_output_57",
+     "refute": "MVFBSDE.Acceptance.lq_true_error_every_output_57_false",
+     "witness": "MVFBSDE.Acceptance.lq_true_error_every_output_57_false_setting",
+     "refutation_does_not_cover": [
+      "the comparison for some choice of the least-squares minimisers (the preceding clause), which is open",
+      "a rule that selects one minimiser, such as the minimum-norm one: the paper states none"
+     ],
+     "reason": "The comparison (5.5) under the parameter rule (5.7), asked of every output of the algorithm, that is of every choice of least-squares minimisers. False inside the paper's setting: with x_0 = T = c_alpha = 1, sigma = 1/100, c_x = 4, h-bar = 3, c_g = 2, l = 3, P = 1, at level j = 2 (N = 3, K = 3) the samples leave the two outer cells empty at the first time step with positive probability, their weights are not determined by least squares, and they can be chosen so that the two sides differ by more than any constant over N^2. So under rule (5.7) the truth of (5.5) depends on which minimiser is selected, which the paper does not say."
     },
     {
      "name": "corrected remainder, c_g >= 0",
