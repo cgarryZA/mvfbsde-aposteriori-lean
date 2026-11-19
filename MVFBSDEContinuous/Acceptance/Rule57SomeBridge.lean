@@ -114,7 +114,8 @@ theorem bridge_integral (W : BrownianMotion P) {r t : ℝ} (hr : 0 ≤ r) (hrt :
       covariance_add_right hA2 hA2 hB2, covariance_add_right hB2 hA2 hB2,
       covariance_self hA.aemeasurable, covariance_self hB.aemeasurable, hcovAB,
       covariance_comm, hcovAB, hvA, hvB]
-    ring
+    · ring
+    · exact hA2.add hB2
   have hindU : IndepFun U (W.W t) P := hUS.indepFun_of_covariance_eq_zero hcov
   have hindUg : IndepFun U (fun ω => g (W.W t ω)) P := hindU.comp measurable_id hg
   have hU1 : Integrable U P := ((hA2.const_mul _).sub (hB2.const_mul _)).integrable one_le_two
@@ -137,8 +138,7 @@ theorem bridge_integral (W : BrownianMotion P) {r t : ℝ} (hr : 0 ≤ r) (hrt :
   have hprod : ∫ ω, U ω * g (W.W t ω) ∂P = 0 := by
     rw [hindUg.integral_fun_mul_eq_mul_integral hU1.aestronglyMeasurable hgm, hEU, zero_mul]
   have hI : ∀ {F : Ω → ℝ}, MemLp F 2 P → Integrable (fun ω => F ω * g (W.W t ω)) P :=
-    fun hF => (hF.integrable one_le_two).mul_bdd hgm ⟨C, hgb⟩ |>.congr
-      (ae_of_all _ fun ω => mul_comm _ _)
+    fun hF => (hF.integrable one_le_two).mul_bdd hgm (ae_of_all _ hgb)
   have hW2 : MemLp (W.W t) 2 P := by rw [hWt]; exact hA2.add hB2
   have e : ∀ ω, U ω * g (W.W t ω)
       = t * (A ω * g (W.W t ω)) - r * (W.W t ω * g (W.W t ω)) := fun ω => by
