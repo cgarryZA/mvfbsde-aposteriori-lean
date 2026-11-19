@@ -3,7 +3,12 @@ Copyright (c) 2026 Christian Garry. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Christian Garry
 -/
-import Mathlib
+import Mathlib.Analysis.Normed.Group.FunctionSeries
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Order.DenselyOrdered
+import Mathlib.Topology.Piecewise
+import Mathlib.Topology.UniformSpace.HeineCantor
 
 /-!
 # A continuous time profile that is far from the step functions on dyadic grids

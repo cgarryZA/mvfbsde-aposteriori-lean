@@ -79,8 +79,9 @@ lemma itoIntegral_pdDet_apply {h : ℝ → ℝ} (hh : IsItoIntegrand P S.filtrat
 /-- **Covariance of two deterministic Itô integrals.** For `0 ≤ r ≤ u ≤ 1`,
 `𝔼[(∫_0^r h dW)(∫_0^u k dW)] = ∫_0^r h k`. -/
 theorem pd_integral_itoIntegral_mul {h k : ℝ → ℝ}
-    (hh : IsItoIntegrand P S.filtration 1 (pdDet h)) (hk : IsItoIntegrand P S.filtration 1 (pdDet k))
-    {r u : ℝ} (hr : 0 ≤ r) (hru : r ≤ u) (hu : u ≤ 1) :
+    (hh : IsItoIntegrand P S.filtration 1 (pdDet h))
+    (hk : IsItoIntegrand P S.filtration 1 (pdDet k)) {r u : ℝ} (hr : 0 ≤ r) (hru : r ≤ u)
+    (hu : u ≤ 1) :
     ∫ ω, S.itoIntegral hh r ω 0 * S.itoIntegral hk u ω 0 ∂P = ∫ v in (0 : ℝ)..r, h v * k v := by
   set I : ℝ → Ω → ℝ := fun t ω => S.itoIntegral hh t ω 0 with hI
   set J : ℝ → Ω → ℝ := fun t ω => S.itoIntegral hk t ω 0 with hJ
@@ -123,7 +124,7 @@ theorem pd_integral_itoIntegral_mul {h k : ℝ → ℝ}
   have h1 : Integrable (fun ω => I r ω * J r ω) P := (hIm r).integrable_mul (hJm r)
   have h2 : Integrable (fun ω => I r ω * (J u ω - J r ω)) P :=
     (hIm r).integrable_mul ((hJm u).sub (hJm r))
-  show ∫ ω, I r ω * J u ω ∂P = _
+  change ∫ ω, I r ω * J u ω ∂P = _
   rw [hsplit, integral_add h1 h2, horth, add_zero, hsame]
 
 variable (S) in
