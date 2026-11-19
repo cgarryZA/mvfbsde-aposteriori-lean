@@ -348,5 +348,19 @@
   "right-continuous filtration": "MVFBSDE.Acceptance.rmkR_rate_cited_false_setting",
   "jointly measurable coefficients": "MVFBSDE.Acceptance.rmkR_rate_cited_false_setting",
   "note": "completed Wiener space, augmented filtration, rcGenerator (adapted, random terminal function), solution with Z_t = t^(-1/4); n = m = d = 1, T = 1"
+ },
+ "MVFBSDE.Acceptance.rmkR_rate_cited_deterministic_false": {
+  "complete probability space": "MVFBSDE.Acceptance.rmkR_rate_cited_deterministic_false_setting",
+  "the filtration contains the null sets": "MVFBSDE.Acceptance.rmkR_rate_cited_deterministic_false_setting",
+  "right-continuous filtration": "MVFBSDE.Acceptance.rmkR_rate_cited_deterministic_false_setting",
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.rmkR_rate_cited_deterministic_false_setting",
+  "note": "completed Wiener space, augmented filtration, pdGenerator (deterministic coefficients); n = m = d = 1, T = 1"
+ },
+ "MVFBSDE.Acceptance.UniqueNoMeas.fbsde_unique_false": {
+  "complete probability space": null,
+  "the filtration contains the null sets": null,
+  "right-continuous filtration": null,
+  "jointly measurable coefficients": "MVFBSDE.Acceptance.UniqueNoMeas.fbsde_unique_false_setting",
+  "note": "not a clause of the inventory: refutes an earlier formal reading, outside the paper's assumptions (drift at the zero argument not in M2)"
  }
 }

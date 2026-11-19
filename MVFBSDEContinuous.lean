@@ -156,6 +156,14 @@ import MVFBSDEContinuous.Acceptance.ContLinearCaseOne
 import MVFBSDEContinuous.PaperSpec.Section4Solved
 import MVFBSDEContinuous.Acceptance.Section4Solved
 import MVFBSDEContinuous.Acceptance.UniqueNoMeas
+import MVFBSDEContinuous.PaperSpec.PathRateDet
+import MVFBSDEContinuous.Acceptance.PathRateDetProfile
+import MVFBSDEContinuous.Acceptance.PathRateDetCalculus
+import MVFBSDEContinuous.Acceptance.PathRateDetIto
+import MVFBSDEContinuous.Acceptance.PathRateDet
+import MVFBSDEContinuous.Acceptance.Rule57Common
+import MVFBSDEContinuous.Acceptance.Rule57Identity
+import MVFBSDEContinuous.Acceptance.Rule57Free
 
 /-!
 # Continuous time: Section 4 and Appendix A.2
